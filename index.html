@@ -526,6 +526,7 @@ footer .fin{color:#6e8496;font-size:12.5px}
 @media (min-width:600px){
   body{font-size:18px}
   .tabs{grid-template-columns:repeat(5,1fr)}
+  .fchips{flex-wrap:wrap;overflow:visible;margin:0 0 4px;padding:2px 0 10px}
   .tab{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:74px;padding:12px}
   .tab .tnum{width:24px;height:24px;font-size:12px}
   .hero{padding:30px 0 26px}
@@ -668,7 +669,7 @@ footer .fin{color:#6e8496;font-size:12.5px}
         <li><b>케이블 눌림</b> — 커넥터 뒤 30cm를 손으로 훑어 갈라짐·눌린 자국을 확인. 캡이 없거나 걸레로 프레임에 묶여 있으면 빗물이 그대로 들어갑니다.</li>
         <li><b>잠금쇠</b> — 결합 후 래치가 <b>'딸깍'</b> 소리로 끝까지 잠겨야 합니다. 반만 물린 채 달리면 진동으로 접점이 떨립니다.</li>
       </ul>
-      <p class="note"><b>핀 배열:</b> 1번이 접지, 2번이 전원(+)입니다. 이 두 개가 확실하지 않으면 나머지는 볼 필요도 없습니다.</p>
+      <p class="note"><b>핀 배열:</b> 1번 밸브 +, 2번 전자 +, 3번 전자 −, 4번 밸브 −, 5번 경고등, 6·7번 CAN입니다. 1·4번과 2·3번이 확실하지 않으면 나머지는 볼 필요도 없습니다. 자세한 표는 5번 탭 고장코드 검색기에 있습니다.</p>
     </div>
   </div>
 
@@ -679,7 +680,7 @@ footer .fin{color:#6e8496;font-size:12.5px}
     <div class="acc-b" id="a1-3" hidden>
       <p>트레일러 EBS는 트랙터에서 24V를 받아 씁니다. 전원이 부족하면 컴퓨터는 살아 있어도 경고등을 끄지 못합니다.</p>
       <ul>
-        <li>시동을 켠 상태에서 7핀 <b>1번(+)·2번(−)</b> 사이 전압 확인 → <span class="key">24V 내외</span>가 나와야 정상. 20V 아래로 떨어지면 배선 굵기·접점을 봅니다.</li>
+        <li>시동을 켠 상태에서 7핀 <b>1번(밸브 +)·4번(밸브 −)</b> 사이가 <span class="key">26V 내외</span>, <b>2번(전자 +)·3번(전자 −)</b> 사이도 점화 ON에서 26V 내외여야 정상. 20V 아래로 떨어지면 배선 굵기·접점을 봅니다.</li>
         <li>트랙터 퓨즈박스의 <b>트레일러 ABS·EBS 퓨즈</b>(보통 15~20A)를 뽑아 끊겼는지 확인. 끊겼으면 <b>같은 용량</b>으로 교체합니다.</li>
         <li>철사·은박지·더 큰 용량으로 때우면 안 됩니다. 합선이면 그다음은 배선 화재입니다.</li>
         <li>트레일러 쪽 <b>전원 차단 스위치</b>가 내려가 있으면 경고등이 계속 뜹니다. 의외로 자주 있습니다.</li>
@@ -951,6 +952,7 @@ footer .fin{color:#6e8496;font-size:12.5px}
     <button class="fchip" type="button" data-cat="sensor" aria-pressed="false">휠스피드</button>
     <button class="fchip" type="button" data-cat="valve" aria-pressed="false">밸브</button>
     <button class="fchip" type="button" data-cat="power" aria-pressed="false">전원·핀맵</button>
+    <button class="fchip" type="button" data-cat="ecu" aria-pressed="false">TEBS-E</button>
     <button class="fchip" type="button" data-cat="can" aria-pressed="false">CAN</button>
     <button class="fchip" type="button" data-cat="height" aria-pressed="false">LSV·높이</button>
     <button class="fchip" type="button" data-cat="lift" aria-pressed="false">리프팅축</button>
@@ -1324,7 +1326,29 @@ footer .fin{color:#6e8496;font-size:12.5px}
   {g:"knorr", c:"Knorr 2-1", t:"크노르 — 센서 에어갭 과대", k:"크노르 에어갭 2-1 3-2 5-4 센서", src:"Knorr-Bremse KB4TA",
    m:"크노르 블링크 2-1은 왼쪽 센서(SL) 에어갭 과대, 3-2는 오른쪽 센서(SR) 신호 상실, 5-4는 단선·단락입니다.",
    w:"센서가 빠져 있거나 부시가 마모된 경우가 흔합니다.",
-   s:["센서를 끝까지 밀어 넣기.","허브 유격과 톤휠 확인.","센서 저항·출력 비교.","교체 후 도로 시험으로 코드 삭제 확인."]}
+   s:["센서를 끝까지 밀어 넣기.","허브 유격과 톤휠 확인.","센서 저항·출력 비교.","교체 후 도로 시험으로 코드 삭제 확인."]},
+
+  {g:"knorr", c:"Knorr TEBS", t:"크노르 TEBS G2 — TIM·ECUtalk로 코드 읽기", k:"크노르 크노르브렘제 tebs g2 tim ecutalk 진단 매직아이", src:"Knorr-Bremse",
+   m:"크노르 TEBS G2는 차체에 붙은 TIM(또는 Magic Eye) 모듈이나 ECUtalk로 고장을 읽습니다. 경고등은 트랙터 계기판의 황색(7638 5번)과 적색(CAN)으로 나옵니다.",
+   w:"경고등이 뜨는데 코드가 없으면 트랙터 전원·CAN부터 — 크노르도 전원 문제가 절반입니다.",
+   s:["다른 트랙터에 물려 경고등 재현 확인.","TIM이 있으면 활성·저장 고장을 직접 확인.","7638 5번(램프)·6·7번(CAN) 확인.","ECUtalk는 PIN과 전용 케이블이 필요."]},
+
+  /* ---- TEBS-E 세대·절차 ---- */
+  {g:"ecu", c:"E5·E6·E7", t:"TEBS-E 세대 구분 — 명판과 진단 식별자", k:"tebs-e 세대 e5 e6 e7 버전 명판 식별자 소프트웨어", src:"WABCO TEBS-E",
+   m:"같은 TEBS-E라도 세대마다 전원 관리와 파라미터가 다릅니다. 부품 주문과 진단 전에 명판 품번과 진단 식별자로 세대를 먼저 확인하십시오.",
+   w:"구세대용 소프트웨어로 신형 ECU를 열면 파라미터가 일부만 보이거나 쓰기가 막힙니다.",
+   s:["모듈레이터 명판의 품번과 세대 표기 확인.","진단기 첫 화면의 식별자(E5·E6·E7) 기록.","E6 이상은 진단 SW v6.02 이상인지 확인.","E7은 PIN 6자리 — 4자리 PIN은 맞지 않습니다."],
+   tbl:{h:["세대","시기","달라진 점"], r:[["E0~E2.5","2007~2012","기본 EBS·ABS·RSS, 국내에 아직 많음"],["E4~E5","2014~2015","계절 출발 보조, 점화 OFF 후 레벨 제어, TailGUARD"],["E6","2021","점화 OFF 시 Subsystem 1번 핀 전원 차단, 대기 시간 파라미터"],["E6.5","2023","E6 정비, SW v6.02 이상 필요"],["E7","2025","PIN 6자리, SUMS Mode, TRC·OptiLink·외부 ECAS 제외"]]}},
+
+  {g:"ecu", c:"Start-up", t:"모듈레이터 교체 후 경고등이 안 꺼진다", k:"스타트업 셋업 초기화 교체 경고등 안꺼짐 센서 할당", src:"WABCO TEBS-E",
+   m:"모듈레이터를 갈고 초기 셋업(Start-up)을 마치지 않으면 ECU가 미완료 상태로 남아 경고등이 계속 켜집니다. 고장이 아니라 절차가 남은 상태입니다.",
+   w:"압력 테스트·백업 테스트·ABS 센서 할당·경고등 네 단계 중 빠진 단계가 있습니다.",
+   s:["진단기 Start-up 메뉴에서 네 단계 완료 여부 확인.","ABS 센서 할당은 바퀴를 2km/h 이상으로 순서대로 돌려야 함.","공급압 6.5~8.5bar 유지 확인.","마친 뒤 저속과 30km/h 도로 시험."]},
+
+  {g:"ecu", c:"PIN", t:"TEBS-E 파라미터 — PIN 없이 되는 일", k:"pin 파라미터 쓰기 권한 잠금 초기화 보안", src:"WABCO TEBS-E",
+   m:"고장코드 읽기·삭제, 실시간 값, 차량 정보는 PIN 없이 됩니다. 파라미터 쓰기와 초기 셋업은 PIN이 필요합니다.",
+   w:"PIN을 여러 번 틀리면 잠깁니다. 반복 입력으로는 풀리지 않습니다.",
+   s:["읽기·삭제는 그대로 진행.","쓰기 전 원본 파라미터를 파일로 백업.","PIN은 교육 이수 경로로 확인 — 추측 입력 금지.","파라미터를 바꿨으면 반드시 Start-up."]}
 
   ];
 
