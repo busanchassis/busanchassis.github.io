@@ -533,7 +533,10 @@ footer .fin{color:#6e8496;font-size:12.5px}
   .cta-sec{padding:26px 24px}
 }
 @media (max-width:599px){
-  .tab.wide{grid-column:1/-1;min-height:54px}
+  .tabs{grid-template-columns:repeat(6,1fr);gap:7px}
+  #tab-1,#tab-2{grid-column:span 3}
+  #tab-3,#tab-4,#tab-5{grid-column:span 2;min-height:66px;padding:9px 8px;font-size:13.5px;letter-spacing:-.045em;gap:7px}
+  #tab-3 .tnum,#tab-4 .tnum,#tab-5 .tnum{width:23px;height:23px;font-size:11.5px}
 }
 @media (max-width:359px){
   body{font-size:16px}
