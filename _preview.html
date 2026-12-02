@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>preview</title>
+<style>html,body{margin:0;padding:0;background:#2a2f36}
+.wrap{padding:14px}
+iframe{display:block;border:0;background:#000;border-radius:10px}</style></head>
+<body><div class="wrap"><iframe id="f" src="https://busanchassis.github.io/"></iframe></div>
+<script>
+var q=new URLSearchParams(location.search);
+var w=+(q.get('w')||390), h=+(q.get('h')||844), y=+(q.get('y')||0);
+var f=document.getElementById('f');
+f.width=w; f.height=h;
+f.addEventListener('load',function(){try{f.contentWindow.scrollTo(0,y);}catch(e){}});
+</script></body></html>
