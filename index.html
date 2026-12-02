@@ -104,6 +104,15 @@ a{color:inherit}
   padding:7px 13px;font-size:14px;font-weight:700;letter-spacing:-.02em;
 }
 .chip.hot{border-color:rgba(255,179,32,.5);background:var(--amberdim);color:var(--amber2)}
+.chipbtn{font:inherit;font-weight:800;cursor:pointer;border-color:rgba(255,179,32,.5);background:var(--amberdim);color:var(--amber2)}
+.chipbtn:active{transform:scale(.97)}
+.sharemini{
+  margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  min-height:40px;padding:0 13px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,179,32,.5);background:var(--amberdim);color:var(--amber2);
+  font:inherit;font-size:13.5px;font-weight:900;letter-spacing:-.03em;
+}
+.sharemini:active{transform:scale(.97)}
 
 /* ---------- TABS ---------- */
 .tabbar{
@@ -523,8 +532,131 @@ footer .fin{color:#6e8496;font-size:12.5px}
 .cta-sub a.naver .b{background:var(--naver)}
 .cta-sub a.yt .b{background:var(--yt)}
 
+/* ---------- SHARE / QUICK INQUIRY ---------- */
+.btn-amber{background:var(--amber);color:#10161d;box-shadow:0 6px 20px rgba(255,179,32,.18)}
+.btn-ghost{background:var(--navy2);color:var(--ink);border:1px solid var(--line2)}
+.btn .em{font-size:20px;line-height:1}
+.cta-sec .btn + .btn{margin-top:8px}
+.sharemore{
+  display:block;width:100%;margin:10px 0 0;padding:4px 0;background:none;border:0;
+  color:var(--muted);font:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;
+  text-align:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px;
+}
+
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.modal .veil{position:absolute;inset:0;background:rgba(3,7,11,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.sheet{
+  position:relative;z-index:1;width:100%;max-width:520px;
+  max-height:88vh;max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(180deg,#132434,#0b1523);
+  border:1px solid var(--line2);border-bottom:0;border-radius:22px 22px 0 0;
+  padding:12px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:0 -18px 50px rgba(0,0,0,.6);
+  animation:sheetup .22s ease-out;
+}
+@keyframes sheetup{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.sheet-grip{width:44px;height:4px;border-radius:999px;background:var(--line2);margin:2px auto 12px}
+.sheet-h{display:flex;align-items:flex-start;gap:10px;margin:0 0 2px}
+.sheet-h h2{margin:0;font-size:20px;font-weight:900;letter-spacing:-.035em;line-height:1.3}
+.sheet-h p{margin:5px 0 0;color:var(--ink2);font-size:14px;line-height:1.5;font-weight:600;letter-spacing:-.02em}
+.sheet-x{
+  margin-left:auto;flex:0 0 auto;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line2);background:var(--navy3);color:var(--ink);
+  font:inherit;font-size:16px;font-weight:900;line-height:1;cursor:pointer;
+}
+.sheet .btn{margin-top:12px;min-height:56px;font-size:16.5px}
+.sheetnote{margin:10px 0 0;font-size:12.5px;color:#7e93a6;line-height:1.55;letter-spacing:-.01em}
+.sheetnote b{color:var(--ink2)}
+
+.linkrow{display:flex;gap:8px;margin:12px 0 0;align-items:stretch}
+.linkrow .url{
+  flex:1;min-width:0;display:flex;align-items:center;min-height:50px;padding:0 12px;
+  border:1px solid var(--line2);border-radius:12px;background:#0a1119;
+  color:var(--amber2);font-size:14.5px;font-weight:800;letter-spacing:-.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.linkrow button{
+  flex:0 0 auto;min-height:50px;padding:0 18px;border-radius:12px;border:0;
+  background:var(--amber);color:#10161d;font:inherit;font-size:15px;font-weight:900;
+  letter-spacing:-.03em;cursor:pointer;
+}
+.linkrow button:active{transform:scale(.97)}
+
+.qrbox{display:flex;align-items:center;gap:14px;margin:12px 0 0;border-radius:16px;background:#fff;padding:12px}
+.qrbox svg{width:128px;height:128px;flex:0 0 auto;display:block;background:#fff}
+.qrbox .tx{min-width:0;color:#0d1826}
+.qrbox b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.qrbox p{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:#4a6076;font-weight:600;letter-spacing:-.01em;word-break:keep-all}
+
+.qfield{margin:16px 0 0}
+.qfield .lab{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-size:14.5px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.qfield .lab .n{
+  width:20px;height:20px;border-radius:50%;flex:0 0 auto;
+  background:var(--amberdim);border:1px solid rgba(255,179,32,.45);color:var(--amber);
+  font-size:11.5px;font-weight:900;display:grid;place-items:center;
+}
+.sublab{margin:0 0 6px;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
+.sublab + .opts{margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opts:last-child{margin-bottom:0}
+.opt{
+  min-height:44px;padding:0 13px;border-radius:11px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--navy2);color:var(--ink2);
+  font:inherit;font-size:14px;font-weight:800;letter-spacing:-.03em;
+}
+.opt:active{transform:scale(.97)}
+.opt[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#10161d}
+.qtext{
+  width:100%;min-height:48px;margin-top:8px;padding:0 13px;border-radius:12px;
+  border:1px solid var(--line2);background:#0a1119;color:var(--ink);
+  font:inherit;font-size:15px;font-weight:700;letter-spacing:-.02em;
+}
+.qtext:focus{outline:2px solid rgba(255,179,32,.55);outline-offset:1px;border-color:transparent}
+.qtext::placeholder{color:#5f7587;font-weight:600}
+.preview{margin:16px 0 0;border:1px solid var(--line);border-radius:14px;background:#0a1119;padding:12px 13px}
+.preview b{display:block;margin:0 0 6px;font-size:11.5px;font-weight:900;color:var(--muted);letter-spacing:.04em}
+.preview pre{margin:0;font-family:inherit;font-size:14.5px;line-height:1.55;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.anchorbtn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:52px;margin-top:8px;border-radius:13px;
+  border:1px solid var(--line2);background:var(--navy2);color:var(--ink);
+  text-decoration:none;font-size:15.5px;font-weight:900;letter-spacing:-.03em;
+}
+.anchorbtn:active{background:var(--navy3)}
+.sheet-cta{
+  position:sticky;bottom:0;z-index:2;margin:14px -16px 0;
+  padding:10px 16px calc(14px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(11,21,35,0) 0%,#0b1523 26%);
+  border-top:1px solid rgba(45,74,99,.5);
+}
+.sheet.hascta{padding-bottom:0}
+.sheet-cta .btn{margin-top:0}
+.minilink{
+  display:block;margin:8px 0 0;padding:4px 0;text-align:center;
+  color:var(--muted);font-size:13px;font-weight:800;letter-spacing:-.02em;
+  text-decoration:underline;text-underline-offset:3px;
+}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));
+  transform:translate(-50%,12px);z-index:130;
+  max-width:min(92vw,420px);opacity:0;pointer-events:none;
+  background:rgba(255,179,32,.97);color:#10161d;border-radius:13px;padding:12px 16px;
+  font-size:14.5px;font-weight:900;letter-spacing:-.02em;line-height:1.4;text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+  transition:opacity .18s,bottom .18s;
+}
+.toast.on{opacity:1;bottom:calc(150px + env(safe-area-inset-bottom))}
+body.modalopen{overflow:hidden}
+body.modalopen .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top))}
+body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
+
 @media (min-width:600px){
   body{font-size:18px}
+  .modal{align-items:center;padding:24px}
+  .sheet{border-bottom:1px solid var(--line2);border-radius:22px;max-height:86vh;max-height:86dvh}
+  .sheet-grip{display:none}
   .tabs{grid-template-columns:repeat(5,1fr)}
   .fchips{flex-wrap:wrap;overflow:visible;margin:0 0 4px;padding:2px 0 10px}
   .tab{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:74px;padding:12px}
@@ -549,6 +681,12 @@ footer .fin{color:#6e8496;font-size:12.5px}
   .acc-b{padding-left:48px;padding-right:13px;font-size:15px}
   .cta-main{font-size:16.5px}
   .cta-sub a{font-size:13px;gap:5px;padding:0 5px;letter-spacing:-.04em}
+  .opt{min-height:42px;padding:0 11px;font-size:13.5px}
+  .qrbox svg{width:110px;height:110px}
+  .linkrow .url{font-size:13.5px}
+  .sharemini{font-size:12.5px;padding:0 10px;min-height:38px}
+  .sheet-h h2{font-size:18.5px}
+  .sheet .btn{font-size:15.5px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -562,6 +700,9 @@ footer .fin{color:#6e8496;font-size:12.5px}
     <div class="brandrow">
       <div class="mark" aria-hidden="true">샤시</div>
       <div class="wordmark">부산샤시 출장정비</div>
+      <button class="sharemini" type="button" data-share aria-label="이 앱을 기사님께 공유하기">
+        <span aria-hidden="true">📤</span> 앱 공유
+      </button>
     </div>
     <h1>차가 서면,<br><em>3분 안에</em> 원인부터 봅니다</h1>
     <p class="lead">컨테이너 샤시 EBS·ABS 경고등, 등화류, 에어 누기.<br>현장에서 바로 눌러 확인하는 자가진단 순서입니다.</p>
@@ -570,6 +711,7 @@ footer .fin{color:#6e8496;font-size:12.5px}
       <span class="chip hot">감천항</span>
       <span class="chip">야간 · 주말 · 공휴일 출동</span>
       <span class="chip">📱 설치하면 오프라인 사용</span>
+      <button class="chip chipbtn" type="button" data-quick>🚚 출동 빠른 문의</button>
     </div>
   </div>
 </header>
@@ -992,6 +1134,13 @@ footer .fin{color:#6e8496;font-size:12.5px}
   <a class="btn btn-kakao" href="https://open.kakao.com/o/pKEnQgZi" target="_blank" rel="noopener">
     <span class="em" aria-hidden="true">💬</span> 카카오톡 오픈채팅 열기
   </a>
+  <button class="btn btn-amber" type="button" data-quick style="margin-top:10px">
+    <span class="em" aria-hidden="true">🚚</span> 출동 빠른 문의 <span style="font-size:13px;font-weight:800;opacity:.7">30초 작성</span>
+  </button>
+  <button class="btn btn-ghost" type="button" data-share>
+    <span class="em" aria-hidden="true">📤</span> 앱 공유하기
+  </button>
+  <button class="sharemore" type="button" data-share="qr">QR 코드·문구 복사로 보내기</button>
 </div>
 
 <!-- 광고 슬롯 자리: 아래 .adslot 안에 배너를 넣으면 레이아웃이 그대로 유지됩니다 -->
@@ -1044,6 +1193,104 @@ footer .fin{color:#6e8496;font-size:12.5px}
       <a class="yt" href="https://www.youtube.com/@busan_chassis" target="_blank" rel="noopener">
         <span class="b" aria-hidden="true"></span>🎬 정비 쇼츠
       </a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SHARE MODAL ================= -->
+<div class="modal" id="sharemodal" hidden>
+  <div class="veil" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareh" aria-describedby="shared">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-h">
+      <div>
+        <h2 id="shareh">📤 앱 공유하기</h2>
+        <p id="shared">기사님께 카톡·문자로 보내면 바로 열립니다. 한 번 설치해 두면 야드에서 신호가 약해도 오프라인으로 열립니다.</p>
+      </div>
+      <button class="sheet-x" type="button" data-close aria-label="공유 창 닫기">✕</button>
+    </div>
+    <button class="btn btn-amber" type="button" id="sharenative" hidden>
+      <span class="em" aria-hidden="true">📱</span> 공유창 열기 <span style="font-size:13px;font-weight:800;opacity:.7">카톡·문자</span>
+    </button>
+    <div class="linkrow">
+      <span class="url" id="shareurl">busanchassis.github.io</span>
+      <button type="button" id="sharecopy">복사</button>
+    </div>
+    <button class="anchorbtn" type="button" id="sharecopyall">📋 추천 문구까지 함께 복사</button>
+    <div class="qrbox">
+      <svg id="qr" viewBox="0 0 37 37" role="img" aria-label="부산샤시 자가진단 앱 주소 QR 코드"></svg>
+      <div class="tx">
+        <b>QR로 직접 보내기</b>
+        <p>카메라로 찍으면 앱이 바로 열립니다. 옆에서 알려 줄 때 가장 빠릅니다.</p>
+      </div>
+    </div>
+    <p class="sheetnote"><b>추천 문구</b> — 부산샤시 자가진단 · 컨테이너 샤시 경고등·고장코드 3분 자가진단 앱</p>
+  </div>
+</div>
+
+<!-- ================= QUICK INQUIRY MODAL ================= -->
+<div class="modal" id="quickmodal" hidden>
+  <div class="veil" data-close></div>
+  <div class="sheet hascta" role="dialog" aria-modal="true" aria-labelledby="quickh" aria-describedby="quickd">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-h">
+      <div>
+        <h2 id="quickh">🚚 출동 빠른 문의</h2>
+        <p id="quickd">세 가지만 고르면 문의 문구가 만들어집니다. 차종·증상·위치를 그대로 보내면 부품을 챙겨 출발합니다.</p>
+      </div>
+      <button class="sheet-x" type="button" data-close aria-label="문의 창 닫기">✕</button>
+    </div>
+
+    <div class="qfield">
+      <div class="lab"><span class="n" aria-hidden="true">1</span> 차종 · 축수</div>
+      <p class="sublab">규격</p>
+      <div class="opts" id="optsize" role="group" aria-label="샤시 규격">
+        <button class="opt" type="button" data-g="size" data-v="20ft" aria-pressed="false">20ft</button>
+        <button class="opt" type="button" data-g="size" data-v="40ft" aria-pressed="false">40ft</button>
+        <button class="opt" type="button" data-g="size" data-v="기타 규격" aria-pressed="false">기타</button>
+      </div>
+      <p class="sublab" style="margin-top:10px">축수</p>
+      <div class="opts" id="optaxle" role="group" aria-label="축수">
+        <button class="opt" type="button" data-g="axle" data-v="2축" aria-pressed="false">2축</button>
+        <button class="opt" type="button" data-g="axle" data-v="3축" aria-pressed="false">3축</button>
+        <button class="opt" type="button" data-g="axle" data-v="4축" aria-pressed="false">4축</button>
+        <button class="opt" type="button" data-g="axle" data-v="리프팅축" aria-pressed="false">리프팅축</button>
+        <button class="opt" type="button" data-g="axle" data-v="축수 모름" aria-pressed="false">모름</button>
+      </div>
+    </div>
+
+    <div class="qfield">
+      <div class="lab"><span class="n" aria-hidden="true">2</span> 증상</div>
+      <div class="opts" id="optsym" role="group" aria-label="증상">
+        <button class="opt" type="button" data-g="sym" data-v="EBS·ABS 경고등" aria-pressed="false">EBS·ABS 경고등</button>
+        <button class="opt" type="button" data-g="sym" data-v="등화류(미등·브레이크)" aria-pressed="false">등화류</button>
+        <button class="opt" type="button" data-g="sym" data-v="에어 누기" aria-pressed="false">에어 누기</button>
+        <button class="opt" type="button" data-g="sym" data-v="기타 증상" aria-pressed="false">기타</button>
+      </div>
+    </div>
+
+    <div class="qfield">
+      <div class="lab"><span class="n" aria-hidden="true">3</span> 위치</div>
+      <div class="opts" id="optloc" role="group" aria-label="위치 빠른 선택">
+        <button class="opt" type="button" data-g="loc" data-v="부산신항 부두" aria-pressed="false">부산신항 부두</button>
+        <button class="opt" type="button" data-g="loc" data-v="진해 용원" aria-pressed="false">진해 용원</button>
+        <button class="opt" type="button" data-g="loc" data-v="감천항" aria-pressed="false">감천항</button>
+      </div>
+      <label class="sublab" for="qloc" style="display:block;margin-top:10px">위치 직접 입력 (부두·게이트·도로변)</label>
+      <input class="qtext" id="qloc" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="예: 신항 4부두 게이트 앞">
+    </div>
+
+    <div class="preview">
+      <b>보낼 문의 문구</b>
+      <pre id="qmsg">① ② ③을 고르면 문의 문구가 여기에 정리됩니다.</pre>
+    </div>
+    <p class="sheetnote" id="quicknote">문의 문구는 복사만 되고 자동으로 전송되지 않습니다. 오픈채팅 창에 붙여 넣어 주세요.</p>
+
+    <div class="sheet-cta">
+      <button class="btn btn-amber" type="button" id="quicksend">
+        <span class="em" aria-hidden="true">📋</span> 문구 복사 후 오픈채팅 열기
+      </button>
+      <a class="minilink" href="https://open.kakao.com/o/pKEnQgZi" target="_blank" rel="noopener">오픈채팅만 열기</a>
     </div>
   </div>
 </div>
@@ -1510,6 +1757,298 @@ footer .fin{color:#6e8496;font-size:12.5px}
       if (t) selectTab(t, false);
     }
   })();
+})();
+</script>
+
+<script>
+/* 앱 공유 · QR · 출동 빠른 문의 */
+(function(){
+  "use strict";
+
+  var URL = "https://busanchassis.github.io";
+  var TITLE = "부산샤시 자가진단";
+  var TEXT = "컨테이너 샤시 경고등·고장코드 3분 자가진단 앱";
+  var OPENCHAT = "https://open.kakao.com/o/pKEnQgZi";
+  var MSG_COPY = TITLE + " — " + TEXT + "\n" + URL;
+  var COPYOK = "앱 주소가 복사됐습니다. 카톡·문자에 붙여 넣으세요!";
+  var COPYNO = "복사가 막혔습니다. 주소를 길게 눌러 직접 복사해 주세요.";
+
+  /* ---- toast ---- */
+  var tEl = null, tTimer = null;
+  function showToast(msg){
+    if (!tEl){
+      tEl = document.createElement("div");
+      tEl.className = "toast";
+      tEl.setAttribute("role", "status");
+      tEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(tEl);
+    }
+    tEl.textContent = msg;
+    tEl.classList.add("on");
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function(){ tEl.classList.remove("on"); }, 3400);
+  }
+
+  /* ---- clipboard ---- */
+  function legacyCopy(text){
+    var ta = null, ok = false;
+    try{
+      ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    }catch(e){ ok = false; }
+    if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+    return ok;
+  }
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  /* ---- QR (내장 로컬 코드, 외부 요청 없음) ---- */
+  var QR = [
+    "11111110010001001111001111111",
+    "10000010110110111101101000001",
+    "10111010001111101001001011101",
+    "10111010001001110011001011101",
+    "10111010101110100001001011101",
+    "10000010001101000111001000001",
+    "11111110101010101010101111111",
+    "00000000010111101100100000000",
+    "10101010011100110101100010010",
+    "01110000111000110000011001001",
+    "10110110010111000010010110111",
+    "11010101001110010100011100010",
+    "10010011110100001100011001011",
+    "11000000001111011110111001001",
+    "11010011011000111000001101011",
+    "01110000111011101111001101010",
+    "10001010000100110101111101011",
+    "00011001101010110100111001101",
+    "10000110001111000110000110011",
+    "01010000111010010100010001010",
+    "10101110111110001110111110000",
+    "00000000111101011000100010111",
+    "11111110000000111101101011011",
+    "10000010010001101100100011011",
+    "10111010111110111100111110010",
+    "10111010011101110000100010100",
+    "10111010110011100010100111001",
+    "10000010011110101110110110010",
+    "11111110110011111101111010011"
+  ];
+  function drawQR(){
+    var svg = document.getElementById("qr");
+    if (!svg || svg.getAttribute("data-done")) return;
+    var n = QR.length, pad = 4, d = "";
+    for (var y = 0; y < n; y++){
+      var row = QR[y], x = 0;
+      while (x < n){
+        if (row.charAt(x) === "1"){
+          var x0 = x;
+          while (x < n && row.charAt(x) === "1") x++;
+          d += "M" + (x0 + pad) + " " + (y + pad) + "h" + (x - x0) + "v1h" + (x0 - x) + "z";
+        } else x++;
+      }
+    }
+    var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", d);
+    p.setAttribute("fill", "#0a1119");
+    p.setAttribute("shape-rendering", "crispEdges");
+    svg.setAttribute("viewBox", "0 0 " + (n + pad * 2) + " " + (n + pad * 2));
+    svg.appendChild(p);
+    svg.setAttribute("data-done", "1");
+  }
+
+  /* ---- modals ---- */
+  var shareModal = document.getElementById("sharemodal");
+  var quickModal = document.getElementById("quickmodal");
+  var opened = null, lastFocus = null;
+
+  function openModal(el){
+    if (!el || opened === el) return;
+    if (opened) opened.hidden = true;
+    lastFocus = document.activeElement;
+    el.hidden = false;
+    opened = el;
+    document.body.classList.add("modalopen");
+    drawQR();
+    var x = el.querySelector(".sheet-x");
+    if (x) setTimeout(function(){ try{ x.focus({ preventScroll: true }); }catch(e){ try{ x.focus(); }catch(_e){} } }, 40);
+  }
+  function closeModal(){
+    if (!opened) return;
+    opened.hidden = true;
+    opened = null;
+    document.body.classList.remove("modalopen");
+    if (lastFocus && lastFocus.focus){
+      try{ lastFocus.focus({ preventScroll: true }); }catch(e){}
+    }
+  }
+
+  /* ---- native share ---- */
+  function tryNativeShare(){
+    if (!navigator.share) return Promise.reject(new Error("unsupported"));
+    var data = { title: TITLE, text: TEXT, url: URL };
+    try{
+      if (navigator.canShare && !navigator.canShare(data)) return Promise.reject(new Error("unsupported"));
+    }catch(e){}
+    return navigator.share(data);
+  }
+  function shareFallback(){
+    openModal(shareModal);
+    copyText(URL).then(function(ok){ showToast(ok ? COPYOK : COPYNO); });
+  }
+  function shareNow(){
+    if (!navigator.share){ shareFallback(); return; }
+    tryNativeShare().then(function(){}, function(err){
+      var name = (err && err.name) || "";
+      if (name === "AbortError") return;   /* 사용자가 취소 */
+      shareFallback();
+    });
+  }
+
+  var nativeBtn = document.getElementById("sharenative");
+  if (navigator.share) nativeBtn.hidden = false;
+
+  nativeBtn.addEventListener("click", function(){
+    tryNativeShare().then(function(){ closeModal(); }, function(err){
+      var name = (err && err.name) || "";
+      if (name === "AbortError") return;
+      copyText(URL).then(function(ok){ showToast(ok ? COPYOK : COPYNO); });
+    });
+  });
+
+  document.getElementById("sharecopy").addEventListener("click", function(){
+    copyText(URL).then(function(ok){ showToast(ok ? COPYOK : COPYNO); });
+  });
+  document.getElementById("sharecopyall").addEventListener("click", function(){
+    copyText(MSG_COPY).then(function(ok){
+      showToast(ok ? "추천 문구까지 복사됐습니다. 카톡·문자에 붙여 넣으세요!" : COPYNO);
+    });
+  });
+
+  /* ---- quick inquiry ---- */
+  var q = { size: "", axle: "", sym: "", loc: "" };
+  var opts = Array.prototype.slice.call(document.querySelectorAll(".opt"));
+  var msgEl = document.getElementById("qmsg");
+  var locInput = document.getElementById("qloc");
+  var quickNote = document.getElementById("quicknote");
+
+  function hasChoice(){ return !!(q.size || q.axle || q.sym || q.loc); }
+  function buildMsg(){
+    var spec = [q.size, q.axle].filter(Boolean).join(" · ");
+    var lines = ["[출동 문의] 컨테이너 샤시"];
+    if (spec) lines.push("· 차종/축수: " + spec);
+    if (q.sym) lines.push("· 증상: " + q.sym);
+    if (q.loc) lines.push("· 위치: " + q.loc);
+    return lines.join("\n");
+  }
+  function renderMsg(){
+    if (!hasChoice()){
+      msgEl.textContent = "① ② ③을 고르면 문의 문구가 여기에 정리됩니다.";
+      msgEl.style.color = "#7e93a6";
+      return;
+    }
+    msgEl.style.color = "";
+    msgEl.textContent = buildMsg();
+  }
+
+  opts.forEach(function(b){
+    b.addEventListener("click", function(){
+      var g = b.getAttribute("data-g");
+      var v = b.getAttribute("data-v");
+      var on = b.getAttribute("aria-pressed") === "true";
+      opts.forEach(function(o){
+        if (o.getAttribute("data-g") === g) o.setAttribute("aria-pressed", "false");
+      });
+      if (on){
+        q[g] = "";
+        if (g === "loc") locInput.value = "";
+      } else {
+        b.setAttribute("aria-pressed", "true");
+        q[g] = v;
+        if (g === "loc") locInput.value = v;
+      }
+      renderMsg();
+    });
+  });
+
+  locInput.addEventListener("input", function(){
+    var v = locInput.value.replace(/\s+/g, " ").trim();
+    q.loc = locInput.value.trim();
+    opts.forEach(function(o){
+      if (o.getAttribute("data-g") === "loc"){
+        o.setAttribute("aria-pressed", o.getAttribute("data-v") === v ? "true" : "false");
+      }
+    });
+    renderMsg();
+  });
+  locInput.addEventListener("focus", function(){
+    setTimeout(function(){
+      try{ locInput.scrollIntoView({ block: "center", behavior: "smooth" }); }catch(e){}
+    }, 320);
+  });
+  locInput.addEventListener("keydown", function(e){
+    if (e.key === "Enter"){ e.preventDefault(); locInput.blur(); }
+  });
+
+  document.getElementById("quicksend").addEventListener("click", function(){
+    if (!hasChoice()){
+      showToast("차종·증상·위치 중 하나는 골라 주세요.");
+      return;
+    }
+    var text = buildMsg();
+    copyText(text).then(function(ok){
+      showToast(ok ? "문의 문구가 복사됐습니다. 오픈채팅에 붙여 넣으세요!" : "문구를 길게 눌러 복사한 뒤 오픈채팅에 붙여 넣으세요.");
+      var w = null;
+      try{ w = window.open(OPENCHAT, "_blank"); }catch(e){}
+      if (w){
+        try{ if (w.opener) w.opener = null; }catch(e){}
+        setTimeout(closeModal, 800);
+      }else{
+        quickNote.innerHTML = "<b>문의 문구는 복사됐습니다.</b> 아래 ‘오픈채팅만 열기’를 눌러 창이 열리면 붙여 넣어 주세요.";
+      }
+    });
+  });
+
+  /* ---- open / close ---- */
+  Array.prototype.slice.call(document.querySelectorAll("[data-share]")).forEach(function(b){
+    b.addEventListener("click", function(){
+      if (b.getAttribute("data-share") === "qr"){ openModal(shareModal); return; }
+      shareNow();
+    });
+  });
+  Array.prototype.slice.call(document.querySelectorAll("[data-quick]")).forEach(function(b){
+    b.addEventListener("click", function(){ openModal(quickModal); });
+  });
+  Array.prototype.slice.call(document.querySelectorAll("[data-close]")).forEach(function(b){
+    b.addEventListener("click", closeModal);
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (!opened) return;
+    if (e.key === "Escape"){ e.preventDefault(); closeModal(); return; }
+    if (e.key === "Tab"){
+      var all = opened.querySelectorAll("button, [href], input, textarea, select");
+      var list = Array.prototype.filter.call(all, function(el){
+        return !el.disabled && el.offsetParent !== null;
+      });
+      if (!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  renderMsg();
 })();
 </script>
 
