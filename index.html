@@ -521,6 +521,71 @@ mark{background:#FDE68A;color:#1F2937;border-radius:3px;padding:0 1px}
 }
 .steps li b{color:var(--ink)}
 
+/* ---------- 기사님 후기 · 방문자 수 ---------- */
+.revsec{
+  margin:26px 0 0;border:1px solid var(--line);border-radius:20px;
+  background:var(--navy);padding:18px 16px 16px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04);
+}
+.revsec .rev-h{display:flex;align-items:center;gap:8px;margin:0 0 5px;flex-wrap:wrap}
+.revsec h2{margin:0;font-size:21px;font-weight:900;letter-spacing:-.035em;color:var(--ink);line-height:1.3}
+.revsec h2 .em{font-size:18px;margin-right:2px}
+.revsec .rev-cnt{
+  font-size:12.5px;font-weight:900;color:var(--blue2);letter-spacing:-.02em;
+  background:var(--bluedim);border:1px solid rgba(29,78,216,.22);border-radius:6px;padding:2px 7px;
+}
+.revsec .rev-sub{margin:0 0 14px;font-size:14.5px;line-height:1.6;color:var(--ink2);letter-spacing:-.02em}
+.revsec .rev-sub b{color:var(--ink)}
+.rvform{display:grid;gap:8px;margin:0}
+.rvrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rvform input[type=text],.rvform textarea{
+  width:100%;font:inherit;font-size:15.5px;letter-spacing:-.02em;color:var(--ink);
+  background:var(--soft);border:1px solid var(--line2);border-radius:11px;padding:12px 12px;
+}
+.rvform textarea{min-height:86px;resize:vertical;line-height:1.5}
+.rvform input::placeholder,.rvform textarea::placeholder{color:#64748B}
+.rvform input:focus,.rvform textarea:focus{outline:3px solid rgba(29,78,216,.18);border-color:var(--blue);background:#FFFFFF}
+.rvform .rvhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.rvbtn{
+  display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
+  border:0;border-radius:12px;background:var(--blue);color:#FFFFFF;font:inherit;
+  font-size:16.5px;font-weight:900;letter-spacing:-.02em;cursor:pointer;
+  box-shadow:0 2px 6px rgba(29,78,216,.18);
+}
+.rvbtn:active{transform:scale(.99);background:var(--blue2)}
+.rvbtn[disabled]{opacity:.55;cursor:default;box-shadow:none}
+.rvmsg{min-height:0;margin:2px 0 0;font-size:13.5px;font-weight:800;color:var(--blue2);letter-spacing:-.02em;line-height:1.5}
+.rvmsg:empty{display:none}
+.rvmsg.err{color:var(--redink)}
+.rvlist{margin:16px 0 0;display:grid;gap:9px}
+.rvitem{border:1px solid var(--line);border-radius:13px;background:var(--soft);padding:12px 13px}
+.rvitem .rvtop{display:flex;align-items:center;gap:7px;margin:0 0 5px;flex-wrap:wrap}
+.rvitem .rvauth{font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+.rvitem .rvtime{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+.rvitem .rvbody{margin:0;font-size:15px;line-height:1.58;color:var(--ink2);letter-spacing:-.02em;white-space:pre-wrap;word-break:break-word}
+.rvitem .rvdel{
+  margin-left:auto;border:1px solid var(--line2);background:#FFFFFF;color:var(--muted);
+  font:inherit;font-size:12.5px;font-weight:800;border-radius:7px;padding:4px 8px;cursor:pointer;
+}
+.rvitem .rvdel:active{background:var(--navy3)}
+.rvempty{border:1px dashed var(--line2);border-radius:13px;padding:18px 14px;text-align:center;background:var(--soft)}
+.rvempty b{display:block;font-size:15.5px;font-weight:900;color:var(--ink);margin-bottom:4px;letter-spacing:-.02em}
+.rvempty p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+.rvfoot{margin:16px 0 0}
+.rvfoot .btn{min-height:50px;font-size:15.5px}
+.rvnote{margin:11px 0 0;font-size:12.5px;line-height:1.65;color:var(--muted);letter-spacing:-.01em}
+
+/* 방문자 수 */
+.vcount{
+  display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;
+  margin:22px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(180deg,#FFFFFF,#F5F8FD);
+}
+.vcount .vc-l{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:800;color:var(--muted);letter-spacing:-.02em}
+.vcount .vc-l .em{font-size:14px}
+.vcount b{font-size:16.5px;font-weight:900;color:var(--blue2);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.vcount .vc-dot{color:var(--line2);font-weight:900}
+
 /* ---------- BODY CTA ---------- */
 .cta-sec{
   margin:26px 0 0;
@@ -1493,6 +1558,39 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
     <p class="soon">크몽 판매 페이지는 준비 중입니다. 링크가 열리면 이 자리에서 바로 구매할 수 있습니다.</p>
   </div>
 </section>
+
+<!-- ================= 기사님 후기 ================= -->
+<section class="revsec" id="reviews" aria-labelledby="rev-h">
+  <div class="rev-h">
+    <h2 id="rev-h"><span class="em" aria-hidden="true">⭐</span>기사님 후기</h2>
+    <span class="rev-cnt" id="revcnt" hidden></span>
+  </div>
+  <p class="rev-sub">부산신항·용원에서 <b>직접 다녀가신 기사님</b>들의 한 줄 후기입니다. <b>가입 없이</b> 이름과 한 줄만 적으면 바로 올라갑니다.</p>
+  <form class="rvform" id="rvform" novalidate>
+    <div class="rvrow">
+      <input type="text" id="rvname" name="name" maxlength="12" autocomplete="nickname" placeholder="이름·닉네임" aria-label="이름 또는 닉네임">
+      <input type="text" id="rvcar" name="car" maxlength="20" autocomplete="off" placeholder="차종·지역 (선택)" aria-label="차종 또는 지역 (선택)">
+    </div>
+    <textarea id="rvbody" name="body" maxlength="200" placeholder="어떤 증상이었고 어떻게 해결됐는지 한 줄로 적어 주세요." aria-label="후기 내용"></textarea>
+    <input class="rvhp" type="text" id="rvhp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="rvbtn" type="submit" id="rvsubmit"><span aria-hidden="true">✍️</span> 후기 남기기</button>
+    <p class="rvmsg" id="rvmsg" role="status" aria-live="polite"></p>
+  </form>
+  <div class="rvlist" id="rvlist" aria-live="polite">
+    <div class="rvempty"><b>후기를 불러오는 중…</b><p>잠시만 기다려 주세요.</p></div>
+  </div>
+  <div class="rvfoot">
+    <a class="btn btn-kakao" href="https://open.kakao.com/o/pKEnQgZi" target="_blank" rel="noopener"><span class="em" aria-hidden="true">💬</span> 카카오톡 오픈채팅으로 후기 보내기</a>
+  </div>
+  <p class="rvnote">후기는 무료 공개 댓글 서비스(Zoomment)에 저장되어 모든 방문자에게 그대로 보입니다. 이메일·전화번호는 받지 않습니다. 광고·비방 글은 남기지 말아 주세요.</p>
+</section>
+
+<!-- ================= 방문자 수 ================= -->
+<div class="vcount" aria-live="polite" aria-label="방문자 수">
+  <span class="vc-l"><span class="em" aria-hidden="true">👣</span> 누적 방문 <b id="cnttotal">–</b></span>
+  <span class="vc-dot" aria-hidden="true">·</span>
+  <span class="vc-l">오늘 <b id="cnttoday">–</b></span>
+</div>
 
 <footer>
   <b>부산샤시 출장정비</b>
@@ -3195,6 +3293,212 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
       navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function(){});
     });
   }
+})();
+</script>
+
+<script>
+/* 기사님 후기(공개 저장) · 방문자 수 */
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- 방문자 수: abacus.jasoncameron.dev (무료 공개 카운터, CORS 허용) ---------- */
+  (function(){
+    var NS = "busanchassis-app";
+    var BASE = "https://abacus.jasoncameron.dev";
+    var totalEl = $("cnttotal"), todayEl = $("cnttoday");
+    if (!totalEl || !todayEl) return;
+    if (!("fetch" in window)){ return; }
+    function kstDayKey(){
+      var d = new Date(Date.now() + 9*60*60*1000);
+      return "day-" + d.toISOString().slice(0,10).replace(/-/g,"");
+    }
+    function fmt(n){
+      try{ return Number(n).toLocaleString("ko-KR"); }catch(e){ return String(n); }
+    }
+    var seen = false;
+    try{ seen = sessionStorage.getItem("bs_visit_counted") === "1"; }catch(e){}
+    function call(kind, key){
+      return fetch(BASE + "/" + kind + "/" + NS + "/" + key, {cache:"no-store", mode:"cors"})
+        .then(function(r){
+          if (r.status === 404) return 0;
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function(j){
+          var v = (j && typeof j.value !== "undefined") ? Number(j.value) : 0;
+          if (!isFinite(v)) throw new Error("bad value");
+          return v;
+        });
+    }
+    var kind = seen ? "get" : "hit";
+    Promise.all([
+      call(kind, "visits").then(function(v){ totalEl.textContent = fmt(v); }, function(){ totalEl.textContent = "–"; }),
+      call(kind, kstDayKey()).then(function(v){ todayEl.textContent = fmt(v); }, function(){ todayEl.textContent = "–"; })
+    ]).then(function(){
+      if (!seen){ try{ sessionStorage.setItem("bs_visit_counted", "1"); }catch(e){} }
+    });
+  })();
+
+  /* ---------- 기사님 후기: api.zoomment.com (무료 공개 댓글 저장소, 로그인 불필요) ---------- */
+  (function(){
+    var PAGE_ID = "busanchassis.github.io/";
+    var PAGE_URL = "https://busanchassis.github.io/";
+    var API = "https://api.zoomment.com/api";
+    var MAIL = "noreply@busanchassis.github.io";
+    var LS_SECRETS = "bs_rv_secrets";
+    var LS_LAST = "bs_rv_last";
+
+    var form = $("rvform"), nameEl = $("rvname"), carEl = $("rvcar"), bodyEl = $("rvbody"),
+        hpEl = $("rvhp"), btn = $("rvsubmit"), msg = $("rvmsg"), list = $("rvlist"), cnt = $("revcnt");
+    if (!form || !list || !("fetch" in window)) return;
+
+    var secrets = {};
+    try{ secrets = JSON.parse(localStorage.getItem(LS_SECRETS) || "{}") || {}; }catch(e){ secrets = {}; }
+    function saveSecrets(){ try{ localStorage.setItem(LS_SECRETS, JSON.stringify(secrets)); }catch(e){} }
+
+    function setMsg(text, err){
+      msg.textContent = text || "";
+      msg.className = "rvmsg" + (err ? " err" : "");
+    }
+    function pad(n){ return n < 10 ? "0" + n : "" + n; }
+    function fmtTime(iso){
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      var now = new Date();
+      if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate()){
+        return "오늘 " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+      }
+      return (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+    }
+    function emptyBox(title, sub){
+      var e = document.createElement("div");
+      e.className = "rvempty";
+      var b = document.createElement("b"); b.textContent = title;
+      var p = document.createElement("p"); p.textContent = sub;
+      e.appendChild(b); e.appendChild(p);
+      return e;
+    }
+    function render(items, total){
+      list.innerHTML = "";
+      if (!items || !items.length){
+        list.appendChild(emptyBox("아직 후기가 없습니다", "첫 후기를 남겨 주시면 다음 기사님께 큰 도움이 됩니다."));
+        if (cnt) cnt.hidden = true;
+        return;
+      }
+      for (var i = 0; i < items.length; i++){
+        (function(it){
+          var art = document.createElement("article");
+          art.className = "rvitem";
+          var top = document.createElement("div"); top.className = "rvtop";
+          var a = document.createElement("span"); a.className = "rvauth"; a.textContent = it.author || "기사님";
+          var t = document.createElement("span"); t.className = "rvtime"; t.textContent = fmtTime(it.createdAt);
+          top.appendChild(a); top.appendChild(t);
+          if (it._id && secrets[it._id]){
+            var del = document.createElement("button");
+            del.type = "button"; del.className = "rvdel"; del.textContent = "삭제";
+            del.addEventListener("click", function(){ removeComment(it._id, del); });
+            top.appendChild(del);
+          }
+          var p = document.createElement("p"); p.className = "rvbody"; p.textContent = it.body || "";
+          art.appendChild(top); art.appendChild(p);
+          list.appendChild(art);
+        })(items[i]);
+      }
+      if (cnt){
+        cnt.textContent = (typeof total === "number" ? total : items.length) + "개";
+        cnt.hidden = false;
+      }
+    }
+
+    var loading = false;
+    function load(){
+      if (loading) return;
+      loading = true;
+      var url = API + "/comments?pageId=" + encodeURIComponent(PAGE_ID) + "&limit=20&skip=0&sort=desc";
+      fetch(url, {cache:"no-store", mode:"cors"})
+        .then(function(r){
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function(j){
+          render(j.comments || [], j.total);
+        })
+        .catch(function(){
+          list.innerHTML = "";
+          list.appendChild(emptyBox("후기를 불러오지 못했습니다", "신호가 약하면 잠시 뒤 다시 열어 보시거나, 아래 오픈채팅으로 보내 주세요."));
+          if (cnt) cnt.hidden = true;
+        })
+        .then(function(){ loading = false; });
+    }
+
+    function removeComment(id, el){
+      var sec = secrets[id];
+      if (!sec) return;
+      var ok = true;
+      try{ ok = window.confirm("이 후기를 삭제할까요?"); }catch(e){ ok = true; }
+      if (!ok) return;
+      el.disabled = true;
+      fetch(API + "/comments/" + encodeURIComponent(id) + "?secret=" + encodeURIComponent(sec), {method:"DELETE", mode:"cors"})
+        .then(function(r){
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          delete secrets[id]; saveSecrets(); load();
+        })
+        .catch(function(){
+          el.disabled = false;
+          setMsg("삭제하지 못했습니다. 잠시 뒤 다시 시도해 주세요.", true);
+        });
+    }
+
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      if (btn.disabled) return;
+      if (hpEl && hpEl.value) return;
+      var name = (nameEl.value || "").replace(/\s+/g, " ").trim();
+      var car = (carEl.value || "").replace(/\s+/g, " ").trim();
+      var body = (bodyEl.value || "").replace(/\r/g, "").trim();
+      if (name.length < 2){ setMsg("이름이나 닉네임을 2자 이상 적어 주세요.", true); try{ nameEl.focus(); }catch(e){} return; }
+      if (body.length < 5){ setMsg("후기를 5자 이상 적어 주세요.", true); try{ bodyEl.focus(); }catch(e){} return; }
+      if (body.length > 200) body = body.slice(0, 200);
+      var last = 0;
+      try{ last = Number(localStorage.getItem(LS_LAST) || 0); }catch(e){}
+      if (last && (Date.now() - last) < 20000){ setMsg("방금 올리셨습니다. 20초 뒤에 다시 남겨 주세요.", true); return; }
+      var text = car ? "[" + car.slice(0, 20) + "] " + body : body;
+      btn.disabled = true;
+      setMsg("올리는 중…");
+      fetch(API + "/comments", {
+        method: "POST",
+        mode: "cors",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          body: text,
+          author: name.slice(0, 12),
+          email: MAIL,
+          owner: {name: name.slice(0, 12), email: MAIL},
+          pageUrl: PAGE_URL,
+          pageId: PAGE_ID
+        })
+      })
+        .then(function(r){
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function(res){
+          if (res && res._id && res.secret){ secrets[res._id] = res.secret; saveSecrets(); }
+          try{ localStorage.setItem(LS_LAST, String(Date.now())); }catch(e){}
+          setMsg("후기가 올라갔습니다. 감사합니다!");
+          bodyEl.value = "";
+          carEl.value = "";
+          load();
+        })
+        .catch(function(){
+          setMsg("지금은 올리지 못했습니다. 신호가 약하면 아래 오픈채팅으로 보내 주세요.", true);
+        })
+        .then(function(){ btn.disabled = false; });
+    });
+
+    load();
+  })();
 })();
 </script>
 </body>
