@@ -114,25 +114,6 @@ a{color:inherit}
 }
 .sharemini:active{transform:scale(.97)}
 
-/* 검색 진입 버튼 — 히어로에서 바로 통합검색으로 */
-.searchlaunch{
-  display:flex;align-items:center;gap:10px;width:100%;
-  min-height:58px;margin:0 0 12px;padding:0 11px 0 13px;
-  border:1.5px solid var(--line2);border-radius:14px;
-  background:linear-gradient(180deg,var(--navy3),var(--navy2));
-  color:var(--muted);font:inherit;font-size:15.5px;font-weight:700;
-  letter-spacing:-.02em;text-align:left;cursor:pointer;
-  transition:border-color .15s,transform .1s;
-}
-.searchlaunch:active{transform:scale(.995);border-color:rgba(255,179,32,.55)}
-.searchlaunch .mag{flex:0 0 auto;font-size:18px;line-height:1;opacity:.95}
-.searchlaunch .sl-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.searchlaunch .sl-k{
-  flex:0 0 auto;font-size:11px;font-weight:900;letter-spacing:-.01em;
-  color:var(--amber2);background:var(--amberdim);border:1px solid rgba(255,179,32,.42);
-  border-radius:999px;padding:4px 8px;
-}
-
 /* ---------- TABS ---------- */
 .tabbar{
   position:sticky;top:0;z-index:40;
@@ -820,11 +801,6 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
     </div>
     <h1>차가 서면,<br><em>3분 안에</em> 원인부터 봅니다</h1>
     <p class="lead">컨테이너 샤시 EBS·ABS 경고등, 등화류, 에어 누기.<br>현장에서 바로 눌러 확인하는 자가진단 순서입니다.</p>
-    <button class="searchlaunch" type="button" data-searchopen aria-label="고장코드와 기초 용어·팁 통합검색 열기">
-      <span class="mag" aria-hidden="true">🔍</span>
-      <span class="sl-t">유볼트 · 전자퓨즈 · SPN 7</span>
-      <span class="sl-k">고장코드·기초 팁</span>
-    </button>
     <div class="chips">
       <span class="chip hot">부산신항 · 진해 용원</span>
       <span class="chip hot">감천항</span>
@@ -2425,21 +2401,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
     if (pick(ev.target, "[data-empty-basic]")) setType("basic");
   });
 
-  /* 히어로 검색 버튼 · 기초 용어 칩 → 5번 탭으로 */
-  Array.prototype.slice.call(document.querySelectorAll("[data-searchopen]")).forEach(function(b){
-    b.addEventListener("click", function(){
-      var t = document.getElementById("tab-5");
-      if (t) selectTab(t, false);
-      setTimeout(function(){
-        var f = document.querySelector("#p-5 .sfield");
-        if (f){
-          try{ f.scrollIntoView({ block: "center", behavior: "smooth" }); }
-          catch(e){ try{ f.scrollIntoView(); }catch(_e){} }
-        }
-        try{ fq.focus({ preventScroll: true }); }catch(e){ try{ fq.focus(); }catch(_e2){} }
-      }, 120);
-    });
-  });
+  /* 기초 용어 칩 → 5번 탭으로 */
   Array.prototype.slice.call(document.querySelectorAll("[data-basics]")).forEach(function(b){
     b.addEventListener("click", function(){
       var t = document.getElementById("tab-5");
