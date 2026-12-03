@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>부산샤시 자가진단 | 샤시 고장코드·EBS/ABS 검색 · 부산신항·용원</title>
-<meta name="description" content="부산신항·진해 용원·감천항 컨테이너 샤시 자가진단. WABCO TEBS-E·Knorr 고장코드 검색, EBS·ABS 경고등, ISO 7638 핀맵, 7핀 등화류, 에어 누기·동절기 결빙을 스마트폰에서 큰 글씨로. 홈 화면에 설치하면 야드에서도 오프라인으로 열립니다.">
+<title>부산샤시 자가진단 | 샤시 고장코드·기초 용어 검색 · 부산신항·용원</title>
+<meta name="description" content="부산신항·진해 용원·감천항 컨테이너 샤시 자가진단. WABCO TEBS-E·Knorr 고장코드 검색, 유볼트·트위스트락·킹핀 등 입문자 기초 용어·팁, EBS·ABS 경고등, ISO 7638 핀맵, 7핀 등화류, 에어 누기·동절기 결빙을 스마트폰에서 큰 글씨로. 홈 화면에 설치하면 야드에서도 오프라인으로 열립니다.">
 <meta name="theme-color" content="#0E1624">
 <meta name="application-name" content="부산샤시 자가진단">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -114,6 +114,25 @@ a{color:inherit}
 }
 .sharemini:active{transform:scale(.97)}
 
+/* 검색 진입 버튼 — 히어로에서 바로 통합검색으로 */
+.searchlaunch{
+  display:flex;align-items:center;gap:10px;width:100%;
+  min-height:58px;margin:0 0 12px;padding:0 11px 0 13px;
+  border:1.5px solid var(--line2);border-radius:14px;
+  background:linear-gradient(180deg,var(--navy3),var(--navy2));
+  color:var(--muted);font:inherit;font-size:15.5px;font-weight:700;
+  letter-spacing:-.02em;text-align:left;cursor:pointer;
+  transition:border-color .15s,transform .1s;
+}
+.searchlaunch:active{transform:scale(.995);border-color:rgba(255,179,32,.55)}
+.searchlaunch .mag{flex:0 0 auto;font-size:18px;line-height:1;opacity:.95}
+.searchlaunch .sl-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.searchlaunch .sl-k{
+  flex:0 0 auto;font-size:11px;font-weight:900;letter-spacing:-.01em;
+  color:var(--amber2);background:var(--amberdim);border:1px solid rgba(255,179,32,.42);
+  border-radius:999px;padding:4px 8px;
+}
+
 /* ---------- TABS ---------- */
 .tabbar{
   position:sticky;top:0;z-index:40;
@@ -152,7 +171,7 @@ a{color:inherit}
 .tab[aria-selected="true"] .tnum{background:rgba(13,19,25,.85);color:#ffd88a}
 
 /* ---------- PANEL ---------- */
-.panel{padding:20px 0 4px;animation:fade .22s ease-out}
+.panel{padding:20px 0 4px;scroll-margin-top:150px;animation:fade .22s ease-out}
 .panel[hidden]{display:none}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .sec-h{margin:0 0 4px;font-size:clamp(21px,5.6vw,25px);font-weight:900;letter-spacing:-.035em;line-height:1.3}
@@ -312,6 +331,8 @@ a{color:inherit}
   scrollbar-width:none;-webkit-overflow-scrolling:touch;
 }
 .fchips::-webkit-scrollbar{display:none}
+.fchips[hidden]{display:none}
+#bchips{flex-wrap:wrap;overflow:visible;margin:0 0 2px;padding:2px 0 8px}
 .fchip{
   flex:0 0 auto;min-height:46px;padding:0 15px;border-radius:999px;
   border:1px solid var(--line2);background:var(--navy);color:var(--ink2);
@@ -319,6 +340,17 @@ a{color:inherit}
   transition:background .15s,border-color .15s,color .15s;
 }
 .fchip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#0d1319}
+.seg{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0 0 11px;padding:4px;
+  border:1px solid var(--line2);border-radius:12px;background:var(--navy);
+}
+.seg button{
+  min-height:44px;padding:0 4px;border:0;border-radius:9px;background:none;
+  color:var(--ink2);font:inherit;font-size:14.5px;font-weight:900;letter-spacing:-.03em;
+  cursor:pointer;transition:background .15s,color .15s;
+}
+.seg button:active{transform:scale(.98)}
+.seg button[aria-pressed="true"]{background:var(--amber);color:#0d1319;box-shadow:0 3px 12px rgba(255,179,32,.2)}
 .fmeta{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--muted);font-size:14px;font-weight:700;letter-spacing:-.02em}
 .fmeta .fcount{color:var(--ink2)}
 .fmeta .fcount b{color:var(--amber);font-weight:900}
@@ -364,6 +396,40 @@ a{color:inherit}
 .fempty .btn{min-height:54px;font-size:16px}
 mark{background:rgba(255,179,32,.3);color:#fff;border-radius:3px;padding:0 1px}
 .fdisk{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+
+/* ---------- 기초 용어 · 팁 ---------- */
+.qtbox{margin:0 0 16px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.022);padding:13px 13px 12px}
+.qtbox[hidden]{display:none}
+.qt-h{display:flex;align-items:center;gap:7px;margin:0 0 10px;font-size:13.5px;font-weight:900;color:var(--amber2);letter-spacing:-.02em;line-height:1.35}
+.qtgrid{display:flex;flex-wrap:wrap;gap:7px}
+.qt{
+  min-height:44px;padding:0 12px;border-radius:10px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--navy2);color:var(--ink2);
+  font:inherit;font-size:14px;font-weight:800;letter-spacing:-.03em;
+}
+.qt:active{transform:scale(.97);background:var(--navy3)}
+.qtmore{
+  display:block;width:100%;min-height:44px;margin:10px 0 0;border-radius:11px;
+  border:1px dashed var(--line2);background:none;color:var(--muted);
+  font:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;cursor:pointer;
+}
+.qtmore:active{background:rgba(255,255,255,.04)}
+.bgrp{display:flex;align-items:center;gap:9px;margin:16px 0 9px;font-size:13px;font-weight:900;letter-spacing:-.01em;color:var(--muted)}
+.bgrp:first-child{margin-top:2px}
+.bgrp::after{content:"";flex:1;height:1px;background:var(--line)}
+.bcard{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--navy);padding:14px 15px 14px 16px;margin-bottom:10px}
+.bcard::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:rgba(255,179,32,.55)}
+.btop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
+.bpill{font-size:11.5px;font-weight:900;letter-spacing:-.01em;color:var(--amber2);background:var(--amberdim);border:1px solid rgba(255,179,32,.42);border-radius:6px;padding:2px 7px}
+.ben{font-size:12px;font-weight:800;color:#7e93a6;letter-spacing:0}
+.bcard h4{margin:0 0 8px;font-size:17.5px;font-weight:900;letter-spacing:-.03em;line-height:1.34}
+.bcard .frow{margin:0 0 8px;font-size:15.5px}
+.blist{margin:6px 0 0;padding:0;list-style:none}
+.blist li{position:relative;padding-left:16px;margin-bottom:7px;font-size:15.5px;line-height:1.56;color:var(--ink2);letter-spacing:-.02em}
+.blist li:last-child{margin-bottom:0}
+.blist li::before{content:"";position:absolute;left:1px;top:8px;width:6px;height:6px;border-radius:2px;background:var(--amber);opacity:.9}
+.bwarn{margin:9px 0 0;padding:9px 11px;border-radius:9px;background:rgba(255,92,92,.1);border-left:3px solid rgba(255,92,92,.55);font-size:14.5px;line-height:1.52;color:#ffc4c4;letter-spacing:-.02em}
+.bwarn b{color:#ff9a9a}
 
 /* grid of items */
 .cardlist{display:grid;gap:10px;margin:0 0 6px}
@@ -480,8 +546,38 @@ mark{background:rgba(255,179,32,.3);color:#fff;border-radius:3px;padding:0 1px}
 }
 .ebook .soon{margin:10px 0 0;font-size:12.5px;color:#6e8496;line-height:1.55}
 
-/* 광고 슬롯을 붙일 때 쓰는 띠 — 지금은 비워 둡니다 */
+/* ---------- 파트너 · 스폰서 배너 ---------- */
 .adslot{margin:22px 0 0}
+.sponsor{
+  position:relative;display:flex;align-items:center;gap:12px;width:100%;
+  border:1px solid rgba(255,179,32,.24);border-radius:16px;
+  background:
+    radial-gradient(130% 100% at 100% 0%, rgba(255,179,32,.09), rgba(255,179,32,0) 62%),
+    linear-gradient(180deg,#101f2e,#0b1523);
+  padding:14px;color:inherit;font:inherit;text-align:left;cursor:pointer;
+  transition:border-color .16s,transform .1s;
+}
+.sponsor:active{transform:scale(.992);border-color:rgba(255,179,32,.45)}
+.sponsor .sicon{
+  flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(255,179,32,.11);border:1px solid rgba(255,179,32,.26);font-size:18px;line-height:1;
+}
+.sponsor .stx{flex:1;min-width:0;display:block}
+.sponsor .stag{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.1em;color:#7e93a6;border:1px solid var(--line2);border-radius:4px;padding:1px 5px;margin-bottom:5px}
+.sponsor .sname{display:block;font-size:15px;font-weight:900;letter-spacing:-.03em;line-height:1.32;color:var(--ink)}
+.sponsor .ssub{display:block;margin:3px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink2);font-weight:600;letter-spacing:-.02em}
+.sponsor .sgo{
+  flex:0 0 auto;min-height:40px;padding:0 11px;border-radius:10px;display:grid;place-items:center;
+  border:1px solid rgba(255,179,32,.35);background:rgba(255,179,32,.13);color:var(--amber2);
+  font-size:12px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;
+}
+.sponsor.mini{padding:11px 12px;gap:10px;border-radius:14px}
+.sponsor.mini .sicon{width:32px;height:32px;border-radius:9px;font-size:15px}
+.sponsor.mini .sname{font-size:13.5px}
+.sponsor.mini .ssub{font-size:11.5px}
+.sponsor.mini .sgo{min-height:34px;font-size:10.5px;padding:0 9px}
+.sponsor.mini .stag{display:none}
+.spotslot{margin:16px 0 4px}
 
 @media (min-width:600px){
   .ebook{display:grid;grid-template-columns:46% 1fr}
@@ -600,13 +696,13 @@ footer .fin{color:#6e8496;font-size:12.5px}
 .sublab + .opts{margin-bottom:10px}
 .opts{display:flex;flex-wrap:wrap;gap:7px}
 .opts:last-child{margin-bottom:0}
-.opt{
+.opt,.aopt{
   min-height:44px;padding:0 13px;border-radius:11px;cursor:pointer;
   border:1px solid var(--line2);background:var(--navy2);color:var(--ink2);
   font:inherit;font-size:14px;font-weight:800;letter-spacing:-.03em;
 }
-.opt:active{transform:scale(.97)}
-.opt[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#10161d}
+.opt:active,.aopt:active{transform:scale(.97)}
+.opt[aria-pressed="true"],.aopt[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#10161d}
 .qtext{
   width:100%;min-height:48px;margin-top:8px;padding:0 13px;border-radius:12px;
   border:1px solid var(--line2);background:#0a1119;color:var(--ink);
@@ -681,10 +777,17 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
   .acc-b{padding-left:48px;padding-right:13px;font-size:15px}
   .cta-main{font-size:16.5px}
   .cta-sub a{font-size:13px;gap:5px;padding:0 5px;letter-spacing:-.04em}
-  .opt{min-height:42px;padding:0 11px;font-size:13.5px}
+  .opt,.aopt{min-height:42px;padding:0 11px;font-size:13.5px}
   .qrbox svg{width:110px;height:110px}
   .linkrow .url{font-size:13.5px}
   .sharemini{font-size:12.5px;padding:0 10px;min-height:38px}
+  .sponsor{padding:12px;gap:9px}
+  .sponsor .sicon{width:34px;height:34px;font-size:16px}
+  .sponsor .sname{font-size:14px}
+  .sponsor .ssub{font-size:11.5px}
+  .sponsor .sgo{min-height:34px;font-size:10.5px;padding:0 8px}
+  .bcard h4{font-size:16.5px}
+  .blist li{font-size:15px}
   .sheet-h h2{font-size:18.5px}
   .sheet .btn{font-size:15.5px}
 }
@@ -706,12 +809,18 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
     </div>
     <h1>차가 서면,<br><em>3분 안에</em> 원인부터 봅니다</h1>
     <p class="lead">컨테이너 샤시 EBS·ABS 경고등, 등화류, 에어 누기.<br>현장에서 바로 눌러 확인하는 자가진단 순서입니다.</p>
+    <button class="searchlaunch" type="button" data-searchopen aria-label="고장코드와 기초 용어·팁 통합검색 열기">
+      <span class="mag" aria-hidden="true">🔍</span>
+      <span class="sl-t">유볼트 · 전자퓨즈 · SPN 7</span>
+      <span class="sl-k">고장코드·기초 팁</span>
+    </button>
     <div class="chips">
       <span class="chip hot">부산신항 · 진해 용원</span>
       <span class="chip hot">감천항</span>
       <span class="chip">야간 · 주말 · 공휴일 출동</span>
       <span class="chip">📱 설치하면 오프라인 사용</span>
       <button class="chip chipbtn" type="button" data-quick>🚚 출동 빠른 문의</button>
+      <button class="chip chipbtn" type="button" data-basics>📖 기초 용어</button>
     </div>
   </div>
 </header>
@@ -732,7 +841,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
         <span class="tnum">4</span><span>정비 항목<br>구리스</span>
       </button>
       <button class="tab wide" role="tab" id="tab-5" aria-controls="p-5" aria-selected="false" tabindex="-1">
-        <span class="tnum">5</span><span>고장코드<br>검색기</span>
+        <span class="tnum">5</span><span>통합 검색<br>기초 팁</span>
       </button>
     </div>
   </div>
@@ -811,7 +920,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
         <li><b>케이블 눌림</b> — 커넥터 뒤 30cm를 손으로 훑어 갈라짐·눌린 자국을 확인. 캡이 없거나 걸레로 프레임에 묶여 있으면 빗물이 그대로 들어갑니다.</li>
         <li><b>잠금쇠</b> — 결합 후 래치가 <b>'딸깍'</b> 소리로 끝까지 잠겨야 합니다. 반만 물린 채 달리면 진동으로 접점이 떨립니다.</li>
       </ul>
-      <p class="note"><b>핀 배열:</b> 1번 밸브 +, 2번 전자 +, 3번 전자 −, 4번 밸브 −, 5번 경고등, 6·7번 CAN입니다. 1·4번과 2·3번이 확실하지 않으면 나머지는 볼 필요도 없습니다. 자세한 표는 5번 탭 고장코드 검색기에 있습니다.</p>
+      <p class="note"><b>핀 배열:</b> 1번 밸브 +, 2번 전자 +, 3번 전자 −, 4번 밸브 −, 5번 경고등, 6·7번 CAN입니다. 1·4번과 2·3번이 확실하지 않으면 나머지는 볼 필요도 없습니다. 자세한 표는 5번 탭 ‘고장코드 · 기초 팁 검색’에 있습니다.</p>
     </div>
   </div>
 
@@ -948,6 +1057,23 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
     </div>
   </div>
 
+  <div class="acc">
+    <button class="acc-h" aria-expanded="false" aria-controls="a2-4">
+      <span class="num">4</span><span class="acc-t">릴레이를 갈아도 한쪽만 안 들어올 때 — 수입 헤드 전자퓨즈</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="acc-b" id="a2-4" hidden>
+      <span class="tagline n">현장 사례 · MAN 등 수입 헤드</span>
+      <p>배선과 릴레이는 정상인데 <b>한쪽 등만 안 들어오고</b>, 시동을 껐다 켜니 다시 들어오는 경우가 있습니다. 헤드(트랙터)의 차체 제어 모듈이 <span class="key">전자퓨즈로 그 출력을 잠가 둔 상태</span>일 수 있습니다.</p>
+      <ul>
+        <li>수입 헤드는 퓨즈 대신 모듈이 회로를 지키는 경우가 많습니다. 과부하·단락이 감지되면 그 채널만 끊고, <b>시동을 완전히 끄면 다시 살아납니다</b>.</li>
+        <li>시동 OFF(키를 빼고 잠시) 후 재시동 → 문제의 등이 돌아오는지 봅니다. 돌아오면 배선은 살아 있고, 모듈이 잠갔던 것입니다.</li>
+        <li>다시 잠기면 그 회로에 <b>반단선·커넥터 수분·접지 불량</b>이 남아 있다는 뜻입니다. 등기구 커넥터 물기, 프레임 마찰 자국, 접지 볼트를 봅니다.</li>
+        <li>모듈 이름과 리셋 방법은 차종마다 다릅니다(예: MAN 차체 모듈의 출력 차단). <b>차량 매뉴얼이 우선</b>이고, 배터리 마이너스를 자주 분리하면 다른 모듈이 초기화될 수 있어 반복하지 않습니다.</li>
+      </ul>
+      <p class="note"><b>순서:</b> ① 등기구 전구·LED ② 퓨즈 ③ 릴레이 ④ 시동 OFF→ON 리셋 ⑤ 그래도 반복되면 그 회로 배선·커넥터·접지. 용어 설명은 <b>5번 탭 기초 팁</b>에 있습니다.</p>
+    </div>
+  </div>
+
   <div class="chkbox">
     <h3><span class="dot"></span>등화류 출차 점검 <span class="chkcount" data-count-for="lamp">0/4</span></h3>
     <p class="hint">어두워지기 전에 한 번에 돌리십시오.</p>
@@ -969,7 +1095,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
       <span class="num">1</span><span class="acc-t">글래드핸드 커플링 — 적색·황색 고무패킹</span><span class="chev" aria-hidden="true"></span>
     </button>
     <div class="acc-b" id="a3-1">
-      <p>적색은 <b>비상(서비스) 라인</b>, 황색은 <b>상용(제동 해제) 라인</b>입니다. 결합 순서는 <span class="key">황색 먼저 → 적색</span>, 분리할 때는 <span class="key">적색 먼저 → 황색</span>입니다. 거꾸로 하면 라인이 남은 압으로 튀어 오릅니다.</p>
+      <p>적색은 <b>비상(공급) 라인</b>, 황색은 <b>서비스(제동) 라인</b>입니다. 결합 순서는 <span class="key">황색 먼저 → 적색</span>, 분리할 때는 <span class="key">적색 먼저 → 황색</span>입니다. 거꾸로 하면 라인이 남은 압으로 튀어 오릅니다.</p>
       <ul>
         <li><b>고무패킹(오링)</b>이 갈라졌거나 늘어났거나 이물질이 끼면 그 자리에서 <span class="key">쉭~</span> 소리가 납니다. 패킹만 바꾸면 끝나는 일이 많습니다. 커플링 통째로 갈 필요 없습니다.</li>
         <li>패킹이 상하면 제동 해제가 안 되거나, 잠가도 계속 풀려 <b>주차 중 차가 밀립니다</b>.</li>
@@ -1078,18 +1204,24 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
 <!-- ================= 5 : CODE FINDER ================= -->
 <section class="panel" id="p-5" role="tabpanel" aria-labelledby="tab-5" hidden>
 
-  <h2 class="sec-h">고장코드 · 증상 검색</h2>
-  <p class="sec-sub">경고등 색, 코드(SPN·FMI · 블링크 코드), 증상 아무거나 넣으십시오.</p>
+  <h2 class="sec-h">고장코드 · 기초 팁 검색</h2>
+  <p class="sec-sub">경고등 색, 코드(SPN·FMI·블링크), 증상, 부품 이름(유볼트·트위스트락) 아무거나 넣으십시오.</p>
 
   <div class="sfield">
     <span class="mag" aria-hidden="true">🔍</span>
     <input id="fq" type="search" inputmode="search" autocomplete="off" spellcheck="false"
-           placeholder="예: 휠센서 · SPN 7 · 2-1 · 적색등 · 리프팅" aria-label="고장코드·증상 검색">
+           placeholder="예: 유볼트 · 전자퓨즈 · SPN 7 · 2-1 · 적색등" aria-label="고장코드·기초 팁 검색">
     <button class="clr" id="fclr" type="button" aria-label="검색어 지우기">✕</button>
   </div>
 
-  <div class="fchips" role="group" aria-label="증상별 필터">
-    <button class="fchip" type="button" data-cat="all" aria-pressed="true">전체</button>
+  <div class="seg" role="group" aria-label="검색 범위">
+    <button type="button" data-type="all" aria-pressed="true">전체</button>
+    <button type="button" data-type="code" aria-pressed="false">고장코드</button>
+    <button type="button" data-type="basic" aria-pressed="false">기초 팁</button>
+  </div>
+
+  <div class="fchips" id="cchips" role="group" aria-label="증상별 필터">
+    <button class="fchip" type="button" data-cat="all" aria-pressed="true">증상 전체</button>
     <button class="fchip" type="button" data-cat="lamp" aria-pressed="false">경고등</button>
     <button class="fchip" type="button" data-cat="sensor" aria-pressed="false">휠스피드</button>
     <button class="fchip" type="button" data-cat="valve" aria-pressed="false">밸브</button>
@@ -1102,12 +1234,33 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
     <button class="fchip" type="button" data-cat="knorr" aria-pressed="false">Knorr</button>
   </div>
 
+  <div class="fchips" id="bchips" role="group" aria-label="기초 팁 분류" hidden>
+    <button class="fchip" type="button" data-bg="all" aria-pressed="true">전체</button>
+    <button class="fchip" type="button" data-bg="struct" aria-pressed="false">구조·결합</button>
+    <button class="fchip" type="button" data-bg="air" aria-pressed="false">에어·제동</button>
+    <button class="fchip" type="button" data-bg="elec" aria-pressed="false">전기·등화</button>
+    <button class="fchip" type="button" data-bg="car" aria-pressed="false">차량·운행</button>
+  </div>
+
   <div class="fmeta">
     <span class="fcount" id="fcount"></span>
     <button class="freset" id="freset" type="button">초기화</button>
   </div>
 
+  <div class="qtbox" id="qtbox" hidden></div>
+
   <div class="flist" id="flist" aria-live="polite"></div>
+
+  <div class="spotslot">
+    <button class="sponsor mini" type="button" data-ad aria-label="파트너·스폰서 배너 광고 문의 열기">
+      <span class="sicon" aria-hidden="true">📢</span>
+      <span class="stx">
+        <span class="sname">이 자리에 업체 배너가 들어갑니다</span>
+        <span class="ssub">부산신항·용원 타이어·부품·주유 업체 광고 문의</span>
+      </span>
+      <span class="sgo">문의</span>
+    </button>
+  </div>
 
   <div class="acc" style="margin-top:14px">
     <button class="acc-h" aria-expanded="false" aria-controls="a5-1">
@@ -1143,8 +1296,18 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
   <button class="sharemore" type="button" data-share="qr">QR 코드·문구 복사로 보내기</button>
 </div>
 
-<!-- 광고 슬롯 자리: 아래 .adslot 안에 배너를 넣으면 레이아웃이 그대로 유지됩니다 -->
-<div class="adslot" aria-hidden="true"></div>
+<!-- ================= 파트너 · 스폰서 배너 ================= -->
+<div class="adslot">
+  <button class="sponsor" type="button" data-ad aria-label="파트너·스폰서 배너 광고 문의 열기">
+    <span class="sicon" aria-hidden="true">📢</span>
+    <span class="stx">
+      <span class="stag">PARTNER</span>
+      <span class="sname">파트너 · 스폰서 배너 자리</span>
+      <span class="ssub">부산신항·용원 타이어·부품·주유·특장 업체 광고 문의</span>
+    </span>
+    <span class="sgo">문의 →</span>
+  </button>
+</div>
 
 <!-- ================= EBOOK ================= -->
 <section class="ebook" id="ebook" aria-labelledby="ebook-h">
@@ -1295,6 +1458,55 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
   </div>
 </div>
 
+<!-- ================= AD INQUIRY MODAL ================= -->
+<div class="modal" id="admodal" hidden>
+  <div class="veil" data-close></div>
+  <div class="sheet hascta" role="dialog" aria-modal="true" aria-labelledby="adh" aria-describedby="add">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-h">
+      <div>
+        <h2 id="adh">📢 광고 · 파트너 문의</h2>
+        <p id="add">부산신항·용원에서 타이어·부품·주유·특장·세차를 하는 업체라면 이 자리에 배너를 올릴 수 있습니다. 업종과 기간만 골라 주시면 문의 문구가 만들어집니다.</p>
+      </div>
+      <button class="sheet-x" type="button" data-close aria-label="광고 문의 창 닫기">✕</button>
+    </div>
+
+    <div class="qfield">
+      <div class="lab"><span class="n" aria-hidden="true">1</span> 업종</div>
+      <div class="opts" id="optsector" role="group" aria-label="업체 업종">
+        <button class="aopt" type="button" data-g="sector" data-v="타이어" aria-pressed="false">타이어</button>
+        <button class="aopt" type="button" data-g="sector" data-v="부품·공구" aria-pressed="false">부품·공구</button>
+        <button class="aopt" type="button" data-g="sector" data-v="주유·윤활" aria-pressed="false">주유·윤활</button>
+        <button class="aopt" type="button" data-g="sector" data-v="특장·용접" aria-pressed="false">특장·용접</button>
+        <button class="aopt" type="button" data-g="sector" data-v="세차·기타" aria-pressed="false">세차·기타</button>
+      </div>
+    </div>
+
+    <div class="qfield">
+      <div class="lab"><span class="n" aria-hidden="true">2</span> 희망 기간</div>
+      <div class="opts" id="optterm" role="group" aria-label="희망 기간">
+        <button class="aopt" type="button" data-g="term" data-v="1개월" aria-pressed="false">1개월</button>
+        <button class="aopt" type="button" data-g="term" data-v="3개월" aria-pressed="false">3개월</button>
+        <button class="aopt" type="button" data-g="term" data-v="6개월" aria-pressed="false">6개월</button>
+        <button class="aopt" type="button" data-g="term" data-v="협의" aria-pressed="false">협의</button>
+      </div>
+    </div>
+
+    <div class="preview">
+      <b>보낼 문의 문구</b>
+      <pre id="admsg">① ②를 고르면 문의 문구가 여기에 정리됩니다.</pre>
+    </div>
+    <p class="sheetnote">배너 자리·노출 위치·단가는 협의로 안내드립니다. 문의 문구는 복사만 되고 자동으로 전송되지 않습니다.</p>
+
+    <div class="sheet-cta">
+      <button class="btn btn-amber" type="button" id="adsend">
+        <span class="em" aria-hidden="true">📋</span> 문구 복사 후 오픈채팅 열기
+      </button>
+      <a class="minilink" href="https://open.kakao.com/o/pKEnQgZi" target="_blank" rel="noopener">오픈채팅만 열기</a>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -1316,7 +1528,18 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
   }
 
   tabs.forEach(function(tab, i){
-    tab.addEventListener("click", function(){ selectTab(tab, false); });
+    tab.addEventListener("click", function(){
+      selectTab(tab, false);
+      /* 탭을 고르면 해당 패널이 화면 밖에 있을 때 그 자리로 내려 줍니다 */
+      var panel = document.getElementById(tab.getAttribute("aria-controls"));
+      if (panel && !panel.hidden){
+        var top = panel.getBoundingClientRect().top;
+        if (top > 160 || top < -160){
+          try{ panel.scrollIntoView({ block: "start", behavior: "smooth" }); }
+          catch(e){ try{ panel.scrollIntoView(true); }catch(_e){} }
+        }
+      }
+    });
     tab.addEventListener("keydown", function(e){
       var k = e.key, next = null;
       if (k === "ArrowRight" || k === "ArrowDown") next = tabs[(i + 1) % tabs.length];
@@ -1599,6 +1822,163 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
 
   ];
 
+  /* =========================================================
+     기초 용어 · 팁 DB — 입문자가 자주 묻는 부품·현장 용어
+     톤: 실무 매뉴얼(짧고 명확, 점검 포인트 중심)
+     ========================================================= */
+  var BASICS = [
+
+  /* ---- 구조 · 결합 ---- */
+  {n:"유볼트", en:"U-Bolt", g:"struct",
+   k:"유볼트 U볼트 유 볼트 U-Bolt ubolt 판스프링 리프스프링 액슬 차축 고정 너트 풀림 편마모 쏠림",
+   m:"판스프링과 액슬(차축)을 U자로 감싸 단단히 묶는 고장력 볼트입니다. 차축을 제자리에 붙잡아 두는 부품이라 풀리면 바로 주행에 영향이 갑니다.",
+   p:["상차 전후 너트 풀림·녹물 흔적·균열을 눈으로 봅니다. 녹물이 세로로 흘러내리면 볼트가 움직인 자국입니다.",
+      "너트 두 개를 번갈아 조여 토크를 맞춥니다. 한쪽만 세게 조이면 판스프링이 틀어집니다.",
+      "풀었다 다시 조이는 유볼트는 신품을 쓰는 것이 안전합니다. 제조사 토크가 우선입니다.",
+      "같은 축 좌우를 함께 보고, 판스프링 중심 볼트와 액슬 시트가 맞물렸는지 확인합니다."],
+   w:"풀리거나 부러지면 차축이 틀어져 <b>타이어 편마모·주행 중 쏠림</b>이 생기고, 심하면 축이 이탈합니다."},
+
+  {n:"트위스트락", en:"Twist Lock", g:"struct",
+   k:"트위스트락 트위스트 락 twist lock 컨테이너 고정 잠금 코너캐스팅 잠금핀 스프링 스토퍼",
+   m:"컨테이너 네 모서리(코너 캐스팅)에 샤시 잠금 핀을 넣고 돌려 고정하는 장치입니다. 컨테이너를 샤시에 붙잡아 두는 유일한 결속입니다.",
+   p:["네 모서리 모두 핀이 코너 캐스팅 구멍에 완전히 들어갔는지, 손잡이가 끝까지 돌아 걸리는지 확인합니다.",
+      "반만 잠기거나 헐거우면 주행 중 컨테이너가 들썩이며 이탈할 수 있습니다.",
+      "잠금 핀·스프링·스토퍼 마모와 녹을 봅니다. 손으로 흔들어 유격이 크면 교체 대상입니다.",
+      "그리스는 얇게 — 두껍게 바르면 먼지가 붙어 오히려 뻑뻑해집니다."],
+   w:"출발 전 네 곳을 손으로 하나씩 확인하는 것이 가장 확실합니다."},
+
+  {n:"킹핀 · 커플러(오륜)", en:"King Pin / Fifth Wheel", g:"struct",
+   k:"킹핀 킹 핀 오륜 커플러 fifth wheel 파이브휠 결합 트랙터 헤드 연결 잠금쇠",
+   m:"헤드(트랙터)와 샤시를 연결하는 중심 핀과, 그 핀을 물어 주는 커플러(오륜)입니다. 여기가 풀리면 샤시가 통째로 떨어집니다.",
+   p:["결합 후 앞으로 살짝 당기거나 후진을 한 번 걸어 잠금쇠가 물렸는지 확인합니다.",
+      "내려서 커플러 조(jaw)와 킹핀 사이 틈새를 눈으로 봅니다. 틈이 벌어졌으면 마모입니다.",
+      "킹핀 목과 커플러 플레이트에 그리스를 급지합니다. 마른 채로 돌면 킹핀과 조가 빨리 닳습니다.",
+      "해제 레버가 걸려 있지 않은지, 세이프티 래치가 내려가 있는지 확인합니다."],
+   w:"주행 중 탈락은 대형 사고입니다. 출발 전 확인을 생략하지 않습니다."},
+
+  {n:"랜딩기어(지지대)", en:"Landing Gear", g:"struct",
+   k:"랜딩기어 랜딩 기어 지지대 다리 landing gear 크랭크 기어 저속 고속 받침목",
+   m:"헤드를 분리한 뒤 샤시 앞부분을 받쳐 주는 두 다리입니다. 짐을 실은 채 오래 세울 때 이 다리가 차를 지탱합니다.",
+   p:["하강·상승 기어(저속·고속)가 각각 걸리는지, 크랭크가 헛돌지 않는지 확인합니다.",
+      "무른 땅에는 받침목을 받칩니다. 다리 밑이 가라앉으면 샤시 앞이 떨어집니다.",
+      "다리 안쪽 나사산에 흙·모래가 끼면 뻑뻑해집니다. 물청소 후 얇게 급지합니다.",
+      "만재 상태로 장기간 세우면 다리와 마운트에 무리가 갑니다."],
+   w:"한쪽 다리만 먼저 닿으면 지지대가 비틀려 휠 수 있습니다."},
+
+  {n:"코너캐스팅", en:"Corner Casting", g:"struct",
+   k:"코너캐스팅 코너 캐스팅 컨테이너 모서리 구멍 트위스트락 결합 리프팅",
+   m:"컨테이너 네 모서리에 붙은 두꺼운 주물 블록입니다. 트위스트락 핀이 들어가는 구멍과 크레인용 구멍이 있습니다.",
+   p:["구멍이 찢어졌거나 벌어졌으면 트위스트락이 헐겁게 물립니다.",
+      "컨테이너가 샤시 위 네 곳에 바르게 앉았는지 봅니다.",
+      "구멍 안 흙·녹을 털어 내고 핀을 넣습니다.",
+      "찢어진 코너캐스팅은 수리 업체 판단이 필요합니다."]},
+
+  {n:"판스프링(리프스프링)", en:"Leaf Spring", g:"struct",
+   k:"판스프링 리프스프링 판 스프링 셰클 부싱 중심볼트 서스펜션",
+   m:"여러 장의 강판을 겹쳐 만든 서스펜션 스프링입니다. 짐의 무게를 받치고 충격을 흡수합니다.",
+   p:["판이 깨졌거나 한 장이 빠졌는지, 판 사이 틈이 벌어졌는지 봅니다.",
+      "중심 볼트와 유볼트가 헐거우면 판이 밀려 축이 틀어집니다.",
+      "셰클·부싱 마모로 유격이 생기면 주행 중 쏠림과 소음이 납니다.",
+      "판 사이에 흙이 끼면 삐걱거립니다. 물청소 후 얇게 급지합니다."]},
+
+  /* ---- 에어 · 제동 ---- */
+  {n:"글래드핸드(에어 커플러)", en:"Gladhand", g:"air",
+   k:"글래드핸드 글래드 핸드 에어커플러 커플링 적색 황색 패킹 오링 누기 결합 순서",
+   m:"헤드와 샤시의 에어 호스를 잇는 연결구입니다. 적색은 비상(공급) 라인, 황색은 서비스(제동) 라인입니다.",
+   p:["결합은 황색 먼저 → 적색, 분리는 적색 먼저 → 황색입니다. 거꾸로 하면 남은 압으로 호스가 튑니다.",
+      "고무 패킹이 갈라지거나 늘어나면 그 자리에서 쉭 소리가 납니다. 패킹만 바꾸면 되는 일이 많습니다.",
+      "겨울에 패킹이 얼면 결합이 안 됩니다. 손으로 감싸 녹이고, 끓는 물·토치는 쓰지 않습니다.",
+      "먼지 캡을 닫아 두고, 커플링 입구에 흙이 들어가지 않게 합니다."]},
+
+  {n:"푸시로드 · 슬랙 어저스터", en:"Push Rod / Slack Adjuster", g:"air",
+   k:"푸시로드 푸시 로드 슬랙어저스터 슬랙 어저스터 브레이크 챔버 스트로크 리턴 스프링 편제동",
+   m:"브레이크 챔버가 밀어내는 힘을 브레이크 슈(디스크 패드)까지 전달하는 막대와, 그 행정을 조절하는 레버입니다.",
+   p:["브레이크를 밟았을 때 푸시로드가 나오는 길이(스트로크)가 규정 안인지 봅니다. 너무 길면 제동력이 떨어지고 편제동이 생깁니다.",
+      "브레이크를 놓았을 때 푸시로드가 바로 돌아오는지 확인합니다. 늦게 돌아오면 라이닝이 끌려 과열됩니다.",
+      "슬랙 어저스터 각도가 규정(대개 90도 근처)인지, 리턴 스프링이 끊어지지 않았는지 봅니다.",
+      "자동 슬랙도 고장이 납니다. 한쪽만 조정값이 다르면 그쪽부터 보십시오."],
+   w:"푸시로드가 안 돌아오는 상태로 달리면 <b>라이닝 과열·화재</b>로 이어질 수 있습니다."},
+
+  {n:"브레이크 챔버(에어 챔버)", en:"Brake Chamber", g:"air",
+   k:"브레이크 챔버 에어챔버 챔버 다이어프램 스프링브레이크 주차 제동",
+   m:"에어 압력으로 다이어프램을 밀어 제동력을 만드는 원통입니다. 뒤축은 주차용 스프링브레이크가 붙은 콤비네이션 챔버를 씁니다.",
+   p:["챔버 몸체 균열·부식과 에어 누기(비눗물)를 확인합니다.",
+      "주차 브레이크를 걸었는데 안 잡히면 스프링브레이크(주차실) 쪽과 공급압을 봅니다.",
+      "챔버는 분해하지 않습니다. 스프링 힘이 강해 잘못 열면 위험합니다 — 통째 교체입니다.",
+      "에어라인 피팅에서 새면 챔버가 아니라 배관 문제일 수 있습니다."],
+   w:"스프링브레이크는 압을 빼면 스프링 힘으로 잠깁니다. <b>분해 금지</b>."},
+
+  {n:"릴레이밸브", en:"Relay Valve", g:"air",
+   k:"릴레이밸브 릴레이 밸브 배기구 제동압 축별 나눔 시트",
+   m:"제동 신호를 받아 축별로 큰 공기량을 보내 주는 밸브입니다. 내부 시트가 상하면 배기구에서 공기가 계속 샙니다.",
+   p:["제동을 놓았는데 배기구에서 계속 쉭 소리가 나면 내부 시트 손상입니다.",
+      "배기구·조인트에 비눗물을 뿌려 거품이 부푸는 자리를 찾습니다.",
+      "겨울에는 결빙으로 시트가 안 닫힐 수 있습니다. 드레인으로 물을 빼고 따뜻한 물수건으로 녹입니다.",
+      "교체 후에는 축별 제동압을 다시 확인합니다."]},
+
+  {n:"에어드라이어", en:"Air Dryer", g:"air",
+   k:"에어드라이어 실리카겔 수분 물 배출 드레인 건조기 겨울 결빙",
+   m:"컴프레서에서 나온 공기의 물기를 빼 주는 장치입니다. 여기가 지치면 탱크에 물이 차고 겨울에 라인이 언습니다.",
+   p:["드레인을 뺐는데 물이 계속 많이 나오면 교환 시기입니다.",
+      "카트리지(실리카겔) 교환 주기는 차량 매뉴얼을 따릅니다.",
+      "배출되는 공기에 기름기가 섞이면 컴프레서 쪽도 함께 봅니다.",
+      "겨울 전에 한 번 점검하면 결빙 고장이 크게 줄어듭니다."]},
+
+  {n:"LSV(제동력 배분)", en:"Load Sensing Valve", g:"air",
+   k:"lsv 제동력 배분 공차 적차 잠김 플랫스팟 하중 제동압",
+   m:"실린 짐 무게에 맞춰 뒤축 제동압을 조절하는 기능(또는 밸브)입니다. 공차에 과하면 뒤가 잠기고, 만차에 모자라면 제동거리가 늘어납니다.",
+   p:["공차에서 뒤바퀴가 잠기거나 플랫스팟이 생기면 LSV 값을 의심합니다.",
+      "하이트센서 링크·커넥터와 에어밸로우 압력을 확인합니다.",
+      "공차·적차 제동압은 진단기 표시값과 게이지 실측값을 비교합니다.",
+      "파라미터 변경은 권한이 필요한 영역 — 임의로 바꾸지 않습니다."]},
+
+  /* ---- 전기 · 등화 ---- */
+  {n:"7핀 · 15핀 · ISO 7638 차이", en:"7-pin / 15-pin / ISO 7638", g:"elec",
+   k:"7핀 15핀 7638 24n 24s 12098 등화 제동 커넥터 차이 핀맵 캔 can 보조",
+   m:"트랙터와 샤시를 잇는 커넥터는 용도가 셋으로 나뉩니다. 등화용 7핀, 등화와 보조를 합친 15핀, 제동 전용 ISO 7638입니다.",
+   p:["<b>7핀(ISO 1185·24N)</b> — 미등·브레이크·깜빡이·후진·접지. 등이 약하면 1번 접지부터 봅니다.",
+      "<b>보조 7핀(ISO 3731·24S)</b> — 상시 전원·후진·안개등. 24N과 하우징 색이 달라 서로 끼워지지 않습니다.",
+      "<b>15핀(ISO 12098)</b> — 등화와 보조를 한 커넥터로 모은 규격. 핀 번호가 24N과 달라 어댑터를 쓸 때 대조가 필요합니다.",
+      "<b>ISO 7638</b> — EBS·ABS 전원(1·4번 밸브, 2·3번 전자)·경고등(5번)·CAN(6·7번). 제동 경고등 문제는 여기부터."],
+   w:"같은 기능이 커넥터마다 다른 번호에 있습니다. 어댑터를 만들었으면 기능을 하나씩 끝까지 시험합니다."},
+
+  {n:"수입 헤드 전자퓨즈 차단 → 키 오프 리셋", en:"Electronic Fuse / Output Lock", g:"elec",
+   k:"전자퓨즈 전자 퓨즈 모듈 출력 잠금 출력차단 키오프 키 오프 리셋 MAN 만 트럭 ZBR 릴레이 정상 한쪽 미등 등화",
+   m:"수입 헤드는 퓨즈 대신 차체 제어 모듈이 회로를 지키는 경우가 많습니다. 과부하·단락을 감지하면 그 출력만 잠그고, 시동을 완전히 끄면 풀립니다.",
+   p:["릴레이·배선·퓨즈가 정상인데 한쪽 등만 안 들어오면 이 차단을 의심합니다.",
+      "시동을 완전히 끄고(키를 빼고 잠시) 다시 켜서 그 등이 돌아오는지 봅니다. 돌아오면 배선은 살아 있습니다.",
+      "다시 잠기면 그 회로에 반단선·커넥터 수분·접지 불량이 남아 있다는 뜻입니다.",
+      "모듈 이름과 리셋 방법은 차종마다 다릅니다(예: MAN 차체 모듈). 차량 매뉴얼이 우선입니다.",
+      "배터리 마이너스를 자주 분리하면 다른 모듈이 초기화될 수 있어 반복하지 않습니다."],
+   w:"리셋으로 계속 버티면 원인(반단선·수분)이 남아 같은 고장이 되풀이됩니다."},
+
+  {n:"톤휠 · 휠스피드센서", en:"Tone Wheel / Wheel Speed Sensor", g:"elec",
+   k:"톤휠 톤 휠 휠스피드 휠센서 에어갭 간극 abs 센서 폴휠",
+   m:"바퀴 회전수를 ABS·EBS에 알려 주는 부품입니다. 톤휠(이빨 원판)과 센서 사이 간극이 벌어지면 속도를 못 읽습니다.",
+   p:["센서를 끝까지 밀어 넣고, 톤휠 이빨에 녹·깨짐·이물이 없는지 봅니다.",
+      "허브를 흔들어 유격이 있으면 베어링부터 — 간극이 계속 틀어집니다.",
+      "센서 배선이 드럼·서스펜션에 스쳐 갈라지지 않았는지 훑어봅니다.",
+      "같은 축 좌우 타이어 지름이 다르면 신호가 튀어 경고등이 뜨기도 합니다."]},
+
+  /* ---- 차량 · 운행 ---- */
+  {n:"리프팅축(가변축)", en:"Lift Axle", g:"car",
+   k:"리프팅축 리프팅 축 가변축 리프트 액슬 공차 적재 하중 분산 연비",
+   m:"짐이 없을 때 바퀴를 들어 올려 타이어 마모와 연비를 줄이고, 짐을 실으면 내려 하중을 나눠 주는 축입니다.",
+   p:["공차에는 올리고, 적재하면 내립니다. 규정 하중을 넘긴 상태에서 올리면 축하중 위반이 됩니다.",
+      "올린 상태로 고속 주행하면 EBS가 하중을 다시 계산하다 황색등을 올릴 수 있습니다.",
+      "올라가지 않거나 내려오지 않으면 밸브·공급압·높이센서·버튼 순서로 봅니다.",
+      "리프트 벨로우와 에어라인 누기를 비눗물로 확인합니다."]},
+
+  {n:"축하중(축중)", en:"Axle Load", g:"car",
+   k:"축하중 축중 하중 배분 적재 위치 무게중심 과적 20ft 40ft",
+   m:"한 축이 받는 무게입니다. 짐의 위치와 리프팅축 상태에 따라 축마다 달라지고, 규정을 넘으면 과적이 됩니다.",
+   p:["짐을 한쪽으로 몰지 말고 축 위에 고르게 나눕니다.",
+      "20ft를 40ft 샤시 앞쪽에 실으면 앞축에 무게가 몰립니다.",
+      "리프팅축을 올린 채 만재로 달리면 남은 축이 과적이 됩니다.",
+      "축별 무게는 축중기로 확인합니다."]}
+
+  ];
+
   /* ---- checklist with localStorage ---- */
   var NS = "busanchassis.chk.v1.";
   function store(key, val){
@@ -1631,26 +2011,42 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
   });
   ["ebs","lamp","air"].forEach(refreshCount);
 
-  /* ===================== 고장코드 검색기 ===================== */
+  /* ===================== 고장코드 · 기초 팁 통합검색 ===================== */
   var flistEl = document.getElementById("flist");
   var fq = document.getElementById("fq");
   var fclr = document.getElementById("fclr");
   var fcount = document.getElementById("fcount");
   var freset = document.getElementById("freset");
-  var fchipEls = Array.prototype.slice.call(document.querySelectorAll(".fchip"));
-  var fstate = { q: "", cat: "all" };
+  var cchipsEl = document.getElementById("cchips");
+  var bchipsEl = document.getElementById("bchips");
+  var qtbox = document.getElementById("qtbox");
+  var fchipEls = Array.prototype.slice.call(document.querySelectorAll("#cchips .fchip"));
+  var bchipEls = Array.prototype.slice.call(document.querySelectorAll("#bchips .fchip"));
+  var segEls = Array.prototype.slice.call(document.querySelectorAll(".seg button"));
+  var fstate = { q: "", type: "all", cat: "all", bg: "all" };
   var OPENCHAT = "https://open.kakao.com/o/pKEnQgZi";
+
+  var BGROUPS = [
+    { id: "struct", h: "구조 · 결합" },
+    { id: "air", h: "에어 · 제동" },
+    { id: "elec", h: "전기 · 등화" },
+    { id: "car", h: "차량 · 운행" }
+  ];
+  var QT = ["유볼트", "트위스트락", "랜딩기어", "킹핀", "글래드핸드", "푸시로드", "전자퓨즈", "7핀", "리프팅축"];
 
   function escHtml(s){
     return String(s).replace(/[&<>"']/g, function(c){
       return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
     });
   }
-  function squash(s){
-    return String(s).toLowerCase().split(" ").join("").split("\n").join("").split("\t").join("");
+  /* 띄어쓰기·하이픈·가운데점을 지워 “유볼트/U볼트/u-bolt”를 같이 잠습니다 */
+  function norm(s){
+    return String(s).toLowerCase()
+      .replace(/[\s\u00a0]+/g, "")
+      .replace(/[-_·.,:;'"“”‘’()\[\]{}\/\\|]/g, "");
   }
-  function terms(q){
-    return q.toLowerCase().split(",").join(" ").split(" ").filter(function(t){ return t.length > 0; });
+  function terms(s){
+    return s.toLowerCase().split(/[,\s\/]+/).filter(function(t){ return t.length > 0; });
   }
   function mark(text, toks){
     var out = escHtml(text);
@@ -1665,11 +2061,37 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
     return out;
   }
 
-  function matches(e, toks){
-    if (fstate.cat !== "all" && e.g !== fstate.cat) return false;
+  function hayOf(e, isBasic){
+    return isBasic
+      ? [e.n, e.en || "", e.k || "", e.m, (e.p || []).join(" "), e.w || ""].join(" ")
+      : [e.c, e.a || "", e.t, e.k, e.m, e.w || "", (e.s || []).join(" "), e.src].join(" ");
+  }
+  function matchItem(e, isBasic, toks){
+    if (isBasic){
+      if (fstate.bg !== "all" && e.g !== fstate.bg) return false;
+    } else {
+      if (fstate.cat !== "all" && e.g !== fstate.cat) return false;
+    }
     if (!toks.length) return true;
-    var hay = squash([e.c, e.a || "", e.t, e.k, e.m, e.w || "", (e.s || []).join(" "), e.src].join(" "));
-    return toks.every(function(t){ return hay.indexOf(squash(t)) > -1; });
+    var hay = norm(hayOf(e, isBasic));
+    return toks.every(function(t){ var n = norm(t); return n.length ? hay.indexOf(n) > -1 : true; });
+  }
+  function scoreOf(e, isBasic, qn){
+    var names = isBasic
+      ? [e.n, e.en || ""].concat((e.k || "").split(" "))
+      : [e.c, e.a || ""];
+    var i;
+    for (i = 0; i < names.length; i++) if (norm(names[i]) === qn) return 0;
+    for (i = 0; i < names.length; i++) if (norm(names[i]).indexOf(qn) === 0) return 1;
+    if (norm(isBasic ? e.n : e.t).indexOf(qn) > -1) return 2;
+    return 3;
+  }
+  function pick(target, sel){
+    while (target && target !== document){
+      if (target.matches && target.matches(sel)) return target;
+      target = target.parentNode;
+    }
+    return null;
   }
 
   function cardHtml(e, toks){
@@ -1697,59 +2119,182 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
       "</article>";
   }
 
-  function renderCodes(){
+  function bcardHtml(e, toks){
+    var gname = "기초";
+    for (var i = 0; i < BGROUPS.length; i++) if (BGROUPS[i].id === e.g) gname = BGROUPS[i].h;
+    var pts = (e.p || []).map(function(x){ return "<li>" + x + "</li>"; }).join("");
+    return '<article class="bcard">' +
+      '<div class="btop"><span class="bpill">기초 · ' + escHtml(gname) + "</span>" +
+      (e.en ? '<span class="ben">' + escHtml(e.en) + "</span>" : "") + "</div>" +
+      "<h4>" + mark(e.n, toks) + "</h4>" +
+      '<p class="frow">' + escHtml(e.m) + "</p>" +
+      (pts ? '<ul class="blist">' + pts + "</ul>" : "") +
+      (e.w ? '<p class="bwarn"><b>주의</b> ' + e.w + "</p>" : "") +
+      '<a class="fask" href="' + OPENCHAT + '" target="_blank" rel="noopener">이 부분 그대로 문의하기 →</a>' +
+      "</article>";
+  }
+
+  function emptyHtml(){
+    return '<div class="fempty"><b>일치하는 항목이 없습니다</b>' +
+      "<p>‘유볼트’, ‘전자퓨즈’, ‘SPN 7’처럼 짧게 넣어 보십시오. 코드 일부만 보이거나 표에 없으면 경고등 색과 차종·축수만 알려 주셔도 됩니다.</p>" +
+      '<button class="btn btn-ghost" type="button" data-empty-basic="1"><span class="em" aria-hidden="true">📖</span> 기초 팁 ' + BASICS.length + '개 보기</button>' +
+      '<a class="btn btn-kakao" href="' + OPENCHAT + '" target="_blank" rel="noopener" style="margin-top:8px"><span class="em" aria-hidden="true">💬</span> 오픈채팅으로 문의</a></div>';
+  }
+
+  function qtHtml(){
+    var h = '<div class="qt-h"><span aria-hidden="true">📖</span> 입문자가 자주 묻는 기초 용어</div><div class="qtgrid">';
+    QT.forEach(function(name){
+      h += '<button class="qt" type="button" data-qt="' + escHtml(name) + '">' + escHtml(name) + "</button>";
+    });
+    h += "</div>";
+    h += '<button class="qtmore" type="button" data-type-jump="1">기초 팁 ' + BASICS.length + '개 전체 보기 →</button>';
+    return h;
+  }
+
+  function renderSearch(){
     var toks = terms(fstate.q);
-    var qn = squash(fstate.q);
-    var items = CODES.filter(function(e){ return matches(e, toks); });
+    var qn = norm(fstate.q);
+    var codes = fstate.type === "basic" ? [] : CODES.filter(function(e){ return matchItem(e, false, toks); });
+    var basics = fstate.type === "code" ? [] : BASICS.filter(function(e){ return matchItem(e, true, toks); });
+    var html = "";
 
-    if (qn){
-      items.sort(function(x, y){
-        function sc(e){
-          var c = squash(e.c), a = squash(e.a || "");
-          if (c === qn || a === qn) return 0;
-          if (c.indexOf(qn) === 0 || a.indexOf(qn) === 0) return 1;
-          if (squash(e.t).indexOf(qn) > -1) return 2;
-          return 3;
-        }
-        return sc(x) - sc(y);
+    cchipsEl.hidden = fstate.type === "basic";
+    bchipsEl.hidden = fstate.type !== "basic";
+
+    var showQt = !qn && fstate.type === "all";
+    if (showQt){ qtbox.innerHTML = qtHtml(); qtbox.hidden = false; }
+    else { qtbox.innerHTML = ""; qtbox.hidden = true; }
+
+    if (fstate.type === "basic"){
+      if (!basics.length){
+        html = emptyHtml();
+      } else if (qn || fstate.bg !== "all"){
+        html = basics.map(function(e){ return bcardHtml(e, toks); }).join("");
+      } else {
+        BGROUPS.forEach(function(g){
+          var list = basics.filter(function(e){ return e.g === g.id; });
+          if (!list.length) return;
+          html += '<div class="bgrp">' + escHtml(g.h) + "</div>" +
+            list.map(function(e){ return bcardHtml(e, toks); }).join("");
+        });
+      }
+    } else if (qn){
+      var items = codes.map(function(e){ return { k: "code", e: e, s: scoreOf(e, false, qn) }; })
+        .concat(basics.map(function(e){ return { k: "basic", e: e, s: scoreOf(e, true, qn) }; }));
+      items.sort(function(a, b){
+        if (a.s !== b.s) return a.s - b.s;
+        if (a.k === b.k) return 0;
+        return a.k === "basic" ? -1 : 1;
       });
-    }
-
-    if (!items.length){
-      flistEl.innerHTML = '<div class="fempty"><b>일치하는 항목이 없습니다</b>' +
-        "<p>코드가 일부만 보이거나 표에 없으면, 경고등 색과 차종·축수만 알려 주셔도 됩니다.</p>" +
-        '<a class="btn btn-kakao" href="' + OPENCHAT + '" target="_blank" rel="noopener"><span class="em" aria-hidden="true">💬</span> 오픈채팅으로 문의</a></div>';
+      html = items.length
+        ? items.map(function(it){ return it.k === "basic" ? bcardHtml(it.e, toks) : cardHtml(it.e, toks); }).join("")
+        : emptyHtml();
     } else {
-      flistEl.innerHTML = items.map(function(e){ return cardHtml(e, toks); }).join("");
+      html = codes.length ? codes.map(function(e){ return cardHtml(e, toks); }).join("") : emptyHtml();
     }
 
-    fcount.innerHTML = "<b>" + items.length + "</b>개 항목" +
-      (fstate.q ? " · “" + escHtml(fstate.q) + "”" : "");
+    flistEl.innerHTML = html;
+
+    var nC = codes.length, nB = basics.length;
+    var suffix = fstate.q ? " · “" + escHtml(fstate.q) + "”" : "";
+    if (fstate.type === "code"){
+      fcount.innerHTML = "<b>" + nC + "</b>개 고장코드" + suffix;
+    } else if (fstate.type === "basic"){
+      fcount.innerHTML = "<b>" + nB + "</b>개 기초 팁" + suffix;
+    } else if (qn){
+      fcount.innerHTML = "<b>" + (nC + nB) + "</b>개 항목 · 고장코드 " + nC + " · 기초 팁 " + nB;
+    } else {
+      fcount.innerHTML = "<b>" + nC + "</b>개 고장코드 · <b>" + nB + "</b>개 기초 팁";
+    }
     fclr.setAttribute("data-on", fstate.q ? "true" : "false");
   }
 
-  fq.addEventListener("input", function(){ fstate.q = fq.value; renderCodes(); });
-  fclr.addEventListener("click", function(){ fq.value = ""; fstate.q = ""; fq.focus(); renderCodes(); });
+  function setType(t){
+    fstate.type = t;
+    segEls.forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-type") === t ? "true" : "false");
+    });
+    renderSearch();
+  }
+
+  fq.addEventListener("input", function(){ fstate.q = fq.value; renderSearch(); });
+  fclr.addEventListener("click", function(){ fq.value = ""; fstate.q = ""; fq.focus(); renderSearch(); });
+  segEls.forEach(function(b){
+    b.addEventListener("click", function(){ setType(b.getAttribute("data-type")); });
+  });
   fchipEls.forEach(function(chip){
     chip.addEventListener("click", function(){
       fstate.cat = chip.getAttribute("data-cat");
       fchipEls.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
-      renderCodes();
+      if (fstate.type === "basic") setType("code");
+      else renderSearch();
+    });
+  });
+  bchipEls.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      fstate.bg = chip.getAttribute("data-bg");
+      bchipEls.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      renderSearch();
     });
   });
   freset.addEventListener("click", function(){
-    fq.value = ""; fstate.q = ""; fstate.cat = "all";
+    fq.value = ""; fstate.q = ""; fstate.cat = "all"; fstate.bg = "all";
     fchipEls.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-cat") === "all" ? "true" : "false"); });
-    renderCodes();
+    bchipEls.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-bg") === "all" ? "true" : "false"); });
+    setType("all");
   });
-  renderCodes();
+
+  qtbox.addEventListener("click", function(ev){
+    if (pick(ev.target, "[data-type-jump]")){ setType("basic"); return; }
+    var b = pick(ev.target, "[data-qt]");
+    if (!b) return;
+    var name = b.getAttribute("data-qt");
+    fq.value = name; fstate.q = name; fstate.bg = "all";
+    bchipEls.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-bg") === "all" ? "true" : "false"); });
+    setType("basic");
+  });
+  flistEl.addEventListener("click", function(ev){
+    if (pick(ev.target, "[data-empty-basic]")) setType("basic");
+  });
+
+  /* 히어로 검색 버튼 · 기초 용어 칩 → 5번 탭으로 */
+  Array.prototype.slice.call(document.querySelectorAll("[data-searchopen]")).forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = document.getElementById("tab-5");
+      if (t) selectTab(t, false);
+      setTimeout(function(){
+        var f = document.querySelector("#p-5 .sfield");
+        if (f){
+          try{ f.scrollIntoView({ block: "center", behavior: "smooth" }); }
+          catch(e){ try{ f.scrollIntoView(); }catch(_e){} }
+        }
+        try{ fq.focus({ preventScroll: true }); }catch(e){ try{ fq.focus(); }catch(_e2){} }
+      }, 120);
+    });
+  });
+  Array.prototype.slice.call(document.querySelectorAll("[data-basics]")).forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = document.getElementById("tab-5");
+      if (t) selectTab(t, false);
+      fq.value = ""; fstate.q = ""; fstate.bg = "all";
+      bchipEls.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-bg") === "all" ? "true" : "false"); });
+      setType("basic");
+      var p = document.getElementById("p-5");
+      if (p){
+        try{ p.scrollIntoView({ block: "start", behavior: "smooth" }); }
+        catch(e){ try{ p.scrollIntoView(); }catch(_e){} }
+      }
+    });
+  });
+
+  renderSearch();
 
   /* 딥링크 — /?q=SPN7 또는 /#codes */
   (function(){
     var open = false;
     try{
       var q = new URLSearchParams(location.search).get("q");
-      if (q){ fq.value = q; fstate.q = q; renderCodes(); open = true; }
+      if (q){ fq.value = q; fstate.q = q; renderSearch(); open = true; }
     }catch(e){}
     if (location.hash === "#codes" || location.hash === "#p-5") open = true;
     if (open){
@@ -2047,6 +2592,61 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
       else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
     }
   });
+
+  /* ---- 광고 · 파트너 문의 ---- */
+  var adModal = document.getElementById("admodal");
+  var adMsgEl = document.getElementById("admsg");
+  var ad = { sector: "", term: "" };
+  var adOpts = Array.prototype.slice.call(document.querySelectorAll("#admodal .aopt"));
+
+  function buildAdMsg(){
+    var lines = ["[광고·파트너 문의] 부산샤시 자가진단 앱 배너"];
+    if (ad.sector) lines.push("· 업종: " + ad.sector);
+    if (ad.term) lines.push("· 희망 기간: " + ad.term);
+    return lines.join("\n");
+  }
+  function renderAdMsg(){
+    if (!adMsgEl) return;
+    if (!ad.sector && !ad.term){
+      adMsgEl.textContent = "① ②를 고르면 문의 문구가 여기에 정리됩니다.";
+      adMsgEl.style.color = "#7e93a6";
+      return;
+    }
+    adMsgEl.style.color = "";
+    adMsgEl.textContent = buildAdMsg();
+  }
+  adOpts.forEach(function(b){
+    b.addEventListener("click", function(){
+      var g = b.getAttribute("data-g");
+      var v = b.getAttribute("data-v");
+      var on = b.getAttribute("aria-pressed") === "true";
+      adOpts.forEach(function(o){
+        if (o.getAttribute("data-g") === g) o.setAttribute("aria-pressed", "false");
+      });
+      if (on){ ad[g] = ""; }
+      else { b.setAttribute("aria-pressed", "true"); ad[g] = v; }
+      renderAdMsg();
+    });
+  });
+  var adSend = document.getElementById("adsend");
+  if (adSend) adSend.addEventListener("click", function(){
+    if (!ad.sector && !ad.term){
+      showToast("업종이나 기간 중 하나는 골라 주세요.");
+      return;
+    }
+    copyText(buildAdMsg()).then(function(ok){
+      showToast(ok ? "문의 문구가 복사됐습니다. 오픈채팅에 붙여 넣으세요!" : "문구를 길게 눌러 복사한 뒤 오픈채팅에 붙여 넣으세요.");
+      var w = null;
+      try{ w = window.open(OPENCHAT, "_blank"); }catch(e){}
+      if (w) setTimeout(closeModal, 800);
+    });
+  });
+  Array.prototype.slice.call(document.querySelectorAll("[data-ad]")).forEach(function(b){
+    b.addEventListener("click", function(){
+      if (adModal) openModal(adModal);
+    });
+  });
+  renderAdMsg();
 
   renderMsg();
 })();
