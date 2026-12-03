@@ -1,6 +1,6 @@
 /* 부산샤시 자가진단 — 오프라인 캐시 서비스 워커
    야드·부두처럼 신호가 약한 곳에서도 페이지와 아이콘이 열리도록 합니다. */
-const VERSION = 'v1.0.2';
+const VERSION = 'v1.0.3';
 const CACHE = 'busanchassis-' + VERSION;
 const FONT_CACHE = 'busanchassis-font-' + VERSION;
 

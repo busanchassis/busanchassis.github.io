@@ -313,19 +313,30 @@ a{color:inherit}
   width:100%;min-height:62px;border-radius:14px;
   background:var(--navy2);border:1.5px solid var(--line2);
   color:var(--ink);font:inherit;font-size:18px;font-weight:700;letter-spacing:-.02em;
-  padding:0 54px 0 48px;
+  padding:0 146px 0 48px;
   -webkit-appearance:none;appearance:none;
 }
-.sfield input::placeholder{color:var(--muted);font-weight:600;font-size:16px}
+.sfield input::placeholder{color:var(--muted);font-weight:600;font-size:15px}
 .sfield input:focus{outline:none;border-color:var(--amber);background:var(--navy3);box-shadow:0 0 0 3px rgba(255,179,32,.16)}
 .sfield input::-webkit-search-cancel-button{display:none}
 .sfield .mag{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:19px;line-height:1;opacity:.9;pointer-events:none}
 .sfield .clr{
-  position:absolute;right:8px;top:50%;transform:translateY(-50%);
-  width:46px;height:46px;border-radius:12px;border:0;background:rgba(255,255,255,.07);
-  color:var(--ink2);font:inherit;font-size:19px;font-weight:900;line-height:1;cursor:pointer;display:none;
+  position:absolute;right:96px;top:50%;transform:translateY(-50%);
+  width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.07);
+  color:var(--ink2);font:inherit;font-size:18px;font-weight:900;line-height:1;cursor:pointer;display:none;
 }
 .sfield .clr[data-on="true"]{display:block}
+.sfield .go{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  min-width:84px;height:50px;padding:0 10px;border:0;border-radius:11px;
+  background:linear-gradient(180deg,var(--amber2),var(--amber));
+  color:#10161d;font:inherit;font-size:17px;font-weight:900;letter-spacing:-.02em;
+  display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;
+  box-shadow:0 2px 0 #a56d00, inset 0 1px 0 rgba(255,255,255,.45);
+}
+.sfield .go .gmag{font-size:15px;line-height:1}
+.sfield .go:active{transform:translateY(-50%) scale(.96);box-shadow:0 1px 0 #a56d00, inset 0 1px 0 rgba(255,255,255,.35)}
+.flist.ran{animation:fade .26s ease-out}
 .fchips{
   display:flex;gap:7px;overflow-x:auto;margin:0 -16px 4px;padding:2px 16px 10px;
   scrollbar-width:none;-webkit-overflow-scrolling:touch;
@@ -351,7 +362,7 @@ a{color:inherit}
 }
 .seg button:active{transform:scale(.98)}
 .seg button[aria-pressed="true"]{background:var(--amber);color:#0d1319;box-shadow:0 3px 12px rgba(255,179,32,.2)}
-.fmeta{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--muted);font-size:14px;font-weight:700;letter-spacing:-.02em}
+.fmeta{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--muted);font-size:14px;font-weight:700;letter-spacing:-.02em;scroll-margin-top:132px}
 .fmeta .fcount{color:var(--ink2)}
 .fmeta .fcount b{color:var(--amber);font-weight:900}
 .fmeta .freset{
@@ -1210,8 +1221,9 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
   <div class="sfield">
     <span class="mag" aria-hidden="true">🔍</span>
     <input id="fq" type="search" inputmode="search" autocomplete="off" spellcheck="false"
-           placeholder="예: 유볼트 · 전자퓨즈 · SPN 7 · 2-1 · 적색등" aria-label="고장코드·기초 팁 검색">
+           placeholder="예: 유볼트 · SPN 7 · 적색등" aria-label="고장코드·기초 팁 검색">
     <button class="clr" id="fclr" type="button" aria-label="검색어 지우기">✕</button>
+    <button class="go" id="fgo" type="button" aria-label="입력한 검색어로 검색"><span class="gmag" aria-hidden="true">🔍</span>검색</button>
   </div>
 
   <div class="seg" role="group" aria-label="검색 범위">
@@ -1975,7 +1987,138 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
    p:["짐을 한쪽으로 몰지 말고 축 위에 고르게 나눕니다.",
       "20ft를 40ft 샤시 앞쪽에 실으면 앞축에 무게가 몰립니다.",
       "리프팅축을 올린 채 만재로 달리면 남은 축이 과적이 됩니다.",
-      "축별 무게는 축중기로 확인합니다."]}
+      "축별 무게는 축중기로 확인합니다."]},
+
+  /* ---- 현장 보충 : 에어 · 제동 ---- */
+  {n:"에어탱크 드레인 (물 빼기)", en:"Air Tank Drain", g:"air",
+   k:"에어탱크 에어 탱크 리저버 드레인 물빼기 물 빼기 응축수 슬러지 오일 밸브 동결 겨울 매일",
+   m:"에어탱크(리저버)는 컴프레서 공기를 모아 두는 통이고, 그 아래에 물과 기름 슬러지가 쌓입니다. 드레인 밸브로 하루 한 번 빼 주는 것이 기본입니다.",
+   p:["탱크 아래 드레인 밸브·드레인 링 위치를 차종별로 먼저 익혀 둡니다. 손잡이형은 당기거나 돌리고, 자동 드레인은 배출구가 막히지 않았는지 봅니다.",
+      "주유할 때, 또는 출고 전에 밸브를 당겨 물과 오일 슬러지를 배출합니다. 물이 계속 많이 나오면 에어드라이어 카트리지 수명을 의심합니다.",
+      "빼고 나서 밸브가 확실히 닫혔는지, 그 자리에서 공기가 새지 않는지 귀로 확인합니다.",
+      "겨울에는 배출구에 맺힌 물이 얼면 밸브가 열리지 않습니다. 얼기 전에 빼 두고, 얼었으면 따뜻한 물수건으로 감싸 녹입니다."],
+   w:"탱크에 물이 고인 채 겨울을 나면 라인·밸브가 얼어 제동이 늦거나 주차 브레이크가 풀리지 않습니다."},
+
+  {n:"에어 서스펜션(에어백) 찢어짐·높이 불균형", en:"Air Suspension / Air Bag", g:"air",
+   k:"에어서스펜션 에어 서스펜션 에어백 에어백 찢어짐 벨로우 주름 높이 좌우 기울어짐 레벨링 밸브 로드 이탈 누기",
+   m:"에어백(에어 스프링)이 짐의 무게를 받치고 차 높이를 맞춥니다. 주름이 갈라지거나 한쪽이 처지면 높이가 틀어져 축하중까지 달라집니다.",
+   p:["에어백 주름(벨로우) 사이가 갈라졌거나 눌린 자국이 있는지 봅니다. 흙·기름이 묻은 채로 오래 달리면 고무가 먼저 상합니다.",
+      "평지에 세우고 좌우·앞뒤 높이를 비교합니다. 한쪽만 처지면 그쪽 에어백이나 에어라인 누기입니다.",
+      "높이센서(레벨링 밸브) 로드가 빠지거나 꺾였는지 확인합니다. 로드가 빠지면 ECU가 높이를 못 읽어 계속 배출·주입을 반복합니다.",
+      "비눗물로 에어백·피팅·에어라인 이음부의 거품 자리를 찾습니다."],
+   w:"에어백이 터진 채 달리면 차체가 타이어·프레임에 닿아 2차 손상이 커집니다."},
+
+  {n:"동절기 에어라인 결빙 응급 대처", en:"Air Line Freezing", g:"air",
+   k:"결빙 얼음 동결 에어라인 얼음 토치 직화 금지 에어드라이어 카트리지 에탄올 알코올 부동액 겨울 응급",
+   m:"겨울철 에어라인·밸브 결빙은 제동 지연과 주차 브레이크 미해제로 이어집니다. 녹이는 방법을 틀리면 호스와 밸브를 더 망칩니다.",
+   p:["<b>토치 직화 금지</b> — 호스·고무 패킹·플라스틱 밸브가 타거나 변형됩니다. 따뜻한 물수건이나 온풍으로 감싸 녹입니다.",
+      "먼저 에어탱크 드레인으로 물을 빼고, 에어드라이어 카트리지 교환 주기를 확인합니다.",
+      "에탄올(알코올) 계열 부동액은 규정 제품을 규정량만 넣습니다. 과다 투입은 고무 부품을 상하게 합니다.",
+      "녹인 뒤 축별 제동압과 누기를 다시 확인하고 출고합니다."],
+   w:"결빙 상태로 억지 주행하면 다이어프램이 찢어지거나 브레이크가 늦게 풀려 라이닝이 탑니다."},
+
+  /* ---- 현장 보충 : 구조 · 결합 ---- */
+  {n:"이퀄라이저 · 스프링 샤클·부싱", en:"Equalizer / Shackle / Bushing", g:"struct",
+   k:"이퀄라이저 이퀄라이져 시소 샤클 셰클 부싱 스프링 판스프링 2축 3축 균형 구리스 마모 소음 편하중",
+   m:"2축·3축 샤시의 판스프링 사이에 놓여 앞뒤 축 하중을 나눠 주는 시소 모양 부품입니다. 여기가 굳으면 축마다 받는 무게가 달라집니다.",
+   p:["이퀄라이저 중심 핀과 샤클 볼트에 구리스 니플이 있는지, 주입이 됐는지 확인합니다. 마른 채로 돌면 부싱이 빨리 닳습니다.",
+      "부싱이 삐걱거리거나 유격이 크면 주행 중 쏠림과 편마모가 생깁니다.",
+      "샤클 플레이트 균열·볼트 풀림·너트 이탈을 눈으로 봅니다.",
+      "한쪽 축만 타이어가 닳으면 이퀄라이저와 유볼트를 함께 봅니다."],
+   w:"이퀄라이저가 굳으면 두 축이 서로 다른 무게를 받아 한 축만 과적·과열됩니다."},
+
+  {n:"20피트 · 40피트 · 구즈넥(콤비) 샤시", en:"20ft / 40ft / Gooseneck Chassis", g:"struct",
+   k:"20피트 40피트 20ft 40ft 구즈넥 콤비 샤시 핀 위치 잠금 위치 전환 텔레스코픽 연장",
+   m:"컨테이너 길이에 맞춰 잠금 핀 위치가 다른 샤시입니다. 20피트용은 핀 간격이 짧고, 40피트는 길며, 구즈넥(콤비)은 핀을 옮겨 두 규격을 모두 잡습니다.",
+   p:["20피트 전용 핀 위치가 있는 샤시는 그 자리에 걸고, 뒤쪽 40피트용 핀은 쓰지 않습니다. 40피트 샤시에 20피트를 걸 때 위치를 헷갈리기 쉽습니다.",
+      "구즈넥(콤비)은 전환 레버로 핀을 20·40 위치로 옮깁니다. 옮긴 뒤 네 곳 모두 핀이 구멍에 들어갔는지 손으로 확인합니다.",
+      "텔레스코픽(연장) 샤시는 연장 잠금핀이 완전히 걸렸는지, 잠금 볼트가 조여졌는지 봅니다.",
+      "샤시 제원표의 최대 적재·축수와 컨테이너 중량을 맞춰 봅니다."],
+   w:"핀 위치를 잘못 잡으면 무게가 한쪽으로 몰리고 핀이 헐거워 컨테이너가 흔들립니다."},
+
+  {n:"트위스트락 반잠금(하프록) 판별", en:"Half-locked Twist Lock", g:"struct",
+   k:"반잠금 하프록 트위스트락 손잡이 방향 스토퍼 걸림쇠 잠금 확인 출발 전 결속 흔들림 코너캐스팅",
+   m:"핀이 구멍에 들어갔는데 손잡이가 끝까지 돌지 않은 반잠금이 가장 위험합니다. 잠긴 것처럼 보이지만 컨테이너를 붙잡지 못합니다.",
+   p:["손잡이를 끝까지 돌렸을 때 스토퍼(걸림쇠)에 걸리는 소리와 감이 있어야 정상입니다. 중간에서 멈추면 반잠금입니다.",
+      "핀 머리(타원형) 방향이 코너캐스팅 구멍과 나란하면 아직 풀린 방향입니다. 잠근 뒤 모서리를 손으로 흔들어 유격을 봅니다.",
+      "핀이 뻑뻑하면 그리스를 더 넣기 전에 녹과 흙을 먼저 털어 냅니다. 급지는 얇게 합니다.",
+      "네 모서리를 순서대로 잠그고, 출발 전에 한 번 더 손으로 당겨 봅니다."],
+   w:"한 곳만 반잠금이어도 그 코너에 힘이 몰려 코너캐스팅이 찢어지고, 심하면 컨테이너가 이탈합니다."},
+
+  /* ---- 현장 보충 : 전기 · 등화 ---- */
+  {n:"ABS·EBS 경고등 — 황색과 적색, 달려도 되나", en:"ABS/EBS Warning Lamp", g:"elec",
+   k:"경고등 황색 적색 주행 가능 주행 여부 abs ebs 램프 점등 저속 제동 이상 정차 출고",
+   m:"경고등은 색으로 위험도를 먼저 나눕니다. 황색은 ABS·EBS 제어가 일부 빠진 상태, 적색은 제동 계통 자체의 이상입니다.",
+   p:["<b>황색</b> — 일반 공압 브레이크는 작동하지만 ABS·EBS 제어가 빠진 상태입니다. 저속으로 가까운 정비소까지 이동하고 젖은 노면·급제동은 피합니다.",
+      "<b>적색</b> — 제동 압력·배선 이상입니다. 출고하지 말고 그 자리에서 점검합니다(주차 브레이크 미해제, 제동력 저하).",
+      "점등 상태에서는 압력계와 공급압(6.5~8.5bar)을 먼저 보고, ISO 7638 커넥터 체결을 확인합니다.",
+      "시동을 껐다 켜도 계속 적색이면 다른 트랙터에 물려 트랙터 쪽인지 샤시 쪽인지 갈라 봅니다."],
+   w:"적색등을 켜고 달리면 제동거리가 크게 늘거나 한쪽만 잡혀 사고로 이어집니다."},
+
+  {n:"전조등 · 차폭등 · 번호판등 · 사이드마커", en:"Lamps Walk-around", g:"elec",
+   k:"전조등 차폭등 번호판등 사이드마커 등화 점등 단속 출고 전 야간 확인 깜빡이 후진등 비상등",
+   m:"출고 전 1분이면 등화 전체를 확인할 수 있습니다. 신항·고속도로는 야간 등화 단속이 잦고, 꺼진 등 하나가 사고 원인이 됩니다.",
+   p:["차에서 내려 한 바퀴 돌며 앞·뒤·옆 등이 모두 들어오는지 봅니다. 깜빡이·비상등·후진등까지 각각 켜 봅니다.",
+      "차폭등과 사이드마커는 한쪽만 꺼지기 쉽습니다. 좌우를 나란히 놓고 비교합니다.",
+      "번호판등이 꺼지면 번호판이 보이지 않아 단속 대상입니다. 전구·LED 모듈을 바로 바꿉니다.",
+      "등이 안 들어오면 7핀 1번 접지와 커넥터 체결부터 봅니다. 한쪽만 안 되면 그 회로 퓨즈와 전자퓨즈 차단을 의심합니다."],
+   w:"깜빡이·제동등 불량은 추돌 사고의 직접 원인입니다. 출고 전 확인을 생략하지 않습니다."},
+
+  /* ---- 현장 보충 : 바퀴 · 운행 ---- */
+  {n:"허브캡 · 휠베어링 구리스·발열 점검", en:"Hub Cap / Wheel Bearing", g:"car",
+   k:"허브캡 허브 캡 휠베어링 휠 베어링 구리스 발열 열 손등 소착 유격 누유 윤활",
+   m:"바퀴 중심의 허브에는 베어링이 들어 있고, 허브캡이 그 안의 구리스·오일을 잡아 둡니다. 주행 뒤의 열과 유격으로 상태를 읽습니다.",
+   p:["주행을 마치고 손등으로 허브를 살짝 댑니다. 다른 바퀴보다 확실히 뜨거우면 베어링·브레이크 과열을 의심합니다(손바닥은 대지 않습니다).",
+      "허브캡 주변에 기름때가 번지면 오일 실(씰) 누유입니다. 구리스가 빠지면 소착으로 이어집니다.",
+      "바퀴를 들어 흔들어 위아래 유격을 봅니다. 유격이 있으면 베어링 조정·교체 시기입니다.",
+      "구리스는 규정량을 넘기지 않습니다. 과주입은 씰을 밀어내 누유를 만듭니다."],
+   w:"베어링 소착은 주행 중 바퀴가 잠기거나 허브가 타는 사고로 이어집니다. 열이 나면 그 자리에서 세우고 확인합니다."},
+
+  {n:"휠너트 풀림 · 스페이서 점검", en:"Wheel Nut / Spacer", g:"car",
+   k:"휠너트 휠 너트 너트 풀림 녹물 갈색 가루 스페이서 복륜 이물질 돌 끼임 토크 재조임",
+   m:"휠을 붙잡는 너트가 풀리면 바퀴가 흔들리고 심하면 빠집니다. 너트 주변의 갈색 녹물 자국은 너트가 움직인 흔적입니다.",
+   p:["너트 주변에 갈색 가루나 줄기 모양 녹물이 보이면 풀렸다 조인 자국입니다. 토크 렌치로 규정 토크까지 다시 조입니다.",
+      "복륜(더블타이어) 사이에 돌·철편이 끼었는지 봅니다. 끼인 채 달리면 타이어 옆면이 상합니다.",
+      "스페이서·링을 낀 차는 너트 나사산 물림 길이가 충분한지 확인합니다. 물림이 짧으면 헛돌며 풀립니다.",
+      "타이어 교체·정비 후 50~100km에서 한 번 더 토크를 확인합니다."],
+   w:"너트가 풀린 채 고속으로 달리면 바퀴 이탈입니다. 이상한 진동·소리가 나면 즉시 세우고 확인합니다."},
+
+  {n:"타이어 편마모 · 공기압 점검", en:"Tire Wear / Pressure", g:"car",
+   k:"타이어 편마모 공기압 복륜 안쪽 겉면 액슬 정렬 부싱 유격 쏠림 파열",
+   m:"바깥에서 보이는 면만 보면 안쪽 복륜의 편마모를 놓칩니다. 편마모는 타이어 문제가 아니라 축 정렬·부싱 문제인 경우가 많습니다.",
+   p:["복륜 안쪽 타이어는 손전등을 비추거나 몸을 숙여 안쪽 면까지 봅니다.",
+      "한쪽 어깨만 닳으면 캠버·토(toe), 파도 모양으로 닳면 부싱·베어링 유격을 의심합니다.",
+      "공기압은 차가운 상태에서 규정값으로, 좌우를 같게 넣습니다. 좌우가 다르면 편마모와 쏠림이 생깁니다.",
+      "마모한계선(트레드 웨어 인디케이터)까지 닳았는지, 옆면 균열·상처가 있는지 봅니다."],
+   w:"공기압이 모자란 채 만재로 달리면 옆면이 과열되어 파열로 이어집니다."},
+
+  {n:"타이어 규격 · 제조연도(DOT) 읽기", en:"Tire Size / DOT", g:"car",
+   k:"타이어 규격 사이즈 하중지수 속도등급 dot 제조연도 주차 트레드 교체 시기",
+   m:"타이어 옆면에는 크기·하중·제조 시기가 적혀 있습니다. 교체·주문 전에 같은 규격인지, 너무 오래된 타이어인지 확인합니다.",
+   p:["규격은 '295/80R22.5 152/148'처럼 폭·편평비·구조·림 지름·하중지수 순서로 읽습니다.",
+      "DOT 뒤 네 자리는 제조 주차입니다(예: 2524 = 2024년 25주). 5~6년이 지난 타이어는 갈라짐을 자주 봅니다.",
+      "같은 축에는 같은 규격·비슷한 마모의 타이어를 답니다. 지름이 다르면 ABS가 헷갈립니다.",
+      "옆면 균열·못·상처와 휠 림 변형을 함께 봅니다."],
+   w:"규격이 다른 타이어를 섞으면 편마모·쏠림과 함께 ABS 경고등이 따라옵니다."},
+
+  {n:"차대번호(VIN) · 샤시 제원표 위치", en:"VIN / Chassis Plate", g:"car",
+   k:"차대번호 vin 제원표 명판 위치 사진 부품 주문 문의 프레임 우측 각인 차종 연식",
+   m:"부품 주문이나 출장 문의 때 차대번호와 제원표 사진이 있으면 차종·연식·축수를 바로 맞출 수 있습니다.",
+   p:["차대번호는 대개 프레임 오른쪽 앞부분에 각인돼 있습니다. 흙을 닦고 정면에서 찍습니다.",
+      "제원표(명판)는 프레임 앞쪽이나 차체 측면에 붙어 있습니다. 최대 적재·축수·타이어 규격이 적혀 있습니다.",
+      "모듈레이터·액슬 명판도 함께 찍으면 진단과 부품 호환을 빨리 확인합니다.",
+      "사진은 번호가 잘 보이게 전체와 근접 두 장을 흔들리지 않게 찍어 보냅니다."],
+   w:"차대번호 없이 주문하면 연식이 달라 부품이 맞지 않는 일이 생깁니다."},
+
+  {n:"출고 전 5분 워크어라운드", en:"Pre-trip Walk-around", g:"car",
+   k:"출고 전 점검 워크어라운드 5분 루틴 순서 결속 에어 등화 바퀴 계기",
+   m:"출고 전에 같은 순서로 한 바퀴 돌면 대부분의 사고 원인을 그 자리에서 잡습니다. 순서를 정해 두면 빠뜨리지 않습니다.",
+   p:["<b>결속</b> — 트위스트락 네 곳 손으로 당겨 확인, 랜딩기어 완전 상승.",
+      "<b>에어</b> — 글래드핸드 결합(황색 → 적색), 드레인으로 물 빼기, 누기 소리.",
+      "<b>바퀴</b> — 너트의 녹물 자국, 타이어 옆면과 복륜 사이 이물, 공기압.",
+      "<b>등화</b> — 전조등·차폭·번호판·사이드마커·깜빡이를 한 바퀴 돌며.",
+      "<b>계기</b> — 경고등 색 확인, 압력계 6.5~8.5bar."],
+   w:"건너뛴 점검은 대개 사고 뒤에 떠오릅니다. 5분을 아끼려다 하루를 잃지 않습니다."}
 
   ];
 
@@ -2015,6 +2158,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
   var flistEl = document.getElementById("flist");
   var fq = document.getElementById("fq");
   var fclr = document.getElementById("fclr");
+  var fgo = document.getElementById("fgo");
   var fcount = document.getElementById("fcount");
   var freset = document.getElementById("freset");
   var cchipsEl = document.getElementById("cchips");
@@ -2032,7 +2176,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
     { id: "elec", h: "전기 · 등화" },
     { id: "car", h: "차량 · 운행" }
   ];
-  var QT = ["유볼트", "트위스트락", "랜딩기어", "킹핀", "글래드핸드", "푸시로드", "전자퓨즈", "7핀", "리프팅축"];
+  var QT = ["유볼트", "트위스트락", "랜딩기어", "킹핀", "글래드핸드", "푸시로드", "전자퓨즈", "7핀", "리프팅축", "에어탱크", "휠너트", "편마모", "결빙"];
 
   function escHtml(s){
     return String(s).replace(/[&<>"']/g, function(c){
@@ -2219,6 +2363,30 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
 
   fq.addEventListener("input", function(){ fstate.q = fq.value; renderSearch(); });
   fclr.addEventListener("click", function(){ fq.value = ""; fstate.q = ""; fq.focus(); renderSearch(); });
+
+  /* 검색 버튼 · Enter — 입력한 검색어로 바로 "검색 실행" */
+  function runSearch(){
+    fstate.q = fq.value;
+    renderSearch();
+    try{ fq.blur(); }catch(e){}
+    var t = document.querySelector("#p-5 .fmeta") || flistEl;
+    if (t){
+      var bar = document.querySelector(".tabbar");
+      var off = (bar ? bar.getBoundingClientRect().height : 120) + 12;
+      var y = (window.pageYOffset || document.documentElement.scrollTop) + t.getBoundingClientRect().top - off;
+      if (y < 0) y = 0;
+      try{ window.scrollTo({ top: y, behavior: "smooth" }); }
+      catch(e){ try{ window.scrollTo(0, y); }catch(_e){} }
+    }
+    flistEl.classList.remove("ran");
+    void flistEl.offsetWidth;
+    flistEl.classList.add("ran");
+  }
+  if (fgo) fgo.addEventListener("click", function(ev){ ev.preventDefault(); runSearch(); });
+  fq.addEventListener("keydown", function(ev){
+    if (ev.key === "Enter" || ev.keyCode === 13){ ev.preventDefault(); runSearch(); }
+  });
+  fq.addEventListener("search", function(){ if (fq.value) runSearch(); });
   segEls.forEach(function(b){
     b.addEventListener("click", function(){ setType(b.getAttribute("data-type")); });
   });
