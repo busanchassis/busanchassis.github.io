@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "부산샤시 자가진단",
-  "short_name": "부산샤시",
-  "description": "컨테이너 샤시 EBS·ABS 경고등, 고장코드 검색, 등화류 7핀, 에어 누기. 현장에서 바로 보는 자가진단.",
+  "name": "샤시의 모든 것",
+  "short_name": "샤시의 모든 것",
+  "description": "트레일러·컨테이너 샤시 정비 기술 노트. 고장코드 47건 검색, 예방정비 주기표 13종, EBS·ABS 경고등·등화류 7핀·에어 점검 순서와 현장 체크리스트.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "/?src=pwa",
@@ -10,9 +10,9 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui", "browser"],
   "orientation": "portrait",
-  "background_color": "#F6F8FB",
-  "theme_color": "#F6F8FB",
-  "categories": ["automotive", "productivity", "utilities"],
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "categories": ["automotive", "education", "productivity"],
   "icons": [
     {
       "src": "assets/icon-192.png",
@@ -37,15 +37,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "고장코드 검색",
-      "short_name": "코드검색",
-      "description": "경고등·고장코드로 현장 증상 찾기",
-      "url": "/#codes",
-      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }
