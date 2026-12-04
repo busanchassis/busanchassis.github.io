@@ -3,1052 +3,542 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>부산샤시 자가진단 | 샤시 고장코드·기초 용어 검색 · 부산신항·용원</title>
-<meta name="description" content="출동비(출장 기본 점검 50,000원) 안내. 부산신항·진해 용원·감천항 컨테이너 샤시 자가진단. WABCO TEBS-E·Knorr 고장코드 검색, 예방 정비 주기표(브레이크 라이닝·에어백·브레이크 챔버·리데나 등 소모품 13종 점검 주기와 교체 기준), 유볼트·트위스트락 등 입문자 기초 용어·팁, EBS·ABS 경고등, ISO 7638 핀맵, 7핀 등화류, 에어 누기·동절기 결빙을 스마트폰에서 큰 글씨로. 홈 화면에 설치하면 야드에서도 오프라인으로 열립니다.">
-<meta name="theme-color" content="#F6F8FB">
-<meta name="application-name" content="부산샤시 자가진단">
+<title>샤시랩 — 트레일러·컨테이너 샤시 정비 필드 노트</title>
+<meta name="description" content="트레일러·컨테이너 샤시 정비를 공부하며 정리한 기술 노트. WABCO TEBS-E·Knorr 고장코드 47건 검색, 예방정비 주기표 13종, EBS·ABS 경고등·등화류 7핀·에어 누기 점검 순서와 현장 체크리스트. 학습·기록용 비영리 아카이브.">
+<meta name="theme-color" content="#0F172A">
+<meta name="application-name" content="샤시랩">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="부산샤시">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="샤시랩">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png">
 <meta name="format-detection" content="telephone=no">
-<meta property="og:title" content="부산샤시 자가진단 — 샤시 고장코드·자가진단">
-<meta property="og:description" content="EBS·ABS 경고등, 고장코드(SPN·FMI), 등화류 7핀, 에어 누기. 현장에서 3분 안에 확인하는 순서.">
-<meta property="og:site_name" content="부산샤시 자가진단">
+<meta property="og:title" content="샤시랩 — 샤시 정비 필드 노트">
+<meta property="og:description" content="트레일러·컨테이너 샤시 정비 기술 노트. 고장코드 47건, 예방정비 주기표 13종, 경고등·등화류·에어 점검 순서.">
+<meta property="og:site_name" content="샤시랩">
 <meta property="og:image" content="https://busanchassis.github.io/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://busanchassis.github.io/">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D4ED8'/%3E%3Cpath d='M14 42h36M20 42V28h10l6 6h8l6 8' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F172A'/%3E%3Cpath d='M14 24h36M14 40h36M22 40v6M42 40v6M22 24v-6M42 24v-6' stroke='%237FB2E5' stroke-width='4'/%3E%3Ccircle cx='25' cy='48' r='4' fill='%23F2B24A'/%3E%3Ccircle cx='39' cy='48' r='4' fill='%23F2B24A'/%3E%3C/svg%3E">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem("sasshi.theme");
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  }catch(e){}
+})();
+</script>
 <style>
+/* ============================================================
+   샤시랩 — field manual theme
+   deep navy + steel blue + amber · light & dark
+   ============================================================ */
 :root{
+  color-scheme:dark;
+  --paper:#0B1220;
+  --sheet:#111B2A;
+  --sheet2:#0E1726;
+  --ink:#E9EFF8;
+  --ink2:#C3D0E1;
+  --muted:#8FA1B9;
+  --line:#22314A;
+  --line2:#33465F;
+  --navy:#0F172A;
+  --navy-ink:#E8EEF7;
+  --steel:#7FB2E5;
+  --steel-soft:#152436;
+  --amber:#F2B24A;
+  --amber-ink:#FFD9A3;
+  --amber-bg:#33260F;
+  --accent-solid:#7FB2E5;
+  --accent-on:#07101C;
+  --grid:rgba(127,178,229,.055);
+  --red:#F07A6E;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono","D2Coding","Noto Sans Mono CJK KR",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme]){
+    color-scheme:light;
+    --paper:#F3F5F8;
+    --sheet:#FFFFFF;
+    --sheet2:#F8FAFC;
+    --ink:#0F172A;
+    --ink2:#334155;
+    --muted:#5B6B80;
+    --line:#DCE4EE;
+    --line2:#C4D0DE;
+    --navy:#0F172A;
+    --navy-ink:#E8EEF7;
+    --steel:#1F5C93;
+    --steel-soft:#EAF1F8;
+    --amber:#B87503;
+    --amber-ink:#7A4B00;
+    --amber-bg:#FBEFD6;
+    --accent-solid:#0F172A;
+    --accent-on:#FFFFFF;
+    --grid:rgba(15,23,42,.05);
+    --red:#C0392B;
+  }
+}
+:root[data-theme="light"]{
   color-scheme:light;
-  --bg:#F6F8FB;
-  --navy:#FFFFFF;
-  --soft:#F8FAFC;
-  --navy2:#F1F5F9;
-  --navy3:#E8EEF7;
-  --line:#DCE3EC;
-  --line2:#C6D2E1;
+  --paper:#F3F5F8;
+  --sheet:#FFFFFF;
+  --sheet2:#F8FAFC;
   --ink:#0F172A;
   --ink2:#334155;
-  --muted:#475569;
-  --blue:#1D4ED8;
-  --blue2:#0F3A7D;
-  --bluedim:rgba(29,78,216,.09);
-  --amber:#F59E0B;
-  --amber2:#B45309;
-  --amberbg:#FFFBEB;
-  --amberdim:rgba(245,158,11,.16);
-  --red:#DC2626;
-  --redink:#B91C1C;
-  --redbg:#FEF2F2;
-  --yellow:#B45309;
-  --kakao:#FEE500;
-  --naver:#03C75A;
-  --yt:#FF2B2B;
-  --r:16px;
+  --muted:#5B6B80;
+  --line:#DCE4EE;
+  --line2:#C4D0DE;
+  --navy:#0F172A;
+  --navy-ink:#E8EEF7;
+  --steel:#1F5C93;
+  --steel-soft:#EAF1F8;
+  --amber:#B87503;
+  --amber-ink:#7A4B00;
+  --amber-bg:#FBEFD6;
+  --accent-solid:#0F172A;
+  --accent-on:#FFFFFF;
+  --grid:rgba(15,23,42,.05);
+  --red:#C0392B;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
   margin:0;
-  background:var(--bg);
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
   color:var(--ink);
-  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
-  font-size:17px;
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  font-size:16px;
   line-height:1.62;
-  letter-spacing:-0.01em;
+  letter-spacing:-.012em;
   word-break:keep-all;
   overflow-wrap:anywhere;
-  padding-bottom:calc(150px + env(safe-area-inset-bottom));
   -webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom);
 }
-.wrap{max-width:720px;margin:0 auto;padding:0 16px}
-a{color:inherit}
+img{max-width:100%;height:auto}
+button{font-family:inherit}
+:focus-visible{outline:2.5px solid var(--amber);outline-offset:2px}
+::selection{background:var(--amber);color:#0F172A}
 
-/* ---------- HERO ---------- */
-.hero{
-  position:relative;
-  background:
-    radial-gradient(120% 90% at 85% -10%, rgba(29,78,216,.13) 0%, rgba(29,78,216,0) 58%),
-    linear-gradient(180deg,#FFFFFF 0%,#EDF3FC 100%);
-  border-bottom:1px solid var(--line);
-  padding:22px 0 20px;
-  overflow:hidden;
+/* ---------- masthead ---------- */
+.masthead{background:var(--navy);color:var(--navy-ink);border-bottom:3px solid var(--amber)}
+.mast-in{max-width:1080px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.logo{
+  width:44px;height:44px;flex:0 0 44px;border:1.5px solid var(--amber);color:var(--amber);
+  display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:-.06em;
+  background:linear-gradient(135deg,rgba(242,178,74,.14),rgba(242,178,74,0) 62%);
 }
-.hero::after{
-  content:"";position:absolute;inset:auto 0 0 0;height:3px;
-  background:linear-gradient(90deg,var(--blue) 0%,rgba(29,78,216,.22) 45%,transparent 85%);
+.brand{min-width:0}
+.brand b{display:block;font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1.25;color:#F2F6FC}
+.brand span{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#8CA0BA;margin-top:3px}
+.themebtn{
+  margin-left:auto;width:38px;height:38px;flex:0 0 38px;background:transparent;
+  border:1px solid rgba(232,238,247,.28);color:#DCE6F3;cursor:pointer;font-size:15px;line-height:1;
+  display:grid;place-items:center;
 }
-.brandrow{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.mark{
-  width:38px;height:38px;border-radius:11px;flex:0 0 auto;
-  background:var(--blue);color:#FFFFFF;display:grid;place-items:center;
-  box-shadow:0 4px 12px rgba(29,78,216,.22);
-  font-weight:900;font-size:15px;letter-spacing:-.06em;
-}
-.wordmark{font-size:15px;font-weight:800;color:var(--blue2);letter-spacing:.01em}
-.hero h1{
-  margin:0 0 6px;
-  font-size:clamp(26px,7.4vw,34px);
-  line-height:1.28;
-  font-weight:900;
-  letter-spacing:-.035em;
-}
-.hero h1 em{color:var(--blue);font-style:normal}
-.hero p.lead{
-  margin:0 0 16px;color:var(--ink2);font-size:16px;line-height:1.55;font-weight:500;
-}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{
-  display:inline-flex;align-items:center;gap:6px;
-  border:1px solid var(--line2);background:#FFFFFF;
-  color:var(--ink2);border-radius:999px;
-  padding:7px 13px;font-size:14px;font-weight:700;letter-spacing:-.02em;
-}
-.chip.hot{border-color:rgba(180,83,9,.32);background:var(--amberbg);color:var(--amber2)}
-.chipbtn{font:inherit;font-weight:800;cursor:pointer;border-color:rgba(180,83,9,.32);background:var(--amberbg);color:var(--amber2)}
-.chipbtn:active{transform:scale(.97)}
-.sharemini{
-  margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
-  min-height:40px;padding:0 13px;border-radius:999px;cursor:pointer;
-  border:1px solid rgba(180,83,9,.32);background:var(--amberbg);color:var(--amber2);
-  font:inherit;font-size:13.5px;font-weight:900;letter-spacing:-.03em;
-}
-.sharemini:active{transform:scale(.97)}
+.themebtn:hover{border-color:var(--amber);color:var(--amber)}
 
-/* ---------- TABS ---------- */
-.tabbar{
-  position:sticky;top:0;z-index:40;
-  background:rgba(255,255,255,.94);
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-  box-shadow:0 2px 12px rgba(15,23,42,.05);
-  padding:10px 0;
+/* ---------- tabs ---------- */
+.tabbar{position:sticky;top:0;z-index:40;background:var(--navy);border-bottom:1px solid rgba(232,238,247,.12);box-shadow:0 1px 0 rgba(15,23,42,.35)}
+.tabs{
+  max-width:1080px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;
+  padding:0 3px;gap:0;
 }
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tabs::-webkit-scrollbar{display:none}
 .tab{
-  display:flex;align-items:center;gap:9px;
-  min-height:60px;
-  padding:10px 12px;
-  border-radius:13px;
-  border:1px solid var(--line);
-  background:var(--navy);
-  color:var(--ink2);
-  font:inherit;font-size:15px;font-weight:800;line-height:1.24;
-  letter-spacing:-.03em;
-  text-align:left;
-  cursor:pointer;
-  transition:background .16s,border-color .16s,color .16s,transform .1s;
+  flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;cursor:pointer;
+  background:none;border:0;border-bottom:3px solid transparent;color:#9FB0C6;
+  padding:11px 2px 8px;font-size:12px;font-weight:700;letter-spacing:-.02em;
 }
-.tab:active{transform:scale(.985)}
-.tab .tnum{
-  flex:0 0 auto;width:26px;height:26px;border-radius:8px;
-  display:grid;place-items:center;
-  background:var(--navy2);
-  color:var(--muted);font-size:13px;font-weight:900;
+.tab .tn{font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.02em;color:#6E829C}
+.tlong{display:none}
+.tshort{display:inline}
+@media (min-width:620px){
+  .tab{flex:0 0 auto;gap:7px;padding:12px 15px 9px;font-size:13.5px}
+  .tab .tn{font-size:9.5px;letter-spacing:.08em}
+  .tlong{display:inline}
+  .tshort{display:none}
 }
-.tab[aria-selected="true"]{
-  background:var(--blue);border-color:var(--blue);color:#FFFFFF;
-  box-shadow:0 6px 18px rgba(29,78,216,.22);
-}
-.tab[aria-selected="true"] .tnum{background:rgba(0,0,0,.18);color:#FFFFFF}
+.tab:hover{color:#E8EEF7}
+.tab[aria-selected="true"]{color:#FFFFFF;border-bottom-color:var(--amber);background:linear-gradient(180deg,rgba(242,178,74,.13),rgba(242,178,74,0))}
+.tab[aria-selected="true"] .tn{color:var(--amber)}
 
-/* ---------- PANEL ---------- */
-.panel{padding:20px 0 4px;scroll-margin-top:150px;animation:fade .22s ease-out}
-.panel[hidden]{display:none}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.sec-h{margin:0 0 4px;font-size:clamp(21px,5.6vw,25px);font-weight:900;letter-spacing:-.035em;line-height:1.3}
-.sec-sub{margin:0 0 16px;color:var(--muted);font-size:15px;font-weight:600;line-height:1.5}
+/* ---------- layout ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+main.wrap{padding-bottom:8px}
 
-/* legend */
-.legend{display:grid;gap:10px;margin:0 0 18px}
-.lg{
-  display:flex;gap:13px;align-items:flex-start;
-  border-radius:var(--r);padding:15px 16px;
-  border:1px solid var(--line);
-  background:var(--navy);
-}
-.lg .lamp{
-  flex:0 0 auto;width:34px;height:34px;border-radius:50%;
-  margin-top:2px;position:relative;
-}
-.lg.y .lamp{background:radial-gradient(circle at 38% 32%,#fff0b0,#ffc21a 58%,#a97b00);box-shadow:0 2px 10px rgba(255,194,26,.35)}
-.lg.r .lamp{background:radial-gradient(circle at 38% 32%,#ffb3b3,#ff3b3b 58%,#8d1010);box-shadow:0 2px 10px rgba(255,60,60,.28)}
-.lg b{display:block;font-size:17px;font-weight:900;margin-bottom:2px;letter-spacing:-.03em}
-.lg.y b{color:var(--yellow)}
-.lg.r b{color:var(--redink)}
-.lg p{margin:0;color:var(--ink2);font-size:15px;line-height:1.5;font-weight:500}
-
-/* ---------- ACCORDION ---------- */
-.acc{
-  border:1px solid var(--line);
-  border-radius:var(--r);
-  background:var(--navy);
-  margin-bottom:10px;
-  overflow:hidden;
-}
-.acc[data-open="true"]{border-color:var(--line2);background:var(--soft)}
-.acc-h{
-  display:flex;align-items:center;gap:12px;width:100%;
-  min-height:64px;padding:14px 16px;
-  background:none;border:0;color:var(--ink);
-  font:inherit;font-size:17px;font-weight:800;letter-spacing:-.03em;
-  text-align:left;cursor:pointer;line-height:1.35;
-}
-.acc-h .num{
-  flex:0 0 auto;width:28px;height:28px;border-radius:9px;
-  display:grid;place-items:center;
-  background:var(--amberdim);color:var(--amber2);
-  font-size:14px;font-weight:900;
-}
-.acc[data-open="true"] .acc-h .num{background:var(--blue);color:#FFFFFF}
-.acc-h .acc-t{flex:1}
-.chev{
-  flex:0 0 auto;width:12px;height:12px;
-  border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);
-  transform:rotate(45deg) translateY(-3px);
-  transition:transform .2s;
-}
-.acc[data-open="true"] .chev{transform:rotate(-135deg) translateY(-1px);border-color:var(--blue)}
-.acc-b{padding:0 16px 18px 56px;font-size:16px;color:var(--ink2);line-height:1.62}
-.acc-b[hidden]{display:none}
-.acc-b p{margin:0 0 10px}
-.acc-b p:last-child{margin-bottom:0}
-.acc-b ul{margin:0 0 10px;padding-left:19px}
-.acc-b li{margin-bottom:7px}
-.acc-b li:last-child{margin-bottom:0}
-.acc-b b{color:var(--ink);font-weight:800}
-.acc-b .key{color:var(--amber2);font-weight:800}
-.tagline{
-  display:inline-block;margin:0 0 10px;padding:3px 9px;border-radius:7px;
-  background:#FEE2E2;color:var(--redink);
-  font-size:13px;font-weight:800;letter-spacing:-.02em;
-}
-.tagline.n{background:var(--amberbg);color:var(--amber2)}
-
-/* note box */
-.note{
-  border-left:3px solid var(--amber);
-  background:var(--amberbg);
-  border-radius:0 10px 10px 0;
-  padding:12px 14px;margin:0 0 12px;
-  font-size:15px;color:var(--ink2);line-height:1.55;
-}
-.note b{color:var(--amber2)}
-
-/* pin table */
-.pin{
-  width:100%;border-collapse:collapse;margin:4px 0 12px;
-  font-size:14.5px;
-}
-.pin th,.pin td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
-.pin th:first-child,.pin td:first-child{padding-left:0}
-.pin th{color:var(--muted);font-size:13px;font-weight:800;letter-spacing:-.01em}
-.pin td:first-child{width:44px;color:var(--amber2);font-weight:900}
-.pin td:nth-child(2){width:62px;color:var(--ink);font-weight:800}
-.pin td:last-child{color:var(--ink2)}
-.pin tr:last-child td{border-bottom:0}
-
-/* checklist */
-.chkbox{
-  border:1px solid var(--line2);border-radius:var(--r);
-  background:linear-gradient(180deg,var(--navy2),var(--navy));
-  padding:16px;margin:18px 0 4px;
-}
-.chkbox h3{
-  margin:0 0 4px;font-size:16px;font-weight:900;letter-spacing:-.03em;
+.hero{padding:30px 0 24px}
+.kicker{
+  margin:0 0 12px;font-family:var(--mono);font-size:10.5px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--steel);
   display:flex;align-items:center;gap:8px;
 }
-@media (max-width:420px){
-  .acc-b{padding-left:48px}
-  .acc-b .pin{font-size:13.5px}
+.kicker::before{content:"";width:22px;height:2px;background:var(--amber);display:inline-block}
+.hero h1{
+  margin:0 0 14px;font-size:clamp(32px,8.4vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.05em;
 }
-.chkbox h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
-.chkbox .hint{margin:0 0 12px;color:var(--muted);font-size:14px;font-weight:600}
+.hero h1 .accent{color:var(--amber)}
+.lead{margin:0;max-width:56ch;color:var(--ink2);font-size:15.5px}
+.lead b{color:var(--ink);font-weight:700}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 0;
+  border:1px solid var(--line2);background:var(--sheet);
+}
+.stat{padding:10px 8px 11px 12px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--mono);font-size:20px;font-weight:700;line-height:1.15;letter-spacing:-.03em;color:var(--ink)}
+.stat span{display:block;margin-top:3px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.herote{margin:12px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+
+/* ---------- install ---------- */
+.installwrap{margin:20px 0 0;border:1px solid var(--line2);background:var(--sheet)}
+.installband{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.ibadge{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.12em;color:var(--accent-on);background:var(--accent-solid);padding:3px 7px;flex:0 0 auto}
+.installband .itx{min-width:0;flex:1}
+.installband b{display:block;font-size:14px}
+.installband p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+#installgo{border:0;background:var(--accent-solid);color:var(--accent-on);font-size:12.5px;font-weight:700;padding:9px 14px;cursor:pointer;flex:0 0 auto}
+.iossteps{border-top:1px dashed var(--line);padding:12px 14px;font-size:13px;color:var(--ink2)}
+.iossteps p{margin:0 0 8px}
+.iossteps ol{margin:0;padding-left:20px}
+.iossteps li{margin:4px 0}
+
+/* ---------- section head ---------- */
+.panel[hidden]{display:none}
+.panel{padding:6px 0 44px;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:.35}to{opacity:1}}
+h2.sec-h{
+  display:block;
+  margin:22px 0 6px;padding-top:14px;border-top:2px solid var(--ink);
+  font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.3;
+}
+.secnum{display:block;margin-bottom:7px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.22em;color:var(--steel);text-transform:uppercase}
+.sec-h .sub13{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.sec-sub{margin:0 0 20px;padding-bottom:14px;border-bottom:1px dashed var(--line2);color:var(--ink2);font-size:14.5px}
+
+/* ---------- legend ---------- */
+.legend{display:grid;margin:0 0 22px;border:1px solid var(--line2);background:var(--sheet)}
+.lg{display:grid;grid-template-columns:26px 1fr;gap:14px;padding:14px 15px}
+.lg + .lg{border-top:1px dashed var(--line)}
+.lg b{display:block;font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.lg p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.6}
+.lamp{width:20px;height:20px;border-radius:50%;margin-top:3px}
+.lg.y .lamp{background:var(--amber);box-shadow:0 0 0 4px rgba(242,178,74,.16)}
+.lg.r .lamp{background:var(--red);box-shadow:0 0 0 4px rgba(240,122,110,.16)}
+
+/* ---------- accordion ---------- */
+.acc{background:var(--sheet);border:1px solid var(--line);border-top:0}
+.acc:first-of-type{border-top:1px solid var(--line)}
+.acc-h{
+  width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;cursor:pointer;
+  background:none;border:0;border-left:3px solid transparent;padding:14px 14px 14px 13px;
+  color:inherit;font:inherit;
+}
+.acc-h:hover{background:var(--steel-soft)}
+.acc[data-open="true"] .acc-h{border-left-color:var(--amber);background:var(--steel-soft)}
+.num{flex:0 0 20px;padding-top:3px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--steel)}
+.acc-t{flex:1;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.02em;color:var(--ink)}
+.chev{flex:0 0 auto;width:7px;height:7px;margin:8px 4px 0 0;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(45deg);transition:transform .18s ease}
+.acc[data-open="true"] .chev{transform:rotate(-135deg);border-color:var(--amber)}
+.acc-b{padding:4px 16px 18px 45px;border-top:1px dashed var(--line)}
+
+/* ---------- prose ---------- */
+.acc-b p{margin:12px 0;font-size:14.5px;line-height:1.66;color:var(--ink2)}
+.acc-b b{color:var(--ink);font-weight:700}
+.acc-b ul,.acc-b ol{margin:12px 0;padding:0;list-style:none}
+.acc-b li{position:relative;margin:9px 0;padding-left:17px;font-size:14.5px;line-height:1.62;color:var(--ink2)}
+.acc-b ul > li::before{content:"";position:absolute;left:2px;top:.63em;width:6px;height:6px;background:var(--steel)}
+.acc-b li b{color:var(--ink)}
+ol.steps{counter-reset:st}
+ol.steps > li{counter-increment:st;padding-left:31px;margin:11px 0}
+ol.steps > li::before{
+  content:counter(st,decimal-leading-zero);position:absolute;left:0;top:.02em;
+  width:21px;height:21px;display:grid;place-items:center;
+  background:var(--amber);color:#141008;font-family:var(--mono);font-size:10px;font-weight:700;
+}
+.key{
+  background:var(--amber-bg);color:var(--amber-ink);font-weight:700;
+  padding:0 4px;border-radius:1px;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+.note{
+  margin:16px 0 4px;padding:11px 13px;background:var(--steel-soft);
+  border-left:3px solid var(--steel);font-size:13.5px;line-height:1.62;color:var(--ink2);
+}
+.note b{color:var(--ink)}
+.tagline{
+  display:inline-block;margin:12px 0 0;padding:3px 7px;border:1px solid var(--line2);
+  font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);
+}
+.tagline.n{margin-top:14px}
+.fdisk{margin:20px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--muted)}
+
+/* ---------- pin table ---------- */
+table.pin{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;background:var(--sheet)}
+.pin th{
+  background:var(--navy);color:#DCE6F3;font-family:var(--mono);font-size:9.5px;font-weight:700;
+  letter-spacing:.12em;text-align:left;padding:7px 9px;
+}
+.pin td{padding:7px 9px;border-bottom:1px solid var(--line);color:var(--ink2)}
+.pin tr:last-child td{border-bottom:0}
+.pin td:first-child{font-family:var(--mono);font-weight:700;color:var(--steel);width:38px}
+.pin td:nth-child(2){white-space:nowrap}
+
+/* ---------- checklist ---------- */
+.chkbox{margin-top:26px;border:1px solid var(--line2);background:var(--sheet)}
+.chkbox h3{
+  display:flex;align-items:center;gap:9px;margin:0;padding:12px 14px;
+  border-bottom:1px solid var(--line);font-size:14.5px;font-weight:700;letter-spacing:-.02em;
+}
+.dot{width:8px;height:8px;background:var(--amber);flex:0 0 auto}
+.chkcount{margin-left:auto;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--accent-on);background:var(--accent-solid);padding:2px 7px}
+.hint{margin:0;padding:8px 14px;border-bottom:1px dashed var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--muted)}
 .chk{
-  display:flex;align-items:flex-start;gap:11px;width:100%;
-  min-height:52px;padding:11px 12px;margin-bottom:7px;
-  border:1px solid var(--line);border-radius:11px;background:#FFFFFF;
-  color:var(--ink2);font:inherit;font-size:15.5px;font-weight:700;line-height:1.4;
-  letter-spacing:-.025em;text-align:left;cursor:pointer;
-  transition:background .15s,border-color .15s;
+  display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;cursor:pointer;
+  background:none;border:0;border-bottom:1px solid var(--line);padding:12px 14px;
+  font:inherit;font-size:14px;line-height:1.55;color:var(--ink2);
 }
-.chk:last-of-type{margin-bottom:0}
-.chk .box{
-  flex:0 0 auto;width:23px;height:23px;border-radius:7px;margin-top:1px;
-  border:2px solid var(--line2);position:relative;transition:.15s;
-}
-.chk[aria-pressed="true"]{background:var(--amberbg);border-color:rgba(180,83,9,.35);color:var(--ink)}
-.chk[aria-pressed="true"] .box{background:var(--amber);border-color:var(--amber)}
+.chk:last-child{border-bottom:0}
+.chk:hover{background:var(--steel-soft)}
+.chk .box{position:relative;flex:0 0 19px;width:19px;height:19px;margin-top:2px;border:1.5px solid var(--line2);background:var(--sheet);transition:background .12s}
+.chk[aria-pressed="true"]{background:var(--steel-soft);color:var(--muted)}
+.chk[aria-pressed="true"] .box{background:var(--accent-solid);border-color:var(--accent-solid)}
 .chk[aria-pressed="true"] .box::after{
-  content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;
-  border-right:2.5px solid #10161d;border-bottom:2.5px solid #10161d;
-  transform:rotate(42deg);
-}
-.chkcount{
-  margin-left:auto;color:var(--amber2);font-size:13px;font-weight:900;
-  font-variant-numeric:tabular-nums;
+  content:"";position:absolute;left:5.5px;top:2px;width:5px;height:10px;
+  border-right:2.5px solid var(--accent-on);border-bottom:2.5px solid var(--accent-on);transform:rotate(42deg);
 }
 
-/* ---------- CODE FINDER ---------- */
-.sfield{position:relative;margin:0 0 10px}
-.sfield input{
-  width:100%;min-height:62px;border-radius:14px;
-  background:var(--navy2);border:1.5px solid var(--line2);
-  color:var(--ink);font:inherit;font-size:18px;font-weight:700;letter-spacing:-.02em;
-  padding:0 146px 0 48px;
-  -webkit-appearance:none;appearance:none;
-}
-.sfield input::placeholder{color:var(--muted);font-weight:600;font-size:15px}
-.sfield input:focus{outline:none;border-color:var(--amber);background:#FFFFFF;box-shadow:0 0 0 3px rgba(245,158,11,.22)}
-.sfield input::-webkit-search-cancel-button{display:none}
-.sfield .mag{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:19px;line-height:1;opacity:.9;pointer-events:none}
-.sfield .clr{
-  position:absolute;right:96px;top:50%;transform:translateY(-50%);
-  width:44px;height:44px;border-radius:12px;border:0;background:var(--navy3);
-  color:var(--ink2);font:inherit;font-size:18px;font-weight:900;line-height:1;cursor:pointer;display:none;
-}
-.sfield .clr[data-on="true"]{display:block}
-.sfield .go{
-  position:absolute;right:6px;top:50%;transform:translateY(-50%);
-  min-width:84px;height:50px;padding:0 10px;border:0;border-radius:11px;
-  background:linear-gradient(180deg,#FBBF24,#F59E0B);
-  color:#1F1607;font:inherit;font-size:17px;font-weight:900;letter-spacing:-.02em;
-  display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;
-  box-shadow:0 2px 0 #B45309, inset 0 1px 0 rgba(255,255,255,.45);
-}
-.sfield .go .gmag{font-size:15px;line-height:1}
-.sfield .go:active{transform:translateY(-50%) scale(.96);box-shadow:0 1px 0 #B45309, inset 0 1px 0 rgba(255,255,255,.35)}
-.flist.ran{animation:fade .26s ease-out}
-.fchips{
-  display:flex;gap:7px;overflow-x:auto;margin:0 -16px 4px;padding:2px 16px 10px;
-  scrollbar-width:none;-webkit-overflow-scrolling:touch;
-}
-.fchips::-webkit-scrollbar{display:none}
-.fchips[hidden]{display:none}
-#bchips{flex-wrap:wrap;overflow:visible;margin:0 0 2px;padding:2px 0 8px}
-.fchip{
-  flex:0 0 auto;min-height:46px;padding:0 15px;border-radius:999px;
-  border:1px solid var(--line2);background:var(--navy);color:var(--ink2);
-  font:inherit;font-size:15px;font-weight:800;letter-spacing:-.02em;cursor:pointer;
-  transition:background .15s,border-color .15s,color .15s;
-}
-.fchip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#FFFFFF}
-.seg{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0 0 11px;padding:4px;
-  border:1px solid var(--line2);border-radius:12px;background:var(--navy);
-}
-.seg button{
-  min-height:44px;padding:0 4px;border:0;border-radius:9px;background:none;
-  color:var(--ink2);font:inherit;font-size:14.5px;font-weight:900;letter-spacing:-.03em;
-  cursor:pointer;transition:background .15s,color .15s;
-}
-.seg button:active{transform:scale(.98)}
-.seg button[aria-pressed="true"]{background:var(--blue);color:#FFFFFF;box-shadow:0 3px 12px rgba(29,78,216,.2)}
-.fmeta{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--muted);font-size:14px;font-weight:700;letter-spacing:-.02em;scroll-margin-top:132px}
-.fmeta .fcount{color:var(--ink2)}
-.fmeta .fcount b{color:var(--amber2);font-weight:900}
-.fmeta .freset{
-  margin-left:auto;min-height:38px;padding:0 13px;border-radius:10px;
-  border:1px solid var(--line2);background:transparent;color:var(--muted);
-  font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;letter-spacing:-.02em;
-}
-footer .freset{
-  display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;
-  border:1px solid var(--line2);background:var(--navy2);color:var(--ink2);
-  font:inherit;font-size:14px;font-weight:800;cursor:pointer;letter-spacing:-.02em;
-}
-footer .freset:active{background:var(--navy3)}
-.fcard{border:1px solid var(--line);border-radius:14px;background:var(--navy);padding:14px 15px;margin-bottom:10px}
-.fcard .top{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:7px}
-.fcode{font-size:13.5px;font-weight:900;letter-spacing:-.01em;color:#92400E;background:#FEF3C7;border-radius:6px;padding:3px 8px;font-variant-numeric:tabular-nums}
-.falt{font-size:12.5px;font-weight:800;color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:2px 7px}
-.fsrc{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
-.fcard h4{margin:0 0 9px;font-size:17.5px;font-weight:900;letter-spacing:-.03em;line-height:1.34}
-.frow{margin:0 0 8px;font-size:15.5px;line-height:1.58;color:var(--ink2)}
-.frow:last-of-type{margin-bottom:0}
-.frow .lb2{color:var(--amber2);font-weight:900;font-size:13.5px;margin-right:4px}
-.fsteps{margin:6px 0 0;padding:0;list-style:none;counter-reset:fs}
-.fsteps li{counter-increment:fs;position:relative;padding-left:27px;margin-bottom:6px;font-size:15.5px;line-height:1.55;color:var(--ink2)}
-.fsteps li:last-child{margin-bottom:0}
-.fsteps li::before{
-  content:counter(fs);position:absolute;left:0;top:2px;
-  width:20px;height:20px;border-radius:50%;
-  background:var(--amberbg);border:1px solid rgba(180,83,9,.32);
-  color:var(--amber2);font-size:11.5px;font-weight:900;display:grid;place-items:center;
-}
-.ftbl{width:100%;border-collapse:collapse;margin:8px 0 10px;font-size:14.5px}
-.ftbl th,.ftbl td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
-.ftbl th{color:var(--muted);font-size:12.5px;font-weight:800}
-.ftbl td:first-child{width:38px;color:var(--amber2);font-weight:900}
-.ftbl td:nth-child(2){width:78px;color:var(--ink);font-weight:800}
-.ftbl td:last-child{color:var(--ink2)}
-.ftbl tr:last-child td{border-bottom:0}
-.fask{
-  display:inline-flex;align-items:center;gap:7px;min-height:42px;margin-top:10px;
-  padding:0 2px;color:var(--amber2);font-size:14.5px;font-weight:800;
-  letter-spacing:-.02em;text-decoration:none;
-}
-.fask:active{opacity:.7}
-.fempty{border:1px dashed var(--line2);border-radius:14px;padding:22px 16px;text-align:center;background:var(--soft)}
-.fempty b{display:block;font-size:16.5px;font-weight:900;color:var(--ink);margin-bottom:6px}
-.fempty p{margin:0 0 14px;font-size:15px;color:var(--ink2);line-height:1.55}
-.fempty .btn{min-height:54px;font-size:16px}
-mark{background:#FDE68A;color:#1F2937;border-radius:3px;padding:0 1px}
-.fdisk{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
-
-/* ---------- 기초 용어 · 팁 ---------- */
-.qtbox{margin:0 0 16px;border:1px solid var(--line);border-radius:15px;background:var(--soft);padding:13px 13px 12px}
-.qtbox[hidden]{display:none}
-.qt-h{display:flex;align-items:center;gap:7px;margin:0 0 10px;font-size:13.5px;font-weight:900;color:var(--amber2);letter-spacing:-.02em;line-height:1.35}
-.qtgrid{display:flex;flex-wrap:wrap;gap:7px}
-.qt{
-  min-height:44px;padding:0 12px;border-radius:10px;cursor:pointer;
-  border:1px solid var(--line2);background:var(--navy2);color:var(--ink2);
-  font:inherit;font-size:14px;font-weight:800;letter-spacing:-.03em;
-}
-.qt:active{transform:scale(.97);background:var(--navy3)}
-.qtmore{
-  display:block;width:100%;min-height:44px;margin:10px 0 0;border-radius:11px;
-  border:1px dashed var(--line2);background:none;color:var(--muted);
-  font:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;cursor:pointer;
-}
-.qtmore:active{background:var(--navy2)}
-.bgrp{display:flex;align-items:center;gap:9px;margin:16px 0 9px;font-size:13px;font-weight:900;letter-spacing:-.01em;color:var(--muted)}
-.bgrp:first-child{margin-top:2px}
-.bgrp::after{content:"";flex:1;height:1px;background:var(--line)}
-.bcard{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--navy);padding:14px 15px 14px 16px;margin-bottom:10px}
-.bcard::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--blue);opacity:.55}
-.btop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
-.bpill{font-size:11.5px;font-weight:900;letter-spacing:-.01em;color:var(--amber2);background:var(--amberbg);border:1px solid rgba(180,83,9,.3);border-radius:6px;padding:2px 7px}
-.ben{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:0}
-.bcard h4{margin:0 0 8px;font-size:17.5px;font-weight:900;letter-spacing:-.03em;line-height:1.34}
-.bcard .frow{margin:0 0 8px;font-size:15.5px}
-.blist{margin:6px 0 0;padding:0;list-style:none}
-.blist li{position:relative;padding-left:16px;margin-bottom:7px;font-size:15.5px;line-height:1.56;color:var(--ink2);letter-spacing:-.02em}
-.blist li:last-child{margin-bottom:0}
-.blist li::before{content:"";position:absolute;left:1px;top:8px;width:6px;height:6px;border-radius:2px;background:var(--amber);opacity:.9}
-.bwarn{margin:9px 0 0;padding:9px 11px;border-radius:9px;background:var(--redbg);border-left:3px solid rgba(220,38,38,.55);font-size:14.5px;line-height:1.52;color:#7F1D1D;letter-spacing:-.02em}
-.bwarn b{color:var(--redink)}
-
-/* grid of items */
-.cardlist{display:grid;gap:10px;margin:0 0 6px}
-.icard{
-  border:1px solid var(--line);border-radius:14px;background:var(--navy);
-  padding:14px 15px;
-}
-.icard h4{
-  margin:0 0 6px;font-size:16px;font-weight:900;letter-spacing:-.03em;
-  display:flex;gap:8px;align-items:baseline;color:var(--ink);
-}
+/* ---------- info cards ---------- */
+.cardlist{display:grid;border:1px solid var(--line2);background:var(--sheet)}
+.icard{padding:14px 15px;border-bottom:1px solid var(--line)}
+.icard:last-child{border-bottom:0}
+.icard h4{margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:15px;font-weight:700;letter-spacing:-.02em}
 .icard h4 .lb{
-  flex:0 0 auto;font-size:12px;font-weight:900;color:#92400E;background:#FEF3C7;
-  border-radius:5px;padding:1px 6px;letter-spacing:-.02em;
+  font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;
+  color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--line2);padding:2px 6px;
 }
-.icard p{margin:0;color:var(--ink2);font-size:15px;line-height:1.55}
-.icard p+p{margin-top:6px}
+.icard p{margin:0;font-size:14px;line-height:1.6;color:var(--ink2)}
+.icard p b{color:var(--ink)}
 
-/* ---------- 예방 정비 주기표 ---------- */
-.mgrp{
-  display:flex;align-items:center;gap:9px;margin:22px 0 9px;
-  font-size:13.5px;font-weight:900;letter-spacing:-.02em;color:var(--blue2);
+/* ---------- maintenance ---------- */
+h3.mgrp{
+  display:flex;align-items:center;gap:10px;margin:24px 0 0;
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);
 }
-.mgrp:first-of-type{margin-top:10px}
-.mgrp::after{content:"";flex:1;height:1px;background:var(--line)}
-.mgrp .cnt{
-  font-size:11.5px;font-weight:900;color:var(--muted);
-  background:var(--navy2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;
-}
-.mcard{
-  border:1px solid var(--line);border-radius:14px;background:#FFFFFF;
-  padding:13px 14px;margin-bottom:9px;
-}
-.mcard h4{
-  margin:0 0 9px;font-size:16.5px;font-weight:900;letter-spacing:-.03em;
-  line-height:1.32;color:var(--ink);
-}
-.mrow{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}
-.mrow:last-child{margin-bottom:0}
-.mrow .mlb{
-  flex:0 0 auto;width:60px;text-align:center;border-radius:6px;
-  padding:2px 0;margin-top:1px;font-size:11px;font-weight:900;
-  letter-spacing:-.03em;line-height:1.45;
-}
-.mrow.cv .mlb{color:var(--blue2);background:var(--bluedim);border:1px solid rgba(29,78,216,.24)}
-.mrow.cr .mlb{color:var(--amber2);background:var(--amberbg);border:1px solid rgba(180,83,9,.32)}
-.mrow .mv{font-size:14.5px;line-height:1.52;color:var(--ink2);letter-spacing:-.02em}
-.mrow.cr .mv{color:var(--ink);font-weight:600}
+h3.mgrp::after{content:"";flex:1;height:1px;background:var(--line)}
+h3.mgrp .cnt{font-size:9.5px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.mcard{border:1px solid var(--line);border-top:0;background:var(--sheet);padding:12px 15px 13px}
+.mcard:first-of-type{border-top:1px solid var(--line)}
+.mcard h4{margin:0 0 7px;font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+.mrow{display:grid;grid-template-columns:66px 1fr;gap:10px;padding:3px 0;font-size:13.5px;line-height:1.55}
+.mlb{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.04em;padding-top:3px;color:var(--muted)}
+.mv{color:var(--ink2)}
+.mrow.cv .mlb{color:var(--steel)}
+.mrow.cr .mlb{color:var(--amber)}
 
-/* 같은 두 줄 라벨을 검색 카드에도 */
-.cyc{
-  display:grid;gap:5px;margin:0 0 10px;padding:9px 10px;
-  border:1px solid var(--line);border-radius:10px;background:var(--soft);
+/* ---------- search ---------- */
+.sfield{display:flex;align-items:stretch;gap:2px;margin:0 0 10px;padding:3px 3px 3px 12px;border:1.5px solid var(--ink);background:var(--sheet)}
+.sfield:focus-within{border-color:var(--steel);box-shadow:0 0 0 3px var(--amber-bg)}
+.mag{display:none}
+#fq{flex:1;min-width:0;border:0;background:transparent;padding:10px 0;color:var(--ink);font-size:16px;font-family:inherit;outline:none;appearance:none}
+#fq::-webkit-search-cancel-button{display:none}
+#fq::placeholder{color:var(--muted);font-size:14px}
+.clr{border:0;background:none;color:var(--muted);font-size:13px;cursor:pointer;padding:0 8px;display:none}
+.clr[data-on="true"]{display:block}
+#fgo{
+  border:0;background:var(--accent-solid);color:var(--accent-on);
+  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;padding:0 14px;cursor:pointer;
 }
-.cyc .r{display:flex;gap:8px;align-items:flex-start}
-.cyc .l{
-  flex:0 0 auto;width:60px;text-align:center;border-radius:5px;padding:1px 0;
-  font-size:11px;font-weight:900;letter-spacing:-.03em;line-height:1.5;margin-top:1px;
+.seg{display:flex;margin:0 0 10px;border:1px solid var(--line2);background:var(--sheet)}
+.seg button{
+  flex:1;border:0;background:none;padding:9px 4px;cursor:pointer;
+  font-size:12.5px;font-weight:700;color:var(--muted);border-bottom:2px solid transparent;
 }
-.cyc .r.cv .l{color:var(--blue2);background:var(--bluedim);border:1px solid rgba(29,78,216,.24)}
-.cyc .r.cr .l{color:var(--amber2);background:var(--amberbg);border:1px solid rgba(180,83,9,.32)}
-.cyc .v{font-size:14.5px;line-height:1.5;color:var(--ink2);letter-spacing:-.02em}
-.cyc .r.cr .v{color:var(--ink);font-weight:600}
-@media (max-width:420px){
-  .mrow .mv,.cyc .v{font-size:14px}
-  .mcard{padding:12px 12px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{color:var(--ink);background:var(--steel-soft);border-bottom-color:var(--amber)}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.fchip{
+  border:1px solid var(--line2);background:var(--sheet);padding:5px 9px;cursor:pointer;
+  font-size:12px;font-weight:600;color:var(--ink2);line-height:1.4;
 }
+.fchip:hover{border-color:var(--steel)}
+.fchip[aria-pressed="true"]{background:var(--accent-solid);border-color:var(--accent-solid);color:var(--accent-on)}
+.fmeta{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fcount{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.fcount b{font-size:12.5px;color:var(--ink)}
+.freset{margin-left:auto;border:1px solid var(--line2);background:none;color:var(--ink2);font-size:11px;font-weight:600;padding:4px 9px;cursor:pointer}
+.qtbox{margin:0 0 14px;padding:12px;border:1px dashed var(--line2);background:var(--steel-soft)}
+.qt-h{display:flex;align-items:center;gap:7px;margin-bottom:9px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+.qtgrid{display:flex;flex-wrap:wrap;gap:6px}
+.qt{border:1px solid var(--line2);background:var(--sheet);padding:5px 9px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.qt:hover{border-color:var(--amber);color:var(--ink)}
+.qtmore{margin-top:10px;border:0;border-bottom:1px solid var(--steel);background:none;padding:2px 0;cursor:pointer;font-size:11.5px;font-weight:700;color:var(--steel)}
+.flist{display:block}
+.fcard,.bcard{border:1px solid var(--line);border-left:3px solid var(--steel);background:var(--sheet);padding:13px 14px;margin-bottom:-1px}
+.fcard .top,.bcard .btop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.fcode{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.02em;color:var(--accent-on);background:var(--accent-solid);padding:2px 7px}
+.falt{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--steel);border:1px solid var(--line2);padding:2px 6px}
+.fsrc{margin-left:auto;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fcard h4,.bcard h4{margin:0 0 8px;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.02em}
+.frow{margin:8px 0;font-size:14px;line-height:1.62;color:var(--ink2)}
+.lb2{display:inline-block;margin-right:7px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;color:var(--steel);vertical-align:1px}
+.fsteps{margin:6px 0 2px;padding:0;list-style:none;counter-reset:fs}
+.fsteps li{position:relative;margin:7px 0;padding-left:25px;font-size:13.5px;line-height:1.6;color:var(--ink2);counter-increment:fs}
+.fsteps li::before{content:counter(fs);position:absolute;left:0;top:.05em;width:17px;height:17px;display:grid;place-items:center;background:var(--steel-soft);border:1px solid var(--line2);font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--steel)}
+.ftbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}
+.ftbl th{background:var(--navy);color:#DCE6F3;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-align:left;padding:6px 8px;font-weight:700}
+.ftbl td{padding:6px 8px;border-bottom:1px solid var(--line);color:var(--ink2)}
+.btop .bpill{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--line2);padding:2px 7px;text-transform:uppercase}
+.ben{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--muted)}
+.cyc{margin:8px 0 10px;border:1px solid var(--line);background:var(--sheet2)}
+.cyc .r{display:gap:8px;display:grid;grid-template-columns:62px 1fr;gap:9px;padding:6px 9px;font-size:12.5px}
+.cyc .r + .r{border-top:1px dashed var(--line)}
+.cyc .l{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.04em;color:var(--muted);padding-top:2px}
+.cyc .cv .l{color:var(--steel)}
+.cyc .cr .l{color:var(--amber)}
+.cyc .v{color:var(--ink2)}
+.blist{margin:8px 0;padding:0;list-style:none}
+.blist li{position:relative;margin:7px 0;padding-left:16px;font-size:13.5px;line-height:1.6;color:var(--ink2)}
+.blist li::before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;background:var(--steel)}
+.bwarn{margin:10px 0 0;padding:8px 10px;border-left:2px solid var(--amber);background:var(--amber-bg);font-size:12.5px;line-height:1.55;color:var(--ink2)}
+.bwarn b{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--amber-ink);margin-right:5px}
+.bgrp{margin:20px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--ink);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
+.bgrp:first-child{margin-top:0}
+mark{background:var(--amber-bg);color:inherit;padding:0 1px;box-shadow:inset 0 -2px 0 var(--amber)}
+.fempty{padding:26px 18px;border:1px dashed var(--line2);background:var(--sheet);text-align:center}
+.fempty b{display:block;font-size:15px;margin-bottom:6px}
+.fempty p{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.6}
+.fempty .btn{display:inline-block;border:1px solid var(--line2);background:none;color:var(--ink);font-size:12.5px;font-weight:700;padding:9px 14px;cursor:pointer}
 
-/* step list */
-.steps{counter-reset:s;list-style:none;margin:0 0 12px;padding:0}
-.steps li{
-  counter-increment:s;position:relative;padding-left:34px;margin-bottom:10px;
-  font-size:15.5px;color:var(--ink2);line-height:1.55;
-}
-.steps li::before{
-  content:counter(s);position:absolute;left:0;top:1px;
-  width:23px;height:23px;border-radius:50%;
-  background:var(--amberbg);border:1px solid rgba(180,83,9,.32);
-  color:var(--amber2);font-size:12.5px;font-weight:900;
-  display:grid;place-items:center;
-}
-.steps li b{color:var(--ink)}
+/* ---------- footer ---------- */
+.foot{margin-top:44px;background:var(--navy);color:#A6B6CB;border-top:3px solid var(--amber)}
+.foot-in{max-width:1080px;margin:0 auto;padding:26px 16px calc(30px + env(safe-area-inset-bottom))}
+.frow2{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.fmark{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1.5px solid var(--amber);color:var(--amber);font-family:var(--mono);font-size:11.5px;font-weight:700}
+.frow2 b{display:block;color:#F2F6FC;font-size:16px;font-weight:800;letter-spacing:-.03em}
+.frow2 p{margin:2px 0 0;font-size:12px;color:#8CA0BA}
+.fn{margin:0 0 16px;font-size:12px;line-height:1.7;color:#93A6BD;max-width:70ch}
+.mono{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6E829C}
 
-/* ---------- 기사님 후기 · 방문자 수 ---------- */
-.revsec{
-  margin:26px 0 0;border:1px solid var(--line);border-radius:20px;
-  background:var(--navy);padding:18px 16px 16px;
-  box-shadow:0 1px 2px rgba(15,23,42,.04);
+/* ---------- wide ---------- */
+@media (min-width:760px){
+  body{font-size:16.5px}
+  .mast-in{padding:14px 20px}
+  .brand b{font-size:21px}
+  .tab{padding:12px 17px 9px;font-size:13.5px}
+  .hero{padding:44px 0 30px}
+  .wrap{padding:0 20px}
+  .stats{grid-template-columns:repeat(4,minmax(0,150px));justify-content:start}
+  .stat{padding:12px 18px 13px}
+  .stat b{font-size:24px}
+  .acc-h{padding:16px 18px 16px 16px}
+  .acc-t{font-size:16px}
+  .acc-b{padding:6px 22px 20px 51px}
+  .acc-b p,.acc-b li{font-size:15px}
+  .lg{grid-template-columns:28px 1fr;padding:16px 18px}
+  .icard{padding:16px 18px}
+  .mcard{padding:14px 18px 15px}
+  h2.sec-h{font-size:25px}
+  .hero h1{font-size:48px}
 }
-.revsec .rev-h{display:flex;align-items:center;gap:8px;margin:0 0 5px;flex-wrap:wrap}
-.revsec h2{margin:0;font-size:21px;font-weight:900;letter-spacing:-.035em;color:var(--ink);line-height:1.3}
-.revsec h2 .em{font-size:18px;margin-right:2px}
-.revsec .rev-cnt{
-  font-size:12.5px;font-weight:900;color:var(--blue2);letter-spacing:-.02em;
-  background:var(--bluedim);border:1px solid rgba(29,78,216,.22);border-radius:6px;padding:2px 7px;
-}
-.revsec .rev-sub{margin:0 0 14px;font-size:14.5px;line-height:1.6;color:var(--ink2);letter-spacing:-.02em}
-.revsec .rev-sub b{color:var(--ink)}
-.rvform{display:grid;gap:8px;margin:0}
-.rvrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.rvform input[type=text],.rvform textarea{
-  width:100%;font:inherit;font-size:15.5px;letter-spacing:-.02em;color:var(--ink);
-  background:var(--soft);border:1px solid var(--line2);border-radius:11px;padding:12px 12px;
-}
-.rvform textarea{min-height:86px;resize:vertical;line-height:1.5}
-.rvform input::placeholder,.rvform textarea::placeholder{color:#64748B}
-.rvform input:focus,.rvform textarea:focus{outline:3px solid rgba(29,78,216,.18);border-color:var(--blue);background:#FFFFFF}
-.rvform .rvhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
-.rvbtn{
-  display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
-  border:0;border-radius:12px;background:var(--blue);color:#FFFFFF;font:inherit;
-  font-size:16.5px;font-weight:900;letter-spacing:-.02em;cursor:pointer;
-  box-shadow:0 2px 6px rgba(29,78,216,.18);
-}
-.rvbtn:active{transform:scale(.99);background:var(--blue2)}
-.rvbtn[disabled]{opacity:.55;cursor:default;box-shadow:none}
-.rvmsg{min-height:0;margin:2px 0 0;font-size:13.5px;font-weight:800;color:var(--blue2);letter-spacing:-.02em;line-height:1.5}
-.rvmsg:empty{display:none}
-.rvmsg.err{color:var(--redink)}
-.rvlist{margin:16px 0 0;display:grid;gap:9px}
-.rvitem{border:1px solid var(--line);border-radius:13px;background:var(--soft);padding:12px 13px}
-.rvitem .rvtop{display:flex;align-items:center;gap:7px;margin:0 0 5px;flex-wrap:wrap}
-.rvitem .rvauth{font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
-.rvitem .rvtime{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
-.rvitem .rvbody{margin:0;font-size:15px;line-height:1.58;color:var(--ink2);letter-spacing:-.02em;white-space:pre-wrap;word-break:break-word}
-.rvitem .rvdel{
-  margin-left:auto;border:1px solid var(--line2);background:#FFFFFF;color:var(--muted);
-  font:inherit;font-size:12.5px;font-weight:800;border-radius:7px;padding:4px 8px;cursor:pointer;
-}
-.rvitem .rvdel:active{background:var(--navy3)}
-.rvempty{border:1px dashed var(--line2);border-radius:13px;padding:18px 14px;text-align:center;background:var(--soft)}
-.rvempty b{display:block;font-size:15.5px;font-weight:900;color:var(--ink);margin-bottom:4px;letter-spacing:-.02em}
-.rvempty p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
-.rvfoot{margin:16px 0 0}
-.rvfoot .btn{min-height:50px;font-size:15.5px}
-.rvnote{margin:11px 0 0;font-size:12.5px;line-height:1.65;color:var(--muted);letter-spacing:-.01em}
-
-/* 방문자 수 */
-.vcount{
-  display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;
-  margin:22px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;
-  background:linear-gradient(180deg,#FFFFFF,#F5F8FD);
-}
-.vcount .vc-l{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:800;color:var(--muted);letter-spacing:-.02em}
-.vcount .vc-l .em{font-size:14px}
-.vcount b{font-size:16.5px;font-weight:900;color:var(--blue2);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.vcount .vc-dot{color:var(--line2);font-weight:900}
-
-/* ---------- 출동비 안내 ---------- */
-.price-sec{
-  margin:26px 0 0;
-  border:1px solid rgba(29,78,216,.18);
-  border-radius:20px;
-  background:
-    radial-gradient(110% 80% at 100% 0%, rgba(245,158,11,.10), rgba(245,158,11,0) 60%),
-    linear-gradient(180deg,#FFFFFF,#F8FAFC);
-  padding:20px 16px 18px;
-}
-.price-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 7px}
-.price-h h2{margin:0;font-size:21px;font-weight:900;letter-spacing:-.035em;line-height:1.3}
-.price-h h2 .em{font-size:18px;margin-right:2px}
-.price-h .pwhere{
-  font-size:11.5px;font-weight:900;letter-spacing:-.02em;
-  color:var(--blue2);background:var(--bluedim);border:1px solid rgba(29,78,216,.22);
-  border-radius:6px;padding:2px 7px;
-}
-.price-sub{margin:0 0 14px;font-size:14.5px;line-height:1.6;color:var(--ink2);letter-spacing:-.02em}
-.price-sub b{color:var(--ink)}
-.price-main{
-  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;
-  border:1px solid rgba(180,83,9,.32);border-radius:14px;background:var(--amberbg);
-  padding:13px 15px;margin:0 0 10px;
-}
-.price-main .pm-l{flex:0 0 auto;font-size:13.5px;font-weight:900;color:var(--amber2);letter-spacing:-.03em}
-.price-main .pm-v{
-  margin-left:auto;font-size:27px;font-weight:900;line-height:1.1;
-  color:#92400E;letter-spacing:-.04em;font-variant-numeric:tabular-nums;
-}
-.price-main .pm-v small{font-size:15px;font-weight:900;margin-left:2px;letter-spacing:-.02em}
-.price-main .pm-n{flex:1 1 100%;font-size:14px;line-height:1.55;color:#6B3A08;font-weight:600;letter-spacing:-.02em}
-.price-list{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:14px;background:#FFFFFF;overflow:hidden}
-.price-list li{
-  display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;
-  padding:12px 14px;border-bottom:1px solid var(--line);
-  font-size:15px;line-height:1.45;letter-spacing:-.02em;
-}
-.price-list li:last-child{border-bottom:0}
-.price-list li b{font-weight:900;color:var(--ink)}
-.price-list li .pv{margin-left:auto;font-size:13.5px;font-weight:900;color:var(--amber2);white-space:nowrap}
-.price-list li em{flex:1 1 100%;font-style:normal;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
-.price-note{margin:11px 0 0;font-size:13px;line-height:1.6;color:var(--muted);letter-spacing:-.01em}
-.price-note b{color:var(--ink2)}
-.price-coupon{
-  display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:12px 13px;
-  border:1px dashed rgba(180,83,9,.4);border-radius:12px;background:#FFFBEB;
-}
-.price-coupon .pc-tag{
-  flex:0 0 auto;margin-top:2px;border-radius:5px;padding:2px 6px;
-  font-size:11px;font-weight:900;letter-spacing:-.01em;
-  background:var(--amber2);color:#FFFFFF;
-}
-.price-coupon p{margin:0;font-size:13.5px;line-height:1.55;color:#6B3A08;font-weight:600;letter-spacing:-.02em}
-.price-coupon b{color:#92400E}
-
-/* ---------- BODY CTA ---------- */
-.cta-sec{
-  margin:26px 0 0;
-  border:1px solid rgba(29,78,216,.18);
-  border-radius:20px;
-  background:
-    radial-gradient(110% 80% at 100% 0%, rgba(29,78,216,.10), rgba(29,78,216,0) 60%),
-    linear-gradient(180deg,#FFFFFF,#F5F8FD);
-  padding:22px 18px;
-}
-.cta-sec h2{margin:0 0 6px;font-size:22px;font-weight:900;letter-spacing:-.035em;line-height:1.3}
-.cta-sec h2 span{color:var(--blue)}
-.cta-sec p{margin:0 0 16px;color:var(--ink2);font-size:15.5px;line-height:1.55}
-.regionrow{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
-.regionrow span{
-  font-size:14px;font-weight:800;color:var(--ink);
-  border:1px solid var(--line2);border-radius:8px;padding:5px 10px;
-  background:#FFFFFF;
-}
-
-.btn{
-  display:flex;align-items:center;justify-content:center;gap:9px;
-  width:100%;min-height:58px;border-radius:14px;
-  text-decoration:none;font-weight:900;font-size:17px;letter-spacing:-.03em;
-  border:0;cursor:pointer;transition:transform .1s,filter .15s;
-}
-.btn:active{transform:scale(.985);filter:brightness(1.06)}
-.btn-kakao{background:var(--kakao);color:#1a1a1a}
-.btn-kakao .em{font-size:20px;line-height:1}
-
-/* ---------- INSTALL BAND ---------- */
-.installwrap{margin:0 0 16px}
-.installband{
-  display:flex;align-items:center;gap:12px;
-  border:1px solid rgba(29,78,216,.22);border-radius:16px;
-  background:linear-gradient(180deg,rgba(29,78,216,.07),rgba(29,78,216,.015));
-  padding:13px 14px;
-}
-.installband img{width:46px;height:46px;border-radius:12px;flex:0 0 auto;display:block}
-.installband .tx{flex:1;min-width:0}
-.installband b{display:block;font-size:15.5px;font-weight:900;letter-spacing:-.03em;margin-bottom:2px;line-height:1.3}
-.installband p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.45;font-weight:600;letter-spacing:-.02em}
-.installband .go{
-  flex:0 0 auto;min-height:48px;padding:0 16px;border-radius:12px;border:0;
-  background:var(--blue);color:#FFFFFF;font:inherit;font-size:15px;font-weight:900;
-  letter-spacing:-.03em;cursor:pointer;
-}
-.installband .go:active{transform:scale(.97)}
-.iossteps{margin-top:9px;border:1px solid var(--line);border-radius:14px;background:var(--navy);padding:14px 16px}
-.iossteps[hidden]{display:none}
-.iossteps p{margin:0 0 8px;font-size:14.5px;color:var(--ink2);line-height:1.55}
-.iossteps p:last-child{margin-bottom:0}
-.iossteps b{color:var(--amber2)}
-
-/* ---------- EBOOK ---------- */
-.ebook{
-  margin:26px 0 0;border:1px solid var(--line2);border-radius:20px;overflow:hidden;
-  background:linear-gradient(180deg,#FFFFFF,#F8FAFC);
-}
-.ebook .cover{position:relative;aspect-ratio:4/3;background:#0F172A;border-bottom:1px solid var(--line)}
-.ebook .cover img{width:100%;height:100%;object-fit:cover;display:block}
-.ebook .cover .badge{
-  position:absolute;left:14px;top:14px;
-  background:rgba(255,255,255,.94);border:1px solid rgba(180,83,9,.32);
-  color:#92400E;border-radius:8px;padding:4px 10px;
-  font-size:12.5px;font-weight:900;letter-spacing:-.02em;backdrop-filter:blur(6px);
-}
-.ebook .body{padding:18px 18px 20px}
-.ebook h2{margin:0 0 6px;font-size:21px;font-weight:900;letter-spacing:-.035em;line-height:1.3}
-.ebook .sub{margin:0 0 13px;color:var(--muted);font-size:14px;font-weight:700;letter-spacing:-.02em}
-.ebook ul{margin:0 0 6px;padding:0;list-style:none}
-.ebook li{position:relative;padding-left:22px;margin-bottom:7px;font-size:15.5px;line-height:1.5;color:var(--ink2)}
-.ebook li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:2px;background:var(--amber)}
-.ebook li b{color:var(--ink)}
-.ebook .actions{display:grid;gap:8px;margin-top:16px}
-.ebook .actions .btn{min-height:56px;font-size:16.5px}
-.ebook .actions .ghost{
-  display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:13px;
-  border:1px solid var(--line2);background:var(--navy2);color:var(--ink);
-  font-size:15px;font-weight:800;text-decoration:none;letter-spacing:-.03em;
-}
-.ebook .soon{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
-
-/* ---------- 파트너 · 스폰서 배너 ---------- */
-.adslot{margin:22px 0 0}
-.sponsor{
-  position:relative;display:flex;align-items:center;gap:12px;width:100%;
-  border:1px solid rgba(29,78,216,.2);border-radius:16px;
-  background:
-    radial-gradient(130% 100% at 100% 0%, rgba(29,78,216,.08), rgba(29,78,216,0) 62%),
-    linear-gradient(180deg,#FFFFFF,#F8FAFC);
-  padding:14px;color:inherit;font:inherit;text-align:left;cursor:pointer;
-  transition:border-color .16s,transform .1s;
-}
-.sponsor:active{transform:scale(.992);border-color:rgba(29,78,216,.42)}
-.sponsor .sicon{
-  flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
-  background:var(--bluedim);border:1px solid rgba(29,78,216,.22);font-size:18px;line-height:1;
-}
-.sponsor .stx{flex:1;min-width:0;display:block}
-.sponsor .stag{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.1em;color:var(--muted);border:1px solid var(--line2);border-radius:4px;padding:1px 5px;margin-bottom:5px}
-.sponsor .sname{display:block;font-size:15px;font-weight:900;letter-spacing:-.03em;line-height:1.32;color:var(--ink)}
-.sponsor .ssub{display:block;margin:3px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink2);font-weight:600;letter-spacing:-.02em}
-.sponsor .sgo{
-  flex:0 0 auto;min-height:40px;padding:0 11px;border-radius:10px;display:grid;place-items:center;
-  border:1px solid rgba(180,83,9,.32);background:var(--amberbg);color:var(--amber2);
-  font-size:12px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;
-}
-.sponsor.mini{padding:11px 12px;gap:10px;border-radius:14px}
-.sponsor.mini .sicon{width:32px;height:32px;border-radius:9px;font-size:15px}
-.sponsor.mini .sname{font-size:13.5px}
-.sponsor.mini .ssub{font-size:11.5px}
-.sponsor.mini .sgo{min-height:34px;font-size:10.5px;padding:0 9px}
-.sponsor.mini .stag{display:none}
-.spotslot{margin:16px 0 4px}
-
-@media (min-width:600px){
-  .ebook{display:grid;grid-template-columns:46% 1fr}
-  .ebook .cover{aspect-ratio:auto;min-height:320px;border-bottom:0;border-right:1px solid var(--line)}
-  .ebook .cover img{position:absolute;inset:0;object-fit:contain;object-position:left center;background:#0F172A}
-}
-
-/* ---------- FOOTER ---------- */
-footer{
-  margin-top:26px;padding:22px 0 26px;
-  border-top:1px solid var(--line);
-  color:var(--muted);font-size:13.5px;line-height:1.65;
-}
-footer b{color:var(--ink2);font-size:14px;font-weight:800;display:block;margin-bottom:4px;letter-spacing:-.01em}
-footer p{margin:0 0 8px}
-footer .fin{color:var(--muted);font-size:12.5px}
-
-/* ---------- FIXED CTA BAR ---------- */
-.ctabar{
-  position:fixed;left:0;right:0;bottom:0;z-index:60;
-  background:rgba(255,255,255,.97);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-top:1px solid var(--line2);
-  box-shadow:0 -8px 24px rgba(15,23,42,.10);
-  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-}
-.ctabar .inner{max-width:720px;margin:0 auto}
-.cta-main{
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  width:100%;min-height:60px;border-radius:15px;
-  background:var(--kakao);color:#171717;text-decoration:none;
-  font-weight:900;font-size:18px;letter-spacing:-.03em;
-  box-shadow:0 6px 18px rgba(15,23,42,.10);
-  transition:transform .1s;
-}
-.cta-main:active{transform:scale(.985)}
-.cta-main .em{font-size:21px}
-.cta-main small{font-size:13px;font-weight:800;opacity:.7;margin-left:2px;letter-spacing:-.02em}
-.cta-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.cta-sub a{
-  display:flex;align-items:center;justify-content:center;gap:7px;
-  min-height:46px;border-radius:12px;text-decoration:none;
-  font-size:14px;font-weight:800;letter-spacing:-.03em;
-  border:1px solid var(--line2);background:var(--navy2);color:var(--ink);
-}
-.cta-sub a:active{background:var(--navy3)}
-.cta-sub a .b{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
-.cta-sub a.naver .b{background:var(--naver)}
-.cta-sub a.yt .b{background:var(--yt)}
-
-/* ---------- SHARE / QUICK INQUIRY ---------- */
-.btn-amber{background:var(--amber);color:#1F1607;box-shadow:0 6px 18px rgba(245,158,11,.22)}
-.btn-ghost{background:var(--navy2);color:var(--ink);border:1px solid var(--line2)}
-.btn .em{font-size:20px;line-height:1}
-.cta-sec .btn + .btn{margin-top:8px}
-.sharemore{
-  display:block;width:100%;margin:10px 0 0;padding:4px 0;background:none;border:0;
-  color:var(--muted);font:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;
-  text-align:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px;
-}
-
-.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
-.modal[hidden]{display:none}
-.modal .veil{position:absolute;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-.sheet{
-  position:relative;z-index:1;width:100%;max-width:520px;
-  max-height:88vh;max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  background:linear-gradient(180deg,#FFFFFF,#F8FAFC);
-  border:1px solid var(--line2);border-bottom:0;border-radius:22px 22px 0 0;
-  padding:12px 16px calc(18px + env(safe-area-inset-bottom));
-  box-shadow:0 -18px 50px rgba(15,23,42,.18);
-  animation:sheetup .22s ease-out;
-}
-@keyframes sheetup{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
-.sheet-grip{width:44px;height:4px;border-radius:999px;background:var(--line2);margin:2px auto 12px}
-.sheet-h{display:flex;align-items:flex-start;gap:10px;margin:0 0 2px}
-.sheet-h h2{margin:0;font-size:20px;font-weight:900;letter-spacing:-.035em;line-height:1.3}
-.sheet-h p{margin:5px 0 0;color:var(--ink2);font-size:14px;line-height:1.5;font-weight:600;letter-spacing:-.02em}
-.sheet-x{
-  margin-left:auto;flex:0 0 auto;width:38px;height:38px;border-radius:50%;
-  border:1px solid var(--line2);background:var(--navy3);color:var(--ink);
-  font:inherit;font-size:16px;font-weight:900;line-height:1;cursor:pointer;
-}
-.sheet .btn{margin-top:12px;min-height:56px;font-size:16.5px}
-.sheetnote{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55;letter-spacing:-.01em}
-.sheetnote b{color:var(--ink2)}
-
-.linkrow{display:flex;gap:8px;margin:12px 0 0;align-items:stretch}
-.linkrow .url{
-  flex:1;min-width:0;display:flex;align-items:center;min-height:50px;padding:0 12px;
-  border:1px solid var(--line2);border-radius:12px;background:var(--navy2);
-  color:var(--amber2);font-size:14.5px;font-weight:800;letter-spacing:-.02em;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.linkrow button{
-  flex:0 0 auto;min-height:50px;padding:0 18px;border-radius:12px;border:0;
-  background:var(--blue);color:#FFFFFF;font:inherit;font-size:15px;font-weight:900;
-  letter-spacing:-.03em;cursor:pointer;
-}
-.linkrow button:active{transform:scale(.97)}
-
-.qrbox{display:flex;align-items:center;gap:14px;margin:12px 0 0;border-radius:16px;background:#fff;padding:12px}
-.qrbox svg{width:128px;height:128px;flex:0 0 auto;display:block;background:#fff}
-.qrbox .tx{min-width:0;color:#0d1826}
-.qrbox b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.03em;line-height:1.3}
-.qrbox p{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:#4a6076;font-weight:600;letter-spacing:-.01em;word-break:keep-all}
-
-.qfield{margin:16px 0 0}
-.qfield .lab{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-size:14.5px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
-.qfield .lab .n{
-  width:20px;height:20px;border-radius:50%;flex:0 0 auto;
-  background:var(--amberbg);border:1px solid rgba(180,83,9,.32);color:var(--amber2);
-  font-size:11.5px;font-weight:900;display:grid;place-items:center;
-}
-.sublab{margin:0 0 6px;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
-.sublab + .opts{margin-bottom:10px}
-.opts{display:flex;flex-wrap:wrap;gap:7px}
-.opts:last-child{margin-bottom:0}
-.opt,.aopt{
-  min-height:44px;padding:0 13px;border-radius:11px;cursor:pointer;
-  border:1px solid var(--line2);background:var(--navy2);color:var(--ink2);
-  font:inherit;font-size:14px;font-weight:800;letter-spacing:-.03em;
-}
-.opt:active,.aopt:active{transform:scale(.97)}
-.opt[aria-pressed="true"],.aopt[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#FFFFFF}
-.qtext{
-  width:100%;min-height:48px;margin-top:8px;padding:0 13px;border-radius:12px;
-  border:1px solid var(--line2);background:#FFFFFF;color:var(--ink);
-  font:inherit;font-size:15px;font-weight:700;letter-spacing:-.02em;
-}
-.qtext:focus{outline:2px solid rgba(29,78,216,.55);outline-offset:1px;border-color:transparent}
-.qtext::placeholder{color:var(--muted);font-weight:600}
-.preview{margin:16px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--navy2);padding:12px 13px}
-.preview b{display:block;margin:0 0 6px;font-size:11.5px;font-weight:900;color:var(--muted);letter-spacing:.04em}
-.preview pre{margin:0;font-family:inherit;font-size:14.5px;line-height:1.55;color:var(--ink);white-space:pre-wrap;word-break:break-word}
-.anchorbtn{
-  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
-  min-height:52px;margin-top:8px;border-radius:13px;
-  border:1px solid var(--line2);background:var(--navy2);color:var(--ink);
-  text-decoration:none;font-size:15.5px;font-weight:900;letter-spacing:-.03em;
-}
-.anchorbtn:active{background:var(--navy3)}
-.sheet-cta{
-  position:sticky;bottom:0;z-index:2;margin:14px -16px 0;
-  padding:10px 16px calc(14px + env(safe-area-inset-bottom));
-  background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#FFFFFF 26%);
-  border-top:1px solid var(--line);
-}
-.sheet.hascta{padding-bottom:0}
-.sheet-cta .btn{margin-top:0}
-.minilink{
-  display:block;margin:8px 0 0;padding:4px 0;text-align:center;
-  color:var(--muted);font-size:13px;font-weight:800;letter-spacing:-.02em;
-  text-decoration:underline;text-underline-offset:3px;
-}
-
-.toast{
-  position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));
-  transform:translate(-50%,12px);z-index:130;
-  max-width:min(92vw,420px);opacity:0;pointer-events:none;
-  background:rgba(245,158,11,.98);color:#1F1607;border-radius:13px;padding:12px 16px;
-  font-size:14.5px;font-weight:900;letter-spacing:-.02em;line-height:1.4;text-align:center;
-  box-shadow:0 10px 26px rgba(15,23,42,.22);
-  transition:opacity .18s,bottom .18s;
-}
-.toast.on{opacity:1;bottom:calc(150px + env(safe-area-inset-bottom))}
-body.modalopen{overflow:hidden}
-body.modalopen .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top))}
-body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
-
-@media (min-width:600px){
-  body{font-size:18px}
-  .modal{align-items:center;padding:24px}
-  .sheet{border-bottom:1px solid var(--line2);border-radius:22px;max-height:86vh;max-height:86dvh}
-  .sheet-grip{display:none}
-  .tabs{grid-template-columns:repeat(5,1fr)}
-  .fchips{flex-wrap:wrap;overflow:visible;margin:0 0 4px;padding:2px 0 10px}
-  .tab{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:74px;padding:12px}
-  .tab .tnum{width:24px;height:24px;font-size:12px}
-  .hero{padding:30px 0 26px}
-  .acc-b{padding-left:60px}
-  .cta-sec{padding:26px 24px}
-}
-@media (max-width:599px){
-  .tabs{grid-template-columns:repeat(6,1fr);gap:7px}
-  #tab-1,#tab-2{grid-column:span 3}
-  #tab-3,#tab-4,#tab-5{grid-column:span 2;min-height:64px;padding:9px 6px;font-size:13px;letter-spacing:-.05em;gap:6px;line-height:1.22}
-  #tab-3 .tnum,#tab-4 .tnum,#tab-5 .tnum{width:21px;height:21px;font-size:11px;border-radius:6px}
-}
-@media (max-width:359px){
-  body{font-size:16px}
-  .fcode{font-size:12.5px}
-  .fcard h4{font-size:16.5px}
-  .frow,.fsteps li{font-size:15px}
-  .tab{font-size:14px;min-height:56px;padding:8px 10px}
-  .acc-h{font-size:16px;padding:13px 13px}
-  .acc-b{padding-left:48px;padding-right:13px;font-size:15px}
-  .cta-main{font-size:16.5px}
-  .cta-sub a{font-size:13px;gap:5px;padding:0 5px;letter-spacing:-.04em}
-  .opt,.aopt{min-height:42px;padding:0 11px;font-size:13.5px}
-  .qrbox svg{width:110px;height:110px}
-  .linkrow .url{font-size:13.5px}
-  .sharemini{font-size:12.5px;padding:0 10px;min-height:38px}
-  .sponsor{padding:12px;gap:9px}
-  .sponsor .sicon{width:34px;height:34px;font-size:16px}
-  .sponsor .sname{font-size:14px}
-  .sponsor .ssub{font-size:11.5px}
-  .sponsor .sgo{min-height:34px;font-size:10.5px;padding:0 8px}
-  .bcard h4{font-size:16.5px}
-  .blist li{font-size:15px}
-  .sheet-h h2{font-size:18.5px}
-  .sheet .btn{font-size:15.5px}
+@media (min-width:1000px){
+  .mast-in,.tabs{max-width:820px}
+  .hero{max-width:820px;margin-left:auto;margin-right:auto}
+  .installwrap{max-width:820px;margin:20px auto 0}
+  .panel{max-width:820px;margin-left:auto;margin-right:auto}
+  .sec-sub{max-width:76ch}
 }
 @media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
+}
+@media print{
+  .tabbar,.themebtn,.installwrap,.chkbox h3 .chkcount{display:none}
+  body{background:#fff}
+  .panel[hidden]{display:block!important}
+  .acc-b[hidden]{display:block!important}
 }
 </style>
 </head>
+
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="brandrow">
-      <div class="mark" aria-hidden="true">샤시</div>
-      <div class="wordmark">부산샤시 출장정비</div>
-      <button class="sharemini" type="button" data-share aria-label="이 앱을 기사님께 공유하기">
-        <span aria-hidden="true">📤</span> 앱 공유
-      </button>
+<header class="masthead">
+  <div class="mast-in">
+    <div class="logo" aria-hidden="true">샤시</div>
+    <div class="brand">
+      <b>샤시랩</b>
+      <span>Chassis field manual · vol.01</span>
     </div>
-    <h1>차가 서면,<br><em>3분 안에</em> 원인부터 봅니다</h1>
-    <p class="lead">컨테이너 샤시 EBS·ABS 경고등, 등화류, 에어 누기.<br>현장에서 바로 눌러 확인하는 자가진단 순서입니다.</p>
-    <div class="chips">
-      <span class="chip hot">부산신항 · 진해 용원</span>
-      <span class="chip hot">감천항</span>
-      <span class="chip">야간 · 주말 · 공휴일 출동</span>
-      <span class="chip">📱 설치하면 오프라인 사용</span>
-      <button class="chip chipbtn" type="button" data-price>💰 출동비 안내</button>
-      <button class="chip chipbtn" type="button" data-quick>🚚 출동 빠른 문의</button>
-      <button class="chip chipbtn" type="button" data-maint>🛠️ 정비 주기표</button>
-      <button class="chip chipbtn" type="button" data-basics>📖 기초 용어</button>
-    </div>
+    <button class="themebtn" id="themebtn" type="button" aria-label="라이트·다크 테마 바꾸기">◐</button>
   </div>
 </header>
 
-<nav class="tabbar" aria-label="점검 항목 선택">
-  <div class="wrap">
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="tab-1" aria-controls="p-1" aria-selected="true">
-        <span class="tnum">1</span><span>EBS·ABS<br>경고등</span>
-      </button>
-      <button class="tab" role="tab" id="tab-2" aria-controls="p-2" aria-selected="false" tabindex="-1">
-        <span class="tnum">2</span><span>등화류<br>미등·브레이크</span>
-      </button>
-      <button class="tab" role="tab" id="tab-3" aria-controls="p-3" aria-selected="false" tabindex="-1">
-        <span class="tnum">3</span><span>에어 누기<br>결빙</span>
-      </button>
-      <button class="tab" role="tab" id="tab-4" aria-controls="p-4" aria-selected="false" tabindex="-1">
-        <span class="tnum">4</span><span>예방 정비<br>주기표</span>
-      </button>
-      <button class="tab wide" role="tab" id="tab-5" aria-controls="p-5" aria-selected="false" tabindex="-1">
-        <span class="tnum">5</span><span>통합 검색<br>기초 팁</span>
-      </button>
-    </div>
+<nav class="tabbar" aria-label="목차">
+  <div class="tabs" role="tablist" aria-label="점검 항목 선택">
+    <button class="tab" role="tab" id="tab-1" aria-controls="p-1" aria-selected="true">
+      <span class="tn">01</span><span class="tlong">EBS·ABS</span><span class="tshort">EBS</span>
+    </button>
+    <button class="tab" role="tab" id="tab-2" aria-controls="p-2" aria-selected="false" tabindex="-1">
+      <span class="tn">02</span><span class="tlong">등화류 7핀</span><span class="tshort">등화류</span>
+    </button>
+    <button class="tab" role="tab" id="tab-3" aria-controls="p-3" aria-selected="false" tabindex="-1">
+      <span class="tn">03</span><span class="tlong">에어·결빙</span><span class="tshort">에어</span>
+    </button>
+    <button class="tab" role="tab" id="tab-4" aria-controls="p-4" aria-selected="false" tabindex="-1">
+      <span class="tn">04</span><span class="tlong">예방정비</span><span class="tshort">정비표</span>
+    </button>
+    <button class="tab" role="tab" id="tab-5" aria-controls="p-5" aria-selected="false" tabindex="-1">
+      <span class="tn">05</span><span class="tlong">코드 검색</span><span class="tshort">코드</span>
+    </button>
   </div>
 </nav>
 
 <main class="wrap">
 
+<div class="hero">
+  <p class="kicker">비영리 기술 아카이브 · study notes</p>
+  <h1>샤시의 <span class="accent">모든 것</span></h1>
+  <p class="lead">트레일러·컨테이너 샤시 정비를 공부하며 확인한 <b>경고등 판단 순서·고장코드·예방정비 주기</b>를 한 곳에 모은 개인 기술 노트입니다. 차 앞에서 3분 안에 훑을 수 있게, 현장 순서 그대로 적었습니다.</p>
+  <div class="stats">
+    <div class="stat"><b id="stCodes">47</b><span>고장코드</span></div>
+    <div class="stat"><b>13</b><span>예방정비</span></div>
+    <div class="stat"><b>21</b><span>점검 체크</span></div>
+    <div class="stat"><b id="stBasics">44</b><span>기초 용어·팁</span></div>
+  </div>
+  <p class="herote">학습과 업무 효율을 위한 기록입니다. 수치·주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 항상 우선입니다.</p>
+</div>
+
 <div class="installwrap" id="installwrap" hidden>
   <div class="installband">
-    <img src="assets/icon-192.png" alt="부산샤시 앱 아이콘" width="46" height="46">
-    <div class="tx">
-      <b>📱 앱으로 홈 화면에 설치</b>
-      <p id="installnote">한 번 깔아 두면 야드에서 인터넷 없이도 열립니다.</p>
+    <span class="ibadge">PWA</span>
+    <div class="itx">
+      <b>홈 화면에 추가</b>
+      <p id="installnote">한 번 열어 두면 신호가 약한 곳에서도 오프라인으로 열립니다.</p>
     </div>
-    <button class="go" id="installgo" type="button">설치</button>
+    <button id="installgo" type="button">설치</button>
   </div>
   <div class="iossteps" id="iossteps" hidden>
     <p><b>아이폰·아이패드는 사파리에서</b> 아래 순서로 추가합니다.</p>
-    <ol class="steps">
+    <ol>
       <li>사파리 하단(또는 상단)의 <b>공유</b> 버튼을 누릅니다.</li>
       <li>목록을 내려 <b>홈 화면에 추가</b>를 누릅니다.</li>
-      <li>이름이 <b>부산샤시</b>인지 보고 <b>추가</b>를 누릅니다.</li>
+      <li>이름이 <b>샤시랩</b>인지 확인하고 <b>추가</b>를 누릅니다.</li>
     </ol>
-    <p>홈 화면 아이콘으로 열면 주소창 없이 앱처럼 뜨고, 한 번 연 뒤에는 신호가 없어도 열립니다.</p>
+    <p>홈 화면 아이콘으로 열면 주소창 없이 뜨고, 한 번 연 뒤에는 신호가 없어도 열립니다.</p>
   </div>
 </div>
 
-<!-- ================= 1 ================= -->
 <section class="panel" id="p-1" role="tabpanel" aria-labelledby="tab-1">
 
-  <h2 class="sec-h">WABCO EBS·ABS 경고등</h2>
+  <h2 class="sec-h"><span class="secnum">sec.01 · brake electronics</span>WABCO EBS·ABS 경고등</h2>
   <p class="sec-sub">불이 들어왔을 때 제일 먼저 할 일은 색을 보는 것입니다.</p>
 
   <div class="legend">
@@ -1141,7 +631,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
         <li><b>휠센서</b> — 센서 끝과 톤휠 사이 간극, 센서 배선이 브레이크 드럼에 스쳤는지 확인.</li>
         <li><b>진단기</b> — 여기까지 왔으면 코드를 읽어야 합니다. 무작정 부품부터 갈면 비용만 나갑니다.</li>
       </ol>
-      <p>5번에서 막히면 그때 부르시면 됩니다. <b>차종·축수·경고등 색</b>을 알려 주시면 부품을 들고 갈 수 있습니다.</p>
+      <p>5번까지 와도 코드가 남으면 그때는 진단기가 필요합니다. <b>차종·축수·경고등 색</b>을 적어 두면 진단 순서를 훨씬 빨리 좁힐 수 있습니다.</p>
     </div>
   </div>
 
@@ -1159,7 +649,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
 <!-- ================= 2 ================= -->
 <section class="panel" id="p-2" role="tabpanel" aria-labelledby="tab-2" hidden>
 
-  <h2 class="sec-h">7핀 등화류 미등·브레이크등</h2>
+  <h2 class="sec-h"><span class="secnum">sec.02 · lighting</span>7핀 등화류 미등·브레이크등</h2>
   <p class="sec-sub">등이 안 들어올 때, 등기구를 갈기 전에 접지부터 보십시오.</p>
 
   <div class="legend">
@@ -1263,7 +753,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
 <!-- ================= 3 ================= -->
 <section class="panel" id="p-3" role="tabpanel" aria-labelledby="tab-3" hidden>
 
-  <h2 class="sec-h">에어 누기 · 동절기 결빙</h2>
+  <h2 class="sec-h"><span class="secnum">sec.03 · air system</span>에어 누기 · 동절기 결빙</h2>
   <p class="sec-sub">겨울에 서는 차는 대개 이 세 곳입니다. 커플링, 드레인, 릴레이밸브.</p>
 
   <div class="acc" data-open="true">
@@ -1325,8 +815,8 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
 <!-- ================= 4 ================= -->
 <section class="panel" id="p-4" role="tabpanel" aria-labelledby="tab-4" hidden>
 
-  <h2 class="sec-h">주요 정비 항목 · 구리스</h2>
-  <p class="sec-sub">출장에서 가장 많이 부르는 다섯 가지와, 그때 쓰는 기준입니다.</p>
+  <h2 class="sec-h"><span class="secnum">sec.04 · service items</span>주요 정비 항목 · 구리스</h2>
+  <p class="sec-sub">현장에서 자주 만나는 다섯 가지와, 그때 쓰는 판단 기준입니다.</p>
 
   <div class="cardlist">
     <div class="icard">
@@ -1351,7 +841,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
     </div>
   </div>
 
-  <h2 class="sec-h" style="margin-top:28px" id="maint-h">예방 정비 주기표 · 소모품 <span style="font-size:15px;font-weight:800;color:var(--muted);letter-spacing:0">13종</span></h2>
+  <h2 class="sec-h" id="maint-h"><span class="secnum">sec.04-b · interval table</span>예방 정비 주기표 <span class="sub13">13종</span></h2>
   <p class="sec-sub">현장에서 가장 많이 갈리는 소모품입니다. <b>점검 주기</b>(이때 봅니다)와 <b>교체 기준</b>(이러면 갈아야 합니다)을 섞지 않고 따로 적었습니다.</p>
 
   <h3 class="mgrp">매일 · 매주 <span class="cnt">4종</span></h3>
@@ -1457,16 +947,16 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
 
   <div class="acc" style="margin-top:16px">
     <button class="acc-h" aria-expanded="false" aria-controls="a4-1">
-      <span class="num">+</span><span class="acc-t">출장 부를 때 알려 주시면 좋은 것</span><span class="chev" aria-hidden="true"></span>
+      <span class="num">+</span><span class="acc-t">정비 기록에 남겨 둘 네 가지</span><span class="chev" aria-hidden="true"></span>
     </button>
     <div class="acc-b" id="a4-1" hidden>
       <ol class="steps">
         <li><b>차종과 축수</b> — 20ft·40ft, 3축·4축·리프팅축 유무</li>
         <li><b>증상</b> — 경고등 색, 어느 등이 안 들어오는지, 어디서 공기 소리가 나는지</li>
-        <li><b>위치</b> — 부산신항 몇 부두, 용원, 감천항 중 어디인지</li>
-        <li><b>가능한 시간</b> — 야간·주말·공휴일도 출동합니다. 시간을 미리 주시면 부품을 챙겨 갑니다</li>
+        <li><b>측정값</b> — 7핀 전압, 에어 압력, 휠센서 간극처럼 숫자로 남는 것</li>
+        <li><b>작업 전 사진</b> — 경고등·커넥터·등기구를 찍어 두면 다음 고장 때 비교가 됩니다</li>
       </ol>
-      <p>사진 한 장이면 더 빠릅니다. 경고등, 커넥터, 등기구를 찍어 보내 주십시오.</p>
+      <p>같은 차가 다시 들어왔을 때 <b>지난 기록과 비교</b>하는 것이 진단의 절반입니다. 날짜·주행거리·바꾼 부품을 한 줄로 적어 두십시오.</p>
     </div>
   </div>
 
@@ -1475,7 +965,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
       <span class="num">+</span><span class="acc-t">이 페이지에 대하여</span><span class="chev" aria-hidden="true"></span>
     </button>
     <div class="acc-b" id="a4-2" hidden>
-      <p>현장에서 바로 쓰는 <b>자가 점검 안내</b>입니다. 여기까지 해 보시고 안 되면 부르시는 것이 가장 빠릅니다.</p>
+      <p><b>샤시랩</b>은 트레일러·컨테이너 샤시 정비를 공부하고 현장 업무 효율을 높이려고 모은 <b>개인 기술 노트</b>입니다. 영리 목적 없는 학습·기록용 아카이브입니다.</p>
       <p>제동 장치의 분해·교체처럼 <b>성능에 직접 영향이 있는 작업</b>은 장비와 규정이 갖춰진 곳에서 해야 합니다. 이 페이지의 수치는 현장 기준 참고치이며, 차량 제조사 매뉴얼이 항상 우선입니다.</p>
     </div>
   </div>
@@ -1484,15 +974,15 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
 <!-- ================= 5 : CODE FINDER ================= -->
 <section class="panel" id="p-5" role="tabpanel" aria-labelledby="tab-5" hidden>
 
-  <h2 class="sec-h">고장코드 · 기초 팁 검색</h2>
+  <h2 class="sec-h"><span class="secnum">sec.05 · lookup</span>고장코드 · 기초 팁 검색</h2>
   <p class="sec-sub">경고등 색, 코드(SPN·FMI·블링크), 증상, 부품 이름(라이닝·에어백·유볼트) 아무거나 넣으십시오.</p>
 
   <div class="sfield">
-    <span class="mag" aria-hidden="true">🔍</span>
+    <span class="mag" aria-hidden="true">⌕</span>
     <input id="fq" type="search" inputmode="search" autocomplete="off" spellcheck="false"
            placeholder="예: 라이닝 · 유볼트 · SPN 7" aria-label="고장코드·기초 팁 검색">
     <button class="clr" id="fclr" type="button" aria-label="검색어 지우기">✕</button>
-    <button class="go" id="fgo" type="button" aria-label="입력한 검색어로 검색"><span class="gmag" aria-hidden="true">🔍</span>검색</button>
+    <button id="fgo" type="button" aria-label="입력한 검색어로 검색">검색</button>
   </div>
 
   <div class="seg" role="group" aria-label="검색 범위">
@@ -1517,7 +1007,6 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
 
   <div class="fchips" id="bchips" role="group" aria-label="기초 팁 분류" hidden>
     <button class="fchip" type="button" data-bg="all" aria-pressed="true">전체</button>
-    <button class="fchip" type="button" data-bg="price" aria-pressed="false">출동비</button>
     <button class="fchip" type="button" data-bg="struct" aria-pressed="false">구조·결합</button>
     <button class="fchip" type="button" data-bg="air" aria-pressed="false">에어·제동</button>
     <button class="fchip" type="button" data-bg="elec" aria-pressed="false">전기·등화</button>
@@ -1534,18 +1023,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
 
   <div class="flist" id="flist" aria-live="polite"></div>
 
-  <div class="spotslot">
-    <button class="sponsor mini" type="button" data-ad aria-label="파트너·스폰서 배너 광고 문의 열기">
-      <span class="sicon" aria-hidden="true">📢</span>
-      <span class="stx">
-        <span class="sname">이 자리에 업체 배너가 들어갑니다</span>
-        <span class="ssub">부산신항·용원 타이어·부품·주유 업체 광고 문의</span>
-      </span>
-      <span class="sgo">문의</span>
-    </button>
-  </div>
-
-  <div class="acc" style="margin-top:14px">
+  <div class="acc" style="margin-top:18px">
     <button class="acc-h" aria-expanded="false" aria-controls="a5-1">
       <span class="num">?</span><span class="acc-t">코드 읽는 법 — SPN·FMI와 블링크 코드</span><span class="chev" aria-hidden="true"></span>
     </button>
@@ -1557,361 +1035,135 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
     </div>
   </div>
 
-  <p class="fdisk">코드와 측정값은 WABCO·Knorr-Bremse 공개 기술자료 기준입니다. ECU 세대와 파라미터에 따라 다를 수 있고, 진단기에 뜬 코드가 항상 우선입니다. 제동 계통의 분해·교체는 장비와 규정이 갖춰진 곳에서 하십시오.</p>
+  <p class="fdisk">코드와 측정값은 WABCO·Knorr-Bremse 공개 기술자료와 현장 기록을 정리한 것입니다. ECU 세대와 파라미터에 따라 다를 수 있고, 진단기에 뜬 코드가 항상 우선입니다. 제동 계통의 분해·교체는 장비와 규정이 갖춰진 곳에서 하십시오.</p>
 </section>
 
-<!-- ================= 출동비 안내 ================= -->
-<section class="price-sec" id="price" aria-labelledby="price-h">
-  <div class="price-h">
-    <h2 id="price-h"><span class="em" aria-hidden="true">💰</span>출동비 안내</h2>
-    <span class="pwhere">부산신항 · 진해 용원 기준</span>
-  </div>
-  <p class="price-sub">부품값을 빼고 <b>현장에 나가는 값</b>부터 알려 드립니다. 수리 범위와 부품은 차량 상태를 보고 <b>작업 전에</b> 금액을 정합니다.</p>
-
-  <div class="price-main">
-    <span class="pm-l">출장 기본 점검</span>
-    <span class="pm-v">50,000<small>원</small></span>
-    <span class="pm-n">현장 방문과 기본 진단까지. 수리를 진행하면 이 값을 공임에 반영하거나 협의합니다.</span>
-  </div>
-
-  <ul class="price-list">
-    <li><b>등화류 · 7핀/15핀 배선 수리</b><span class="pv">현장 확인 후 안내</span><em>부품 실비 별도</em></li>
-    <li><b>에어라인 · 글래드핸드 누기 점검/교체</b><span class="pv">현장 확인 후 안내</span><em>부품 실비 별도</em></li>
-    <li><b>WABCO EBS·ABS 경고등·센서 점검</b><span class="pv">현장 확인 후 안내</span><em>단순 점검·리셋과 부품 교체를 구분해 안내</em></li>
-  </ul>
-
-  <p class="price-note"><b>참고</b> — 원거리(김해·양산·창원 외곽 등), 야간·공휴일 긴급 출동, 부품·자재비는 작업 전에 미리 알려 드립니다.</p>
-
-  <div class="price-coupon">
-    <span class="pc-tag">당근 쿠폰</span>
-    <p><b>첫 출장 5,000원 할인</b> — 당근 비즈프로필 <b>부산샤시 출장정비</b>에서 쿠폰을 받아 오시면 출장 기본 점검 50,000원에서 5,000원 깎아 드립니다. 1인 1회, 다른 할인·쿠폰과 중복 사용은 안 됩니다.</p>
-  </div>
-</section>
-
-<!-- ================= CTA ================= -->
-<div class="cta-sec">
-  <h2>지금 서 있습니까?<br><span>출동 문의는 오픈채팅</span>으로</h2>
-  <p>차종·축수·증상·위치를 한 줄로 보내 주시면 부품을 챙겨 출발합니다.</p>
-  <div class="regionrow">
-    <span>부산신항</span><span>진해 용원</span><span>감천항</span><span>야간·주말·공휴일</span>
-  </div>
-  <a class="btn btn-kakao" href="https://open.kakao.com/o/pKEnQgZi" target="_blank" rel="noopener">
-    <span class="em" aria-hidden="true">💬</span> 카카오톡 오픈채팅 열기
-  </a>
-  <button class="btn btn-amber" type="button" data-quick style="margin-top:10px">
-    <span class="em" aria-hidden="true">🚚</span> 출동 빠른 문의 <span style="font-size:13px;font-weight:800;opacity:.7">30초 작성</span>
-  </button>
-  <button class="btn btn-ghost" type="button" data-share>
-    <span class="em" aria-hidden="true">📤</span> 앱 공유하기
-  </button>
-  <button class="sharemore" type="button" data-share="qr">QR 코드·문구 복사로 보내기</button>
-</div>
-
-<!-- ================= 파트너 · 스폰서 배너 ================= -->
-<div class="adslot">
-  <button class="sponsor" type="button" data-ad aria-label="파트너·스폰서 배너 광고 문의 열기">
-    <span class="sicon" aria-hidden="true">📢</span>
-    <span class="stx">
-      <span class="stag">PARTNER</span>
-      <span class="sname">파트너 · 스폰서 배너 자리</span>
-      <span class="ssub">부산신항·용원 타이어·부품·주유·특장 업체 광고 문의</span>
-    </span>
-    <span class="sgo">문의 →</span>
-  </button>
-</div>
-
-<!-- ================= EBOOK ================= -->
-<section class="ebook" id="ebook" aria-labelledby="ebook-h">
-  <div class="cover">
-    <img src="assets/ebook-cover.jpg" alt="컨테이너 샤시 현장 정비 완벽 가이드 표지" loading="lazy" width="800" height="600">
-    <span class="badge">전자책 · PDF 67쪽</span>
-  </div>
-  <div class="body">
-    <h2 id="ebook-h">컨테이너 샤시<br>현장 정비 완벽 가이드</h2>
-    <p class="sub">3부 17장 · 현장에서 바로 펼치는 순서</p>
-    <ul>
-      <li><b>WABCO TEBS-E</b> — E5·E6·E7 파라미터, 고장코드, 리프팅축·LSV</li>
-      <li><b>등화류 7핀 전기진단</b> — 접지·핀맵·테스트램프 측정 순서</li>
-      <li><b>에어라인·구리스</b> — 누기 찾기, 부위별 선정과 혼유 주의</li>
-    </ul>
-    <div class="actions">
-      <!-- 크몽 판매 페이지가 열리면 아래 href를 그 주소로 바꾸고 문구를 '크몽에서 보기'로 바꿉니다 -->
-      <a class="btn btn-kakao" href="https://open.kakao.com/o/pKEnQgZi" target="_blank" rel="noopener" data-ebook-link="pending">
-        <span class="em" aria-hidden="true">📘</span> 출간 알림 받기 (오픈채팅)
-      </a>
-      <a class="ghost" href="https://blog.naver.com/flea_farm" target="_blank" rel="noopener">목차·미리보기 글 보기</a>
-    </div>
-    <p class="soon">크몽 판매 페이지는 준비 중입니다. 링크가 열리면 이 자리에서 바로 구매할 수 있습니다.</p>
-  </div>
-</section>
-
-<!-- ================= 기사님 후기 ================= -->
-<section class="revsec" id="reviews" aria-labelledby="rev-h">
-  <div class="rev-h">
-    <h2 id="rev-h"><span class="em" aria-hidden="true">⭐</span>기사님 후기</h2>
-    <span class="rev-cnt" id="revcnt" hidden></span>
-  </div>
-  <p class="rev-sub">부산신항·용원에서 <b>직접 다녀가신 기사님</b>들의 한 줄 후기입니다. <b>가입 없이</b> 이름과 한 줄만 적으면 바로 올라갑니다.</p>
-  <form class="rvform" id="rvform" novalidate>
-    <div class="rvrow">
-      <input type="text" id="rvname" name="name" maxlength="12" autocomplete="nickname" placeholder="이름·닉네임" aria-label="이름 또는 닉네임">
-      <input type="text" id="rvcar" name="car" maxlength="20" autocomplete="off" placeholder="차종·지역 (선택)" aria-label="차종 또는 지역 (선택)">
-    </div>
-    <textarea id="rvbody" name="body" maxlength="200" placeholder="어떤 증상이었고 어떻게 해결됐는지 한 줄로 적어 주세요." aria-label="후기 내용"></textarea>
-    <input class="rvhp" type="text" id="rvhp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="rvbtn" type="submit" id="rvsubmit"><span aria-hidden="true">✍️</span> 후기 남기기</button>
-    <p class="rvmsg" id="rvmsg" role="status" aria-live="polite"></p>
-  </form>
-  <div class="rvlist" id="rvlist" aria-live="polite">
-    <div class="rvempty"><b>후기를 불러오는 중…</b><p>잠시만 기다려 주세요.</p></div>
-  </div>
-  <div class="rvfoot">
-    <a class="btn btn-kakao" href="https://open.kakao.com/o/pKEnQgZi" target="_blank" rel="noopener"><span class="em" aria-hidden="true">💬</span> 카카오톡 오픈채팅으로 후기 보내기</a>
-  </div>
-  <p class="rvnote">후기는 무료 공개 댓글 서비스(Zoomment)에 저장되어 모든 방문자에게 그대로 보입니다. 이메일·전화번호는 받지 않습니다. 광고·비방 글은 남기지 말아 주세요.</p>
-</section>
-
-<!-- ================= 방문자 수 ================= -->
-<div class="vcount" aria-live="polite" aria-label="방문자 수">
-  <span class="vc-l"><span class="em" aria-hidden="true">👣</span> 누적 방문 <b id="cnttotal">–</b></span>
-  <span class="vc-dot" aria-hidden="true">·</span>
-  <span class="vc-l">오늘 <b id="cnttoday">–</b></span>
-</div>
-
-<footer>
-  <b>부산샤시 출장정비</b>
-  <p>부산신항 · 진해 용원 · 감천항 — 컨테이너 샤시 등화류, 에어라인, WABCO EBS·ABS</p>
-  <p>이 페이지의 점검 내용은 현장 자가 점검 참고용입니다. 수치는 차량 제조사 매뉴얼이 우선합니다.</p>
-  <p id="footinstall" hidden><button class="freset" id="footinstallbtn" type="button" style="margin:0">📱 이 앱을 홈 화면에 설치</button></p>
-  <p class="fin">© 부산샤시 출장정비</p>
-</footer>
 
 </main>
 
-<div class="ctabar">
-  <div class="inner">
-    <a class="cta-main" href="https://open.kakao.com/o/pKEnQgZi" target="_blank" rel="noopener">
-      <span class="em" aria-hidden="true">💬</span> 카카오톡 오픈채팅<small>문의</small>
-    </a>
-    <div class="cta-sub">
-      <a class="naver" href="https://blog.naver.com/flea_farm" target="_blank" rel="noopener">
-        <span class="b" aria-hidden="true"></span>📝 정비 매뉴얼 블로그
-      </a>
-      <a class="yt" href="https://www.youtube.com/@busan_chassis" target="_blank" rel="noopener">
-        <span class="b" aria-hidden="true"></span>🎬 정비 쇼츠
-      </a>
-    </div>
-  </div>
-</div>
-
-<!-- ================= SHARE MODAL ================= -->
-<div class="modal" id="sharemodal" hidden>
-  <div class="veil" data-close></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareh" aria-describedby="shared">
-    <div class="sheet-grip" aria-hidden="true"></div>
-    <div class="sheet-h">
+<footer class="foot">
+  <div class="foot-in">
+    <div class="frow2">
+      <span class="fmark" aria-hidden="true">샤시</span>
       <div>
-        <h2 id="shareh">📤 앱 공유하기</h2>
-        <p id="shared">기사님께 카톡·문자로 보내면 바로 열립니다. 한 번 설치해 두면 야드에서 신호가 약해도 오프라인으로 열립니다.</p>
-      </div>
-      <button class="sheet-x" type="button" data-close aria-label="공유 창 닫기">✕</button>
-    </div>
-    <button class="btn btn-amber" type="button" id="sharenative" hidden>
-      <span class="em" aria-hidden="true">📱</span> 공유창 열기 <span style="font-size:13px;font-weight:800;opacity:.7">카톡·문자</span>
-    </button>
-    <div class="linkrow">
-      <span class="url" id="shareurl">busanchassis.github.io</span>
-      <button type="button" id="sharecopy">복사</button>
-    </div>
-    <button class="anchorbtn" type="button" id="sharecopyall">📋 추천 문구까지 함께 복사</button>
-    <div class="qrbox">
-      <svg id="qr" viewBox="0 0 37 37" role="img" aria-label="부산샤시 자가진단 앱 주소 QR 코드"></svg>
-      <div class="tx">
-        <b>QR로 직접 보내기</b>
-        <p>카메라로 찍으면 앱이 바로 열립니다. 옆에서 알려 줄 때 가장 빠릅니다.</p>
+        <b>샤시랩</b>
+        <p>트레일러 · 컨테이너 샤시 정비 필드 노트</p>
       </div>
     </div>
-    <p class="sheetnote"><b>추천 문구</b> — 부산샤시 자가진단 · 컨테이너 샤시 경고등·고장코드 3분 자가진단 앱</p>
+    <p class="fn">개인 학습과 업무 효율을 위해 정리한 비영리 기술 아카이브입니다. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다. 제동 계통의 분해·교체는 장비와 규정이 갖춰진 곳에서 하십시오.</p>
+    <p class="mono">© 2026 샤시랩 · vol.01</p>
   </div>
-</div>
-
-<!-- ================= QUICK INQUIRY MODAL ================= -->
-<div class="modal" id="quickmodal" hidden>
-  <div class="veil" data-close></div>
-  <div class="sheet hascta" role="dialog" aria-modal="true" aria-labelledby="quickh" aria-describedby="quickd">
-    <div class="sheet-grip" aria-hidden="true"></div>
-    <div class="sheet-h">
-      <div>
-        <h2 id="quickh">🚚 출동 빠른 문의</h2>
-        <p id="quickd">세 가지만 고르면 문의 문구가 만들어집니다. 차종·증상·위치를 그대로 보내면 부품을 챙겨 출발합니다.</p>
-      </div>
-      <button class="sheet-x" type="button" data-close aria-label="문의 창 닫기">✕</button>
-    </div>
-
-    <div class="qfield">
-      <div class="lab"><span class="n" aria-hidden="true">1</span> 차종 · 축수</div>
-      <p class="sublab">규격</p>
-      <div class="opts" id="optsize" role="group" aria-label="샤시 규격">
-        <button class="opt" type="button" data-g="size" data-v="20ft" aria-pressed="false">20ft</button>
-        <button class="opt" type="button" data-g="size" data-v="40ft" aria-pressed="false">40ft</button>
-        <button class="opt" type="button" data-g="size" data-v="기타 규격" aria-pressed="false">기타</button>
-      </div>
-      <p class="sublab" style="margin-top:10px">축수</p>
-      <div class="opts" id="optaxle" role="group" aria-label="축수">
-        <button class="opt" type="button" data-g="axle" data-v="2축" aria-pressed="false">2축</button>
-        <button class="opt" type="button" data-g="axle" data-v="3축" aria-pressed="false">3축</button>
-        <button class="opt" type="button" data-g="axle" data-v="4축" aria-pressed="false">4축</button>
-        <button class="opt" type="button" data-g="axle" data-v="리프팅축" aria-pressed="false">리프팅축</button>
-        <button class="opt" type="button" data-g="axle" data-v="축수 모름" aria-pressed="false">모름</button>
-      </div>
-    </div>
-
-    <div class="qfield">
-      <div class="lab"><span class="n" aria-hidden="true">2</span> 증상</div>
-      <div class="opts" id="optsym" role="group" aria-label="증상">
-        <button class="opt" type="button" data-g="sym" data-v="EBS·ABS 경고등" aria-pressed="false">EBS·ABS 경고등</button>
-        <button class="opt" type="button" data-g="sym" data-v="등화류(미등·브레이크)" aria-pressed="false">등화류</button>
-        <button class="opt" type="button" data-g="sym" data-v="에어 누기" aria-pressed="false">에어 누기</button>
-        <button class="opt" type="button" data-g="sym" data-v="기타 증상" aria-pressed="false">기타</button>
-      </div>
-    </div>
-
-    <div class="qfield">
-      <div class="lab"><span class="n" aria-hidden="true">3</span> 위치</div>
-      <div class="opts" id="optloc" role="group" aria-label="위치 빠른 선택">
-        <button class="opt" type="button" data-g="loc" data-v="부산신항 부두" aria-pressed="false">부산신항 부두</button>
-        <button class="opt" type="button" data-g="loc" data-v="진해 용원" aria-pressed="false">진해 용원</button>
-        <button class="opt" type="button" data-g="loc" data-v="감천항" aria-pressed="false">감천항</button>
-      </div>
-      <label class="sublab" for="qloc" style="display:block;margin-top:10px">위치 직접 입력 (부두·게이트·도로변)</label>
-      <input class="qtext" id="qloc" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="예: 신항 4부두 게이트 앞">
-    </div>
-
-    <div class="preview">
-      <b>보낼 문의 문구</b>
-      <pre id="qmsg">① ② ③을 고르면 문의 문구가 여기에 정리됩니다.</pre>
-    </div>
-    <p class="sheetnote" id="quicknote">문의 문구는 복사만 되고 자동으로 전송되지 않습니다. 오픈채팅 창에 붙여 넣어 주세요.</p>
-
-    <div class="sheet-cta">
-      <button class="btn btn-amber" type="button" id="quicksend">
-        <span class="em" aria-hidden="true">📋</span> 문구 복사 후 오픈채팅 열기
-      </button>
-      <a class="minilink" href="https://open.kakao.com/o/pKEnQgZi" target="_blank" rel="noopener">오픈채팅만 열기</a>
-    </div>
-  </div>
-</div>
-
-<!-- ================= AD INQUIRY MODAL ================= -->
-<div class="modal" id="admodal" hidden>
-  <div class="veil" data-close></div>
-  <div class="sheet hascta" role="dialog" aria-modal="true" aria-labelledby="adh" aria-describedby="add">
-    <div class="sheet-grip" aria-hidden="true"></div>
-    <div class="sheet-h">
-      <div>
-        <h2 id="adh">📢 광고 · 파트너 문의</h2>
-        <p id="add">부산신항·용원에서 타이어·부품·주유·특장·세차를 하는 업체라면 이 자리에 배너를 올릴 수 있습니다. 업종과 기간만 골라 주시면 문의 문구가 만들어집니다.</p>
-      </div>
-      <button class="sheet-x" type="button" data-close aria-label="광고 문의 창 닫기">✕</button>
-    </div>
-
-    <div class="qfield">
-      <div class="lab"><span class="n" aria-hidden="true">1</span> 업종</div>
-      <div class="opts" id="optsector" role="group" aria-label="업체 업종">
-        <button class="aopt" type="button" data-g="sector" data-v="타이어" aria-pressed="false">타이어</button>
-        <button class="aopt" type="button" data-g="sector" data-v="부품·공구" aria-pressed="false">부품·공구</button>
-        <button class="aopt" type="button" data-g="sector" data-v="주유·윤활" aria-pressed="false">주유·윤활</button>
-        <button class="aopt" type="button" data-g="sector" data-v="특장·용접" aria-pressed="false">특장·용접</button>
-        <button class="aopt" type="button" data-g="sector" data-v="세차·기타" aria-pressed="false">세차·기타</button>
-      </div>
-    </div>
-
-    <div class="qfield">
-      <div class="lab"><span class="n" aria-hidden="true">2</span> 희망 기간</div>
-      <div class="opts" id="optterm" role="group" aria-label="희망 기간">
-        <button class="aopt" type="button" data-g="term" data-v="1개월" aria-pressed="false">1개월</button>
-        <button class="aopt" type="button" data-g="term" data-v="3개월" aria-pressed="false">3개월</button>
-        <button class="aopt" type="button" data-g="term" data-v="6개월" aria-pressed="false">6개월</button>
-        <button class="aopt" type="button" data-g="term" data-v="협의" aria-pressed="false">협의</button>
-      </div>
-    </div>
-
-    <div class="preview">
-      <b>보낼 문의 문구</b>
-      <pre id="admsg">① ②를 고르면 문의 문구가 여기에 정리됩니다.</pre>
-    </div>
-    <p class="sheetnote">배너 자리·노출 위치·단가는 협의로 안내드립니다. 문의 문구는 복사만 되고 자동으로 전송되지 않습니다.</p>
-
-    <div class="sheet-cta">
-      <button class="btn btn-amber" type="button" id="adsend">
-        <span class="em" aria-hidden="true">📋</span> 문구 복사 후 오픈채팅 열기
-      </button>
-      <a class="minilink" href="https://open.kakao.com/o/pKEnQgZi" target="_blank" rel="noopener">오픈채팅만 열기</a>
-    </div>
-  </div>
-</div>
+</footer>
 
 <script>
+/* ============================================================
+   샤시랩 — tabs · accordion · checklist · search · theme
+   ============================================================ */
 (function(){
-  "use strict";
+"use strict";
 
-  /* ---- tabs ---- */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+/* ---------------- theme ---------------- */
+var root = document.documentElement;
+var tmeta = document.querySelector('meta[name="theme-color"]');
+var themebtn = document.getElementById("themebtn");
+function prefersDark(){
+  try{ return window.matchMedia("(prefers-color-scheme: dark)").matches; }catch(e){ return true; }
+}
+function applyTheme(t){
+  if (t === "light" || t === "dark"){ root.setAttribute("data-theme", t); }
+  else { root.removeAttribute("data-theme"); }
+  var dark = t ? t === "dark" : prefersDark();
+  if (tmeta) tmeta.setAttribute("content", dark ? "#0F172A" : "#F3F5F8");
+  if (themebtn) themebtn.setAttribute("aria-label", dark ? "라이트 테마로 보기" : "다크 테마로 보기");
+}
+if (themebtn){
+  themebtn.addEventListener("click", function(){
+    var cur = root.getAttribute("data-theme");
+    var dark = cur ? cur === "dark" : prefersDark();
+    var next = dark ? "light" : "dark";
+    try{ localStorage.setItem("sasshi.theme", next); }catch(e){}
+    applyTheme(next);
+  });
+}
 
-  function selectTab(tab, focus){
-    tabs.forEach(function(t){
-      var on = t === tab;
-      t.setAttribute("aria-selected", on ? "true" : "false");
-      t.tabIndex = on ? 0 : -1;
-    });
-    panels.forEach(function(p){
-      p.hidden = p.id !== tab.getAttribute("aria-controls");
-    });
-    if (focus) tab.focus({preventScroll:true});
+/* ---------------- tabs ---------------- */
+var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+var tabbar = document.querySelector(".tabbar");
+
+function selectTab(tab, focus, noScroll){
+  tabs.forEach(function(t){
+    var on = t === tab;
+    t.setAttribute("aria-selected", on ? "true" : "false");
+    t.tabIndex = on ? 0 : -1;
+    var panel = document.getElementById(t.getAttribute("aria-controls"));
+    if (panel) panel.hidden = !on;
+  });
+  if (focus) tab.focus();
+  tab.scrollIntoView({block:"nearest", inline:"nearest"});
+  try{ sessionStorage.setItem("sasshi.tab", tab.id); }catch(e){}
+  if (!noScroll && tabbar){
+    var panel = document.getElementById(tab.getAttribute("aria-controls"));
+    var h = tabbar.getBoundingClientRect().height;
+    var y = tabbar.getBoundingClientRect().top + window.pageYOffset;
+    if (panel) y = panel.getBoundingClientRect().top + window.pageYOffset - h + 10;
+    y = Math.max(0, y);
+    if (Math.abs(window.pageYOffset - y) > 8) window.scrollTo({top: y, behavior: "smooth"});
   }
+}
 
-  tabs.forEach(function(tab, i){
-    tab.addEventListener("click", function(){
-      selectTab(tab, false);
-      /* 탭을 고르면 해당 패널이 화면 밖에 있을 때 그 자리로 내려 줍니다 */
-      var panel = document.getElementById(tab.getAttribute("aria-controls"));
-      if (panel && !panel.hidden){
-        var top = panel.getBoundingClientRect().top;
-        if (top > 160 || top < -160){
-          try{ panel.scrollIntoView({ block: "start", behavior: "smooth" }); }
-          catch(e){ try{ panel.scrollIntoView(true); }catch(_e){} }
-        }
-      }
-    });
-    tab.addEventListener("keydown", function(e){
-      var k = e.key, next = null;
-      if (k === "ArrowRight" || k === "ArrowDown") next = tabs[(i + 1) % tabs.length];
-      else if (k === "ArrowLeft" || k === "ArrowUp") next = tabs[(i - 1 + tabs.length) % tabs.length];
-      else if (k === "Home") next = tabs[0];
-      else if (k === "End") next = tabs[tabs.length - 1];
-      if (next){ e.preventDefault(); selectTab(next, true); }
-    });
+tabs.forEach(function(tab, i){
+  tab.addEventListener("click", function(){ selectTab(tab, false); });
+  tab.addEventListener("keydown", function(e){
+    var k = e.key, next = null;
+    if (k === "ArrowRight" || k === "ArrowDown") next = tabs[(i + 1) % tabs.length];
+    else if (k === "ArrowLeft" || k === "ArrowUp") next = tabs[(i - 1 + tabs.length) % tabs.length];
+    else if (k === "Home") next = tabs[0];
+    else if (k === "End") next = tabs[tabs.length - 1];
+    if (next){ e.preventDefault(); selectTab(next, true); }
   });
+});
 
-  /* ---- accordions ---- */
-  var accs = Array.prototype.slice.call(document.querySelectorAll(".acc"));
-  accs.forEach(function(acc){
-    var head = acc.querySelector(".acc-h");
-    var body = acc.querySelector(".acc-b");
-    head.addEventListener("click", function(){
-      var open = acc.getAttribute("data-open") === "true";
-      acc.setAttribute("data-open", open ? "false" : "true");
-      head.setAttribute("aria-expanded", open ? "false" : "true");
-      body.hidden = open;
-    });
+/* ---------------- accordion ---------------- */
+Array.prototype.forEach.call(document.querySelectorAll(".acc"), function(acc){
+  var head = acc.querySelector(".acc-h");
+  var body = acc.querySelector(".acc-b");
+  if (!head || !body) return;
+  head.addEventListener("click", function(){
+    var open = acc.getAttribute("data-open") === "true";
+    acc.setAttribute("data-open", open ? "false" : "true");
+    head.setAttribute("aria-expanded", open ? "false" : "true");
+    body.hidden = open;
   });
+});
 
-  /* =========================================================
-     고장코드 · 증상 DB
-     기준: WABCO TEBS-E 진단자료(SPN/FMI), WABCO ABS D/E 블링크코드,
-           Knorr-Bremse KB4TA 블링크코드, ISO 7638 / 1185 / 3731 / 12098
-     ========================================================= */
+/* ---------------- checklist ---------------- */
+var NS = "sasshi.chk.v1.";
+function store(key, val){
+  try{
+    if (val === undefined) return localStorage.getItem(key);
+    localStorage.setItem(key, val);
+  }catch(e){}
+  return null;
+}
+function refreshCount(group){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.chk[data-g="' + group + '"]'));
+  var on = items.filter(function(b){ return b.getAttribute("aria-pressed") === "true"; }).length;
+  var label = document.querySelector('[data-count-for="' + group + '"]');
+  if (label) label.textContent = on + "/" + items.length;
+}
+Array.prototype.forEach.call(document.querySelectorAll(".chk"), function(btn){
+  var key = NS + btn.getAttribute("data-g") + "." + btn.getAttribute("data-k");
+  if (store(key) === "1") btn.setAttribute("aria-pressed", "true");
+  btn.addEventListener("click", function(){
+    var on = btn.getAttribute("aria-pressed") === "true";
+    btn.setAttribute("aria-pressed", on ? "false" : "true");
+    store(key, on ? "0" : "1");
+    refreshCount(btn.getAttribute("data-g"));
+  });
+});
+["ebs","lamp","air","maint"].forEach(refreshCount);
+
+/* ---------------- data ---------------- */
   var CODES = [
 
   /* ---- 경고등 ---- */
@@ -1923,7 +1175,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
   {g:"lamp", c:"적색등", t:"적색 경고등이 켜졌다 — 그 자리에서 멈춤", k:"적색 빨강 red 경고등 제동 제동압 운행중지", src:"WABCO TEBS-E",
    m:"TEBS-E에서 적색은 제동 계통의 중대 고장(Class 2)입니다. 황색처럼 ABS만 꺼진 것이 아니라 제동력 배분·압력에 문제가 있을 수 있어 운행을 멈추고 확인해야 합니다.",
    w:"공급 압력 부족, 릴레이밸브·압력센서 고장, 같은 고장이 반복돼 전자 제동이 잠긴(래치) 경우입니다.",
-   s:["게이지 압력이 8bar 근처까지 차는지 확인.","커플링(적색·황색) 결합과 패킹 확인 — 황색 먼저, 적색 나중.","시동을 끄고 30초 뒤 다시 켜서 잔류 고장인지 확인.","주행하지 말고 차종·축수·등 색을 문자로 알려 주십시오."]},
+   s:["게이지 압력이 8bar 근처까지 차는지 확인.","커플링(적색·황색) 결합과 패킹 확인 — 황색 먼저, 적색 나중.","시동을 끄고 30초 뒤 다시 켜서 잔류 고장인지 확인.","주행하지 말고 차종·축수·등 색을 적어 두고, 진단기로 코드를 읽습니다."]},
 
   {g:"lamp", c:"간헐 점등", t:"경고등이 가끔 켜졌다 꺼진다 (진동·비 올 때)", k:"간헐 깜빡 점멸 진동 비 세차 물기 접촉불량", src:"WABCO 공통",
    m:"순간적으로 끊겼다 붙는 고장입니다. 지속 고장이 아니면 코드가 저장만 되고 램프는 꺼져 있을 수 있습니다.",
@@ -2166,22 +1418,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
 
   ];
 
-  /* =========================================================
-     기초 용어 · 팁 DB — 입문자가 자주 묻는 부품·현장 용어
-     톤: 실무 매뉴얼(짧고 명확, 점검 포인트 중심)
-     ========================================================= */
   var BASICS = [
-
-  /* ---- 출동비 · 요금 안내 ---- */
-  {n:"출동비 · 출장 정비 요금", en:"Service Price", g:"price",
-   k:"출동비 출장비 출장 정비 가격 요금 금액 견적 기본 점검 출장 5만원 50000 50,000 할인 쿠폰 첫출장 당근 원거리 야간 공휴일 부품 실비",
-   m:"현장에 나가는 값(출장 기본 점검)은 50,000원입니다. 수리를 진행하면 이 값을 공임에 반영하거나 협의합니다. 부품값과 수리 공임은 차량 상태를 보고 작업 전에 따로 안내하며, 견적은 무료입니다.",
-   p:["<b>출장 기본 점검 — 50,000원</b> (부산신항·진해 용원 일대 현장 방문 + 기본 진단)",
-      "<b>등화류·7핀/15핀 배선 수리</b> — 현장 확인 후 안내, 부품 실비 별도",
-      "<b>에어라인·글래드핸드 누기 점검/교체</b> — 현장 확인 후 안내, 부품 실비 별도",
-      "<b>WABCO EBS·ABS 경고등·센서 점검</b> — 단순 점검·리셋과 부품 교체를 구분해 안내",
-      "원거리(김해·양산·창원 외곽 등), 야간·공휴일 긴급 출동, 부품·자재비는 작업 전에 미리 알려 드립니다.",
-      "<b>당근 첫 출장 5,000원 할인</b> — 당근 비즈프로필 ‘부산샤시 출장정비’ 쿠폰(1인 1회, 중복 불가)"]},
 
   /* ---- 구조 · 결합 ---- */
   {n:"유볼트", en:"U-Bolt", g:"struct",
@@ -2226,7 +1463,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
    p:["구멍이 찢어졌거나 벌어졌으면 트위스트락이 헐겁게 물립니다.",
       "컨테이너가 샤시 위 네 곳에 바르게 앉았는지 봅니다.",
       "구멍 안 흙·녹을 털어 내고 핀을 넣습니다.",
-      "찢어진 코너캐스팅은 수리 업체 판단이 필요합니다."]},
+      "찢어진 코너캐스팅은 전문 정비 판단이 필요합니다."]},
 
   {n:"판스프링(리프스프링)", en:"Leaf Spring", g:"struct",
    k:"판스프링 리프스프링 판 스프링 셰클 부싱 중심볼트 서스펜션",
@@ -2445,8 +1682,8 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
    w:"규격이 다른 타이어를 섞으면 편마모·쏠림과 함께 ABS 경고등이 따라옵니다."},
 
   {n:"차대번호(VIN) · 샤시 제원표 위치", en:"VIN / Chassis Plate", g:"car",
-   k:"차대번호 vin 제원표 명판 위치 사진 부품 주문 문의 프레임 우측 각인 차종 연식",
-   m:"부품 주문이나 출장 문의 때 차대번호와 제원표 사진이 있으면 차종·연식·축수를 바로 맞출 수 있습니다.",
+   k:"차대번호 vin 제원표 명판 위치 사진 부품 주문 확인 프레임 우측 각인 차종 연식",
+   m:"부품을 주문하거나 정비를 맡길 때 차대번호와 제원표 사진이 있으면 차종·연식·축수를 바로 맞출 수 있습니다.",
    p:["차대번호는 대개 프레임 오른쪽 앞부분에 각인돼 있습니다. 흙을 닦고 정면에서 찍습니다.",
       "제원표(명판)는 프레임 앞쪽이나 차체 측면에 붙어 있습니다. 최대 적재·축수·타이어 규격이 적혀 있습니다.",
       "모듈레이터·액슬 명판도 함께 찍으면 진단과 부품 호환을 빨리 확인합니다.",
@@ -2473,7 +1710,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
       "같은 축 좌우를 함께 봅니다. 한쪽만 새로 갈면 제동이 한쪽으로 쏠립니다.",
       "오일·그리스가 묻은 라이닝은 닦아도 제동력이 돌아오지 않습니다 — 교체 대상입니다.",
       "교체할 때 드럼 내경도 재서 규정 한계를 넘었으면 드럼까지 갑니다."],
-   w:"리벳이 드럼을 긁으면 드럼 내경까지 상해 비용이 두 배가 됩니다. 3~4mm는 마지막 경고입니다."},
+   w:"리벳이 드럼을 긁으면 드럼 내경까지 상해 수리 범위가 커집니다. 3~4mm는 마지막 경고입니다."},
 
   {n:"유압 쇼바 (쇼크업소버)", en:"Shock Absorber", g:"maint",
    k:"유압쇼바 유압 쇼바 쇼크업소버 쇼크 업소버 댐퍼 오일 누유 부싱 컵핑 편마모 출렁 교체주기 점검주기 정비주기 예방정비 소모품",
@@ -2609,774 +1846,347 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
 
   ];
 
-  /* ---- checklist with localStorage ---- */
-  var NS = "busanchassis.chk.v1.";
-  function store(key, val){
-    try{
-      if (val === undefined) return localStorage.getItem(key);
-      localStorage.setItem(key, val);
-    }catch(e){}
-    return null;
-  }
 
-  function refreshCount(group){
-    var items = Array.prototype.slice.call(document.querySelectorAll('.chk[data-g="' + group + '"]'));
-    var on = items.filter(function(b){ return b.getAttribute("aria-pressed") === "true"; }).length;
-    var label = document.querySelector('[data-count-for="' + group + '"]');
-    if (label) label.textContent = on + "/" + items.length;
-  }
+var BGROUPS = [
+  { id: "struct", h: "구조 · 결합" },
+  { id: "air", h: "에어 · 제동" },
+  { id: "elec", h: "전기 · 등화" },
+  { id: "car", h: "차량 · 운행" },
+  { id: "maint", h: "예방 정비 · 소모품 주기" }
+];
+var QT = ["유볼트","트위스트락","랜딩기어","킹핀","글래드핸드","푸시로드","전자퓨즈","7핀","리프팅축","에어탱크","휠너트","편마모","결빙","라이닝","쇼바","에어백","챔버","리데나"];
 
-  var chks = Array.prototype.slice.call(document.querySelectorAll(".chk"));
-  chks.forEach(function(btn){
-    var key = NS + btn.getAttribute("data-g") + "." + btn.getAttribute("data-k");
-    if (store(key) === "1"){
-      btn.setAttribute("aria-pressed", "true");
-    }
-    btn.addEventListener("click", function(){
-      var on = btn.getAttribute("aria-pressed") === "true";
-      btn.setAttribute("aria-pressed", on ? "false" : "true");
-      store(key, on ? "0" : "1");
-      refreshCount(btn.getAttribute("data-g"));
-    });
+/* ---------------- search ---------------- */
+var flistEl = document.getElementById("flist");
+var fqEl = document.getElementById("fq");
+var fclr = document.getElementById("fclr");
+var fgo = document.getElementById("fgo");
+var fcount = document.getElementById("fcount");
+var freset = document.getElementById("freset");
+var cchipsEl = document.getElementById("cchips");
+var bchipsEl = document.getElementById("bchips");
+var qtbox = document.getElementById("qtbox");
+var fstate = { q: "", type: "all", cat: "all", bg: "all" };
+
+var stCodes = document.getElementById("stCodes");
+var stBasics = document.getElementById("stBasics");
+if (stCodes) stCodes.textContent = CODES.length;
+if (stBasics) stBasics.textContent = BASICS.length;
+
+function escHtml(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
   });
-  ["ebs","lamp","air","maint"].forEach(refreshCount);
-
-  /* ===================== 고장코드 · 기초 팁 통합검색 ===================== */
-  var flistEl = document.getElementById("flist");
-  var fq = document.getElementById("fq");
-  var fclr = document.getElementById("fclr");
-  var fgo = document.getElementById("fgo");
-  var fcount = document.getElementById("fcount");
-  var freset = document.getElementById("freset");
-  var cchipsEl = document.getElementById("cchips");
-  var bchipsEl = document.getElementById("bchips");
-  var qtbox = document.getElementById("qtbox");
-  var fchipEls = Array.prototype.slice.call(document.querySelectorAll("#cchips .fchip"));
-  var bchipEls = Array.prototype.slice.call(document.querySelectorAll("#bchips .fchip"));
-  var segEls = Array.prototype.slice.call(document.querySelectorAll(".seg button"));
-  var fstate = { q: "", type: "all", cat: "all", bg: "all" };
-  var OPENCHAT = "https://open.kakao.com/o/pKEnQgZi";
-
-  var BGROUPS = [
-    { id: "price", h: "출동비 · 요금 안내" },
-    { id: "struct", h: "구조 · 결합" },
-    { id: "air", h: "에어 · 제동" },
-    { id: "elec", h: "전기 · 등화" },
-    { id: "car", h: "차량 · 운행" },
-    { id: "maint", h: "예방 정비 · 소모품 주기" }
-  ];
-  var QT = ["유볼트", "트위스트락", "랜딩기어", "킹핀", "글래드핸드", "푸시로드", "전자퓨즈", "7핀", "리프팅축", "에어탱크", "휠너트", "편마모", "결빙", "라이닝", "쇼바", "에어백", "챔버", "리데나"];
-
-  function escHtml(s){
-    return String(s).replace(/[&<>"']/g, function(c){
-      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
-    });
-  }
-  /* 띄어쓰기·하이픈·가운데점을 지워 “유볼트/U볼트/u-bolt”를 같이 잠습니다 */
-  function norm(s){
-    return String(s).toLowerCase()
-      .replace(/[\s\u00a0]+/g, "")
-      .replace(/[-_·.,:;'"“”‘’()\[\]{}\/\\|]/g, "");
-  }
-  function terms(s){
-    return s.toLowerCase().split(/[,\s\/]+/).filter(function(t){ return t.length > 0; });
-  }
-  function mark(text, toks){
-    var out = escHtml(text);
-    for (var i = 0; i < toks.length; i++){
-      var t = toks[i];
-      if (t.length < 2) continue;
-      var idx = out.toLowerCase().indexOf(t);
-      if (idx > -1){
-        return out.slice(0, idx) + "<mark>" + out.slice(idx, idx + t.length) + "</mark>" + out.slice(idx + t.length);
-      }
+}
+function norm(s){
+  return String(s).toLowerCase()
+    .replace(/[\s\u00a0]+/g, "")
+    .replace(/[-_·.,:;'"“”‘’()\[\]{}\/\\|]/g, "");
+}
+function terms(s){
+  return s.toLowerCase().split(/[,\s\/]+/).filter(function(t){ return t.length > 0; });
+}
+function mark(text, toks){
+  var out = escHtml(text);
+  for (var i = 0; i < toks.length; i++){
+    var t = toks[i];
+    if (t.length < 2) continue;
+    var idx = out.toLowerCase().indexOf(t);
+    if (idx > -1){
+      return out.slice(0, idx) + "<mark>" + out.slice(idx, idx + t.length) + "</mark>" + out.slice(idx + t.length);
     }
-    return out;
   }
+  return out;
+}
+function hayOf(e, isBasic){
+  return isBasic
+    ? [e.n, e.en || "", e.k || "", e.m, e.cv || "", e.cr || "", (e.p || []).join(" "), e.w || ""].join(" ")
+    : [e.c, e.a || "", e.t, e.k, e.m, e.w || "", (e.s || []).join(" "), e.src].join(" ");
+}
+function matchItem(e, isBasic, toks){
+  if (isBasic){
+    if (fstate.bg !== "all" && e.g !== fstate.bg) return false;
+  } else {
+    if (fstate.cat !== "all" && e.g !== fstate.cat) return false;
+  }
+  if (!toks.length) return true;
+  var hay = norm(hayOf(e, isBasic));
+  return toks.every(function(t){ var n = norm(t); return n.length ? hay.indexOf(n) > -1 : true; });
+}
+function scoreOf(e, isBasic, qn){
+  var names = isBasic ? [e.n, e.en || ""].concat((e.k || "").split(" ")) : [e.c, e.a || ""];
+  var i;
+  for (i = 0; i < names.length; i++) if (norm(names[i]) === qn) return 0;
+  for (i = 0; i < names.length; i++) if (norm(names[i]).indexOf(qn) === 0) return 1;
+  if (norm(isBasic ? e.n : e.t).indexOf(qn) > -1) return 2;
+  return 3;
+}
+function pick(target, sel){
+  while (target && target !== document){
+    if (target.matches && target.matches(sel)) return target;
+    target = target.parentNode;
+  }
+  return null;
+}
 
-  function hayOf(e, isBasic){
-    return isBasic
-      ? [e.n, e.en || "", e.k || "", e.m, e.cv || "", e.cr || "", (e.p || []).join(" "), e.w || ""].join(" ")
-      : [e.c, e.a || "", e.t, e.k, e.m, e.w || "", (e.s || []).join(" "), e.src].join(" ");
+function cardHtml(e, toks){
+  var steps = (e.s || []).map(function(x){ return "<li>" + escHtml(x) + "</li>"; }).join("");
+  var tbl = "";
+  if (e.tbl){
+    tbl = '<table class="ftbl"><thead><tr>' +
+      e.tbl.h.map(function(x){ return "<th>" + escHtml(x) + "</th>"; }).join("") +
+      "</tr></thead><tbody>" +
+      e.tbl.r.map(function(r){
+        return "<tr>" + r.map(function(x){ return "<td>" + escHtml(x) + "</td>"; }).join("") + "</tr>";
+      }).join("") +
+      "</tbody></table>";
   }
-  function matchItem(e, isBasic, toks){
-    if (isBasic){
-      if (fstate.bg !== "all" && e.g !== fstate.bg) return false;
+  return '<article class="fcard">' +
+    '<div class="top"><span class="fcode">' + mark(e.c, toks) + "</span>" +
+    (e.a ? '<span class="falt">' + mark(e.a, toks) + "</span>" : "") +
+    '<span class="fsrc">' + escHtml(e.src) + "</span></div>" +
+    "<h4>" + mark(e.t, toks) + "</h4>" +
+    '<p class="frow"><span class="lb2">의미</span>' + escHtml(e.m) + "</p>" +
+    tbl +
+    (e.w ? '<p class="frow"><span class="lb2">흔한 원인</span>' + escHtml(e.w) + "</p>" : "") +
+    (steps ? '<p class="frow"><span class="lb2">3분 점검</span></p><ol class="fsteps">' + steps + "</ol>" : "") +
+    "</article>";
+}
+
+function bcardHtml(e, toks){
+  var gname = "기초";
+  for (var i = 0; i < BGROUPS.length; i++) if (BGROUPS[i].id === e.g) gname = BGROUPS[i].h;
+  var pts = (e.p || []).map(function(x){ return "<li>" + x + "</li>"; }).join("");
+  var cyc = "";
+  if (e.cv || e.cr){
+    cyc = '<div class="cyc">' +
+      (e.cv ? '<div class="r cv"><span class="l">점검 주기</span><span class="v">' + escHtml(e.cv) + "</span></div>" : "") +
+      (e.cr ? '<div class="r cr"><span class="l">교체 기준</span><span class="v">' + escHtml(e.cr) + "</span></div>" : "") +
+      "</div>";
+  }
+  return '<article class="bcard">' +
+    '<div class="btop"><span class="bpill">' + (e.g === "maint" ? "정비 주기" : "기초 · " + escHtml(gname)) + "</span>" +
+    (e.en ? '<span class="ben">' + escHtml(e.en) + "</span>" : "") + "</div>" +
+    "<h4>" + mark(e.n, toks) + "</h4>" +
+    cyc +
+    '<p class="frow">' + escHtml(e.m) + "</p>" +
+    (pts ? '<ul class="blist">' + pts + "</ul>" : "") +
+    (e.w ? '<p class="bwarn"><b>주의</b> ' + e.w + "</p>" : "") +
+    "</article>";
+}
+
+function emptyHtml(){
+  return '<div class="fempty"><b>일치하는 항목이 없습니다</b>' +
+    "<p>‘유볼트’, ‘전자퓨즈’, ‘SPN 7’처럼 짧게 넣어 보십시오. 코드 일부만 보이거나 표에 없으면 경고등 색과 차축 위치부터 확인하십시오.</p>" +
+    '<button class="btn" type="button" data-empty-basic="1">기초 팁 ' + BASICS.length + '개 보기</button></div>';
+}
+
+function qtHtml(){
+  var h = '<div class="qt-h"><span aria-hidden="true">📖</span> 입문자가 자주 찾는 기초 용어</div><div class="qtgrid">';
+  QT.forEach(function(name){
+    h += '<button class="qt" type="button" data-qt="' + escHtml(name) + '">' + escHtml(name) + "</button>";
+  });
+  h += "</div>";
+  h += '<button class="qtmore" type="button" data-type-jump="1">기초 팁 ' + BASICS.length + '개 전체 보기 →</button>';
+  return h;
+}
+
+function renderSearch(){
+  var toks = terms(fstate.q);
+  var qn = norm(fstate.q);
+  var codes = fstate.type === "basic" ? [] : CODES.filter(function(e){ return matchItem(e, false, toks); });
+  var basics = fstate.type === "code" ? [] : BASICS.filter(function(e){ return matchItem(e, true, toks); });
+  var html = "";
+
+  cchipsEl.hidden = fstate.type === "basic";
+  bchipsEl.hidden = fstate.type !== "basic";
+
+  var showQt = !qn && fstate.type === "all";
+  if (showQt){ qtbox.innerHTML = qtHtml(); qtbox.hidden = false; }
+  else { qtbox.innerHTML = ""; qtbox.hidden = true; }
+
+  if (fstate.type === "basic"){
+    if (!basics.length){
+      html = emptyHtml();
+    } else if (qn || fstate.bg !== "all"){
+      html = basics.map(function(e){ return bcardHtml(e, toks); }).join("");
     } else {
-      if (fstate.cat !== "all" && e.g !== fstate.cat) return false;
-    }
-    if (!toks.length) return true;
-    var hay = norm(hayOf(e, isBasic));
-    return toks.every(function(t){ var n = norm(t); return n.length ? hay.indexOf(n) > -1 : true; });
-  }
-  function scoreOf(e, isBasic, qn){
-    var names = isBasic
-      ? [e.n, e.en || ""].concat((e.k || "").split(" "))
-      : [e.c, e.a || ""];
-    var i;
-    for (i = 0; i < names.length; i++) if (norm(names[i]) === qn) return 0;
-    for (i = 0; i < names.length; i++) if (norm(names[i]).indexOf(qn) === 0) return 1;
-    if (norm(isBasic ? e.n : e.t).indexOf(qn) > -1) return 2;
-    return 3;
-  }
-  function pick(target, sel){
-    while (target && target !== document){
-      if (target.matches && target.matches(sel)) return target;
-      target = target.parentNode;
-    }
-    return null;
-  }
-
-  function cardHtml(e, toks){
-    var steps = (e.s || []).map(function(x){ return "<li>" + escHtml(x) + "</li>"; }).join("");
-    var tbl = "";
-    if (e.tbl){
-      tbl = '<table class="ftbl"><thead><tr>' +
-        e.tbl.h.map(function(x){ return "<th>" + escHtml(x) + "</th>"; }).join("") +
-        "</tr></thead><tbody>" +
-        e.tbl.r.map(function(r){
-          return "<tr>" + r.map(function(x){ return "<td>" + escHtml(x) + "</td>"; }).join("") + "</tr>";
-        }).join("") +
-        "</tbody></table>";
-    }
-    return '<article class="fcard">' +
-      '<div class="top"><span class="fcode">' + mark(e.c, toks) + "</span>" +
-      (e.a ? '<span class="falt">' + mark(e.a, toks) + "</span>" : "") +
-      '<span class="fsrc">' + escHtml(e.src) + "</span></div>" +
-      "<h4>" + mark(e.t, toks) + "</h4>" +
-      '<p class="frow"><span class="lb2">의미</span>' + escHtml(e.m) + "</p>" +
-      tbl +
-      (e.w ? '<p class="frow"><span class="lb2">흔한 원인</span>' + escHtml(e.w) + "</p>" : "") +
-      (steps ? '<p class="frow"><span class="lb2">3분 점검</span></p><ol class="fsteps">' + steps + "</ol>" : "") +
-      '<a class="fask" href="' + OPENCHAT + '" target="_blank" rel="noopener">이 코드 그대로 문의하기 →</a>' +
-      "</article>";
-  }
-
-  function bcardHtml(e, toks){
-    var gname = "기초";
-    for (var i = 0; i < BGROUPS.length; i++) if (BGROUPS[i].id === e.g) gname = BGROUPS[i].h;
-    var pts = (e.p || []).map(function(x){ return "<li>" + x + "</li>"; }).join("");
-    var cyc = "";
-    if (e.cv || e.cr){
-      cyc = '<div class="cyc">' +
-        (e.cv ? '<div class="r cv"><span class="l">점검 주기</span><span class="v">' + escHtml(e.cv) + "</span></div>" : "") +
-        (e.cr ? '<div class="r cr"><span class="l">교체 기준</span><span class="v">' + escHtml(e.cr) + "</span></div>" : "") +
-        "</div>";
-    }
-    return '<article class="bcard">' +
-      '<div class="btop"><span class="bpill">' + (e.g === "price" ? "출동비 안내" : e.g === "maint" ? "정비 주기" : "기초 · " + escHtml(gname)) + "</span>" +
-      (e.en ? '<span class="ben">' + escHtml(e.en) + "</span>" : "") + "</div>" +
-      "<h4>" + mark(e.n, toks) + "</h4>" +
-      cyc +
-      '<p class="frow">' + escHtml(e.m) + "</p>" +
-      (pts ? '<ul class="blist">' + pts + "</ul>" : "") +
-      (e.w ? '<p class="bwarn"><b>주의</b> ' + e.w + "</p>" : "") +
-      '<a class="fask" href="' + OPENCHAT + '" target="_blank" rel="noopener">이 부분 그대로 문의하기 →</a>' +
-      "</article>";
-  }
-
-  function emptyHtml(){
-    return '<div class="fempty"><b>일치하는 항목이 없습니다</b>' +
-      "<p>‘유볼트’, ‘전자퓨즈’, ‘SPN 7’처럼 짧게 넣어 보십시오. 코드 일부만 보이거나 표에 없으면 경고등 색과 차종·축수만 알려 주셔도 됩니다.</p>" +
-      '<button class="btn btn-ghost" type="button" data-empty-basic="1"><span class="em" aria-hidden="true">📖</span> 기초 팁 ' + BASICS.length + '개 보기</button>' +
-      '<a class="btn btn-kakao" href="' + OPENCHAT + '" target="_blank" rel="noopener" style="margin-top:8px"><span class="em" aria-hidden="true">💬</span> 오픈채팅으로 문의</a></div>';
-  }
-
-  function qtHtml(){
-    var h = '<div class="qt-h"><span aria-hidden="true">📖</span> 입문자가 자주 묻는 기초 용어</div><div class="qtgrid">';
-    QT.forEach(function(name){
-      h += '<button class="qt" type="button" data-qt="' + escHtml(name) + '">' + escHtml(name) + "</button>";
-    });
-    h += "</div>";
-    h += '<button class="qtmore" type="button" data-type-jump="1">기초 팁 ' + BASICS.length + '개 전체 보기 →</button>';
-    return h;
-  }
-
-  function renderSearch(){
-    var toks = terms(fstate.q);
-    var qn = norm(fstate.q);
-    var codes = fstate.type === "basic" ? [] : CODES.filter(function(e){ return matchItem(e, false, toks); });
-    var basics = fstate.type === "code" ? [] : BASICS.filter(function(e){ return matchItem(e, true, toks); });
-    var html = "";
-
-    cchipsEl.hidden = fstate.type === "basic";
-    bchipsEl.hidden = fstate.type !== "basic";
-
-    var showQt = !qn && fstate.type === "all";
-    if (showQt){ qtbox.innerHTML = qtHtml(); qtbox.hidden = false; }
-    else { qtbox.innerHTML = ""; qtbox.hidden = true; }
-
-    if (fstate.type === "basic"){
-      if (!basics.length){
-        html = emptyHtml();
-      } else if (qn || fstate.bg !== "all"){
-        html = basics.map(function(e){ return bcardHtml(e, toks); }).join("");
-      } else {
-        BGROUPS.forEach(function(g){
-          var list = basics.filter(function(e){ return e.g === g.id; });
-          if (!list.length) return;
-          html += '<div class="bgrp">' + escHtml(g.h) + "</div>" +
-            list.map(function(e){ return bcardHtml(e, toks); }).join("");
-        });
-      }
-    } else if (qn){
-      var items = codes.map(function(e){ return { k: "code", e: e, s: scoreOf(e, false, qn) }; })
-        .concat(basics.map(function(e){ return { k: "basic", e: e, s: scoreOf(e, true, qn) }; }));
-      items.sort(function(a, b){
-        if (a.s !== b.s) return a.s - b.s;
-        if (a.k === b.k) return 0;
-        return a.k === "basic" ? -1 : 1;
+      BGROUPS.forEach(function(g){
+        var list = basics.filter(function(e){ return e.g === g.id; });
+        if (!list.length) return;
+        html += '<div class="bgrp">' + escHtml(g.h) + "</div>" +
+          list.map(function(e){ return bcardHtml(e, toks); }).join("");
       });
-      html = items.length
-        ? items.map(function(it){ return it.k === "basic" ? bcardHtml(it.e, toks) : cardHtml(it.e, toks); }).join("")
-        : emptyHtml();
-    } else {
-      html = codes.length ? codes.map(function(e){ return cardHtml(e, toks); }).join("") : emptyHtml();
     }
-
-    flistEl.innerHTML = html;
-
-    var nC = codes.length, nB = basics.length;
-    var suffix = fstate.q ? " · “" + escHtml(fstate.q) + "”" : "";
-    if (fstate.type === "code"){
-      fcount.innerHTML = "<b>" + nC + "</b>개 고장코드" + suffix;
-    } else if (fstate.type === "basic"){
-      fcount.innerHTML = "<b>" + nB + "</b>개 기초 팁" + suffix;
-    } else if (qn){
-      fcount.innerHTML = "<b>" + (nC + nB) + "</b>개 항목 · 고장코드 " + nC + " · 기초 팁 " + nB;
-    } else {
-      fcount.innerHTML = "<b>" + nC + "</b>개 고장코드 · <b>" + nB + "</b>개 기초 팁";
-    }
-    fclr.setAttribute("data-on", fstate.q ? "true" : "false");
+  } else if (qn){
+    var items = codes.map(function(e){ return { k: "code", e: e, s: scoreOf(e, false, qn) }; })
+      .concat(basics.map(function(e){ return { k: "basic", e: e, s: scoreOf(e, true, qn) }; }));
+    items.sort(function(a, b){
+      if (a.s !== b.s) return a.s - b.s;
+      if (a.k === b.k) return 0;
+      return a.k === "basic" ? -1 : 1;
+    });
+    html = items.length
+      ? items.map(function(it){ return it.k === "basic" ? bcardHtml(it.e, toks) : cardHtml(it.e, toks); }).join("")
+      : emptyHtml();
+  } else {
+    html = codes.length ? codes.map(function(e){ return cardHtml(e, toks); }).join("") : emptyHtml();
   }
 
-  function setType(t){
-    fstate.type = t;
-    segEls.forEach(function(b){
-      b.setAttribute("aria-pressed", b.getAttribute("data-type") === t ? "true" : "false");
-    });
-    renderSearch();
+  flistEl.innerHTML = html;
+
+  var nC = codes.length, nB = basics.length;
+  var suffix = fstate.q ? " · “" + escHtml(fstate.q) + "”" : "";
+  if (fstate.type === "code"){
+    fcount.innerHTML = "<b>" + nC + "</b>개 고장코드" + suffix;
+  } else if (fstate.type === "basic"){
+    fcount.innerHTML = "<b>" + nB + "</b>개 기초 팁" + suffix;
+  } else if (qn){
+    fcount.innerHTML = "<b>" + (nC + nB) + "</b>개 항목 · 고장코드 " + nC + " · 기초 팁 " + nB;
+  } else {
+    fcount.innerHTML = "<b>" + nC + "</b>개 고장코드 · <b>" + nB + "</b>개 기초 팁";
   }
+  fclr.setAttribute("data-on", fstate.q ? "true" : "false");
+}
 
-  fq.addEventListener("input", function(){ fstate.q = fq.value; renderSearch(); });
-  fclr.addEventListener("click", function(){ fq.value = ""; fstate.q = ""; fq.focus(); renderSearch(); });
-
-  /* 검색 버튼 · Enter — 입력한 검색어로 바로 "검색 실행" */
-  function runSearch(){
-    fstate.q = fq.value;
-    renderSearch();
-    try{ fq.blur(); }catch(e){}
-    var t = document.querySelector("#p-5 .fmeta") || flistEl;
-    if (t){
-      var bar = document.querySelector(".tabbar");
-      var off = (bar ? bar.getBoundingClientRect().height : 120) + 12;
-      var y = (window.pageYOffset || document.documentElement.scrollTop) + t.getBoundingClientRect().top - off;
-      if (y < 0) y = 0;
-      try{ window.scrollTo({ top: y, behavior: "smooth" }); }
-      catch(e){ try{ window.scrollTo(0, y); }catch(_e){} }
-    }
-    flistEl.classList.remove("ran");
-    void flistEl.offsetWidth;
-    flistEl.classList.add("ran");
-  }
-  if (fgo) fgo.addEventListener("click", function(ev){ ev.preventDefault(); runSearch(); });
-  fq.addEventListener("keydown", function(ev){
-    if (ev.key === "Enter" || ev.keyCode === 13){ ev.preventDefault(); runSearch(); }
+function setType(t){
+  fstate.type = t;
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-type") === t ? "true" : "false");
   });
-  fq.addEventListener("search", function(){ if (fq.value) runSearch(); });
-  segEls.forEach(function(b){
-    b.addEventListener("click", function(){ setType(b.getAttribute("data-type")); });
+  /* 범위를 바꾸면 반대쪽 분류 필터가 결과를 가리는 일이 없도록 둘 다 초기화합니다. */
+  fstate.cat = "all";
+  fstate.bg = "all";
+  Array.prototype.forEach.call(document.querySelectorAll("#cchips .fchip"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-cat") === "all" ? "true" : "false");
   });
-  fchipEls.forEach(function(chip){
-    chip.addEventListener("click", function(){
-      fstate.cat = chip.getAttribute("data-cat");
-      fchipEls.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
-      if (fstate.type === "basic") setType("code");
-      else renderSearch();
-    });
+  Array.prototype.forEach.call(document.querySelectorAll("#bchips .fchip"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-bg") === "all" ? "true" : "false");
   });
-  bchipEls.forEach(function(chip){
-    chip.addEventListener("click", function(){
-      fstate.bg = chip.getAttribute("data-bg");
-      bchipEls.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
-      renderSearch();
-    });
-  });
-  freset.addEventListener("click", function(){
-    fq.value = ""; fstate.q = ""; fstate.cat = "all"; fstate.bg = "all";
-    fchipEls.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-cat") === "all" ? "true" : "false"); });
-    bchipEls.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-bg") === "all" ? "true" : "false"); });
-    setType("all");
-  });
-
-  qtbox.addEventListener("click", function(ev){
-    if (pick(ev.target, "[data-type-jump]")){ setType("basic"); return; }
-    var b = pick(ev.target, "[data-qt]");
-    if (!b) return;
-    var name = b.getAttribute("data-qt");
-    fq.value = name; fstate.q = name; fstate.bg = "all";
-    bchipEls.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-bg") === "all" ? "true" : "false"); });
-    setType("basic");
-  });
-  flistEl.addEventListener("click", function(ev){
-    if (pick(ev.target, "[data-empty-basic]")) setType("basic");
-  });
-
-  /* 기초 용어 칩 → 5번 탭으로 */
-  Array.prototype.slice.call(document.querySelectorAll("[data-basics]")).forEach(function(b){
-    b.addEventListener("click", function(){
-      var t = document.getElementById("tab-5");
-      if (t) selectTab(t, false);
-      fq.value = ""; fstate.q = ""; fstate.bg = "all";
-      bchipEls.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-bg") === "all" ? "true" : "false"); });
-      setType("basic");
-      var p = document.getElementById("p-5");
-      if (p){
-        try{ p.scrollIntoView({ block: "start", behavior: "smooth" }); }
-        catch(e){ try{ p.scrollIntoView(); }catch(_e){} }
-      }
-    });
-  });
-
-  /* 출동비 칩 → 출동비 안내 섹션으로 */
-  Array.prototype.slice.call(document.querySelectorAll("[data-price]")).forEach(function(b){
-    b.addEventListener("click", function(){
-      var s = document.getElementById("price");
-      if (!s) return;
-      var bar = document.querySelector(".tabbar");
-      var off = (bar ? bar.getBoundingClientRect().height : 120) + 10;
-      var y = (window.pageYOffset || document.documentElement.scrollTop) + s.getBoundingClientRect().top - off;
-      if (y < 0) y = 0;
-      try{ window.scrollTo({ top: y, behavior: "smooth" }); }
-      catch(e){ try{ window.scrollTo(0, y); }catch(_e){} }
-    });
-  });
-
-  /* 정비 주기표 칩 → 4번 탭의 주기표로 */
-  Array.prototype.slice.call(document.querySelectorAll("[data-maint]")).forEach(function(b){
-    b.addEventListener("click", function(){
-      var t = document.getElementById("tab-4");
-      if (t) selectTab(t, false);
-      var h = document.getElementById("maint-h");
-      if (!h) return;
-      var bar = document.querySelector(".tabbar");
-      var off = (bar ? bar.getBoundingClientRect().height : 120) + 10;
-      var y = (window.pageYOffset || document.documentElement.scrollTop) + h.getBoundingClientRect().top - off;
-      if (y < 0) y = 0;
-      try{ window.scrollTo({ top: y, behavior: "smooth" }); }
-      catch(e){ try{ window.scrollTo(0, y); }catch(_e){} }
-    });
-  });
-
   renderSearch();
+}
 
-  /* 딥링크 — /?q=SPN7 또는 /#codes */
-  (function(){
-    var open = false;
-    try{
-      var q = new URLSearchParams(location.search).get("q");
-      if (q){ fq.value = q; fstate.q = q; renderSearch(); open = true; }
-    }catch(e){}
-    if (location.hash === "#codes" || location.hash === "#p-5") open = true;
-    if (open){
-      var t = document.getElementById("tab-5");
-      if (t) selectTab(t, false);
+function scrollToResults(){
+  var t = document.querySelector("#p-5 .fmeta");
+  if (!t) return;
+  var off = (tabbar ? tabbar.getBoundingClientRect().height : 0) + 10;
+  var y = window.pageYOffset + t.getBoundingClientRect().top - off;
+  window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+}
+
+fqEl.addEventListener("input", function(){
+  fstate.q = fqEl.value;
+  renderSearch();
+});
+fqEl.addEventListener("keydown", function(e){
+  if (e.key === "Enter"){ e.preventDefault(); renderSearch(); scrollToResults(); }
+});
+fgo.addEventListener("click", function(){ renderSearch(); scrollToResults(); });
+fclr.addEventListener("click", function(){ fqEl.value = ""; fstate.q = ""; renderSearch(); fqEl.focus(); });
+freset.addEventListener("click", function(){
+  fqEl.value = "";
+  fstate = { q: "", type: "all", cat: "all", bg: "all" };
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-type") === "all" ? "true" : "false");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#cchips .fchip"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-cat") === "all" ? "true" : "false");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#bchips .fchip"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-bg") === "all" ? "true" : "false");
+  });
+  renderSearch();
+});
+cchipsEl.addEventListener("click", function(e){
+  var b = pick(e.target, ".fchip");
+  if (!b) return;
+  fstate.cat = b.getAttribute("data-cat");
+  Array.prototype.forEach.call(cchipsEl.querySelectorAll(".fchip"), function(x){
+    x.setAttribute("aria-pressed", x === b ? "true" : "false");
+  });
+  renderSearch();
+});
+bchipsEl.addEventListener("click", function(e){
+  var b = pick(e.target, ".fchip");
+  if (!b) return;
+  fstate.bg = b.getAttribute("data-bg");
+  Array.prototype.forEach.call(bchipsEl.querySelectorAll(".fchip"), function(x){
+    x.setAttribute("aria-pressed", x === b ? "true" : "false");
+  });
+  renderSearch();
+});
+Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){
+  b.addEventListener("click", function(){ setType(b.getAttribute("data-type")); });
+});
+qtbox.addEventListener("click", function(e){
+  var q = pick(e.target, "[data-qt]");
+  if (q){
+    fqEl.value = q.getAttribute("data-qt");
+    fstate.q = fqEl.value;
+    renderSearch();
+    scrollToResults();
+    return;
+  }
+  if (pick(e.target, "[data-type-jump]")) setType("basic");
+});
+flistEl.addEventListener("click", function(e){
+  if (pick(e.target, "[data-empty-basic]")) setType("basic");
+});
+
+renderSearch();
+
+/* ---------------- restore tab / deep link ---------------- */
+var params = null;
+try{ params = new URLSearchParams(location.search); }catch(e){}
+var dq = params ? params.get("q") : null;
+if (dq){
+  var t5 = document.getElementById("tab-5");
+  if (t5){
+    selectTab(t5, false, true);
+    fqEl.value = dq;
+    fstate.q = dq;
+    renderSearch();
+  }
+} else {
+  try{
+    var savedTab = sessionStorage.getItem("sasshi.tab");
+    if (savedTab){
+      var el = document.getElementById(savedTab);
+      if (el && el.getAttribute("role") === "tab") selectTab(el, false, true);
     }
-  })();
-})();
-</script>
+  }catch(e){}
+}
 
-<script>
-/* 앱 공유 · QR · 출동 빠른 문의 */
+/* ---------------- install ---------------- */
 (function(){
-  "use strict";
-
-  var URL = "https://busanchassis.github.io";
-  var TITLE = "부산샤시 자가진단";
-  var TEXT = "컨테이너 샤시 경고등·고장코드 3분 자가진단 앱";
-  var OPENCHAT = "https://open.kakao.com/o/pKEnQgZi";
-  var MSG_COPY = TITLE + " — " + TEXT + "\n" + URL;
-  var COPYOK = "앱 주소가 복사됐습니다. 카톡·문자에 붙여 넣으세요!";
-  var COPYNO = "복사가 막혔습니다. 주소를 길게 눌러 직접 복사해 주세요.";
-
-  /* ---- toast ---- */
-  var tEl = null, tTimer = null;
-  function showToast(msg){
-    if (!tEl){
-      tEl = document.createElement("div");
-      tEl.className = "toast";
-      tEl.setAttribute("role", "status");
-      tEl.setAttribute("aria-live", "polite");
-      document.body.appendChild(tEl);
-    }
-    tEl.textContent = msg;
-    tEl.classList.add("on");
-    clearTimeout(tTimer);
-    tTimer = setTimeout(function(){ tEl.classList.remove("on"); }, 3400);
-  }
-
-  /* ---- clipboard ---- */
-  function legacyCopy(text){
-    var ta = null, ok = false;
-    try{
-      ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0";
-      document.body.appendChild(ta);
-      ta.select();
-      ta.setSelectionRange(0, text.length);
-      ok = document.execCommand("copy");
-    }catch(e){ ok = false; }
-    if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
-    return ok;
-  }
-  function copyText(text){
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
-    }
-    return Promise.resolve(legacyCopy(text));
-  }
-
-  /* ---- QR (내장 로컬 코드, 외부 요청 없음) ---- */
-  var QR = [
-    "11111110010001001111001111111",
-    "10000010110110111101101000001",
-    "10111010001111101001001011101",
-    "10111010001001110011001011101",
-    "10111010101110100001001011101",
-    "10000010001101000111001000001",
-    "11111110101010101010101111111",
-    "00000000010111101100100000000",
-    "10101010011100110101100010010",
-    "01110000111000110000011001001",
-    "10110110010111000010010110111",
-    "11010101001110010100011100010",
-    "10010011110100001100011001011",
-    "11000000001111011110111001001",
-    "11010011011000111000001101011",
-    "01110000111011101111001101010",
-    "10001010000100110101111101011",
-    "00011001101010110100111001101",
-    "10000110001111000110000110011",
-    "01010000111010010100010001010",
-    "10101110111110001110111110000",
-    "00000000111101011000100010111",
-    "11111110000000111101101011011",
-    "10000010010001101100100011011",
-    "10111010111110111100111110010",
-    "10111010011101110000100010100",
-    "10111010110011100010100111001",
-    "10000010011110101110110110010",
-    "11111110110011111101111010011"
-  ];
-  function drawQR(){
-    var svg = document.getElementById("qr");
-    if (!svg || svg.getAttribute("data-done")) return;
-    var n = QR.length, pad = 4, d = "";
-    for (var y = 0; y < n; y++){
-      var row = QR[y], x = 0;
-      while (x < n){
-        if (row.charAt(x) === "1"){
-          var x0 = x;
-          while (x < n && row.charAt(x) === "1") x++;
-          d += "M" + (x0 + pad) + " " + (y + pad) + "h" + (x - x0) + "v1h" + (x0 - x) + "z";
-        } else x++;
-      }
-    }
-    var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    p.setAttribute("d", d);
-    p.setAttribute("fill", "#0a1119");
-    p.setAttribute("shape-rendering", "crispEdges");
-    svg.setAttribute("viewBox", "0 0 " + (n + pad * 2) + " " + (n + pad * 2));
-    svg.appendChild(p);
-    svg.setAttribute("data-done", "1");
-  }
-
-  /* ---- modals ---- */
-  var shareModal = document.getElementById("sharemodal");
-  var quickModal = document.getElementById("quickmodal");
-  var opened = null, lastFocus = null;
-
-  function openModal(el){
-    if (!el || opened === el) return;
-    if (opened) opened.hidden = true;
-    lastFocus = document.activeElement;
-    el.hidden = false;
-    opened = el;
-    document.body.classList.add("modalopen");
-    drawQR();
-    var x = el.querySelector(".sheet-x");
-    if (x) setTimeout(function(){ try{ x.focus({ preventScroll: true }); }catch(e){ try{ x.focus(); }catch(_e){} } }, 40);
-  }
-  function closeModal(){
-    if (!opened) return;
-    opened.hidden = true;
-    opened = null;
-    document.body.classList.remove("modalopen");
-    if (lastFocus && lastFocus.focus){
-      try{ lastFocus.focus({ preventScroll: true }); }catch(e){}
-    }
-  }
-
-  /* ---- native share ---- */
-  function tryNativeShare(){
-    if (!navigator.share) return Promise.reject(new Error("unsupported"));
-    var data = { title: TITLE, text: TEXT, url: URL };
-    try{
-      if (navigator.canShare && !navigator.canShare(data)) return Promise.reject(new Error("unsupported"));
-    }catch(e){}
-    return navigator.share(data);
-  }
-  function shareFallback(){
-    openModal(shareModal);
-    copyText(URL).then(function(ok){ showToast(ok ? COPYOK : COPYNO); });
-  }
-  function shareNow(){
-    if (!navigator.share){ shareFallback(); return; }
-    tryNativeShare().then(function(){}, function(err){
-      var name = (err && err.name) || "";
-      if (name === "AbortError") return;   /* 사용자가 취소 */
-      shareFallback();
-    });
-  }
-
-  var nativeBtn = document.getElementById("sharenative");
-  if (navigator.share) nativeBtn.hidden = false;
-
-  nativeBtn.addEventListener("click", function(){
-    tryNativeShare().then(function(){ closeModal(); }, function(err){
-      var name = (err && err.name) || "";
-      if (name === "AbortError") return;
-      copyText(URL).then(function(ok){ showToast(ok ? COPYOK : COPYNO); });
-    });
-  });
-
-  document.getElementById("sharecopy").addEventListener("click", function(){
-    copyText(URL).then(function(ok){ showToast(ok ? COPYOK : COPYNO); });
-  });
-  document.getElementById("sharecopyall").addEventListener("click", function(){
-    copyText(MSG_COPY).then(function(ok){
-      showToast(ok ? "추천 문구까지 복사됐습니다. 카톡·문자에 붙여 넣으세요!" : COPYNO);
-    });
-  });
-
-  /* ---- quick inquiry ---- */
-  var q = { size: "", axle: "", sym: "", loc: "" };
-  var opts = Array.prototype.slice.call(document.querySelectorAll(".opt"));
-  var msgEl = document.getElementById("qmsg");
-  var locInput = document.getElementById("qloc");
-  var quickNote = document.getElementById("quicknote");
-
-  function hasChoice(){ return !!(q.size || q.axle || q.sym || q.loc); }
-  function buildMsg(){
-    var spec = [q.size, q.axle].filter(Boolean).join(" · ");
-    var lines = ["[출동 문의] 컨테이너 샤시"];
-    if (spec) lines.push("· 차종/축수: " + spec);
-    if (q.sym) lines.push("· 증상: " + q.sym);
-    if (q.loc) lines.push("· 위치: " + q.loc);
-    return lines.join("\n");
-  }
-  function renderMsg(){
-    if (!hasChoice()){
-      msgEl.textContent = "① ② ③을 고르면 문의 문구가 여기에 정리됩니다.";
-      msgEl.style.color = "#475569";
-      return;
-    }
-    msgEl.style.color = "";
-    msgEl.textContent = buildMsg();
-  }
-
-  opts.forEach(function(b){
-    b.addEventListener("click", function(){
-      var g = b.getAttribute("data-g");
-      var v = b.getAttribute("data-v");
-      var on = b.getAttribute("aria-pressed") === "true";
-      opts.forEach(function(o){
-        if (o.getAttribute("data-g") === g) o.setAttribute("aria-pressed", "false");
-      });
-      if (on){
-        q[g] = "";
-        if (g === "loc") locInput.value = "";
-      } else {
-        b.setAttribute("aria-pressed", "true");
-        q[g] = v;
-        if (g === "loc") locInput.value = v;
-      }
-      renderMsg();
-    });
-  });
-
-  locInput.addEventListener("input", function(){
-    var v = locInput.value.replace(/\s+/g, " ").trim();
-    q.loc = locInput.value.trim();
-    opts.forEach(function(o){
-      if (o.getAttribute("data-g") === "loc"){
-        o.setAttribute("aria-pressed", o.getAttribute("data-v") === v ? "true" : "false");
-      }
-    });
-    renderMsg();
-  });
-  locInput.addEventListener("focus", function(){
-    setTimeout(function(){
-      try{ locInput.scrollIntoView({ block: "center", behavior: "smooth" }); }catch(e){}
-    }, 320);
-  });
-  locInput.addEventListener("keydown", function(e){
-    if (e.key === "Enter"){ e.preventDefault(); locInput.blur(); }
-  });
-
-  document.getElementById("quicksend").addEventListener("click", function(){
-    if (!hasChoice()){
-      showToast("차종·증상·위치 중 하나는 골라 주세요.");
-      return;
-    }
-    var text = buildMsg();
-    copyText(text).then(function(ok){
-      showToast(ok ? "문의 문구가 복사됐습니다. 오픈채팅에 붙여 넣으세요!" : "문구를 길게 눌러 복사한 뒤 오픈채팅에 붙여 넣으세요.");
-      var w = null;
-      try{ w = window.open(OPENCHAT, "_blank"); }catch(e){}
-      if (w){
-        try{ if (w.opener) w.opener = null; }catch(e){}
-        setTimeout(closeModal, 800);
-      }else{
-        quickNote.innerHTML = "<b>문의 문구는 복사됐습니다.</b> 아래 ‘오픈채팅만 열기’를 눌러 창이 열리면 붙여 넣어 주세요.";
-      }
-    });
-  });
-
-  /* ---- open / close ---- */
-  Array.prototype.slice.call(document.querySelectorAll("[data-share]")).forEach(function(b){
-    b.addEventListener("click", function(){
-      if (b.getAttribute("data-share") === "qr"){ openModal(shareModal); return; }
-      shareNow();
-    });
-  });
-  Array.prototype.slice.call(document.querySelectorAll("[data-quick]")).forEach(function(b){
-    b.addEventListener("click", function(){ openModal(quickModal); });
-  });
-  Array.prototype.slice.call(document.querySelectorAll("[data-close]")).forEach(function(b){
-    b.addEventListener("click", closeModal);
-  });
-
-  document.addEventListener("keydown", function(e){
-    if (!opened) return;
-    if (e.key === "Escape"){ e.preventDefault(); closeModal(); return; }
-    if (e.key === "Tab"){
-      var all = opened.querySelectorAll("button, [href], input, textarea, select");
-      var list = Array.prototype.filter.call(all, function(el){
-        return !el.disabled && el.offsetParent !== null;
-      });
-      if (!list.length) return;
-      var first = list[0], last = list[list.length - 1];
-      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
-    }
-  });
-
-  /* ---- 광고 · 파트너 문의 ---- */
-  var adModal = document.getElementById("admodal");
-  var adMsgEl = document.getElementById("admsg");
-  var ad = { sector: "", term: "" };
-  var adOpts = Array.prototype.slice.call(document.querySelectorAll("#admodal .aopt"));
-
-  function buildAdMsg(){
-    var lines = ["[광고·파트너 문의] 부산샤시 자가진단 앱 배너"];
-    if (ad.sector) lines.push("· 업종: " + ad.sector);
-    if (ad.term) lines.push("· 희망 기간: " + ad.term);
-    return lines.join("\n");
-  }
-  function renderAdMsg(){
-    if (!adMsgEl) return;
-    if (!ad.sector && !ad.term){
-      adMsgEl.textContent = "① ②를 고르면 문의 문구가 여기에 정리됩니다.";
-      adMsgEl.style.color = "#475569";
-      return;
-    }
-    adMsgEl.style.color = "";
-    adMsgEl.textContent = buildAdMsg();
-  }
-  adOpts.forEach(function(b){
-    b.addEventListener("click", function(){
-      var g = b.getAttribute("data-g");
-      var v = b.getAttribute("data-v");
-      var on = b.getAttribute("aria-pressed") === "true";
-      adOpts.forEach(function(o){
-        if (o.getAttribute("data-g") === g) o.setAttribute("aria-pressed", "false");
-      });
-      if (on){ ad[g] = ""; }
-      else { b.setAttribute("aria-pressed", "true"); ad[g] = v; }
-      renderAdMsg();
-    });
-  });
-  var adSend = document.getElementById("adsend");
-  if (adSend) adSend.addEventListener("click", function(){
-    if (!ad.sector && !ad.term){
-      showToast("업종이나 기간 중 하나는 골라 주세요.");
-      return;
-    }
-    copyText(buildAdMsg()).then(function(ok){
-      showToast(ok ? "문의 문구가 복사됐습니다. 오픈채팅에 붙여 넣으세요!" : "문구를 길게 눌러 복사한 뒤 오픈채팅에 붙여 넣으세요.");
-      var w = null;
-      try{ w = window.open(OPENCHAT, "_blank"); }catch(e){}
-      if (w) setTimeout(closeModal, 800);
-    });
-  });
-  Array.prototype.slice.call(document.querySelectorAll("[data-ad]")).forEach(function(b){
-    b.addEventListener("click", function(){
-      if (adModal) openModal(adModal);
-    });
-  });
-  renderAdMsg();
-
-  renderMsg();
-})();
-</script>
-
-<script>
-/* 홈 화면 설치 · 오프라인 */
-(function(){
-  "use strict";
   var wrap = document.getElementById("installwrap");
   var go = document.getElementById("installgo");
   var note = document.getElementById("installnote");
   var ios = document.getElementById("iossteps");
-  var foot = document.getElementById("footinstall");
-  var footBtn = document.getElementById("footinstallbtn");
   var deferred = null;
   var standalone = false;
-
   try{
     standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
   }catch(e){}
-
   var iosDevice = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  if (!standalone) wrap.hidden = false;
 
   if (iosDevice && !standalone){
     note.textContent = "사파리 공유 → 홈 화면에 추가로 설치합니다.";
     go.textContent = "방법 보기";
   }
-
-  if (!standalone){
-    wrap.hidden = false;
-    if (foot) foot.hidden = false;
-  }
-
   window.addEventListener("beforeinstallprompt", function(e){
     e.preventDefault();
     deferred = e;
     go.textContent = "설치";
   });
-
-  function askInstall(){
+  go.addEventListener("click", function(){
     if (deferred){
       deferred.prompt();
       deferred.userChoice.then(function(res){
-        if (res && res.outcome === "accepted"){
-          wrap.hidden = true;
-          if (foot) foot.hidden = true;
-        }
+        if (res && res.outcome === "accepted") wrap.hidden = true;
         deferred = null;
       }).catch(function(){ deferred = null; });
       return;
@@ -3386,231 +2196,16 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
       if (!ios.hidden) ios.scrollIntoView({ behavior: "smooth", block: "nearest" });
       return;
     }
-    note.textContent = "브라우저 메뉴(⋮)에서 '앱 설치' 또는 '홈 화면에 추가'를 고르십시오.";
-  }
-
-  go.addEventListener("click", askInstall);
-  if (footBtn) footBtn.addEventListener("click", function(){
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    askInstall();
+    note.textContent = "브라우저 메뉴(⋮)에서 ‘앱 설치’ 또는 ‘홈 화면에 추가’를 고르십시오.";
   });
-
-  window.addEventListener("appinstalled", function(){
-    wrap.hidden = true;
-    if (foot) foot.hidden = true;
-  });
-
+  window.addEventListener("appinstalled", function(){ wrap.hidden = true; });
   if ("serviceWorker" in navigator){
     window.addEventListener("load", function(){
       navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function(){});
     });
   }
 })();
-</script>
 
-<script>
-/* 기사님 후기(공개 저장) · 방문자 수 */
-(function(){
-  "use strict";
-  var $ = function(id){ return document.getElementById(id); };
-
-  /* ---------- 방문자 수: abacus.jasoncameron.dev (무료 공개 카운터, CORS 허용) ---------- */
-  (function(){
-    var NS = "busanchassis-app";
-    var BASE = "https://abacus.jasoncameron.dev";
-    var totalEl = $("cnttotal"), todayEl = $("cnttoday");
-    if (!totalEl || !todayEl) return;
-    if (!("fetch" in window)){ return; }
-    function kstDayKey(){
-      var d = new Date(Date.now() + 9*60*60*1000);
-      return "day-" + d.toISOString().slice(0,10).replace(/-/g,"");
-    }
-    function fmt(n){
-      try{ return Number(n).toLocaleString("ko-KR"); }catch(e){ return String(n); }
-    }
-    var seen = false;
-    try{ seen = sessionStorage.getItem("bs_visit_counted") === "1"; }catch(e){}
-    function call(kind, key){
-      return fetch(BASE + "/" + kind + "/" + NS + "/" + key, {cache:"no-store", mode:"cors"})
-        .then(function(r){
-          if (r.status === 404) return 0;
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.json();
-        })
-        .then(function(j){
-          var v = (j && typeof j.value !== "undefined") ? Number(j.value) : 0;
-          if (!isFinite(v)) throw new Error("bad value");
-          return v;
-        });
-    }
-    var kind = seen ? "get" : "hit";
-    Promise.all([
-      call(kind, "visits").then(function(v){ totalEl.textContent = fmt(v); }, function(){ totalEl.textContent = "–"; }),
-      call(kind, kstDayKey()).then(function(v){ todayEl.textContent = fmt(v); }, function(){ todayEl.textContent = "–"; })
-    ]).then(function(){
-      if (!seen){ try{ sessionStorage.setItem("bs_visit_counted", "1"); }catch(e){} }
-    });
-  })();
-
-  /* ---------- 기사님 후기: api.zoomment.com (무료 공개 댓글 저장소, 로그인 불필요) ---------- */
-  (function(){
-    var PAGE_ID = "busanchassis.github.io/";
-    var PAGE_URL = "https://busanchassis.github.io/";
-    var API = "https://api.zoomment.com/api";
-    var MAIL = "noreply@busanchassis.github.io";
-    var LS_SECRETS = "bs_rv_secrets";
-    var LS_LAST = "bs_rv_last";
-
-    var form = $("rvform"), nameEl = $("rvname"), carEl = $("rvcar"), bodyEl = $("rvbody"),
-        hpEl = $("rvhp"), btn = $("rvsubmit"), msg = $("rvmsg"), list = $("rvlist"), cnt = $("revcnt");
-    if (!form || !list || !("fetch" in window)) return;
-
-    var secrets = {};
-    try{ secrets = JSON.parse(localStorage.getItem(LS_SECRETS) || "{}") || {}; }catch(e){ secrets = {}; }
-    function saveSecrets(){ try{ localStorage.setItem(LS_SECRETS, JSON.stringify(secrets)); }catch(e){} }
-
-    function setMsg(text, err){
-      msg.textContent = text || "";
-      msg.className = "rvmsg" + (err ? " err" : "");
-    }
-    function pad(n){ return n < 10 ? "0" + n : "" + n; }
-    function fmtTime(iso){
-      var d = new Date(iso);
-      if (isNaN(d.getTime())) return "";
-      var now = new Date();
-      if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate()){
-        return "오늘 " + pad(d.getHours()) + ":" + pad(d.getMinutes());
-      }
-      return (d.getMonth() + 1) + "월 " + d.getDate() + "일";
-    }
-    function emptyBox(title, sub){
-      var e = document.createElement("div");
-      e.className = "rvempty";
-      var b = document.createElement("b"); b.textContent = title;
-      var p = document.createElement("p"); p.textContent = sub;
-      e.appendChild(b); e.appendChild(p);
-      return e;
-    }
-    function render(items, total){
-      list.innerHTML = "";
-      if (!items || !items.length){
-        list.appendChild(emptyBox("아직 후기가 없습니다", "첫 후기를 남겨 주시면 다음 기사님께 큰 도움이 됩니다."));
-        if (cnt) cnt.hidden = true;
-        return;
-      }
-      for (var i = 0; i < items.length; i++){
-        (function(it){
-          var art = document.createElement("article");
-          art.className = "rvitem";
-          var top = document.createElement("div"); top.className = "rvtop";
-          var a = document.createElement("span"); a.className = "rvauth"; a.textContent = it.author || "기사님";
-          var t = document.createElement("span"); t.className = "rvtime"; t.textContent = fmtTime(it.createdAt);
-          top.appendChild(a); top.appendChild(t);
-          if (it._id && secrets[it._id]){
-            var del = document.createElement("button");
-            del.type = "button"; del.className = "rvdel"; del.textContent = "삭제";
-            del.addEventListener("click", function(){ removeComment(it._id, del); });
-            top.appendChild(del);
-          }
-          var p = document.createElement("p"); p.className = "rvbody"; p.textContent = it.body || "";
-          art.appendChild(top); art.appendChild(p);
-          list.appendChild(art);
-        })(items[i]);
-      }
-      if (cnt){
-        cnt.textContent = (typeof total === "number" ? total : items.length) + "개";
-        cnt.hidden = false;
-      }
-    }
-
-    var loading = false;
-    function load(){
-      if (loading) return;
-      loading = true;
-      var url = API + "/comments?pageId=" + encodeURIComponent(PAGE_ID) + "&limit=20&skip=0&sort=desc";
-      fetch(url, {cache:"no-store", mode:"cors"})
-        .then(function(r){
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.json();
-        })
-        .then(function(j){
-          render(j.comments || [], j.total);
-        })
-        .catch(function(){
-          list.innerHTML = "";
-          list.appendChild(emptyBox("후기를 불러오지 못했습니다", "신호가 약하면 잠시 뒤 다시 열어 보시거나, 아래 오픈채팅으로 보내 주세요."));
-          if (cnt) cnt.hidden = true;
-        })
-        .then(function(){ loading = false; });
-    }
-
-    function removeComment(id, el){
-      var sec = secrets[id];
-      if (!sec) return;
-      var ok = true;
-      try{ ok = window.confirm("이 후기를 삭제할까요?"); }catch(e){ ok = true; }
-      if (!ok) return;
-      el.disabled = true;
-      fetch(API + "/comments/" + encodeURIComponent(id) + "?secret=" + encodeURIComponent(sec), {method:"DELETE", mode:"cors"})
-        .then(function(r){
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          delete secrets[id]; saveSecrets(); load();
-        })
-        .catch(function(){
-          el.disabled = false;
-          setMsg("삭제하지 못했습니다. 잠시 뒤 다시 시도해 주세요.", true);
-        });
-    }
-
-    form.addEventListener("submit", function(ev){
-      ev.preventDefault();
-      if (btn.disabled) return;
-      if (hpEl && hpEl.value) return;
-      var name = (nameEl.value || "").replace(/\s+/g, " ").trim();
-      var car = (carEl.value || "").replace(/\s+/g, " ").trim();
-      var body = (bodyEl.value || "").replace(/\r/g, "").trim();
-      if (name.length < 2){ setMsg("이름이나 닉네임을 2자 이상 적어 주세요.", true); try{ nameEl.focus(); }catch(e){} return; }
-      if (body.length < 5){ setMsg("후기를 5자 이상 적어 주세요.", true); try{ bodyEl.focus(); }catch(e){} return; }
-      if (body.length > 200) body = body.slice(0, 200);
-      var last = 0;
-      try{ last = Number(localStorage.getItem(LS_LAST) || 0); }catch(e){}
-      if (last && (Date.now() - last) < 20000){ setMsg("방금 올리셨습니다. 20초 뒤에 다시 남겨 주세요.", true); return; }
-      var text = car ? "[" + car.slice(0, 20) + "] " + body : body;
-      btn.disabled = true;
-      setMsg("올리는 중…");
-      fetch(API + "/comments", {
-        method: "POST",
-        mode: "cors",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({
-          body: text,
-          author: name.slice(0, 12),
-          email: MAIL,
-          owner: {name: name.slice(0, 12), email: MAIL},
-          pageUrl: PAGE_URL,
-          pageId: PAGE_ID
-        })
-      })
-        .then(function(r){
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.json();
-        })
-        .then(function(res){
-          if (res && res._id && res.secret){ secrets[res._id] = res.secret; saveSecrets(); }
-          try{ localStorage.setItem(LS_LAST, String(Date.now())); }catch(e){}
-          setMsg("후기가 올라갔습니다. 감사합니다!");
-          bodyEl.value = "";
-          carEl.value = "";
-          load();
-        })
-        .catch(function(){
-          setMsg("지금은 올리지 못했습니다. 신호가 약하면 아래 오픈채팅으로 보내 주세요.", true);
-        })
-        .then(function(){ btn.disabled = false; });
-    });
-
-    load();
-  })();
 })();
 </script>
 </body>

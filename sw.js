@@ -1,8 +1,7 @@
-/* 부산샤시 자가진단 — 오프라인 캐시 서비스 워커
-   야드·부두처럼 신호가 약한 곳에서도 페이지와 아이콘이 열리도록 합니다. */
-const VERSION = 'v1.0.8';
-const CACHE = 'busanchassis-' + VERSION;
-const FONT_CACHE = 'busanchassis-font-' + VERSION;
+/* 샤시의 모든 것 — 오프라인 캐시 서비스 워커
+   신호가 약한 곳에서도 페이지와 아이콘이 열리도록 합니다. */
+const VERSION = 'v2.0.0';
+const CACHE = 'chassisnotes-' + VERSION;
 
 const CORE = [
   '/',
@@ -10,11 +9,8 @@ const CORE = [
   '/manifest.json',
   '/assets/icon-192.png',
   '/assets/icon-512.png',
-  '/assets/apple-touch-icon.png',
-  '/assets/ebook-cover.jpg'
+  '/assets/apple-touch-icon.png'
 ];
-
-const FONT_CSS = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -25,11 +21,6 @@ self.addEventListener('install', (event) => {
         if (res && (res.ok || res.type === 'opaque')) await cache.put(url, res);
       } catch (e) { /* 한 파일이 실패해도 설치는 계속 */ }
     }));
-    try {
-      const fr = await fetch(FONT_CSS, { mode: 'no-cors' });
-      const fc = await caches.open(FONT_CACHE);
-      await fc.put(FONT_CSS, fr);
-    } catch (e) {}
     self.skipWaiting();
   })());
 });
@@ -38,19 +29,15 @@ self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(keys
-      .filter((k) => k.startsWith('busanchassis-') && k !== CACHE && k !== FONT_CACHE)
+      .filter((k) => k.startsWith('chassisnotes-') && k !== CACHE)
       .map((k) => caches.delete(k)));
-    await self.clients.claim();
+    self.clients.claim();
   })());
 });
 
 self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
 });
-
-function isFont(url) {
-  return url.hostname === 'cdn.jsdelivr.net' || /\.(woff2?|ttf|otf)$/i.test(url.pathname);
-}
 
 async function networkFirstHtml(request) {
   const cache = await caches.open(CACHE);
@@ -77,15 +64,6 @@ async function cacheFirst(request) {
   return res;
 }
 
-async function fontFirst(request) {
-  const cache = await caches.open(FONT_CACHE);
-  const hit = await cache.match(request);
-  if (hit) return hit;
-  const res = await fetch(request);
-  try { if (res && (res.ok || res.type === 'opaque')) cache.put(request, res.clone()); } catch (e) {}
-  return res;
-}
-
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -99,13 +77,5 @@ self.addEventListener('fetch', (event) => {
 
   if (url.origin === self.location.origin) {
     event.respondWith(cacheFirst(req).catch(() => caches.match('/index.html')));
-    return;
-  }
-
-  if (isFont(url)) {
-    event.respondWith(fontFirst(req).catch(async () => {
-      const cache = await caches.open(FONT_CACHE);
-      return (await cache.match(req)) || Response.error();
-    }));
   }
 });
