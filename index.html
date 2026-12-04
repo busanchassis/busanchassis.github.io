@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>부산샤시 자가진단 | 샤시 고장코드·기초 용어 검색 · 부산신항·용원</title>
-<meta name="description" content="부산신항·진해 용원·감천항 컨테이너 샤시 자가진단. WABCO TEBS-E·Knorr 고장코드 검색, 예방 정비 주기표(브레이크 라이닝·에어백·브레이크 챔버·리데나 등 소모품 13종 점검 주기와 교체 기준), 유볼트·트위스트락 등 입문자 기초 용어·팁, EBS·ABS 경고등, ISO 7638 핀맵, 7핀 등화류, 에어 누기·동절기 결빙을 스마트폰에서 큰 글씨로. 홈 화면에 설치하면 야드에서도 오프라인으로 열립니다.">
+<meta name="description" content="출동비(출장 기본 점검 50,000원) 안내. 부산신항·진해 용원·감천항 컨테이너 샤시 자가진단. WABCO TEBS-E·Knorr 고장코드 검색, 예방 정비 주기표(브레이크 라이닝·에어백·브레이크 챔버·리데나 등 소모품 13종 점검 주기와 교체 기준), 유볼트·트위스트락 등 입문자 기초 용어·팁, EBS·ABS 경고등, ISO 7638 핀맵, 7핀 등화류, 에어 누기·동절기 결빙을 스마트폰에서 큰 글씨로. 홈 화면에 설치하면 야드에서도 오프라인으로 열립니다.">
 <meta name="theme-color" content="#F6F8FB">
 <meta name="application-name" content="부산샤시 자가진단">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -586,6 +586,62 @@ mark{background:#FDE68A;color:#1F2937;border-radius:3px;padding:0 1px}
 .vcount b{font-size:16.5px;font-weight:900;color:var(--blue2);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .vcount .vc-dot{color:var(--line2);font-weight:900}
 
+/* ---------- 출동비 안내 ---------- */
+.price-sec{
+  margin:26px 0 0;
+  border:1px solid rgba(29,78,216,.18);
+  border-radius:20px;
+  background:
+    radial-gradient(110% 80% at 100% 0%, rgba(245,158,11,.10), rgba(245,158,11,0) 60%),
+    linear-gradient(180deg,#FFFFFF,#F8FAFC);
+  padding:20px 16px 18px;
+}
+.price-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 7px}
+.price-h h2{margin:0;font-size:21px;font-weight:900;letter-spacing:-.035em;line-height:1.3}
+.price-h h2 .em{font-size:18px;margin-right:2px}
+.price-h .pwhere{
+  font-size:11.5px;font-weight:900;letter-spacing:-.02em;
+  color:var(--blue2);background:var(--bluedim);border:1px solid rgba(29,78,216,.22);
+  border-radius:6px;padding:2px 7px;
+}
+.price-sub{margin:0 0 14px;font-size:14.5px;line-height:1.6;color:var(--ink2);letter-spacing:-.02em}
+.price-sub b{color:var(--ink)}
+.price-main{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;
+  border:1px solid rgba(180,83,9,.32);border-radius:14px;background:var(--amberbg);
+  padding:13px 15px;margin:0 0 10px;
+}
+.price-main .pm-l{flex:0 0 auto;font-size:13.5px;font-weight:900;color:var(--amber2);letter-spacing:-.03em}
+.price-main .pm-v{
+  margin-left:auto;font-size:27px;font-weight:900;line-height:1.1;
+  color:#92400E;letter-spacing:-.04em;font-variant-numeric:tabular-nums;
+}
+.price-main .pm-v small{font-size:15px;font-weight:900;margin-left:2px;letter-spacing:-.02em}
+.price-main .pm-n{flex:1 1 100%;font-size:14px;line-height:1.55;color:#6B3A08;font-weight:600;letter-spacing:-.02em}
+.price-list{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:14px;background:#FFFFFF;overflow:hidden}
+.price-list li{
+  display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;
+  padding:12px 14px;border-bottom:1px solid var(--line);
+  font-size:15px;line-height:1.45;letter-spacing:-.02em;
+}
+.price-list li:last-child{border-bottom:0}
+.price-list li b{font-weight:900;color:var(--ink)}
+.price-list li .pv{margin-left:auto;font-size:13.5px;font-weight:900;color:var(--amber2);white-space:nowrap}
+.price-list li em{flex:1 1 100%;font-style:normal;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
+.price-note{margin:11px 0 0;font-size:13px;line-height:1.6;color:var(--muted);letter-spacing:-.01em}
+.price-note b{color:var(--ink2)}
+.price-coupon{
+  display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:12px 13px;
+  border:1px dashed rgba(180,83,9,.4);border-radius:12px;background:#FFFBEB;
+}
+.price-coupon .pc-tag{
+  flex:0 0 auto;margin-top:2px;border-radius:5px;padding:2px 6px;
+  font-size:11px;font-weight:900;letter-spacing:-.01em;
+  background:var(--amber2);color:#FFFFFF;
+}
+.price-coupon p{margin:0;font-size:13.5px;line-height:1.55;color:#6B3A08;font-weight:600;letter-spacing:-.02em}
+.price-coupon b{color:#92400E}
+
 /* ---------- BODY CTA ---------- */
 .cta-sec{
   margin:26px 0 0;
@@ -937,6 +993,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
       <span class="chip hot">감천항</span>
       <span class="chip">야간 · 주말 · 공휴일 출동</span>
       <span class="chip">📱 설치하면 오프라인 사용</span>
+      <button class="chip chipbtn" type="button" data-price>💰 출동비 안내</button>
       <button class="chip chipbtn" type="button" data-quick>🚚 출동 빠른 문의</button>
       <button class="chip chipbtn" type="button" data-maint>🛠️ 정비 주기표</button>
       <button class="chip chipbtn" type="button" data-basics>📖 기초 용어</button>
@@ -1460,6 +1517,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
 
   <div class="fchips" id="bchips" role="group" aria-label="기초 팁 분류" hidden>
     <button class="fchip" type="button" data-bg="all" aria-pressed="true">전체</button>
+    <button class="fchip" type="button" data-bg="price" aria-pressed="false">출동비</button>
     <button class="fchip" type="button" data-bg="struct" aria-pressed="false">구조·결합</button>
     <button class="fchip" type="button" data-bg="air" aria-pressed="false">에어·제동</button>
     <button class="fchip" type="button" data-bg="elec" aria-pressed="false">전기·등화</button>
@@ -1500,6 +1558,34 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
   </div>
 
   <p class="fdisk">코드와 측정값은 WABCO·Knorr-Bremse 공개 기술자료 기준입니다. ECU 세대와 파라미터에 따라 다를 수 있고, 진단기에 뜬 코드가 항상 우선입니다. 제동 계통의 분해·교체는 장비와 규정이 갖춰진 곳에서 하십시오.</p>
+</section>
+
+<!-- ================= 출동비 안내 ================= -->
+<section class="price-sec" id="price" aria-labelledby="price-h">
+  <div class="price-h">
+    <h2 id="price-h"><span class="em" aria-hidden="true">💰</span>출동비 안내</h2>
+    <span class="pwhere">부산신항 · 진해 용원 기준</span>
+  </div>
+  <p class="price-sub">부품값을 빼고 <b>현장에 나가는 값</b>부터 알려 드립니다. 수리 범위와 부품은 차량 상태를 보고 <b>작업 전에</b> 금액을 정합니다.</p>
+
+  <div class="price-main">
+    <span class="pm-l">출장 기본 점검</span>
+    <span class="pm-v">50,000<small>원</small></span>
+    <span class="pm-n">현장 방문과 기본 진단까지. 수리를 진행하면 이 값을 공임에 반영하거나 협의합니다.</span>
+  </div>
+
+  <ul class="price-list">
+    <li><b>등화류 · 7핀/15핀 배선 수리</b><span class="pv">현장 확인 후 안내</span><em>부품 실비 별도</em></li>
+    <li><b>에어라인 · 글래드핸드 누기 점검/교체</b><span class="pv">현장 확인 후 안내</span><em>부품 실비 별도</em></li>
+    <li><b>WABCO EBS·ABS 경고등·센서 점검</b><span class="pv">현장 확인 후 안내</span><em>단순 점검·리셋과 부품 교체를 구분해 안내</em></li>
+  </ul>
+
+  <p class="price-note"><b>참고</b> — 원거리(김해·양산·창원 외곽 등), 야간·공휴일 긴급 출동, 부품·자재비는 작업 전에 미리 알려 드립니다.</p>
+
+  <div class="price-coupon">
+    <span class="pc-tag">당근 쿠폰</span>
+    <p><b>첫 출장 5,000원 할인</b> — 당근 비즈프로필 <b>부산샤시 출장정비</b>에서 쿠폰을 받아 오시면 출장 기본 점검 50,000원에서 5,000원 깎아 드립니다. 1인 1회, 다른 할인과 중복 불가.</p>
+  </div>
 </section>
 
 <!-- ================= CTA ================= -->
@@ -2086,6 +2172,17 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
      ========================================================= */
   var BASICS = [
 
+  /* ---- 출동비 · 요금 안내 ---- */
+  {n:"출동비 · 출장 정비 요금", en:"Service Price", g:"price",
+   k:"출동비 출장비 출장 정비 가격 요금 금액 견적 기본 점검 출장 5만원 50000 50,000 할인 쿠폰 첫출장 당근 원거리 야간 공휴일 부품 실비",
+   m:"현장에 나가는 값(출장 기본 점검)은 50,000원입니다. 수리를 진행하면 이 값을 공임에 반영하거나 협의합니다. 부품값과 수리 공임은 차량 상태를 보고 작업 전에 따로 안내하며, 견적은 무료입니다.",
+   p:["<b>출장 기본 점검 — 50,000원</b> (부산신항·진해 용원 일대 현장 방문 + 기본 진단)",
+      "<b>등화류·7핀/15핀 배선 수리</b> — 현장 확인 후 안내, 부품 실비 별도",
+      "<b>에어라인·글래드핸드 누기 점검/교체</b> — 현장 확인 후 안내, 부품 실비 별도",
+      "<b>WABCO EBS·ABS 경고등·센서 점검</b> — 단순 점검·리셋과 부품 교체를 구분해 안내",
+      "원거리(김해·양산·창원 외곽 등), 야간·공휴일 긴급 출동, 부품·자재비는 작업 전에 미리 알려 드립니다.",
+      "<b>당근 첫 출장 5,000원 할인</b> — 당근 비즈프로필 ‘부산샤시 출장정비’ 쿠폰(1인 1회, 중복 불가)"]},
+
   /* ---- 구조 · 결합 ---- */
   {n:"유볼트", en:"U-Bolt", g:"struct",
    k:"유볼트 U볼트 유 볼트 U-Bolt ubolt 판스프링 리프스프링 액슬 차축 고정 너트 풀림 편마모 쏠림",
@@ -2561,6 +2658,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
   var OPENCHAT = "https://open.kakao.com/o/pKEnQgZi";
 
   var BGROUPS = [
+    { id: "price", h: "출동비 · 요금 안내" },
     { id: "struct", h: "구조 · 결합" },
     { id: "air", h: "에어 · 제동" },
     { id: "elec", h: "전기 · 등화" },
@@ -2666,7 +2764,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
         "</div>";
     }
     return '<article class="bcard">' +
-      '<div class="btop"><span class="bpill">' + (e.g === "maint" ? "정비 주기" : "기초 · " + escHtml(gname)) + "</span>" +
+      '<div class="btop"><span class="bpill">' + (e.g === "price" ? "출동비 안내" : e.g === "maint" ? "정비 주기" : "기초 · " + escHtml(gname)) + "</span>" +
       (e.en ? '<span class="ben">' + escHtml(e.en) + "</span>" : "") + "</div>" +
       "<h4>" + mark(e.n, toks) + "</h4>" +
       cyc +
@@ -2837,6 +2935,20 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
         try{ p.scrollIntoView({ block: "start", behavior: "smooth" }); }
         catch(e){ try{ p.scrollIntoView(); }catch(_e){} }
       }
+    });
+  });
+
+  /* 출동비 칩 → 출동비 안내 섹션으로 */
+  Array.prototype.slice.call(document.querySelectorAll("[data-price]")).forEach(function(b){
+    b.addEventListener("click", function(){
+      var s = document.getElementById("price");
+      if (!s) return;
+      var bar = document.querySelector(".tabbar");
+      var off = (bar ? bar.getBoundingClientRect().height : 120) + 10;
+      var y = (window.pageYOffset || document.documentElement.scrollTop) + s.getBoundingClientRect().top - off;
+      if (y < 0) y = 0;
+      try{ window.scrollTo({ top: y, behavior: "smooth" }); }
+      catch(e){ try{ window.scrollTo(0, y); }catch(_e){} }
     });
   });
 
