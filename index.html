@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>부산샤시 자가진단 | 샤시 고장코드·기초 용어 검색 · 부산신항·용원</title>
-<meta name="description" content="부산신항·진해 용원·감천항 컨테이너 샤시 자가진단. WABCO TEBS-E·Knorr 고장코드 검색, 유볼트·트위스트락·킹핀 등 입문자 기초 용어·팁, EBS·ABS 경고등, ISO 7638 핀맵, 7핀 등화류, 에어 누기·동절기 결빙을 스마트폰에서 큰 글씨로. 홈 화면에 설치하면 야드에서도 오프라인으로 열립니다.">
+<meta name="description" content="출동비(출장 기본 점검 50,000원) 안내. 부산신항·진해 용원·감천항 컨테이너 샤시 자가진단. WABCO TEBS-E·Knorr 고장코드 검색, 예방 정비 주기표(브레이크 라이닝·에어백·브레이크 챔버·리데나 등 소모품 13종 점검 주기와 교체 기준), 유볼트·트위스트락 등 입문자 기초 용어·팁, EBS·ABS 경고등, ISO 7638 핀맵, 7핀 등화류, 에어 누기·동절기 결빙을 스마트폰에서 큰 글씨로. 홈 화면에 설치하면 야드에서도 오프라인으로 열립니다.">
 <meta name="theme-color" content="#F6F8FB">
 <meta name="application-name" content="부산샤시 자가진단">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -456,6 +456,56 @@ mark{background:#FDE68A;color:#1F2937;border-radius:3px;padding:0 1px}
 .icard p{margin:0;color:var(--ink2);font-size:15px;line-height:1.55}
 .icard p+p{margin-top:6px}
 
+/* ---------- 예방 정비 주기표 ---------- */
+.mgrp{
+  display:flex;align-items:center;gap:9px;margin:22px 0 9px;
+  font-size:13.5px;font-weight:900;letter-spacing:-.02em;color:var(--blue2);
+}
+.mgrp:first-of-type{margin-top:10px}
+.mgrp::after{content:"";flex:1;height:1px;background:var(--line)}
+.mgrp .cnt{
+  font-size:11.5px;font-weight:900;color:var(--muted);
+  background:var(--navy2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;
+}
+.mcard{
+  border:1px solid var(--line);border-radius:14px;background:#FFFFFF;
+  padding:13px 14px;margin-bottom:9px;
+}
+.mcard h4{
+  margin:0 0 9px;font-size:16.5px;font-weight:900;letter-spacing:-.03em;
+  line-height:1.32;color:var(--ink);
+}
+.mrow{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}
+.mrow:last-child{margin-bottom:0}
+.mrow .mlb{
+  flex:0 0 auto;width:60px;text-align:center;border-radius:6px;
+  padding:2px 0;margin-top:1px;font-size:11px;font-weight:900;
+  letter-spacing:-.03em;line-height:1.45;
+}
+.mrow.cv .mlb{color:var(--blue2);background:var(--bluedim);border:1px solid rgba(29,78,216,.24)}
+.mrow.cr .mlb{color:var(--amber2);background:var(--amberbg);border:1px solid rgba(180,83,9,.32)}
+.mrow .mv{font-size:14.5px;line-height:1.52;color:var(--ink2);letter-spacing:-.02em}
+.mrow.cr .mv{color:var(--ink);font-weight:600}
+
+/* 같은 두 줄 라벨을 검색 카드에도 */
+.cyc{
+  display:grid;gap:5px;margin:0 0 10px;padding:9px 10px;
+  border:1px solid var(--line);border-radius:10px;background:var(--soft);
+}
+.cyc .r{display:flex;gap:8px;align-items:flex-start}
+.cyc .l{
+  flex:0 0 auto;width:60px;text-align:center;border-radius:5px;padding:1px 0;
+  font-size:11px;font-weight:900;letter-spacing:-.03em;line-height:1.5;margin-top:1px;
+}
+.cyc .r.cv .l{color:var(--blue2);background:var(--bluedim);border:1px solid rgba(29,78,216,.24)}
+.cyc .r.cr .l{color:var(--amber2);background:var(--amberbg);border:1px solid rgba(180,83,9,.32)}
+.cyc .v{font-size:14.5px;line-height:1.5;color:var(--ink2);letter-spacing:-.02em}
+.cyc .r.cr .v{color:var(--ink);font-weight:600}
+@media (max-width:420px){
+  .mrow .mv,.cyc .v{font-size:14px}
+  .mcard{padding:12px 12px}
+}
+
 /* step list */
 .steps{counter-reset:s;list-style:none;margin:0 0 12px;padding:0}
 .steps li{
@@ -470,6 +520,127 @@ mark{background:#FDE68A;color:#1F2937;border-radius:3px;padding:0 1px}
   display:grid;place-items:center;
 }
 .steps li b{color:var(--ink)}
+
+/* ---------- 기사님 후기 · 방문자 수 ---------- */
+.revsec{
+  margin:26px 0 0;border:1px solid var(--line);border-radius:20px;
+  background:var(--navy);padding:18px 16px 16px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04);
+}
+.revsec .rev-h{display:flex;align-items:center;gap:8px;margin:0 0 5px;flex-wrap:wrap}
+.revsec h2{margin:0;font-size:21px;font-weight:900;letter-spacing:-.035em;color:var(--ink);line-height:1.3}
+.revsec h2 .em{font-size:18px;margin-right:2px}
+.revsec .rev-cnt{
+  font-size:12.5px;font-weight:900;color:var(--blue2);letter-spacing:-.02em;
+  background:var(--bluedim);border:1px solid rgba(29,78,216,.22);border-radius:6px;padding:2px 7px;
+}
+.revsec .rev-sub{margin:0 0 14px;font-size:14.5px;line-height:1.6;color:var(--ink2);letter-spacing:-.02em}
+.revsec .rev-sub b{color:var(--ink)}
+.rvform{display:grid;gap:8px;margin:0}
+.rvrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rvform input[type=text],.rvform textarea{
+  width:100%;font:inherit;font-size:15.5px;letter-spacing:-.02em;color:var(--ink);
+  background:var(--soft);border:1px solid var(--line2);border-radius:11px;padding:12px 12px;
+}
+.rvform textarea{min-height:86px;resize:vertical;line-height:1.5}
+.rvform input::placeholder,.rvform textarea::placeholder{color:#64748B}
+.rvform input:focus,.rvform textarea:focus{outline:3px solid rgba(29,78,216,.18);border-color:var(--blue);background:#FFFFFF}
+.rvform .rvhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.rvbtn{
+  display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
+  border:0;border-radius:12px;background:var(--blue);color:#FFFFFF;font:inherit;
+  font-size:16.5px;font-weight:900;letter-spacing:-.02em;cursor:pointer;
+  box-shadow:0 2px 6px rgba(29,78,216,.18);
+}
+.rvbtn:active{transform:scale(.99);background:var(--blue2)}
+.rvbtn[disabled]{opacity:.55;cursor:default;box-shadow:none}
+.rvmsg{min-height:0;margin:2px 0 0;font-size:13.5px;font-weight:800;color:var(--blue2);letter-spacing:-.02em;line-height:1.5}
+.rvmsg:empty{display:none}
+.rvmsg.err{color:var(--redink)}
+.rvlist{margin:16px 0 0;display:grid;gap:9px}
+.rvitem{border:1px solid var(--line);border-radius:13px;background:var(--soft);padding:12px 13px}
+.rvitem .rvtop{display:flex;align-items:center;gap:7px;margin:0 0 5px;flex-wrap:wrap}
+.rvitem .rvauth{font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+.rvitem .rvtime{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+.rvitem .rvbody{margin:0;font-size:15px;line-height:1.58;color:var(--ink2);letter-spacing:-.02em;white-space:pre-wrap;word-break:break-word}
+.rvitem .rvdel{
+  margin-left:auto;border:1px solid var(--line2);background:#FFFFFF;color:var(--muted);
+  font:inherit;font-size:12.5px;font-weight:800;border-radius:7px;padding:4px 8px;cursor:pointer;
+}
+.rvitem .rvdel:active{background:var(--navy3)}
+.rvempty{border:1px dashed var(--line2);border-radius:13px;padding:18px 14px;text-align:center;background:var(--soft)}
+.rvempty b{display:block;font-size:15.5px;font-weight:900;color:var(--ink);margin-bottom:4px;letter-spacing:-.02em}
+.rvempty p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+.rvfoot{margin:16px 0 0}
+.rvfoot .btn{min-height:50px;font-size:15.5px}
+.rvnote{margin:11px 0 0;font-size:12.5px;line-height:1.65;color:var(--muted);letter-spacing:-.01em}
+
+/* 방문자 수 */
+.vcount{
+  display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;
+  margin:22px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(180deg,#FFFFFF,#F5F8FD);
+}
+.vcount .vc-l{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:800;color:var(--muted);letter-spacing:-.02em}
+.vcount .vc-l .em{font-size:14px}
+.vcount b{font-size:16.5px;font-weight:900;color:var(--blue2);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.vcount .vc-dot{color:var(--line2);font-weight:900}
+
+/* ---------- 출동비 안내 ---------- */
+.price-sec{
+  margin:26px 0 0;
+  border:1px solid rgba(29,78,216,.18);
+  border-radius:20px;
+  background:
+    radial-gradient(110% 80% at 100% 0%, rgba(245,158,11,.10), rgba(245,158,11,0) 60%),
+    linear-gradient(180deg,#FFFFFF,#F8FAFC);
+  padding:20px 16px 18px;
+}
+.price-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 7px}
+.price-h h2{margin:0;font-size:21px;font-weight:900;letter-spacing:-.035em;line-height:1.3}
+.price-h h2 .em{font-size:18px;margin-right:2px}
+.price-h .pwhere{
+  font-size:11.5px;font-weight:900;letter-spacing:-.02em;
+  color:var(--blue2);background:var(--bluedim);border:1px solid rgba(29,78,216,.22);
+  border-radius:6px;padding:2px 7px;
+}
+.price-sub{margin:0 0 14px;font-size:14.5px;line-height:1.6;color:var(--ink2);letter-spacing:-.02em}
+.price-sub b{color:var(--ink)}
+.price-main{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;
+  border:1px solid rgba(180,83,9,.32);border-radius:14px;background:var(--amberbg);
+  padding:13px 15px;margin:0 0 10px;
+}
+.price-main .pm-l{flex:0 0 auto;font-size:13.5px;font-weight:900;color:var(--amber2);letter-spacing:-.03em}
+.price-main .pm-v{
+  margin-left:auto;font-size:27px;font-weight:900;line-height:1.1;
+  color:#92400E;letter-spacing:-.04em;font-variant-numeric:tabular-nums;
+}
+.price-main .pm-v small{font-size:15px;font-weight:900;margin-left:2px;letter-spacing:-.02em}
+.price-main .pm-n{flex:1 1 100%;font-size:14px;line-height:1.55;color:#6B3A08;font-weight:600;letter-spacing:-.02em}
+.price-list{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:14px;background:#FFFFFF;overflow:hidden}
+.price-list li{
+  display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;
+  padding:12px 14px;border-bottom:1px solid var(--line);
+  font-size:15px;line-height:1.45;letter-spacing:-.02em;
+}
+.price-list li:last-child{border-bottom:0}
+.price-list li b{font-weight:900;color:var(--ink)}
+.price-list li .pv{margin-left:auto;font-size:13.5px;font-weight:900;color:var(--amber2);white-space:nowrap}
+.price-list li em{flex:1 1 100%;font-style:normal;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
+.price-note{margin:11px 0 0;font-size:13px;line-height:1.6;color:var(--muted);letter-spacing:-.01em}
+.price-note b{color:var(--ink2)}
+.price-coupon{
+  display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:12px 13px;
+  border:1px dashed rgba(180,83,9,.4);border-radius:12px;background:#FFFBEB;
+}
+.price-coupon .pc-tag{
+  flex:0 0 auto;margin-top:2px;border-radius:5px;padding:2px 6px;
+  font-size:11px;font-weight:900;letter-spacing:-.01em;
+  background:var(--amber2);color:#FFFFFF;
+}
+.price-coupon p{margin:0;font-size:13.5px;line-height:1.55;color:#6B3A08;font-weight:600;letter-spacing:-.02em}
+.price-coupon b{color:#92400E}
 
 /* ---------- BODY CTA ---------- */
 .cta-sec{
@@ -822,7 +993,9 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
       <span class="chip hot">감천항</span>
       <span class="chip">야간 · 주말 · 공휴일 출동</span>
       <span class="chip">📱 설치하면 오프라인 사용</span>
+      <button class="chip chipbtn" type="button" data-price>💰 출동비 안내</button>
       <button class="chip chipbtn" type="button" data-quick>🚚 출동 빠른 문의</button>
+      <button class="chip chipbtn" type="button" data-maint>🛠️ 정비 주기표</button>
       <button class="chip chipbtn" type="button" data-basics>📖 기초 용어</button>
     </div>
   </div>
@@ -841,7 +1014,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
         <span class="tnum">3</span><span>에어 누기<br>결빙</span>
       </button>
       <button class="tab" role="tab" id="tab-4" aria-controls="p-4" aria-selected="false" tabindex="-1">
-        <span class="tnum">4</span><span>정비 항목<br>구리스</span>
+        <span class="tnum">4</span><span>예방 정비<br>주기표</span>
       </button>
       <button class="tab wide" role="tab" id="tab-5" aria-controls="p-5" aria-selected="false" tabindex="-1">
         <span class="tnum">5</span><span>통합 검색<br>기초 팁</span>
@@ -1178,6 +1351,110 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
     </div>
   </div>
 
+  <h2 class="sec-h" style="margin-top:28px" id="maint-h">예방 정비 주기표 · 소모품 <span style="font-size:15px;font-weight:800;color:var(--muted);letter-spacing:0">13종</span></h2>
+  <p class="sec-sub">현장에서 가장 많이 갈리는 소모품입니다. <b>점검 주기</b>(이때 봅니다)와 <b>교체 기준</b>(이러면 갈아야 합니다)을 섞지 않고 따로 적었습니다.</p>
+
+  <h3 class="mgrp">매일 · 매주 <span class="cnt">4종</span></h3>
+
+  <article class="mcard">
+    <h4>에어탱크 드레인</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">매일, 최소 2~3일마다 하단 밸브로 수분 배출</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">밸브가 굳거나 물이 안 나오면 밸브 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>글래드핸드 고무 패킹</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">연결할 때마다, 최소 주 1회 손끝으로 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">경화·찢어짐·눌린 자국, 누기(거품) 시 즉시 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>휠너트 · 허브볼트</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">탈부착 후 50~100km 재조임, 매주 녹물·백화 육안</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">풀림 흔적·너트 손상·볼트 나사산 뭉개짐 시 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>7핀 · 15핀 코일 케이블</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">연결할 때마다 수시 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">피복 손상·단자 부식·주행 중 깜빡임 시 교체</span></div>
+  </article>
+
+  <h3 class="mgrp">1개월 <span class="cnt">3종</span></h3>
+
+  <article class="mcard">
+    <h4>브레이크 라이닝 (슈 · 패드)</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">1개월마다(또는 5,000~10,000km) 점검창 육안 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">잔량 3~4mm 이하·리벳 닿기 전·편마모 시 즉시 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>트위스트락 &amp; 랜딩기어</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">월 1회 그리스 주유, 잠금 핀·변형 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">핀 변형·잠금 불량·나사산 손상 시 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>슬랙 어저스터 &amp; S-캠 부싱</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">1~3개월 그리스 주유(니플), S-캠 축 유격 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">자동 간극 조정 불량·부싱 헐거움 시 교체</span></div>
+  </article>
+
+  <h3 class="mgrp">3개월 <span class="cnt">3종</span></h3>
+
+  <article class="mcard">
+    <h4>유압 쇼바 (쇼크업소버)</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">3개월마다(계절 바뀔 때) 오일 비침·부싱 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">누유·부싱 찢어짐·출렁임·타이어 컵핑 시 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>브레이크 챔버 (다이어프램)</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">3개월마다 누기(쉬익 소리)·로드 스트로크 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">다이어프램 파열·스트로크 과다 시 챔버 통째 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>리데나 (허브 오일 씰)</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">3~6개월 휠 안쪽·드럼 뒤 오일 비침 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">누유 시 씰 즉시 교체(오일 묻은 라이닝도 함께)</span></div>
+  </article>
+
+  <h3 class="mgrp">6개월 <span class="cnt">3종</span></h3>
+
+  <article class="mcard">
+    <h4>에어백 (에어스프링 · 벨로우즈)</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">출발 전·상하차 시 육안·청음, 6개월마다 크랙 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">크랙·부풀음·접합부 누기·차고 기울어짐 시 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>허브 베어링 &amp; 구리스</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">6개월~1년, 물 웅덩이·장거리 후 허브캡 온도·유격</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">과열·상하 유격·그리스 유출 시 교체(그리스는 보충)</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>토크로드 · 이퀄라이저 부싱</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">3~6개월 고무 갈라짐·철판 닿는 소리 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">유격·찢어짐 시 부싱 교체(타이어 편마모 예방)</span></div>
+  </article>
+
+  <div class="chkbox" style="margin-top:16px">
+    <h3><span class="dot"></span>이번 주 점검 <span class="chkcount" data-count-for="maint">0/8</span></h3>
+    <p class="hint">눌러서 체크하세요. 이 기기에 기억됩니다.</p>
+    <button class="chk" data-g="maint" data-k="1" aria-pressed="false"><span class="box"></span><span>라이닝 잔량이 3~4mm 이상으로 보인다</span></button>
+    <button class="chk" data-g="maint" data-k="2" aria-pressed="false"><span class="box"></span><span>쇼바 로드에 오일 비침·부싱 찢어짐이 없다</span></button>
+    <button class="chk" data-g="maint" data-k="3" aria-pressed="false"><span class="box"></span><span>에어백에 크랙·부풀음이 없고 좌우 차고가 같다</span></button>
+    <button class="chk" data-g="maint" data-k="4" aria-pressed="false"><span class="box"></span><span>글래드핸드 패킹이 말랑하고 찢어지지 않았다</span></button>
+    <button class="chk" data-g="maint" data-k="5" aria-pressed="false"><span class="box"></span><span>에어탱크 드레인으로 물을 뺐다</span></button>
+    <button class="chk" data-g="maint" data-k="6" aria-pressed="false"><span class="box"></span><span>휠너트에 녹물·백화(풀림) 흔적이 없다</span></button>
+    <button class="chk" data-g="maint" data-k="7" aria-pressed="false"><span class="box"></span><span>챔버·호스에서 쉬익 소리(누기)가 안 난다</span></button>
+    <button class="chk" data-g="maint" data-k="8" aria-pressed="false"><span class="box"></span><span>7핀 코일 피복·단자에 손상·부식이 없다</span></button>
+  </div>
+
+  <p class="fdisk" style="margin-top:14px">주기와 수치는 현장 실무 기준 참고치입니다. 차량 제조사·부품사 매뉴얼이 항상 우선이고, 제동 계통의 분해·교체는 장비와 규정이 갖춰진 곳에서 하십시오.</p>
+
   <div class="acc" style="margin-top:16px">
     <button class="acc-h" aria-expanded="false" aria-controls="a4-1">
       <span class="num">+</span><span class="acc-t">출장 부를 때 알려 주시면 좋은 것</span><span class="chev" aria-hidden="true"></span>
@@ -1208,12 +1485,12 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
 <section class="panel" id="p-5" role="tabpanel" aria-labelledby="tab-5" hidden>
 
   <h2 class="sec-h">고장코드 · 기초 팁 검색</h2>
-  <p class="sec-sub">경고등 색, 코드(SPN·FMI·블링크), 증상, 부품 이름(유볼트·트위스트락) 아무거나 넣으십시오.</p>
+  <p class="sec-sub">경고등 색, 코드(SPN·FMI·블링크), 증상, 부품 이름(라이닝·에어백·유볼트) 아무거나 넣으십시오.</p>
 
   <div class="sfield">
     <span class="mag" aria-hidden="true">🔍</span>
     <input id="fq" type="search" inputmode="search" autocomplete="off" spellcheck="false"
-           placeholder="예: 유볼트 · SPN 7 · 적색등" aria-label="고장코드·기초 팁 검색">
+           placeholder="예: 라이닝 · 유볼트 · SPN 7" aria-label="고장코드·기초 팁 검색">
     <button class="clr" id="fclr" type="button" aria-label="검색어 지우기">✕</button>
     <button class="go" id="fgo" type="button" aria-label="입력한 검색어로 검색"><span class="gmag" aria-hidden="true">🔍</span>검색</button>
   </div>
@@ -1240,10 +1517,12 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
 
   <div class="fchips" id="bchips" role="group" aria-label="기초 팁 분류" hidden>
     <button class="fchip" type="button" data-bg="all" aria-pressed="true">전체</button>
+    <button class="fchip" type="button" data-bg="price" aria-pressed="false">출동비</button>
     <button class="fchip" type="button" data-bg="struct" aria-pressed="false">구조·결합</button>
     <button class="fchip" type="button" data-bg="air" aria-pressed="false">에어·제동</button>
     <button class="fchip" type="button" data-bg="elec" aria-pressed="false">전기·등화</button>
     <button class="fchip" type="button" data-bg="car" aria-pressed="false">차량·운행</button>
+    <button class="fchip" type="button" data-bg="maint" aria-pressed="false">정비 주기</button>
   </div>
 
   <div class="fmeta">
@@ -1279,6 +1558,34 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
   </div>
 
   <p class="fdisk">코드와 측정값은 WABCO·Knorr-Bremse 공개 기술자료 기준입니다. ECU 세대와 파라미터에 따라 다를 수 있고, 진단기에 뜬 코드가 항상 우선입니다. 제동 계통의 분해·교체는 장비와 규정이 갖춰진 곳에서 하십시오.</p>
+</section>
+
+<!-- ================= 출동비 안내 ================= -->
+<section class="price-sec" id="price" aria-labelledby="price-h">
+  <div class="price-h">
+    <h2 id="price-h"><span class="em" aria-hidden="true">💰</span>출동비 안내</h2>
+    <span class="pwhere">부산신항 · 진해 용원 기준</span>
+  </div>
+  <p class="price-sub">부품값을 빼고 <b>현장에 나가는 값</b>부터 알려 드립니다. 수리 범위와 부품은 차량 상태를 보고 <b>작업 전에</b> 금액을 정합니다.</p>
+
+  <div class="price-main">
+    <span class="pm-l">출장 기본 점검</span>
+    <span class="pm-v">50,000<small>원</small></span>
+    <span class="pm-n">현장 방문과 기본 진단까지. 수리를 진행하면 이 값을 공임에 반영하거나 협의합니다.</span>
+  </div>
+
+  <ul class="price-list">
+    <li><b>등화류 · 7핀/15핀 배선 수리</b><span class="pv">현장 확인 후 안내</span><em>부품 실비 별도</em></li>
+    <li><b>에어라인 · 글래드핸드 누기 점검/교체</b><span class="pv">현장 확인 후 안내</span><em>부품 실비 별도</em></li>
+    <li><b>WABCO EBS·ABS 경고등·센서 점검</b><span class="pv">현장 확인 후 안내</span><em>단순 점검·리셋과 부품 교체를 구분해 안내</em></li>
+  </ul>
+
+  <p class="price-note"><b>참고</b> — 원거리(김해·양산·창원 외곽 등), 야간·공휴일 긴급 출동, 부품·자재비는 작업 전에 미리 알려 드립니다.</p>
+
+  <div class="price-coupon">
+    <span class="pc-tag">당근 쿠폰</span>
+    <p><b>첫 출장 5,000원 할인</b> — 당근 비즈프로필 <b>부산샤시 출장정비</b>에서 쿠폰을 받아 오시면 출장 기본 점검 50,000원에서 5,000원 깎아 드립니다. 1인 1회, 다른 할인과 중복 불가.</p>
+  </div>
 </section>
 
 <!-- ================= CTA ================= -->
@@ -1337,6 +1644,39 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
     <p class="soon">크몽 판매 페이지는 준비 중입니다. 링크가 열리면 이 자리에서 바로 구매할 수 있습니다.</p>
   </div>
 </section>
+
+<!-- ================= 기사님 후기 ================= -->
+<section class="revsec" id="reviews" aria-labelledby="rev-h">
+  <div class="rev-h">
+    <h2 id="rev-h"><span class="em" aria-hidden="true">⭐</span>기사님 후기</h2>
+    <span class="rev-cnt" id="revcnt" hidden></span>
+  </div>
+  <p class="rev-sub">부산신항·용원에서 <b>직접 다녀가신 기사님</b>들의 한 줄 후기입니다. <b>가입 없이</b> 이름과 한 줄만 적으면 바로 올라갑니다.</p>
+  <form class="rvform" id="rvform" novalidate>
+    <div class="rvrow">
+      <input type="text" id="rvname" name="name" maxlength="12" autocomplete="nickname" placeholder="이름·닉네임" aria-label="이름 또는 닉네임">
+      <input type="text" id="rvcar" name="car" maxlength="20" autocomplete="off" placeholder="차종·지역 (선택)" aria-label="차종 또는 지역 (선택)">
+    </div>
+    <textarea id="rvbody" name="body" maxlength="200" placeholder="어떤 증상이었고 어떻게 해결됐는지 한 줄로 적어 주세요." aria-label="후기 내용"></textarea>
+    <input class="rvhp" type="text" id="rvhp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="rvbtn" type="submit" id="rvsubmit"><span aria-hidden="true">✍️</span> 후기 남기기</button>
+    <p class="rvmsg" id="rvmsg" role="status" aria-live="polite"></p>
+  </form>
+  <div class="rvlist" id="rvlist" aria-live="polite">
+    <div class="rvempty"><b>후기를 불러오는 중…</b><p>잠시만 기다려 주세요.</p></div>
+  </div>
+  <div class="rvfoot">
+    <a class="btn btn-kakao" href="https://open.kakao.com/o/pKEnQgZi" target="_blank" rel="noopener"><span class="em" aria-hidden="true">💬</span> 카카오톡 오픈채팅으로 후기 보내기</a>
+  </div>
+  <p class="rvnote">후기는 무료 공개 댓글 서비스(Zoomment)에 저장되어 모든 방문자에게 그대로 보입니다. 이메일·전화번호는 받지 않습니다. 광고·비방 글은 남기지 말아 주세요.</p>
+</section>
+
+<!-- ================= 방문자 수 ================= -->
+<div class="vcount" aria-live="polite" aria-label="방문자 수">
+  <span class="vc-l"><span class="em" aria-hidden="true">👣</span> 누적 방문 <b id="cnttotal">–</b></span>
+  <span class="vc-dot" aria-hidden="true">·</span>
+  <span class="vc-l">오늘 <b id="cnttoday">–</b></span>
+</div>
 
 <footer>
   <b>부산샤시 출장정비</b>
@@ -1832,6 +2172,17 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
      ========================================================= */
   var BASICS = [
 
+  /* ---- 출동비 · 요금 안내 ---- */
+  {n:"출동비 · 출장 정비 요금", en:"Service Price", g:"price",
+   k:"출동비 출장비 출장 정비 가격 요금 금액 견적 기본 점검 출장 5만원 50000 50,000 할인 쿠폰 첫출장 당근 원거리 야간 공휴일 부품 실비",
+   m:"현장에 나가는 값(출장 기본 점검)은 50,000원입니다. 수리를 진행하면 이 값을 공임에 반영하거나 협의합니다. 부품값과 수리 공임은 차량 상태를 보고 작업 전에 따로 안내하며, 견적은 무료입니다.",
+   p:["<b>출장 기본 점검 — 50,000원</b> (부산신항·진해 용원 일대 현장 방문 + 기본 진단)",
+      "<b>등화류·7핀/15핀 배선 수리</b> — 현장 확인 후 안내, 부품 실비 별도",
+      "<b>에어라인·글래드핸드 누기 점검/교체</b> — 현장 확인 후 안내, 부품 실비 별도",
+      "<b>WABCO EBS·ABS 경고등·센서 점검</b> — 단순 점검·리셋과 부품 교체를 구분해 안내",
+      "원거리(김해·양산·창원 외곽 등), 야간·공휴일 긴급 출동, 부품·자재비는 작업 전에 미리 알려 드립니다.",
+      "<b>당근 첫 출장 5,000원 할인</b> — 당근 비즈프로필 ‘부산샤시 출장정비’ 쿠폰(1인 1회, 중복 불가)"]},
+
   /* ---- 구조 · 결합 ---- */
   {n:"유볼트", en:"U-Bolt", g:"struct",
    k:"유볼트 U볼트 유 볼트 U-Bolt ubolt 판스프링 리프스프링 액슬 차축 고정 너트 풀림 편마모 쏠림",
@@ -2110,7 +2461,151 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
       "<b>바퀴</b> — 너트의 녹물 자국, 타이어 옆면과 복륜 사이 이물, 공기압.",
       "<b>등화</b> — 전조등·차폭·번호판·사이드마커·깜빡이를 한 바퀴 돌며.",
       "<b>계기</b> — 경고등 색 확인, 압력계 6.5~8.5bar."],
-   w:"건너뛴 점검은 대개 사고 뒤에 떠오릅니다. 5분을 아끼려다 하루를 잃지 않습니다."}
+   w:"건너뛴 점검은 대개 사고 뒤에 떠오릅니다. 5분을 아끼려다 하루를 잃지 않습니다."},
+
+  /* ---- 예방 정비 · 소모품 주기 (점검 주기 / 교체 기준 분리) ---- */
+  {n:"브레이크 라이닝 (슈·패드)", en:"Brake Lining", g:"maint",
+   k:"브레이크 라이닝 라이닝 슈 패드 브레이크슈 브레이크패드 리벳 잔량 편마모 드럼 내경 마모 한계 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"드럼 안에서 마찰해 차를 세우는 마모 부품입니다. 마모는 서서히 오지만 리벳이 드럼에 닿는 순간부터 드럼이 깎이고 제동이 밀리기 시작합니다.",
+   cv:"1개월마다(또는 5,000~10,000km) 점검창 육안 확인",
+   cr:"잔량 3~4mm 이하·리벳 닿기 전·편마모 시 즉시 교체",
+   p:["<b>어디를 보나</b> — 백플레이트 점검창으로 슈 두께를 봅니다. 창이 없으면 드럼을 들어냅니다.",
+      "같은 축 좌우를 함께 봅니다. 한쪽만 새로 갈면 제동이 한쪽으로 쏠립니다.",
+      "오일·그리스가 묻은 라이닝은 닦아도 제동력이 돌아오지 않습니다 — 교체 대상입니다.",
+      "교체할 때 드럼 내경도 재서 규정 한계를 넘었으면 드럼까지 갑니다."],
+   w:"리벳이 드럼을 긁으면 드럼 내경까지 상해 비용이 두 배가 됩니다. 3~4mm는 마지막 경고입니다."},
+
+  {n:"유압 쇼바 (쇼크업소버)", en:"Shock Absorber", g:"maint",
+   k:"유압쇼바 유압 쇼바 쇼크업소버 쇼크 업소버 댐퍼 오일 누유 부싱 컵핑 편마모 출렁 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"판스프링이 받은 충격을 잡아 주는 댐퍼입니다. 스프링만으로는 차가 계속 출렁여 바퀴가 노면을 놓칩니다.",
+   cv:"3개월마다(계절 바뀔 때) 오일 비침·부싱 확인",
+   cr:"누유·부싱 찢어짐·출렁임·타이어 컵핑 시 교체",
+   p:["로드(피스톤 막대)에 오일이 비치면 이미 새고 있는 것입니다. 먼지가 오일에 붙어 검게 되면 더 확실합니다.",
+      "고무 부싱 갈라짐은 크로우바로 흔들어 보면 금방 보입니다.",
+      "타이어 안쪽이 파도처럼 닳는 컵핑은 쇼바가 죽었다는 신호입니다.",
+      "차체를 눌렀다 놓았을 때 한두 번 안에 멈추면 살아 있는 것입니다."],
+   w:"죽은 쇼바는 제동 거리와 타이어 수명을 같이 줄입니다."},
+
+  {n:"에어백 (에어스프링·벨로우즈)", en:"Air Spring", g:"maint",
+   k:"에어백 에어스프링 에어 스프링 벨로우즈 고무 크랙 차고 높이 기울어짐 파열 리프팅축 에어서스펜션 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"공기 압으로 차고를 잡아 주는 고무 주머니다. 여기가 터지면 차가 주저앉아 운행 자체가 안 됩니다.",
+   cv:"출발 전·상하차 시 육안·청음, 6개월마다 크랙 확인",
+   cr:"크랙·부풀음·접합부 누기·차고 기울어짐 시 교체",
+   p:["출발 전에 한쪽씩 차고를 봅니다. 한쪽만 내려가 있으면 그쪽 에어백이나 높이 밸브입니다.",
+      "고무 주름(벨로우즈) 사이를 벌려 크랙을 봅니다. 피스톤·볼트와 스치는 자리에 마찰 자국이 생깁니다.",
+      "비눗물을 뿌려 접합부에서 거품이 서는지 봅니다.",
+      "주행 중 파열되면 그 자리에서 운행이 끝납니다. 장거리 차는 예비 1개를 싣는 기사님이 많습니다."],
+   w:"미세 누기는 차고가 서서히 내려가며 컴프레서와 반대쪽 에어백까지 지치게 합니다."},
+
+  {n:"허브 베어링 · 구리스", g:"maint",
+   k:"허브 베어링 허브베어링 구리스 그리스 휠베어링 허브캡 온도 유격 그리스 상태 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"바퀴를 돌리는 축을 받치는 베어링입니다. 마르거나 헐거워지면 톤휠이 흔들려 ABS 에어갭 고장까지 같이 뜹니다.",
+   cv:"6개월~1년, 물 웅덩이·장거리 주행 후 허브캡 온도·유격",
+   cr:"과열·상하 유격·그리스 유출 시 교체(그리스는 보충)",
+   p:["주행 후 허브캡을 손등으로 만져 봅니다. 손을 못 댈 만큼 뜨거우면 베어링·오일을 의심합니다.",
+      "바퀴를 들어 위아래로 흔들어 유격을 봅니다. 유격이 있으면 베어링부터입니다.",
+      "허브 오일(리데나 방식)은 규정량과 오일 색(검게 변했는지)을 봅니다.",
+      "구리스는 리튬 복합 계열, 규정 주기에 보충합니다."],
+   w:"허브 유격은 휠센서 에어갭 고장(SPN 1~6 · FMI 7)의 흔한 원인입니다."},
+
+  {n:"에어탱크 드레인", g:"maint",
+   k:"에어탱크 드레인 드레인밸브 수분 배출 물빼기 결빙 밸브 고착 에어탱크 물 교체주기 점검주기 정비주기 예방정비 소모품",
+   cv:"매일, 최소 2~3일마다 하단 밸브로 수분 배출",
+   cr:"밸브가 굳거나 물이 안 나오면 드레인 밸브 교체",
+   m:"에어탱크 아래 밸브로 압축공기에 섞여 들어온 물을 빼는 일입니다. 겨울철 결빙 고장의 절반이 여기서 시작됩니다.",
+   p:["배출할 때 물이 나오는 것이 정상입니다. 물이 한 방울도 안 나오면 밸브가 막혔거나 이미 얼은 것입니다.",
+      "빼고 나서 밸브를 끝까지 잠급니다. 덜 잠그면 압이 서서히 빠져 다음 출발에 압이 안 찹니다.",
+      "동절기에는 에어드라이어(건조기) 카트리지 교환 주기도 함께 봅니다.",
+      "드레인 물에 기름기가 돌면 컴프레서 쪽을 봐야 합니다."],
+   w:"물을 안 빼면 릴레이밸브·챔버에 얼어 붙어 제동이 늦거나 ABS 경고등이 뜹니다."},
+
+  {n:"휠너트 · 허브볼트", en:"Wheel Nut", g:"maint",
+   k:"휠너트 휠 너트 허브볼트 허브 볼트 너트 풀림 재조임 토크 녹물 백화 복륜 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"바퀴를 허브에 붙잡아 두는 너트입니다. 탈부착 뒤 재조임을 건너뛰면 주행 중 풀립니다.",
+   cv:"탈부착 후 50~100km 재조임, 매주 녹물·백화 육안",
+   cr:"풀림 흔적·너트 손상·볼트 나사산 뭉개짐 시 교체",
+   p:["너트 주변에 녹물이 세로로 흐르거나 하얀 가루(백화)가 앉으면 너트가 움직인 자국입니다.",
+      "재조임은 토크 렌치로 규정 토크까지. 임팩트로만 마무리하면 조임을 확인할 수 없습니다.",
+      "복륜(쌍바퀴) 안쪽 너트까지 손이 닿는지, 너트 캡이 빠지지 않았는지 봅니다.",
+      "풀었다 다시 조이는 너트는 신품을 쓰는 편이 안전합니다."],
+   w:"풀린 휠은 주행 중 바퀴가 빠지는 사고로 이어집니다. 50~100km 재조임은 선택이 아닙니다."},
+
+  {n:"트위스트락 · 랜딩기어 그리스", en:"Twist Lock / Landing Gear", g:"maint",
+   k:"트위스트락 트위스트 락 랜딩기어 지지대 그리스 급지 잠금핀 변형 크랭크 나사산 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"둘 다 제때 그리스를 넣어야 하는 결속·지지 부위입니다. 마르면 손으로 돌리기 어려워지고 핀이 닳습니다.",
+   cv:"월 1회 그리스 주유, 잠금 핀·변형 확인",
+   cr:"핀 변형·잠금 불량·나사산 손상 시 교체",
+   p:["트위스트락은 네 모서리 잠금 레버가 끝까지 걸리는지, 핀이 휘지 않았는지 봅니다.",
+      "랜딩기어는 크랭크 나사산과 기어에 얇게 급지합니다. 물청소 후에 특히.",
+      "그리스는 얇게 — 두껍게 바르면 먼지가 붙어 더 뻑뻑해집니다.",
+      "잠금이 반만 걸리면 컨테이너가 들썩이며 이탈할 수 있습니다."],
+   w:"잠금 핀 변형은 컨테이너 이탈로 이어집니다. 그리스보다 잠금 상태 확인이 먼저입니다."},
+
+  {n:"글래드핸드 고무 패킹", en:"Gladhand Seal", g:"maint",
+   k:"글래드핸드 글래드 핸드 패킹 고무패킹 씰링 오링 코킹 커플러 적색 황색 누기 경화 찢어짐 씰 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"적색·황색 에어 커플러 안쪽의 고무 씰입니다. 가장 자주 갈리는 소모품이고, 여기서 새면 압이 서서히 빠집니다.",
+   cv:"연결할 때마다, 최소 주 1회 손끝으로 확인",
+   cr:"경화·찢어짐·눌린 자국, 누기(거품) 시 즉시 교체",
+   p:["패킹이 말랑해야 합니다. 단단하게 굳었으면(경화) 이미 새고 있습니다.",
+      "연결부에 비눗물을 발라 거품이 서는지 봅니다 — 누기 찾는 가장 빠른 방법입니다.",
+      "패킹 홈이 벌어졌거나 패킹이 빠져 있으면 그 자리에서 교체합니다.",
+      "예비 패킹 몇 개를 차에 두면 현장에서 5분에 끝납니다."],
+   w:"패킹 하나 때문에 압이 빠지면 적색 경고등과 제동 지연으로 이어집니다. 가장 싸게 막는 고장입니다."},
+
+  {n:"브레이크 챔버 · 다이어프램", en:"Brake Chamber", g:"maint",
+   k:"브레이크 챔버 챔버 다이어프램 다이아프램 에어챔버 로드 스트로크 쉬익 소리 누기 스프링브레이크 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"공기 압으로 푸시로드를 밀어 브레이크를 잡는 원통입니다. 안쪽 고무 다이어프램이 오래되면 찢어집니다.",
+   cv:"3개월마다 누기(쉬익 소리)·로드 스트로크 확인",
+   cr:"다이어프램 파열·스트로크 과다 시 챔버 통째 교체",
+   p:["브레이크를 잡아 둔 상태에서 쉬익 소리가 나면 그 챔버입니다. 한 사람이 밟고 한 사람이 듣습니다.",
+      "푸시로드가 나온 길이(스트로크)를 규정과 비교합니다. 길어졌으면 간극 벌어짐이나 다이어프램 파열입니다.",
+      "챔버와 호스 연결부 이음쇠에서 새는 경우도 많습니다 — 챔버를 갈기 전에 이음쇠부터.",
+      "주차 브레이크(스프링 브레이크) 쪽 챔버는 분해하면 강한 스프링이 튀어나옵니다. 절대 열지 마십시오."],
+   w:"다이어프램 파열은 제동력 저하로 바로 이어집니다. 챔버는 분해하지 말고 통째 교체합니다."},
+
+  {n:"슬랙 어저스터 · S-캠 부싱", en:"Slack Adjuster", g:"maint",
+   k:"슬랙 어저스터 슬랙어저스터 슬랙 자동간극 S캠 에스캠 캠 부싱 그리스 유격 간극 조정 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"브레이크를 밟은 힘을 S-캠으로 넘겨 슈를 벌리는 링크입니다. 요즘은 자동 조정식이 대부분이고, 여기가 뻑뻑해지면 간극이 안 맞습니다.",
+   cv:"1~3개월 그리스 주유(니플)·S-캠 축 유격 확인",
+   cr:"자동 간극 조정 불량·부싱 헐거움 시 교체",
+   p:["니플에 그리스 건을 대고 넣어 봅니다. 그리스가 안 들어가면 니플이 막힌 것이고, 그다음은 내부 마모입니다.",
+      "S-캠 축을 흔들어 부싱 유격을 봅니다. 유격이 크면 제동할 때 슈가 한쪽만 닿습니다.",
+      "자동 조정식은 브레이크를 여러 번 깊게 밟아 간극이 잡히는지 확인합니다.",
+      "좌우를 함께 봅니다. 한쪽만 조정 불량이면 제동이 쏠립니다."],
+   w:"간극이 벌어지면 페달이 깊이 들어가고, 너무 좁으면 주행 중 열이 나 드럼이 변색됩니다."},
+
+  {n:"리데나 (허브 오일 씰)", en:"Oil Seal", g:"maint",
+   k:"리데나 리데나씰 허브오일씰 오일씰 오일 씰 허브 오일 누유 휠 안쪽 오일 비침 라이닝 오염 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"허브 안 오일이 브레이크 쪽으로 새지 않게 막는 씰입니다. 여기서 새면 오일이 라이닝까지 올라와 제동이 죽습니다.",
+   cv:"3~6개월 휠 안쪽·드럼 뒤 오일 비침 확인",
+   cr:"누유 시 씰 즉시 교체(오일 묻은 라이닝도 함께)",
+   p:["휠 안쪽과 드럼 뒤쪽에 기름때가 번진 자국이 있는지 봅니다. 타이어 안쪽부터 보면 빨리 찾습니다.",
+      "허브 오일이 줄었는지도 함께 봅니다 — 줄었으면 씰 누유를 먼저 의심합니다.",
+      "누유를 발견하면 씰만 갈고 끝내지 말고 오일이 묻은 라이닝을 확인합니다.",
+      "씰 교체는 허브를 분해하는 작업이라 장비가 있는 곳에서 합니다."],
+   w:"오일 한 방울이 라이닝을 망칩니다. 늦게 발견하면 씰 값에 라이닝·드럼 값이 더 붙습니다."},
+
+  {n:"토크로드 · 이퀄라이저 부싱", en:"Torque Rod Bushing", g:"maint",
+   k:"토크로드 토크 로드 이퀄라이저 부싱 고무부싱 철판 소리 유격 편마모 서스펜션 트레일링 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"액슬이 비틀리지 않게 잡아 주는 링크(토크로드)와, 좌우 하중을 나누는 이퀄라이저의 고무 부싱입니다.",
+   cv:"3~6개월 고무 갈라짐·철판 닿는 소리 확인",
+   cr:"유격·찢어짐 시 부싱 교체(타이어 편마모 예방)",
+   p:["과속방지턱·요철에서 철판 부딪는 소리가 나면 부싱이 닳아 금속이 닿는 것입니다.",
+      "크로우바로 토크로드와 이퀄라이저를 흔들어 유격을 봅니다.",
+      "고무 표면 갈라짐과 볼트 구멍 벌어짐을 봅니다.",
+      "부싱이 죽으면 액슬이 틀어져 타이어가 편마모됩니다."],
+   w:"부싱 하나 때문에 타이어 네 짝을 일찍 버리는 경우가 많습니다."},
+
+  {n:"7핀 · 15핀 코일 케이블", en:"Coiled Cable", g:"maint",
+   k:"7핀 15핀 코일 케이블 코일케이블 스파이럴 케이블 전기선 커넥터 단자 부식 깜빡거림 피복 손상 등화 전원 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"트랙터와 트레일러를 잇는 전기 케이블입니다. 접히고 늘어나는 곳이라 피복과 단자가 먼저 망가집니다.",
+   cv:"연결할 때마다 수시 확인",
+   cr:"피복 손상·단자 부식·주행 중 깜빡임 시 교체",
+   p:["피복이 갈라졌거나 단자가 초록·하얗게 부식됐으면 교체 시기입니다.",
+      "주행 중 등이 깜빡이거나 간헐적으로 꺼지면 케이블 접촉을 먼저 의심합니다.",
+      "늘어나 바닥에 끌리는 길이가 되면 코일이 이미 늘어난 것입니다.",
+      "꽂은 뒤 래치가 걸렸는지, 물이 고이지 않게 아래로 향했는지 봅니다."],
+   w:"케이블 하나로 등화·EBS 경고등이 동시에 뜨는 일이 흔합니다. 케이블부터 갈면 대부분 해결됩니다."}
 
   ];
 
@@ -2144,7 +2639,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
       refreshCount(btn.getAttribute("data-g"));
     });
   });
-  ["ebs","lamp","air"].forEach(refreshCount);
+  ["ebs","lamp","air","maint"].forEach(refreshCount);
 
   /* ===================== 고장코드 · 기초 팁 통합검색 ===================== */
   var flistEl = document.getElementById("flist");
@@ -2163,12 +2658,14 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
   var OPENCHAT = "https://open.kakao.com/o/pKEnQgZi";
 
   var BGROUPS = [
+    { id: "price", h: "출동비 · 요금 안내" },
     { id: "struct", h: "구조 · 결합" },
     { id: "air", h: "에어 · 제동" },
     { id: "elec", h: "전기 · 등화" },
-    { id: "car", h: "차량 · 운행" }
+    { id: "car", h: "차량 · 운행" },
+    { id: "maint", h: "예방 정비 · 소모품 주기" }
   ];
-  var QT = ["유볼트", "트위스트락", "랜딩기어", "킹핀", "글래드핸드", "푸시로드", "전자퓨즈", "7핀", "리프팅축", "에어탱크", "휠너트", "편마모", "결빙"];
+  var QT = ["유볼트", "트위스트락", "랜딩기어", "킹핀", "글래드핸드", "푸시로드", "전자퓨즈", "7핀", "리프팅축", "에어탱크", "휠너트", "편마모", "결빙", "라이닝", "쇼바", "에어백", "챔버", "리데나"];
 
   function escHtml(s){
     return String(s).replace(/[&<>"']/g, function(c){
@@ -2199,7 +2696,7 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
 
   function hayOf(e, isBasic){
     return isBasic
-      ? [e.n, e.en || "", e.k || "", e.m, (e.p || []).join(" "), e.w || ""].join(" ")
+      ? [e.n, e.en || "", e.k || "", e.m, e.cv || "", e.cr || "", (e.p || []).join(" "), e.w || ""].join(" ")
       : [e.c, e.a || "", e.t, e.k, e.m, e.w || "", (e.s || []).join(" "), e.src].join(" ");
   }
   function matchItem(e, isBasic, toks){
@@ -2259,10 +2756,18 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
     var gname = "기초";
     for (var i = 0; i < BGROUPS.length; i++) if (BGROUPS[i].id === e.g) gname = BGROUPS[i].h;
     var pts = (e.p || []).map(function(x){ return "<li>" + x + "</li>"; }).join("");
+    var cyc = "";
+    if (e.cv || e.cr){
+      cyc = '<div class="cyc">' +
+        (e.cv ? '<div class="r cv"><span class="l">점검 주기</span><span class="v">' + escHtml(e.cv) + "</span></div>" : "") +
+        (e.cr ? '<div class="r cr"><span class="l">교체 기준</span><span class="v">' + escHtml(e.cr) + "</span></div>" : "") +
+        "</div>";
+    }
     return '<article class="bcard">' +
-      '<div class="btop"><span class="bpill">기초 · ' + escHtml(gname) + "</span>" +
+      '<div class="btop"><span class="bpill">' + (e.g === "price" ? "출동비 안내" : e.g === "maint" ? "정비 주기" : "기초 · " + escHtml(gname)) + "</span>" +
       (e.en ? '<span class="ben">' + escHtml(e.en) + "</span>" : "") + "</div>" +
       "<h4>" + mark(e.n, toks) + "</h4>" +
+      cyc +
       '<p class="frow">' + escHtml(e.m) + "</p>" +
       (pts ? '<ul class="blist">' + pts + "</ul>" : "") +
       (e.w ? '<p class="bwarn"><b>주의</b> ' + e.w + "</p>" : "") +
@@ -2430,6 +2935,36 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
         try{ p.scrollIntoView({ block: "start", behavior: "smooth" }); }
         catch(e){ try{ p.scrollIntoView(); }catch(_e){} }
       }
+    });
+  });
+
+  /* 출동비 칩 → 출동비 안내 섹션으로 */
+  Array.prototype.slice.call(document.querySelectorAll("[data-price]")).forEach(function(b){
+    b.addEventListener("click", function(){
+      var s = document.getElementById("price");
+      if (!s) return;
+      var bar = document.querySelector(".tabbar");
+      var off = (bar ? bar.getBoundingClientRect().height : 120) + 10;
+      var y = (window.pageYOffset || document.documentElement.scrollTop) + s.getBoundingClientRect().top - off;
+      if (y < 0) y = 0;
+      try{ window.scrollTo({ top: y, behavior: "smooth" }); }
+      catch(e){ try{ window.scrollTo(0, y); }catch(_e){} }
+    });
+  });
+
+  /* 정비 주기표 칩 → 4번 탭의 주기표로 */
+  Array.prototype.slice.call(document.querySelectorAll("[data-maint]")).forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = document.getElementById("tab-4");
+      if (t) selectTab(t, false);
+      var h = document.getElementById("maint-h");
+      if (!h) return;
+      var bar = document.querySelector(".tabbar");
+      var off = (bar ? bar.getBoundingClientRect().height : 120) + 10;
+      var y = (window.pageYOffset || document.documentElement.scrollTop) + h.getBoundingClientRect().top - off;
+      if (y < 0) y = 0;
+      try{ window.scrollTo({ top: y, behavior: "smooth" }); }
+      catch(e){ try{ window.scrollTo(0, y); }catch(_e){} }
     });
   });
 
@@ -2870,6 +3405,212 @@ body.modalopen .toast.on{top:calc(22px + env(safe-area-inset-top))}
       navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function(){});
     });
   }
+})();
+</script>
+
+<script>
+/* 기사님 후기(공개 저장) · 방문자 수 */
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- 방문자 수: abacus.jasoncameron.dev (무료 공개 카운터, CORS 허용) ---------- */
+  (function(){
+    var NS = "busanchassis-app";
+    var BASE = "https://abacus.jasoncameron.dev";
+    var totalEl = $("cnttotal"), todayEl = $("cnttoday");
+    if (!totalEl || !todayEl) return;
+    if (!("fetch" in window)){ return; }
+    function kstDayKey(){
+      var d = new Date(Date.now() + 9*60*60*1000);
+      return "day-" + d.toISOString().slice(0,10).replace(/-/g,"");
+    }
+    function fmt(n){
+      try{ return Number(n).toLocaleString("ko-KR"); }catch(e){ return String(n); }
+    }
+    var seen = false;
+    try{ seen = sessionStorage.getItem("bs_visit_counted") === "1"; }catch(e){}
+    function call(kind, key){
+      return fetch(BASE + "/" + kind + "/" + NS + "/" + key, {cache:"no-store", mode:"cors"})
+        .then(function(r){
+          if (r.status === 404) return 0;
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function(j){
+          var v = (j && typeof j.value !== "undefined") ? Number(j.value) : 0;
+          if (!isFinite(v)) throw new Error("bad value");
+          return v;
+        });
+    }
+    var kind = seen ? "get" : "hit";
+    Promise.all([
+      call(kind, "visits").then(function(v){ totalEl.textContent = fmt(v); }, function(){ totalEl.textContent = "–"; }),
+      call(kind, kstDayKey()).then(function(v){ todayEl.textContent = fmt(v); }, function(){ todayEl.textContent = "–"; })
+    ]).then(function(){
+      if (!seen){ try{ sessionStorage.setItem("bs_visit_counted", "1"); }catch(e){} }
+    });
+  })();
+
+  /* ---------- 기사님 후기: api.zoomment.com (무료 공개 댓글 저장소, 로그인 불필요) ---------- */
+  (function(){
+    var PAGE_ID = "busanchassis.github.io/";
+    var PAGE_URL = "https://busanchassis.github.io/";
+    var API = "https://api.zoomment.com/api";
+    var MAIL = "noreply@busanchassis.github.io";
+    var LS_SECRETS = "bs_rv_secrets";
+    var LS_LAST = "bs_rv_last";
+
+    var form = $("rvform"), nameEl = $("rvname"), carEl = $("rvcar"), bodyEl = $("rvbody"),
+        hpEl = $("rvhp"), btn = $("rvsubmit"), msg = $("rvmsg"), list = $("rvlist"), cnt = $("revcnt");
+    if (!form || !list || !("fetch" in window)) return;
+
+    var secrets = {};
+    try{ secrets = JSON.parse(localStorage.getItem(LS_SECRETS) || "{}") || {}; }catch(e){ secrets = {}; }
+    function saveSecrets(){ try{ localStorage.setItem(LS_SECRETS, JSON.stringify(secrets)); }catch(e){} }
+
+    function setMsg(text, err){
+      msg.textContent = text || "";
+      msg.className = "rvmsg" + (err ? " err" : "");
+    }
+    function pad(n){ return n < 10 ? "0" + n : "" + n; }
+    function fmtTime(iso){
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      var now = new Date();
+      if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate()){
+        return "오늘 " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+      }
+      return (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+    }
+    function emptyBox(title, sub){
+      var e = document.createElement("div");
+      e.className = "rvempty";
+      var b = document.createElement("b"); b.textContent = title;
+      var p = document.createElement("p"); p.textContent = sub;
+      e.appendChild(b); e.appendChild(p);
+      return e;
+    }
+    function render(items, total){
+      list.innerHTML = "";
+      if (!items || !items.length){
+        list.appendChild(emptyBox("아직 후기가 없습니다", "첫 후기를 남겨 주시면 다음 기사님께 큰 도움이 됩니다."));
+        if (cnt) cnt.hidden = true;
+        return;
+      }
+      for (var i = 0; i < items.length; i++){
+        (function(it){
+          var art = document.createElement("article");
+          art.className = "rvitem";
+          var top = document.createElement("div"); top.className = "rvtop";
+          var a = document.createElement("span"); a.className = "rvauth"; a.textContent = it.author || "기사님";
+          var t = document.createElement("span"); t.className = "rvtime"; t.textContent = fmtTime(it.createdAt);
+          top.appendChild(a); top.appendChild(t);
+          if (it._id && secrets[it._id]){
+            var del = document.createElement("button");
+            del.type = "button"; del.className = "rvdel"; del.textContent = "삭제";
+            del.addEventListener("click", function(){ removeComment(it._id, del); });
+            top.appendChild(del);
+          }
+          var p = document.createElement("p"); p.className = "rvbody"; p.textContent = it.body || "";
+          art.appendChild(top); art.appendChild(p);
+          list.appendChild(art);
+        })(items[i]);
+      }
+      if (cnt){
+        cnt.textContent = (typeof total === "number" ? total : items.length) + "개";
+        cnt.hidden = false;
+      }
+    }
+
+    var loading = false;
+    function load(){
+      if (loading) return;
+      loading = true;
+      var url = API + "/comments?pageId=" + encodeURIComponent(PAGE_ID) + "&limit=20&skip=0&sort=desc";
+      fetch(url, {cache:"no-store", mode:"cors"})
+        .then(function(r){
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function(j){
+          render(j.comments || [], j.total);
+        })
+        .catch(function(){
+          list.innerHTML = "";
+          list.appendChild(emptyBox("후기를 불러오지 못했습니다", "신호가 약하면 잠시 뒤 다시 열어 보시거나, 아래 오픈채팅으로 보내 주세요."));
+          if (cnt) cnt.hidden = true;
+        })
+        .then(function(){ loading = false; });
+    }
+
+    function removeComment(id, el){
+      var sec = secrets[id];
+      if (!sec) return;
+      var ok = true;
+      try{ ok = window.confirm("이 후기를 삭제할까요?"); }catch(e){ ok = true; }
+      if (!ok) return;
+      el.disabled = true;
+      fetch(API + "/comments/" + encodeURIComponent(id) + "?secret=" + encodeURIComponent(sec), {method:"DELETE", mode:"cors"})
+        .then(function(r){
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          delete secrets[id]; saveSecrets(); load();
+        })
+        .catch(function(){
+          el.disabled = false;
+          setMsg("삭제하지 못했습니다. 잠시 뒤 다시 시도해 주세요.", true);
+        });
+    }
+
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      if (btn.disabled) return;
+      if (hpEl && hpEl.value) return;
+      var name = (nameEl.value || "").replace(/\s+/g, " ").trim();
+      var car = (carEl.value || "").replace(/\s+/g, " ").trim();
+      var body = (bodyEl.value || "").replace(/\r/g, "").trim();
+      if (name.length < 2){ setMsg("이름이나 닉네임을 2자 이상 적어 주세요.", true); try{ nameEl.focus(); }catch(e){} return; }
+      if (body.length < 5){ setMsg("후기를 5자 이상 적어 주세요.", true); try{ bodyEl.focus(); }catch(e){} return; }
+      if (body.length > 200) body = body.slice(0, 200);
+      var last = 0;
+      try{ last = Number(localStorage.getItem(LS_LAST) || 0); }catch(e){}
+      if (last && (Date.now() - last) < 20000){ setMsg("방금 올리셨습니다. 20초 뒤에 다시 남겨 주세요.", true); return; }
+      var text = car ? "[" + car.slice(0, 20) + "] " + body : body;
+      btn.disabled = true;
+      setMsg("올리는 중…");
+      fetch(API + "/comments", {
+        method: "POST",
+        mode: "cors",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          body: text,
+          author: name.slice(0, 12),
+          email: MAIL,
+          owner: {name: name.slice(0, 12), email: MAIL},
+          pageUrl: PAGE_URL,
+          pageId: PAGE_ID
+        })
+      })
+        .then(function(r){
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function(res){
+          if (res && res._id && res.secret){ secrets[res._id] = res.secret; saveSecrets(); }
+          try{ localStorage.setItem(LS_LAST, String(Date.now())); }catch(e){}
+          setMsg("후기가 올라갔습니다. 감사합니다!");
+          bodyEl.value = "";
+          carEl.value = "";
+          load();
+        })
+        .catch(function(){
+          setMsg("지금은 올리지 못했습니다. 신호가 약하면 아래 오픈채팅으로 보내 주세요.", true);
+        })
+        .then(function(){ btn.disabled = false; });
+    });
+
+    load();
+  })();
 })();
 </script>
 </body>
