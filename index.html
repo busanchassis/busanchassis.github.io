@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>샤시랩 — 트레일러·컨테이너 샤시 정비 필드 노트</title>
-<meta name="description" content="트레일러·컨테이너 샤시 정비를 공부하며 정리한 기술 노트. WABCO TEBS-E·Knorr 고장코드 47건 검색, 예방정비 주기표 13종, EBS·ABS 경고등·등화류 7핀·에어 누기 점검 순서와 현장 체크리스트. 학습·기록용 비영리 아카이브.">
+<meta name="description" content="트레일러·컨테이너 샤시 정비를 공부하며 정리한 기술 노트. WABCO TEBS-E·Knorr 고장코드 47건 검색, 예방정비 주기표 13종, 증상별 자가진단 8종, 전국 샤시·특장 정비소 56곳, EBS·ABS 경고등·등화류 7핀·에어 누기 점검 순서와 현장 체크리스트. 학습·기록용 비영리 아카이브.">
 <meta name="theme-color" content="#0F172A">
 <meta name="application-name" content="샤시랩">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:title" content="샤시랩 — 샤시 정비 필드 노트">
-<meta property="og:description" content="트레일러·컨테이너 샤시 정비 기술 노트. 고장코드 47건, 예방정비 주기표 13종, 경고등·등화류·에어 점검 순서.">
+<meta property="og:description" content="트레일러·컨테이너 샤시 정비 기술 노트. 고장코드 47건, 예방정비 주기표 13종, 증상별 자가진단 8종, 전국 정비소 56곳.">
 <meta property="og:site_name" content="샤시랩">
 <meta property="og:image" content="https://busanchassis.github.io/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -465,6 +465,152 @@ mark{background:var(--amber-bg);color:inherit;padding:0 1px;box-shadow:inset 0 -
   .panel[hidden]{display:block!important}
   .acc-b[hidden]{display:block!important}
 }
+
+/* ---------- sec.06 : 자가진단 트리 ---------- */
+.dt-pick{margin:16px 0 10px;font-size:14px;color:var(--ink2)}
+.dt-pick b{color:var(--ink);font-weight:700}
+.dt-cards{display:grid;gap:1px;margin:0 0 8px;border:1px solid var(--line2);background:var(--line)}
+@media (min-width:640px){.dt-cards{grid-template-columns:1fr 1fr}}
+.dt-card{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
+  background:var(--sheet);border:0;border-left:3px solid transparent;padding:14px 13px;color:inherit;font:inherit}
+.dt-card:hover{background:var(--steel-soft);border-left-color:var(--amber)}
+.dt-ico{flex:0 0 32px;height:32px;display:grid;place-items:center;font-size:18px;background:var(--steel-soft);border:1px solid var(--line)}
+.dt-ct{min-width:0}
+.dt-ct b{display:block;font-size:15.5px;font-weight:700;line-height:1.42;letter-spacing:-.02em}
+.dt-ct span{display:block;margin-top:3px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+
+.dt-bar{display:flex;align-items:center;gap:8px;margin:16px 0 8px}
+.dt-btn{border:1px solid var(--line2);background:var(--sheet);color:var(--ink2);
+  font:inherit;font-size:12.5px;font-weight:700;padding:8px 12px;cursor:pointer;line-height:1.3}
+.dt-btn:hover{border-color:var(--steel);color:var(--ink)}
+.dt-btn[disabled]{opacity:.38;cursor:default;border-color:var(--line)}
+.dt-step{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--steel);text-transform:uppercase}
+.dt-prog{height:5px;background:var(--line);margin:0 0 14px;overflow:hidden}
+.dt-prog i{display:block;height:5px;width:0;background:var(--amber);transition:width .22s ease}
+
+.dt-q{border:1px solid var(--line2);border-top:3px solid var(--amber);background:var(--sheet);padding:16px 15px 16px}
+.dt-qn{margin:0 0 9px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+.dt-question{margin:0;font-size:20px;font-weight:800;line-height:1.42;letter-spacing:-.035em}
+.dt-help{margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--steel);background:var(--steel-soft);
+  font-size:14.5px;line-height:1.6;color:var(--ink2)}
+.dt-opts{display:grid;gap:8px;margin:15px 0 0}
+.dt-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;
+  border:1.5px solid var(--line2);background:var(--sheet);padding:13px 12px;color:var(--ink);
+  font:inherit;font-size:16.5px;font-weight:700;line-height:1.4;letter-spacing:-.02em}
+.dt-opt:hover{background:var(--steel-soft);border-color:var(--steel)}
+.dt-opt .dt-oi{flex:0 0 22px;height:22px;display:grid;place-items:center;background:var(--steel-soft);
+  border:1px solid var(--line2);font-family:var(--mono);font-size:10px;font-weight:700;color:var(--steel)}
+.dt-opt .dt-ar{margin-left:auto;color:var(--amber);font-family:var(--mono);font-size:14px;line-height:1}
+.dt-opt[data-neutral="true"]{font-weight:600;font-size:15.5px;color:var(--ink2)}
+.dt-opt[data-neutral="true"] .dt-oi{color:var(--muted)}
+
+.dt-res{border:1px solid var(--line2);background:var(--sheet)}
+.dt-rhead{padding:15px 15px 14px;border-bottom:1px solid var(--line);border-left:4px solid var(--amber);background:var(--amber-bg)}
+.dt-rhead .dt-rk{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-ink)}
+.dt-rhead h3{margin:7px 0 0;font-size:20.5px;font-weight:800;line-height:1.38;letter-spacing:-.035em}
+.dt-res.danger .dt-rhead{border-left-color:var(--red);background:rgba(240,122,110,.13)}
+.dt-res.danger .dt-rhead .dt-rk{color:var(--red)}
+.dt-block{padding:14px 15px;border-bottom:1px dashed var(--line)}
+.dt-bh{display:flex;align-items:center;gap:8px;margin:0 0 9px;
+  font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+.dt-bn{display:grid;place-items:center;width:17px;height:17px;background:var(--steel);color:var(--accent-on);
+  font-family:var(--mono);font-size:9.5px;letter-spacing:0}
+.dt-block p{margin:0;font-size:15.5px;line-height:1.68;color:var(--ink)}
+ol.dt-acts{margin:0;padding:0;list-style:none;counter-reset:dta}
+ol.dt-acts li{counter-increment:dta;position:relative;margin:8px 0;padding-left:26px;
+  font-size:15.5px;line-height:1.62;color:var(--ink)}
+ol.dt-acts li:first-child{margin-top:0}
+ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;width:18px;height:18px;
+  display:grid;place-items:center;background:var(--amber);color:#141008;font-family:var(--mono);font-size:9.5px;font-weight:700}
+.dt-stop{background:var(--amber-bg)}
+.dt-stop .dt-bh{color:var(--amber-ink)}
+.dt-stop .dt-bn{background:var(--amber);color:#141008}
+.dt-stop p{font-weight:600}
+.dt-codes{display:flex;flex-wrap:wrap;gap:6px}
+.dt-code{display:inline-flex;align-items:center;gap:6px;cursor:pointer;text-align:left;
+  border:1px solid var(--line2);background:var(--sheet2);padding:6px 9px;
+  font:inherit;font-size:12.5px;font-weight:600;line-height:1.4;color:var(--ink2)}
+.dt-code:hover{border-color:var(--steel);color:var(--ink)}
+.dt-cl{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--amber-ink);background:var(--amber-bg);padding:1px 4px}
+.dt-hint{margin:9px 0 0;font-size:11.5px;color:var(--muted)}
+.dt-foot{padding:12px 15px;background:var(--sheet2);border-bottom:1px solid var(--line)}
+.dt-fr{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:3px 0;font-size:12.5px;line-height:1.55;color:var(--ink2)}
+.dt-fl{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.04em;color:var(--muted);padding-top:3px}
+.dt-sec{border:0;background:none;padding:0;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;
+  color:var(--steel);border-bottom:1px solid var(--steel)}
+.dt-end{display:flex;flex-wrap:wrap;gap:8px;padding:13px 15px}
+.dt-end .dt-btn{flex:1 1 130px;text-align:center;padding:11px 10px;font-size:13.5px}
+.dt-note{margin:16px 0 0}
+
+/* ---------- sec.07 : 정비소 찾기 ---------- */
+.ws-alert{display:flex;gap:11px;align-items:flex-start;margin:0 0 16px;padding:13px 14px;
+  border:1.5px solid var(--amber);background:var(--amber-bg);font-size:14px;line-height:1.55;color:var(--ink)}
+.ws-ic{flex:0 0 22px;height:22px;display:grid;place-items:center;background:var(--amber);color:#141008;
+  font-family:var(--mono);font-size:13px;font-weight:700;margin-top:1px}
+.ws-alert b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;margin-bottom:2px}
+.ws-field{display:flex;align-items:stretch;margin:0 0 10px;padding:3px 3px 3px 12px;border:1.5px solid var(--ink);background:var(--sheet)}
+.ws-field:focus-within{border-color:var(--steel);box-shadow:0 0 0 3px var(--amber-bg)}
+#wsQ{flex:1;min-width:0;border:0;background:transparent;padding:10px 0;color:var(--ink);
+  font-size:16px;font-family:inherit;outline:none;appearance:none}
+#wsQ::placeholder{color:var(--muted);font-size:13.5px}
+.ws-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.ws-chips .fchip{font-size:12px;padding:6px 10px}
+.ws-chips .fchip .n{font-family:var(--mono);font-size:10px;font-weight:600;opacity:.72;margin-left:3px}
+.ws-meta{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:9px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ws-count{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.ws-count b{font-size:12.5px;color:var(--ink)}
+.ws-grp{margin:20px 0 0;padding-bottom:6px;border-bottom:2px solid var(--ink);
+  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+.ws-grp .cnt{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;color:var(--muted);margin-left:4px}
+.ws-card{border:1px solid var(--line);border-top:0;border-left:3px solid var(--steel);background:var(--sheet);padding:13px 14px 12px}
+.ws-grp + .ws-card{border-top:1px solid var(--line)}
+.ws-card:first-child{border-top:1px solid var(--line)}
+.ws-top{display:flex;align-items:flex-start;gap:8px}
+.ws-top h4{margin:0;font-size:16px;font-weight:700;line-height:1.42;letter-spacing:-.025em}
+.ws-flag{flex:0 0 auto;margin-left:auto;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.06em;
+  color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--line2);padding:2px 6px;white-space:nowrap}
+.ws-loc{margin:5px 0 0;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.03em;color:var(--steel)}
+.ws-addr{margin:3px 0 0;font-size:13px;line-height:1.5;color:var(--ink2)}
+.ws-spec{margin:9px 0 0;padding:0;list-style:none}
+.ws-spec li{position:relative;margin:4px 0;padding-left:13px;font-size:13px;line-height:1.5;color:var(--ink2)}
+.ws-spec li::before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;background:var(--steel)}
+.ws-tags{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0}
+.ws-tag{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.04em;color:var(--muted);
+  border:1px solid var(--line2);padding:1px 5px}
+.ws-tel{display:flex;align-items:center;gap:9px;min-height:44px;margin:11px 0 0;padding:11px 12px;
+  background:var(--accent-solid);color:var(--accent-on);text-decoration:none;font-weight:700}
+.ws-tel:active{opacity:.86}
+.ws-tel-n{font-family:var(--mono);font-size:15.5px;letter-spacing:.01em}
+.ws-tel-go{margin-left:auto;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.14em;
+  border:1px solid currentColor;padding:2px 6px;opacity:.85}
+.ws-alt{margin:6px 0 0;font-size:12.5px;color:var(--ink2)}
+.ws-alt a{color:var(--steel);font-weight:700;text-decoration:none;border-bottom:1px solid var(--steel)}
+.ws-note{margin:10px 0 0;padding:8px 10px;background:var(--steel-soft);border-left:2px solid var(--steel);
+  font-size:12.5px;line-height:1.55;color:var(--ink2)}
+.ws-foot{display:flex;flex-wrap:wrap;gap:4px 10px;margin:9px 0 0;font-family:var(--mono);
+  font-size:9px;font-weight:600;letter-spacing:.03em;color:var(--muted)}
+.ws-foot span:last-child{margin-left:auto}
+.ws-src{margin:26px 0 0;padding:14px 15px;border:1px solid var(--line2);background:var(--sheet2)}
+.ws-src h3{margin:0 0 9px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
+.ws-src ol{margin:0;padding-left:16px}
+.ws-src li{margin:5px 0;font-size:12px;line-height:1.5;color:var(--ink2)}
+.ws-src a{color:var(--steel);text-decoration:none;border-bottom:1px solid var(--line2)}
+.ws-stype{margin-left:5px;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--muted)}
+.ws-src p{margin:11px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;line-height:1.6;color:var(--muted)}
+
+@media (min-width:760px){
+  .dt-question{font-size:22px}
+  .dt-block p,ol.dt-acts li{font-size:16.5px}
+  .ws-card{padding:15px 16px 14px}
+}
+
+/* 탭이 7개 — 좁은 화면에서는 번호를 빼고 이름만 */
+@media (max-width:619px){
+  .tab{gap:2px;padding:11px 2px 8px;font-size:11.5px;letter-spacing:-.04em}
+  .tab .tn{display:none}
+}
+
 </style>
 </head>
 
@@ -498,6 +644,12 @@ mark{background:var(--amber-bg);color:inherit;padding:0 1px;box-shadow:inset 0 -
     <button class="tab" role="tab" id="tab-5" aria-controls="p-5" aria-selected="false" tabindex="-1">
       <span class="tn">05</span><span class="tlong">코드 검색</span><span class="tshort">코드</span>
     </button>
+    <button class="tab" role="tab" id="tab-6" aria-controls="p-6" aria-selected="false" tabindex="-1">
+      <span class="tn">06</span><span class="tlong">자가진단</span><span class="tshort">진단</span>
+    </button>
+    <button class="tab" role="tab" id="tab-7" aria-controls="p-7" aria-selected="false" tabindex="-1">
+      <span class="tn">07</span><span class="tlong">정비소 찾기</span><span class="tshort">정비소</span>
+    </button>
   </div>
 </nav>
 
@@ -506,7 +658,7 @@ mark{background:var(--amber-bg);color:inherit;padding:0 1px;box-shadow:inset 0 -
 <div class="hero">
   <p class="kicker">비영리 기술 아카이브 · study notes</p>
   <h1>샤시의 <span class="accent">모든 것</span></h1>
-  <p class="lead">트레일러·컨테이너 샤시 정비를 공부하며 확인한 <b>경고등 판단 순서·고장코드·예방정비 주기</b>를 한 곳에 모은 개인 기술 노트입니다. 차 앞에서 3분 안에 훑을 수 있게, 현장 순서 그대로 적었습니다.</p>
+  <p class="lead">트레일러·컨테이너 샤시 정비를 공부하며 확인한 <b>경고등 판단 순서·고장코드·예방정비 주기</b>와 <b>증상별 자가진단 8종·전국 정비소 56곳</b>을 한 곳에 모은 개인 기술 노트입니다. 차 앞에서 3분 안에 훑을 수 있게, 현장 순서 그대로 적었습니다.</p>
   <div class="stats">
     <div class="stat"><b id="stCodes">47</b><span>고장코드</span></div>
     <div class="stat"><b>13</b><span>예방정비</span></div>
@@ -1038,6 +1190,637 @@ mark{background:var(--amber-bg);color:inherit;padding:0 1px;box-shadow:inset 0 -
   <p class="fdisk">코드와 측정값은 WABCO·Knorr-Bremse 공개 기술자료와 현장 기록을 정리한 것입니다. ECU 세대와 파라미터에 따라 다를 수 있고, 진단기에 뜬 코드가 항상 우선입니다. 제동 계통의 분해·교체는 장비와 규정이 갖춰진 곳에서 하십시오.</p>
 </section>
 
+
+
+<!-- ================= 6 : DIAGNOSTIC TREE ================= -->
+<section class="panel" id="p-6" role="tabpanel" aria-labelledby="tab-6" hidden>
+
+  <h2 class="sec-h"><span class="secnum">sec.06 · diagnostic tree</span>증상별 자가진단 <span class="sub13">8종</span></h2>
+  <p class="sec-sub">차 앞에서 증상을 고르고 질문에 답하면 <b>원인 · 지금 할 일 · 하면 안 되는 일 · 관련 고장코드</b>까지 한 번에 나옵니다. 질문은 한 번에 하나, 답은 버튼을 누릅니다.</p>
+
+  <div id="dtStart"></div>
+
+  <div id="dtRun" hidden>
+    <div class="dt-bar">
+      <button class="dt-btn" type="button" id="dtBack">← 이전</button>
+      <span class="dt-step" id="dtStep">질문 1</span>
+      <button class="dt-btn" type="button" id="dtHome">증상 고르기</button>
+    </div>
+    <div class="dt-prog" aria-hidden="true"><i id="dtProg"></i></div>
+    <div id="dtBody" aria-live="polite"></div>
+  </div>
+
+  <div class="note dt-note">
+    <b>현장 참고용입니다.</b> 적색 제동 경고등이나 제동력 상실은 진단을 멈추고 안전한 곳에 세우는 것이 먼저입니다. 제동장치 분해, 용접·판금처럼 정비업 허가가 필요한 작업은 공장에 맡기십시오.
+  </div>
+</section>
+
+<!-- ================= 7 : WORKSHOP FINDER ================= -->
+<section class="panel" id="p-7" role="tabpanel" aria-labelledby="tab-7" hidden>
+
+  <h2 class="sec-h"><span class="secnum">sec.07 · workshop finder</span>전국 샤시·특장 정비소 <span class="sub13">56곳</span></h2>
+  <p class="sec-sub">제조사가 공개한 지정 정비망, 사업조합·공공데이터 목록에서 <b>주소와 전화가 확인된 곳</b>만 권역별로 모았습니다.</p>
+
+  <div class="ws-alert" role="note">
+    <span class="ws-ic" aria-hidden="true">!</span>
+    <div>
+      <b>방문 전 전화로 작업 가능 여부를 먼저 확인하세요.</b>
+      공개 자료를 옮긴 목록이라 영업 여부·취급 차종·작업 가능 시간은 바뀔 수 있습니다.
+    </div>
+  </div>
+
+  <div class="ws-field">
+    <input id="wsQ" type="search" inputmode="search" autocomplete="off" spellcheck="false"
+           placeholder="지역·정비소 이름 (예: 김해, 3축, 특장)" aria-label="정비소 검색">
+  </div>
+
+  <div class="ws-chips" id="wsRegion" role="group" aria-label="권역 선택">
+    <button class="fchip" type="button" data-wsr="all" aria-pressed="true">전체<span class="n">56</span></button>
+    <button class="fchip" type="button" data-wsr="busan-gyeongnam" aria-pressed="false">부산·경남<span class="n">17</span></button>
+    <button class="fchip" type="button" data-wsr="daegu-gyeongbuk" aria-pressed="false">대구·경북<span class="n">8</span></button>
+    <button class="fchip" type="button" data-wsr="honam" aria-pressed="false">호남<span class="n">8</span></button>
+    <button class="fchip" type="button" data-wsr="chungcheong" aria-pressed="false">충청<span class="n">10</span></button>
+    <button class="fchip" type="button" data-wsr="capital-gangwon" aria-pressed="false">수도권·강원<span class="n">13</span></button>
+  </div>
+
+  <div class="ws-chips" id="wsTag" role="group" aria-label="태그 선택">
+    <button class="fchip" type="button" data-wst="all" aria-pressed="true">태그 전체</button>
+    <button class="fchip" type="button" data-wst="특장" aria-pressed="false">특장<span class="n">30</span></button>
+    <button class="fchip" type="button" data-wst="3축" aria-pressed="false">3축<span class="n">28</span></button>
+    <button class="fchip" type="button" data-wst="가변축" aria-pressed="false">가변축<span class="n">6</span></button>
+    <button class="fchip" type="button" data-wst="신항" aria-pressed="false">신항<span class="n">6</span></button>
+    <button class="fchip" type="button" data-wst="A/S" aria-pressed="false">A/S<span class="n">2</span></button>
+    <button class="fchip" type="button" data-wst="대형트럭" aria-pressed="false">대형트럭<span class="n">2</span></button>
+    <button class="fchip" type="button" data-wst="제조사" aria-pressed="false">제조사<span class="n">2</span></button>
+    <button class="fchip" type="button" data-wst="타이어" aria-pressed="false">타이어<span class="n">2</span></button>
+    <button class="fchip" type="button" data-wst="DPF" aria-pressed="false">DPF<span class="n">1</span></button>
+    <button class="fchip" type="button" data-wst="IVECO" aria-pressed="false">IVECO<span class="n">1</span></button>
+    <button class="fchip" type="button" data-wst="공식서비스" aria-pressed="false">공식서비스<span class="n">1</span></button>
+    <button class="fchip" type="button" data-wst="대형" aria-pressed="false">대형<span class="n">1</span></button>
+    <button class="fchip" type="button" data-wst="상용차" aria-pressed="false">상용차<span class="n">1</span></button>
+    <button class="fchip" type="button" data-wst="윙바디" aria-pressed="false">윙바디<span class="n">1</span></button>
+  </div>
+
+  <div class="ws-meta">
+    <span class="ws-count" id="wsCount"></span>
+    <button class="freset" id="wsReset" type="button" hidden>초기화</button>
+  </div>
+
+  <div class="ws-list" id="wsList">
+    <h3 class="ws-grp" data-g="busan-gyeongnam">부산·경남 <span class="cnt">17곳</span></h3>
+    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|3축|가변축|특장|" data-hay="한국기술종합정비 경남 창원시 진해구 경상남도 창원시 진해구 웅동로 212(두동) 가변축·3축 지정정비 특장 3축 가변축 특장 자동차종합정비업">
+      <div class="ws-top"><h4>한국기술종합정비</h4></div>
+      <p class="ws-loc">경남 창원시 진해구 · 자동차종합정비업</p>
+      <p class="ws-addr">경상남도 창원시 진해구 웅동로 212(두동)</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">가변축</span><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:0555415770"><span class="ws-tel-n">☎ 055-541-5770</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">한국쓰리축 부산·경남 A/S 연락 010-8734-5460.</p>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|3축|가변축|" data-hay="건운종합정비 경남 김해시 경상남도 김해시 진례면 서부로436번길 15 가변축·3축 지정정비 3축 가변축 종합정비">
+      <div class="ws-top"><h4>건운종합정비</h4></div>
+      <p class="ws-loc">경남 김해시 · 종합정비</p>
+      <p class="ws-addr">경상남도 김해시 진례면 서부로436번길 15</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">가변축</span></div>
+      <a class="ws-tel" href="tel:0553239085"><span class="ws-tel-n">☎ 055-323-9085</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|3축|가변축|" data-hay="이룸모터스 경남 함안군 경남 함안군 군북면 민등길 24 가변축·3축 지정정비 3축 가변축 종합정비">
+      <div class="ws-top"><h4>이룸모터스</h4></div>
+      <p class="ws-loc">경남 함안군 · 종합정비</p>
+      <p class="ws-addr">경남 함안군 군북면 민등길 24</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">가변축</span></div>
+      <a class="ws-tel" href="tel:01034771048"><span class="ws-tel-n">☎ 010-3477-1048</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|3축|가변축|" data-hay="지원정비 경남 사천시 경남 사천시 사천읍 구암두문로 133 가변축·3축 지정정비 3축 가변축 종합정비">
+      <div class="ws-top"><h4>지원정비</h4></div>
+      <p class="ws-loc">경남 사천시 · 종합정비</p>
+      <p class="ws-addr">경남 사천시 사천읍 구암두문로 133</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">가변축</span></div>
+      <a class="ws-tel" href="tel:0558558593"><span class="ws-tel-n">☎ 055-855-8593</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|특장|" data-hay="안전특장 경남 양산시 경남 양산시 하북면 삼각리 305-2 특장 지정정비(한성특장) 특장 특장 정비">
+      <div class="ws-top"><h4>안전특장</h4></div>
+      <p class="ws-loc">경남 양산시 · 특장 정비</p>
+      <p class="ws-addr">경남 양산시 하북면 삼각리 305-2</p>
+      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:01089100105"><span class="ws-tel-n">☎ 010-8910-0105</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|특장|" data-hay="부산정비사업소 경남 양산시 경남 양산시 하북면 양산대로 2075(내원사입구) 특장 지정정비(한성특장) 특장 특장 정비">
+      <div class="ws-top"><h4>부산정비사업소</h4></div>
+      <p class="ws-loc">경남 양산시 · 특장 정비</p>
+      <p class="ws-addr">경남 양산시 하북면 양산대로 2075(내원사입구)</p>
+      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:0553753456"><span class="ws-tel-n">☎ 055-375-3456</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">한성특장 네트워크의 양산 소재 정비사업소.</p>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|특장|" data-hay="프로정비 경남 김해시 경상남도 김해시 칠산로 443 특장 지정정비(한성특장) 특장 특장 정비">
+      <div class="ws-top"><h4>프로정비</h4></div>
+      <p class="ws-loc">경남 김해시 · 특장 정비</p>
+      <p class="ws-addr">경상남도 김해시 칠산로 443</p>
+      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:01038592798"><span class="ws-tel-n">☎ 010-3859-2798</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|특장|" data-hay="대복카정비 경남 김해시 경남 김해시 흥동 47-8번지 특장 지정정비(한성특장) 특장 특장 정비">
+      <div class="ws-top"><h4>대복카정비</h4><span class="ws-flag">확인 필요</span></div>
+      <p class="ws-loc">경남 김해시 · 특장 정비</p>
+      <p class="ws-addr">경남 김해시 흥동 47-8번지</p>
+      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:055334095"><span class="ws-tel-n">☎ 055-334-095</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">한성특장 홈페이지 표기 그대로. 전화번호 자릿수가 9자리로 보여 방문 전 확인 필요.</p>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|특장|A/S|" data-hay="에이엠특장써비스 부산 기장군 부산광역시 기장군 장안읍 에코산단2로 64(기룡리 1154-12) 에이엠특장 부산·경남 a/s 특장차 부품 특장 a/s 특장 a/s센터">
+      <div class="ws-top"><h4>에이엠특장써비스</h4><span class="ws-flag">확인 필요</span></div>
+      <p class="ws-loc">부산 기장군 · 특장 A/S센터</p>
+      <p class="ws-addr">부산광역시 기장군 장안읍 에코산단2로 64(기룡리 1154-12)</p>
+      <ul class="ws-spec"><li>에이엠특장 부산·경남 A/S</li><li>특장차 부품</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span><span class="ws-tag">A/S</span></div>
+      <a class="ws-tel" href="tel:0517042092"><span class="ws-tel-n">☎ 051-704-2092</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">A/S센터 번호와 공장등록 번호가 일치. 부산·울산·경남 영업사무소도 같은 번호.</p>
+      <div class="ws-foot"><span>에이엠특장써비스 공장등록 공개자료 · 에이엠특장 전국 서비스센터·영업소 목록(2차 정리)</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|대형트럭|공식서비스|" data-hay="볼보트럭코리아 신항사업소 부산 강서구 부산광역시 강서구 과학산단로 126(구랑동) 볼보 트럭 공식 정비 대형 상용차 대형트럭 공식서비스 대형트럭 공식 서비스">
+      <div class="ws-top"><h4>볼보트럭코리아 신항사업소</h4></div>
+      <p class="ws-loc">부산 강서구 · 대형트럭 공식 서비스</p>
+      <p class="ws-addr">부산광역시 강서구 과학산단로 126(구랑동)</p>
+      <ul class="ws-spec"><li>볼보 트럭 공식 정비</li><li>대형 상용차</li></ul>
+      <div class="ws-tags"><span class="ws-tag">대형트럭</span><span class="ws-tag">공식서비스</span></div>
+      <a class="ws-tel" href="tel:0517146050"><span class="ws-tel-n">☎ 051-714-6050</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">영업지점 대표전화 051-714-6052, 고객지원센터 080-038-1000.</p>
+      <div class="ws-foot"><span>볼보트럭 신항지점</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|신항|" data-hay="(주)신항자동차 부산 강서구 부산광역시 강서구 녹산산업북로 183(송정동) 공개자료상 전문분야 미기재 신항 자동차종합정비업">
+      <div class="ws-top"><h4>(주)신항자동차</h4></div>
+      <p class="ws-loc">부산 강서구 · 자동차종합정비업</p>
+      <p class="ws-addr">부산광역시 강서구 녹산산업북로 183(송정동)</p>
+      <ul class="ws-spec"><li>공개자료상 전문분야 미기재</li></ul>
+      <div class="ws-tags"><span class="ws-tag">신항</span></div>
+      <a class="ws-tel" href="tel:0518314500"><span class="ws-tel-n">☎ 051-831-4500</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">전국자동차정비업체표준데이터 기반. 대형·화물 취급 여부는 전화 확인.</p>
+      <div class="ws-foot"><span>전국자동차정비업체표준데이터 기반 부산 강서구 목록</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|신항|" data-hay="두산종합정비 부산 강서구 부산광역시 강서구 녹산산업북로 189 공개자료상 전문분야 미기재 신항 자동차종합정비업">
+      <div class="ws-top"><h4>두산종합정비</h4></div>
+      <p class="ws-loc">부산 강서구 · 자동차종합정비업</p>
+      <p class="ws-addr">부산광역시 강서구 녹산산업북로 189</p>
+      <ul class="ws-spec"><li>공개자료상 전문분야 미기재</li></ul>
+      <div class="ws-tags"><span class="ws-tag">신항</span></div>
+      <a class="ws-tel" href="tel:0518317979"><span class="ws-tel-n">☎ 051-831-7979</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>전국자동차정비업체표준데이터 기반 부산 강서구 목록</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|신항|대형|" data-hay="주진 대형 종합정비 부산 강서구 부산광역시 강서구 녹산산업북로 185 상호에 &#x27;대형&#x27; 표기 신항 대형 자동차종합정비업">
+      <div class="ws-top"><h4>주진 대형 종합정비</h4></div>
+      <p class="ws-loc">부산 강서구 · 자동차종합정비업</p>
+      <p class="ws-addr">부산광역시 강서구 녹산산업북로 185</p>
+      <ul class="ws-spec"><li>상호에 &#x27;대형&#x27; 표기</li></ul>
+      <div class="ws-tags"><span class="ws-tag">신항</span><span class="ws-tag">대형</span></div>
+      <a class="ws-tel" href="tel:0519711134"><span class="ws-tel-n">☎ 051-971-1134</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">상호 기준 표기이며 취급 차종은 전화 확인.</p>
+      <div class="ws-foot"><span>전국자동차정비업체표준데이터 기반 부산 강서구 목록</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|신항|" data-hay="(주)vt신항종합정비 부산 강서구 부산광역시 강서구 녹산산업북로 161-13(송정동) 공개자료상 전문분야 미기재 신항 자동차종합정비업">
+      <div class="ws-top"><h4>(주)VT신항종합정비</h4></div>
+      <p class="ws-loc">부산 강서구 · 자동차종합정비업</p>
+      <p class="ws-addr">부산광역시 강서구 녹산산업북로 161-13(송정동)</p>
+      <ul class="ws-spec"><li>공개자료상 전문분야 미기재</li></ul>
+      <div class="ws-tags"><span class="ws-tag">신항</span></div>
+      <a class="ws-tel" href="tel:0519720533"><span class="ws-tel-n">☎ 051-972-0533</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>전국자동차정비업체표준데이터 기반 부산 강서구 목록</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|신항|" data-hay="(주)세웅정비 부산 강서구 부산광역시 강서구 녹산산업북로193번길 35 공개자료상 전문분야 미기재 신항 자동차종합정비업">
+      <div class="ws-top"><h4>(주)세웅정비</h4></div>
+      <p class="ws-loc">부산 강서구 · 자동차종합정비업</p>
+      <p class="ws-addr">부산광역시 강서구 녹산산업북로193번길 35</p>
+      <ul class="ws-spec"><li>공개자료상 전문분야 미기재</li></ul>
+      <div class="ws-tags"><span class="ws-tag">신항</span></div>
+      <a class="ws-tel" href="tel:0518320999"><span class="ws-tel-n">☎ 051-832-0999</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>전국자동차정비업체표준데이터 기반 부산 강서구 목록</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|신항|DPF|" data-hay="디피에프서비스신항 부산 강서구 부산광역시 강서구 가락대로 1273 상호에 dpf 표기 신항 dpf 자동차전문정비업">
+      <div class="ws-top"><h4>디피에프서비스신항</h4></div>
+      <p class="ws-loc">부산 강서구 · 자동차전문정비업</p>
+      <p class="ws-addr">부산광역시 강서구 가락대로 1273</p>
+      <ul class="ws-spec"><li>상호에 DPF 표기</li></ul>
+      <div class="ws-tags"><span class="ws-tag">신항</span><span class="ws-tag">DPF</span></div>
+      <a class="ws-tel" href="tel:0519733220"><span class="ws-tel-n">☎ 051-973-3220</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">상호 기준 표기. DPF(매연저감장치) 취급 여부는 전화 확인.</p>
+      <div class="ws-foot"><span>전국자동차정비업체표준데이터 기반 부산 강서구 목록</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|대형트럭|상용차|" data-hay="대우상용부산서비스 부산 강서구 부산광역시 강서구 범방1로 6 대우상용차 서비스 대형 상용차 대형트럭 상용차 자동차종합정비업">
+      <div class="ws-top"><h4>대우상용부산서비스</h4></div>
+      <p class="ws-loc">부산 강서구 · 자동차종합정비업</p>
+      <p class="ws-addr">부산광역시 강서구 범방1로 6</p>
+      <ul class="ws-spec"><li>대우상용차 서비스</li><li>대형 상용차</li></ul>
+      <div class="ws-tags"><span class="ws-tag">대형트럭</span><span class="ws-tag">상용차</span></div>
+      <a class="ws-tel" href="tel:0519412212"><span class="ws-tel-n">☎ 051-941-2212</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">부산 조합 공개 목록의 전화번호와 공공데이터 주소를 결합. 팩스 051-941-2232.</p>
+      <div class="ws-foot"><span>부산광역시 자동차검사정비 사업조합 업종별 정비업체 · 전국자동차정비업체표준데이터 기반 부산 강서구 목록</span><span>확인 2026-12-05</span></div>
+    </article>
+    <h3 class="ws-grp" data-g="daegu-gyeongbuk">대구·경북 <span class="cnt">8곳</span></h3>
+    <article class="ws-card" data-region="daegu-gyeongbuk" data-tags="|3축|가변축|특장|" data-hay="남대구1급자동차정비센터(㈜남대구터미널) 대구 달서구 대구광역시 달서구 성서공단로 346(월성동 890) 가변축·3축 지정정비 특장 3축 가변축 특장 자동차종합정비업">
+      <div class="ws-top"><h4>남대구1급자동차정비센터(㈜남대구터미널)</h4></div>
+      <p class="ws-loc">대구 달서구 · 자동차종합정비업</p>
+      <p class="ws-addr">대구광역시 달서구 성서공단로 346(월성동 890)</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">가변축</span><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:01042624615"><span class="ws-tel-n">☎ 010-4262-4615</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크 · (주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="daegu-gyeongbuk" data-tags="|특장|" data-hay="대경카 대구 달성군 대구광역시 달성군 화원읍 비슬로481길 38 특장 지정정비(한성특장) 특장 특장 정비">
+      <div class="ws-top"><h4>대경카</h4></div>
+      <p class="ws-loc">대구 달성군 · 특장 정비</p>
+      <p class="ws-addr">대구광역시 달성군 화원읍 비슬로481길 38</p>
+      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:01044443433"><span class="ws-tel-n">☎ 010-4444-3433</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="daegu-gyeongbuk" data-tags="|특장|윙바디|" data-hay="광범특장 대구 달성군 대구광역시 달성군 현풍읍 지동길 216 특장(윙·탑 협력정비점) 특장 윙바디 특장 정비">
+      <div class="ws-top"><h4>광범특장</h4></div>
+      <p class="ws-loc">대구 달성군 · 특장 정비</p>
+      <p class="ws-addr">대구광역시 달성군 현풍읍 지동길 216</p>
+      <ul class="ws-spec"><li>특장(윙·탑 협력정비점)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span><span class="ws-tag">윙바디</span></div>
+      <a class="ws-tel" href="tel:0533260325"><span class="ws-tel-n">☎ 053-326-0325</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">한성특장 목록에서 &#x27;윙·탑 협력정비점&#x27;으로 표기.</p>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="daegu-gyeongbuk" data-tags="|3축|특장|" data-hay="구미특장정비 경북 구미시 경북 구미시 거양길 255(양호동) 가변축·3축 지정정비 특장 3축 특장 특장 정비">
+      <div class="ws-top"><h4>구미특장정비</h4></div>
+      <p class="ws-loc">경북 구미시 · 특장 정비</p>
+      <p class="ws-addr">경북 구미시 거양길 255(양호동)</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:0544615333"><span class="ws-tel-n">☎ 054-461-5333</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크 · (주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="daegu-gyeongbuk" data-tags="|특장|" data-hay="수정카 경북 칠곡군 경북 칠곡군 왜관읍 삼청6길 10 특장 지정정비(한성특장) 특장 특장 정비">
+      <div class="ws-top"><h4>수정카</h4></div>
+      <p class="ws-loc">경북 칠곡군 · 특장 정비</p>
+      <p class="ws-addr">경북 칠곡군 왜관읍 삼청6길 10</p>
+      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:07042484224"><span class="ws-tel-n">☎ 070-4248-4224</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="daegu-gyeongbuk" data-tags="|3축|" data-hay="삼정정비 경북 경산시 경북 경산시 진량읍 대구대로 622 가변축·3축 지정정비 3축 종합정비">
+      <div class="ws-top"><h4>삼정정비</h4></div>
+      <p class="ws-loc">경북 경산시 · 종합정비</p>
+      <p class="ws-addr">경북 경산시 진량읍 대구대로 622</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span></div>
+      <a class="ws-tel" href="tel:01075433505"><span class="ws-tel-n">☎ 010-7543-3505</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="daegu-gyeongbuk" data-tags="|3축|타이어|" data-hay="대화타이어카센터 경북 경주시 경북 경주시 외동읍 산업로 2246 가변축·3축 지정정비 타이어 3축 타이어 타이어·정비">
+      <div class="ws-top"><h4>대화타이어카센터</h4></div>
+      <p class="ws-loc">경북 경주시 · 타이어·정비</p>
+      <p class="ws-addr">경북 경주시 외동읍 산업로 2246</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>타이어</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">타이어</span></div>
+      <a class="ws-tel" href="tel:01090528460"><span class="ws-tel-n">☎ 010-9052-8460</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="daegu-gyeongbuk" data-tags="|3축|타이어|" data-hay="신흥타이어종합정비 경북 상주시 경북 상주시 북상주로 181 가변축·3축 지정정비 타이어 3축 타이어 타이어·정비">
+      <div class="ws-top"><h4>신흥타이어종합정비</h4></div>
+      <p class="ws-loc">경북 상주시 · 타이어·정비</p>
+      <p class="ws-addr">경북 상주시 북상주로 181</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>타이어</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">타이어</span></div>
+      <a class="ws-tel" href="tel:0545346304"><span class="ws-tel-n">☎ 054-534-6304</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <h3 class="ws-grp" data-g="honam">호남 <span class="cnt">8곳</span></h3>
+    <article class="ws-card" data-region="honam" data-tags="|특장|" data-hay="(주)강변 전남 광양시 전남 광양시 광양읍 초남2공단2길 80 특장 지정정비(한성특장) 특장 특장 정비">
+      <div class="ws-top"><h4>(주)강변</h4></div>
+      <p class="ws-loc">전남 광양시 · 특장 정비</p>
+      <p class="ws-addr">전남 광양시 광양읍 초남2공단2길 80</p>
+      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:0617628572"><span class="ws-tel-n">☎ 061-762-8572</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="honam" data-tags="|3축|특장|" data-hay="유로트럭 전남 목포시 전남광주통합특별시 목포시 대박길 118-50 가변축·3축 지정정비 특장 3축 특장 특장 정비">
+      <div class="ws-top"><h4>유로트럭</h4><span class="ws-flag">확인 필요</span></div>
+      <p class="ws-loc">전남 목포시 · 특장 정비</p>
+      <p class="ws-addr">전남광주통합특별시 목포시 대박길 118-50</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:0612819473"><span class="ws-tel-n">☎ 061-281-9473</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-alt">다른 번호 <a href="tel:01090129473">010-9012-9473</a></p>
+      <p class="ws-note">한국쓰리축은 대박길 118-50, 한성특장은 대양동 318-24로 주소가 다르게 표기. 방문 전 확인.</p>
+      <div class="ws-foot"><span>한성특장 정비네트워크 · (주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="honam" data-tags="|3축|특장|" data-hay="(주)한일특장 광주 광산구 전남광주통합특별시 광산구 도천남길 82 가변축·3축 지정정비 특장 3축 특장 특장 정비">
+      <div class="ws-top"><h4>(주)한일특장</h4></div>
+      <p class="ws-loc">광주 광산구 · 특장 정비</p>
+      <p class="ws-addr">전남광주통합특별시 광산구 도천남길 82</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:0629523780"><span class="ws-tel-n">☎ 062-952-3780</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크 · (주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="honam" data-tags="|특장|" data-hay="국도특장 전북 김제시 전북특별자치도 김제시 백구면 백구공단길 23 특장 지정정비(한성특장) 특장 특장 정비">
+      <div class="ws-top"><h4>국도특장</h4></div>
+      <p class="ws-loc">전북 김제시 · 특장 정비</p>
+      <p class="ws-addr">전북특별자치도 김제시 백구면 백구공단길 23</p>
+      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:0632123266"><span class="ws-tel-n">☎ 063-212-3266</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="honam" data-tags="|3축|" data-hay="문일자동차공업사 전북 군산시 전북특별자치도 군산시 외항로 377-7 가변축·3축 지정정비 3축 종합정비">
+      <div class="ws-top"><h4>문일자동차공업사</h4></div>
+      <p class="ws-loc">전북 군산시 · 종합정비</p>
+      <p class="ws-addr">전북특별자치도 군산시 외항로 377-7</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span></div>
+      <a class="ws-tel" href="tel:0634614844"><span class="ws-tel-n">☎ 063-461-4844</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="honam" data-tags="|3축|특장|" data-hay="대화특장 전남 장성군 전남광주통합특별시 장성군 동화면 수연로 68-11 가변축·3축 지정정비 특장 3축 특장 특장 정비">
+      <div class="ws-top"><h4>대화특장</h4></div>
+      <p class="ws-loc">전남 장성군 · 특장 정비</p>
+      <p class="ws-addr">전남광주통합특별시 장성군 동화면 수연로 68-11</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:01072257415"><span class="ws-tel-n">☎ 010-7225-7415</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="honam" data-tags="|3축|" data-hay="산단자동차정비(주) 전남 순천시 전남광주통합특별시 순천시 해룡면 여순로 1166 가변축·3축 지정정비 3축 종합정비">
+      <div class="ws-top"><h4>산단자동차정비(주)</h4></div>
+      <p class="ws-loc">전남 순천시 · 종합정비</p>
+      <p class="ws-addr">전남광주통합특별시 순천시 해룡면 여순로 1166</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span></div>
+      <a class="ws-tel" href="tel:01066695733"><span class="ws-tel-n">☎ 010-6669-5733</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="honam" data-tags="|3축|가변축|제조사|" data-hay="(주)한국쓰리축 본사·장성공장 전남 장성군 전남광주통합특별시 장성군 동화면 원남평길 15-21 가변축·3축 제조사 직영 서비스 3축 가변축 제조사 제조사 직영">
+      <div class="ws-top"><h4>(주)한국쓰리축 본사·장성공장</h4></div>
+      <p class="ws-loc">전남 장성군 · 제조사 직영</p>
+      <p class="ws-addr">전남광주통합특별시 장성군 동화면 원남평길 15-21</p>
+      <ul class="ws-spec"><li>가변축·3축 제조사 직영 서비스</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">가변축</span><span class="ws-tag">제조사</span></div>
+      <a class="ws-tel" href="tel:0613908700"><span class="ws-tel-n">☎ 061-390-8700</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">야간 010-8812-5460. 주간 061-390-8723/8724.</p>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <h3 class="ws-grp" data-g="chungcheong">충청 <span class="cnt">10곳</span></h3>
+    <article class="ws-card" data-region="chungcheong" data-tags="|3축|특장|" data-hay="신일카정비센터(대성사·신일정비) 대전 대덕구 대전광역시 대덕구 신탄진로315번길 50 가변축·3축 지정정비 특장 3축 특장 종합정비">
+      <div class="ws-top"><h4>신일카정비센터(대성사·신일정비)</h4></div>
+      <p class="ws-loc">대전 대덕구 · 종합정비</p>
+      <p class="ws-addr">대전광역시 대덕구 신탄진로315번길 50</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:0426234500"><span class="ws-tel-n">☎ 042-623-4500</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크 · (주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="chungcheong" data-tags="|3축|" data-hay="청룡자동차정비사업소 세종특별자치시 세종특별자치시 소정면 차령고개로 1081-1 가변축·3축 지정정비 3축 종합정비">
+      <div class="ws-top"><h4>청룡자동차정비사업소</h4></div>
+      <p class="ws-loc">세종특별자치시 · 종합정비</p>
+      <p class="ws-addr">세종특별자치시 소정면 차령고개로 1081-1</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span></div>
+      <a class="ws-tel" href="tel:0445634204"><span class="ws-tel-n">☎ 044-563-4204</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">대표전화 044-563-4204~5.</p>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="chungcheong" data-tags="|3축|" data-hay="성래카공업사 충남 서산시 충남 서산시 공림5길 24 가변축·3축 지정정비 3축 종합정비">
+      <div class="ws-top"><h4>성래카공업사</h4></div>
+      <p class="ws-loc">충남 서산시 · 종합정비</p>
+      <p class="ws-addr">충남 서산시 공림5길 24</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span></div>
+      <a class="ws-tel" href="tel:0416699977"><span class="ws-tel-n">☎ 041-669-9977</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="chungcheong" data-tags="|특장|" data-hay="신세계공업사 충남 천안시 충남 천안시 동남구 청당산업길 19-9 특장 지정정비(한성특장) 특장 특장 정비">
+      <div class="ws-top"><h4>신세계공업사</h4></div>
+      <p class="ws-loc">충남 천안시 · 특장 정비</p>
+      <p class="ws-addr">충남 천안시 동남구 청당산업길 19-9</p>
+      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:0415545444"><span class="ws-tel-n">☎ 041-554-5444</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="chungcheong" data-tags="|특장|" data-hay="피이테크 충남 아산시 충남 아산시 둔포면 봉신로 138-24 특장 지정정비(한성특장) 특장 특장 정비">
+      <div class="ws-top"><h4>피이테크</h4></div>
+      <p class="ws-loc">충남 아산시 · 특장 정비</p>
+      <p class="ws-addr">충남 아산시 둔포면 봉신로 138-24</p>
+      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:01020111300"><span class="ws-tel-n">☎ 010-2011-1300</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="chungcheong" data-tags="|3축|" data-hay="1급 신혁자동차공업사 충북 증평군 충북 증평군 증평읍 하평로 31-13 가변축·3축 지정정비 3축 종합정비">
+      <div class="ws-top"><h4>1급 신혁자동차공업사</h4></div>
+      <p class="ws-loc">충북 증평군 · 종합정비</p>
+      <p class="ws-addr">충북 증평군 증평읍 하평로 31-13</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span></div>
+      <a class="ws-tel" href="tel:0438384589"><span class="ws-tel-n">☎ 043-838-4589</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="chungcheong" data-tags="|3축|IVECO|" data-hay="상지공업사 충북 청주시 충북 청주시 청원구 토성로362번길 92 가변축·3축 지정정비(iveco 서비스센터 내) 3축 iveco 종합정비">
+      <div class="ws-top"><h4>상지공업사</h4></div>
+      <p class="ws-loc">충북 청주시 · 종합정비</p>
+      <p class="ws-addr">충북 청주시 청원구 토성로362번길 92</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비(IVECO 서비스센터 내)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">IVECO</span></div>
+      <a class="ws-tel" href="tel:01084838892"><span class="ws-tel-n">☎ 010-8483-8892</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">한국쓰리축 목록에 IVECO 서비스센터 내로 표기.</p>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="chungcheong" data-tags="|3축|" data-hay="성우이노웍스 충북 옥천군 충북 옥천군 옥천읍 중앙로 135 가변축·3축 지정정비 3축 종합정비">
+      <div class="ws-top"><h4>성우이노웍스</h4></div>
+      <p class="ws-loc">충북 옥천군 · 종합정비</p>
+      <p class="ws-addr">충북 옥천군 옥천읍 중앙로 135</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span></div>
+      <a class="ws-tel" href="tel:0439389990"><span class="ws-tel-n">☎ 043-938-9990</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">옥천IC 만남의광장 인근으로 표기.</p>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="chungcheong" data-tags="|특장|" data-hay="동진특장 충북 제천시 충북 제천시 원강저로 11 특장 지정정비(한성특장) 특장 특장 정비">
+      <div class="ws-top"><h4>동진특장</h4></div>
+      <p class="ws-loc">충북 제천시 · 특장 정비</p>
+      <p class="ws-addr">충북 제천시 원강저로 11</p>
+      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:0436471185"><span class="ws-tel-n">☎ 043-647-1185</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="chungcheong" data-tags="|제조사|특장|A/S|" data-hay="두성특장(주) 본사 충남 아산시 충남 아산시 인주면 아산호로 95(모원리 15-22) 무빙워킹카·트레일러 제조사 a/s 전국 12개 as 대리점 운영 제조사 특장 a/s 제조사 본사 a/s">
+      <div class="ws-top"><h4>두성특장(주) 본사</h4></div>
+      <p class="ws-loc">충남 아산시 · 제조사 본사 A/S</p>
+      <p class="ws-addr">충남 아산시 인주면 아산호로 95(모원리 15-22)</p>
+      <ul class="ws-spec"><li>무빙워킹카·트레일러 제조사 A/S</li><li>전국 12개 AS 대리점 운영</li></ul>
+      <div class="ws-tags"><span class="ws-tag">제조사</span><span class="ws-tag">특장</span><span class="ws-tag">A/S</span></div>
+      <a class="ws-tel" href="tel:0415360900"><span class="ws-tel-n">☎ 041-536-0900</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">본사 대표번호. 전국 AS 대리점은 별도 문의.</p>
+      <div class="ws-foot"><span>두성특장(주) 공장등록 공개자료 · 상용차매거진 — 두성특장 전국 AS 대리점망(12개 거점)</span><span>확인 2026-12-05</span></div>
+    </article>
+    <h3 class="ws-grp" data-g="capital-gangwon">수도권·강원 <span class="cnt">13곳</span></h3>
+    <article class="ws-card" data-region="capital-gangwon" data-tags="|3축|" data-hay="lk 쓰리축 인천 서구 인천광역시 서구 건진로 109번길 14 가변축·3축 지정정비 3축 특장 정비">
+      <div class="ws-top"><h4>LK 쓰리축</h4></div>
+      <p class="ws-loc">인천 서구 · 특장 정비</p>
+      <p class="ws-addr">인천광역시 서구 건진로 109번길 14</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span></div>
+      <a class="ws-tel" href="tel:01039680076"><span class="ws-tel-n">☎ 010-3968-0076</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="capital-gangwon" data-tags="|3축|" data-hay="모든쓰리축 인천 미추홀구 인천광역시 미추홀구 아암대로227번길 34-2 가변축·3축 지정정비 3축 종합정비">
+      <div class="ws-top"><h4>모든쓰리축</h4></div>
+      <p class="ws-loc">인천 미추홀구 · 종합정비</p>
+      <p class="ws-addr">인천광역시 미추홀구 아암대로227번길 34-2</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span></div>
+      <a class="ws-tel" href="tel:0328881275"><span class="ws-tel-n">☎ 032-888-1275</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">휴대 010-3795-1275.</p>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="capital-gangwon" data-tags="|특장|" data-hay="성광공업사 인천 서구 인천광역시 서구 북항로120번길 30 특장 지정정비(한성특장) 특장 특장 정비">
+      <div class="ws-top"><h4>성광공업사</h4></div>
+      <p class="ws-loc">인천 서구 · 특장 정비</p>
+      <p class="ws-addr">인천광역시 서구 북항로120번길 30</p>
+      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:01053113384"><span class="ws-tel-n">☎ 010-5311-3384</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="capital-gangwon" data-tags="|특장|" data-hay="대성자동차공업(주) 경기 포천시 경기 포천시 신북면 중앙로 350 특장 지정정비(한성특장) 특장 특장 정비">
+      <div class="ws-top"><h4>대성자동차공업(주)</h4></div>
+      <p class="ws-loc">경기 포천시 · 특장 정비</p>
+      <p class="ws-addr">경기 포천시 신북면 중앙로 350</p>
+      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:0315359711"><span class="ws-tel-n">☎ 031-535-9711</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="capital-gangwon" data-tags="|특장|" data-hay="비봉종합자동차공업사 경기 안성시 경기 안성시 죽산면 삼죽로 288 특장 지정정비(한성특장) 특장 특장 정비">
+      <div class="ws-top"><h4>비봉종합자동차공업사</h4></div>
+      <p class="ws-loc">경기 안성시 · 특장 정비</p>
+      <p class="ws-addr">경기 안성시 죽산면 삼죽로 288</p>
+      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:0316723894"><span class="ws-tel-n">☎ 031-672-3894</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="capital-gangwon" data-tags="|3축|" data-hay="서안성종합정비센터 경기 안성시 경기 안성시 원곡면 만세로 1188 가변축·3축 지정정비 3축 종합정비">
+      <div class="ws-top"><h4>서안성종합정비센터</h4></div>
+      <p class="ws-loc">경기 안성시 · 종합정비</p>
+      <p class="ws-addr">경기 안성시 원곡면 만세로 1188</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span></div>
+      <a class="ws-tel" href="tel:0316516124"><span class="ws-tel-n">☎ 031-651-6124</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="capital-gangwon" data-tags="|3축|특장|" data-hay="태영공업사 경기 양주시 경기 양주시 백석읍 중앙로 108 가변축·3축 지정정비 특장 3축 특장 특장 정비">
+      <div class="ws-top"><h4>태영공업사</h4></div>
+      <p class="ws-loc">경기 양주시 · 특장 정비</p>
+      <p class="ws-addr">경기 양주시 백석읍 중앙로 108</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:0318798036"><span class="ws-tel-n">☎ 031-879-8036</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">휴대 010-6332-7119.</p>
+      <div class="ws-foot"><span>한성특장 정비네트워크 · (주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="capital-gangwon" data-tags="|3축|특장|" data-hay="대정모터스 경기 평택시 경기 평택시 포승읍 포승향남로 399 가변축·3축 지정정비 특장 3축 특장 특장 정비">
+      <div class="ws-top"><h4>대정모터스</h4></div>
+      <p class="ws-loc">경기 평택시 · 특장 정비</p>
+      <p class="ws-addr">경기 평택시 포승읍 포승향남로 399</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:0316830121"><span class="ws-tel-n">☎ 031-683-0121</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-alt">다른 번호 <a href="tel:01063231074">010-6323-1074</a></p>
+      <p class="ws-note">휴대 010-6323-1074.</p>
+      <div class="ws-foot"><span>한성특장 정비네트워크 · (주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="capital-gangwon" data-tags="|특장|" data-hay="큰별공업사 경기 남양주시 경기 남양주시 화도읍 폭포로 207-11 특장 지정정비(한성특장) 특장 특장 정비">
+      <div class="ws-top"><h4>큰별공업사</h4></div>
+      <p class="ws-loc">경기 남양주시 · 특장 정비</p>
+      <p class="ws-addr">경기 남양주시 화도읍 폭포로 207-11</p>
+      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:01037122403"><span class="ws-tel-n">☎ 010-3712-2403</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="capital-gangwon" data-tags="|3축|" data-hay="무촌자동차공업사 경기 이천시 경기 이천시 부발읍 무촌로18번길 56-15 가변축·3축 지정정비 3축 종합정비">
+      <div class="ws-top"><h4>무촌자동차공업사</h4></div>
+      <p class="ws-loc">경기 이천시 · 종합정비</p>
+      <p class="ws-addr">경기 이천시 부발읍 무촌로18번길 56-15</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span></div>
+      <a class="ws-tel" href="tel:0316313887"><span class="ws-tel-n">☎ 031-631-3887</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">휴대 010-8474-8852.</p>
+      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="capital-gangwon" data-tags="|특장|" data-hay="동영카 강원 홍천군 강원특별자치도 홍천군 북방면 홍천로 171 특장 지정정비(한성특장) 특장 특장 정비">
+      <div class="ws-top"><h4>동영카</h4></div>
+      <p class="ws-loc">강원 홍천군 · 특장 정비</p>
+      <p class="ws-addr">강원특별자치도 홍천군 북방면 홍천로 171</p>
+      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:0334339700"><span class="ws-tel-n">☎ 033-433-9700</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="capital-gangwon" data-tags="|3축|특장|" data-hay="성일상사 강원 동해시 강원특별자치도 동해시 삼화로 211 가변축·3축 지정정비 특장 3축 특장 특장 정비">
+      <div class="ws-top"><h4>성일상사</h4></div>
+      <p class="ws-loc">강원 동해시 · 특장 정비</p>
+      <p class="ws-addr">강원특별자치도 동해시 삼화로 211</p>
+      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
+      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:0335348817"><span class="ws-tel-n">☎ 033-534-8817</span><span class="ws-tel-go">전화</span></a>
+      <p class="ws-note">휴대 010-8795-8024.</p>
+      <div class="ws-foot"><span>한성특장 정비네트워크 · (주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
+    </article>
+    <article class="ws-card" data-region="capital-gangwon" data-tags="|특장|" data-hay="rg공업사 강원 강릉시 강원특별자치도 강릉시 경강로2408번길 9 특장 지정정비(한성특장) 특장 특장 정비">
+      <div class="ws-top"><h4>RG공업사</h4></div>
+      <p class="ws-loc">강원 강릉시 · 특장 정비</p>
+      <p class="ws-addr">강원특별자치도 강릉시 경강로2408번길 9</p>
+      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
+      <div class="ws-tags"><span class="ws-tag">특장</span></div>
+      <a class="ws-tel" href="tel:01043306902"><span class="ws-tel-n">☎ 010-4330-6902</span><span class="ws-tel-go">전화</span></a>
+      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
+    </article>
+    <div class="fempty" id="wsEmpty" hidden>
+      <b>조건에 맞는 정비소가 없습니다</b>
+      <p>권역·태그를 바꾸거나 검색어를 짧게(예: 김해, 3축) 넣어 보십시오.</p>
+    </div>
+  </div>
+
+  <div class="ws-src">
+    <h3>출처 · 공개 자료</h3>
+    <ol>
+      <li><a href="https://www.hansungtruck.com/sub/truck4-2.html" target="_blank" rel="noopener noreferrer">한성특장 정비네트워크</a><span class="ws-stype">제조사 공식</span></li>
+      <li><a href="https://www.koreatriaxle.com/service/" target="_blank" rel="noopener noreferrer">(주)한국쓰리축 서비스 &amp; A/S</a><span class="ws-stype">제조사 공식</span></li>
+      <li><a href="http://psttoo.co.kr/enterprise/industry.asp" target="_blank" rel="noopener noreferrer">부산광역시 자동차검사정비 사업조합 업종별 정비업체</a><span class="ws-stype">사업조합 공개</span></li>
+      <li><a href="https://juchaindex.com/%EC%9E%90%EB%8F%99%EC%B0%A8%EC%A0%95%EB%B9%84%EC%86%8C/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C/%EA%B0%95%EC%84%9C%EA%B5%AC/" target="_blank" rel="noopener noreferrer">전국자동차정비업체표준데이터 기반 부산 강서구 목록</a><span class="ws-stype">공공데이터</span></li>
+      <li><a href="https://factory.wjsevin.com/data/2025-12-31/factory/267102020473579" target="_blank" rel="noopener noreferrer">에이엠특장써비스 공장등록 공개자료</a><span class="ws-stype">공공데이터</span></li>
+      <li><a href="https://cargoda.m-bia.com/2026/04/amsv-service-center.html" target="_blank" rel="noopener noreferrer">에이엠특장 전국 서비스센터·영업소 목록(2차 정리)</a><span class="ws-stype">2차 자료</span></li>
+      <li><a href="https://www.dealer.volvotrucks.kr/busan-new-port/ko-kr/about-us/business.html" target="_blank" rel="noopener noreferrer">볼보트럭 신항지점</a><span class="ws-stype">제조사 공식</span></li>
+      <li><a href="https://factory.wjsevin.com/data/2025-12-31/factory/442002025195448" target="_blank" rel="noopener noreferrer">두성특장(주) 공장등록 공개자료</a><span class="ws-stype">공공데이터</span></li>
+      <li><a href="https://www.cvinfo.com/news/articleView.html?idxno=31317" target="_blank" rel="noopener noreferrer">상용차매거진 — 두성특장 전국 AS 대리점망(12개 거점)</a><span class="ws-stype">언론</span></li>
+    </ol>
+    <p>각 목록의 공개 내용을 그대로 옮겼고, 자료에 전문분야가 없으면 ‘공개자료상 미기재’로 두었습니다. 전화번호 자릿수가 맞지 않는 곳과 두 출처의 주소가 다른 곳에는 ‘확인 필요’를 붙였습니다. 확인일 2026-12-05.</p>
+  </div>
+</section>
 
 </main>
 
@@ -2134,6 +2917,359 @@ flistEl.addEventListener("click", function(e){
 });
 
 renderSearch();
+
+
+/* ============================================================
+   sec.06 — 증상별 자가진단 트리
+   ============================================================ */
+var DT = {"version":"1.0","updated":"2026-12-05","trees":[{"id":"lights","icon":"💡","title":"미등·차폭등이 안 들어온다","subtitle":"한쪽만 / 전부 / 깜빡임","keywords":["미등","차폭등","등화","7핀","접지","퓨즈","ZBR","리셋"],"start":"q1","nodes":{"q1":{"type":"question","text":"안 들어오는 등이 한쪽만인가요?","help":"좌우 한쪽 묶음(미등·차폭등·번호판등)만 죽었는지, 전부인지 먼저 가릅니다.","options":[{"label":"한쪽만","next":"q2"},{"label":"전부","next":"q10"},{"label":"들어왔다 안 들어왔다","next":"q20"}]},"q2":{"type":"question","text":"그쪽 등기구 전구를 빼서 끊어졌는지 봤나요?","help":"LED 일체형이면 전구가 아니라 등기구 전체를 봅니다.","options":[{"label":"끊어졌다 / 까맣다","next":"r_bulb"},{"label":"멀쩡하다","next":"q3"},{"label":"못 봤다","next":"q3"}]},"q3":{"type":"question","text":"7핀 등화 커넥터를 빼 보니 핀이 벌어졌거나 물기가 있나요?","help":"1번 흰색이 접지입니다. 핀 7개를 눈으로 보고, 래치가 걸리는지도 봅니다.","options":[{"label":"벌어짐·물기 있다","next":"r_pin"},{"label":"깨끗하다","next":"q4"}]},"q4":{"type":"question","text":"시동을 완전히 끄고 30초 뒤 다시 켜면 그 등이 돌아오나요?","help":"수입 헤드(MAN 등)는 전자퓨즈(ZBR)가 과부하로 출력을 잠급니다. 껐다 켜면 풀리는 증상이 그렇습니다.","options":[{"label":"돌아온다","next":"r_zbr"},{"label":"그대로다","next":"q5"}]},"q5":{"type":"question","text":"등기구까지 24V가 들어오나요? (테스트램프로 확인)","help":"등기구 커넥터에서 접지와 전원 사이를 찍어 봅니다.","options":[{"label":"전원은 온다","next":"r_ground"},{"label":"전원이 없다","next":"q6"}]},"q6":{"type":"question","text":"샤시 정션박스의 등화·마커 퓨즈가 끊겼나요?","options":[{"label":"끊겼다","next":"r_fuse"},{"label":"정상이다","next":"r_harness"}]},"q10":{"type":"question","text":"7핀 등화 커넥터가 끝까지 결합돼 있고 래치가 걸려 있나요?","help":"절반만 걸려 있으면 접지가 먼저 죽어 전부 안 들어옵니다.","options":[{"label":"결합이 loose / 래치 안 걸림","next":"r_pin"},{"label":"단단히 결합됨","next":"q11"}]},"q11":{"type":"question","text":"트랙터 쪽 등화 퓨즈와 스위치는 정상인가요?","help":"샤시를 의심하기 전에 앞차 등화가 들어오는지 먼저 봅니다.","options":[{"label":"앞차도 안 들어온다","next":"r_tractor"},{"label":"앞차는 정상","next":"q12"}]},"q12":{"type":"question","text":"샤시 메인 접지(프레임 볼트)가 부식됐거나 헐거운가요?","options":[{"label":"부식·헐거움 있다","next":"r_main_ground"},{"label":"깨끗하고 조여 있다","next":"r_harness_all"}]},"q20":{"type":"question","text":"비 오거나 진동할 때만 깜빡이나요?","options":[{"label":"비·진동 때만","next":"r_water"},{"label":"아무 때나","next":"q3"}]},"r_bulb":{"type":"result","title":"전구(등기구) 단품 불량","cause":"필라멘트 끊김 또는 LED 모듈 사망. 24V 차량은 12V용 전구를 쓰면 곧 다시 끊깁니다.","action":["같은 규격 24V 전구로 교체","교체 후 소켓에 물기·녹이 있으면 접점 부식 방지 그리스","좌우를 함께 점검해 수명 차이를 줄이기"],"stop":"12V 전구 임시 장착은 과전류로 소켓을 태울 수 있습니다.","codes":["등화 7핀(24N) 배열 — 국내 현장 기준"],"manual":"블로그 '7핀 등화류 접지 10초 점검' / 쇼츠 3탄","handoff":"등기구 자체가 깨졌거나 하우징이 녹으면 교체 부품 확인 후 교환."},"r_pin":{"type":"result","title":"7핀 커넥터 핀 벌어짐·물 유입","cause":"가장 흔한 원인. 핀 벌어짐, 래치 파손, 물 유입으로 접지(1번)가 먼저 끊깁니다.","action":["양쪽 커넥터를 빼고 물기·녹 제거 후 접점 부활제","벌어진 암핀을 소폭 조여 재결합","래치가 안 걸리면 커넥터 교체","결합 후 등화 전부 점등 확인"],"stop":"핀을 펜치로 과하게 눌러 부러뜨리지 말 것. 래치 없이 테이프로 감는 임시조치는 물이 들어와 재발합니다.","codes":["등화 7핀(24N) 배열 — 국내 현장 기준","7핀 제동 커넥터 핀 배열과 측정값"],"manual":"블로그 '미등 한쪽 안 들어올 때 7핀 접지 점검'","handoff":"커넥터 하우징이 녹았거나 핀이 뽑히면 커넥터·피그테일 교체."},"r_zbr":{"type":"result","title":"헤드 전자퓨즈(ZBR) 출력 잠금 — 리셋으로 복구","cause":"MAN 등 수입 헤드의 ZBR 모듈이 과부하·단락을 감지해 해당 출력을 잠갔습니다. 릴레이를 바꿔도 안 되고, 시동 OFF/ON에 풀리는 것이 특징입니다.","action":["시동 완전 OFF → 30초 → ON으로 리셋","그 등기구 배선에 반단선·수분·접지 불량이 없는지 확인","같은 증상이 반복되면 등기구 커넥터와 프레임 배선을 따라가며 눌린 곳·벗겨진 곳 찾기"],"stop":"리셋만 반복하면 출력이 계속 잠깁니다. 원인 배선을 남겨 두면 다음 비에 또 섭니다.","codes":["경고등이 가끔 켜졌다 꺼진다 (진동·비 올 때)","등화 7핀(24N) 배열 — 국내 현장 기준"],"manual":"2026-12-03 MAN 헤드·샤시 미등 전자퓨즈 리셋 정리","handoff":"리셋 후 3일 내 재발하면 배선 추적. ZBR 모듈 자체 고장이면 헤드 수리 공장."},"r_ground":{"type":"result","title":"등기구 접지 불량","cause":"전원은 오는데 등기구 쪽 접지가 프레임과 끊겼습니다. 등기구 고정 볼트가 접지 역할을 하는 차가 많아 볼트 풀림·도장·부식에 약합니다.","action":["등기구 접지선을 프레임 깨끗한 금속면에 별도 고정","스타 와셔·접점 그리스로 재부식 방지","전원·접지 양쪽을 테스트램프로 재확인"],"stop":"접지를 등기구 볼트 하나에만 의존하지 말 것.","codes":["등화 7핀(24N) 배열 — 국내 현장 기준"],"manual":"블로그 7핀 접지 글","handoff":"프레임에 구멍 뚫는 작업이 필요하면 공장 의뢰."},"r_fuse":{"type":"result","title":"등화 퓨즈 단선","cause":"퓨즈가 끊겼다면 뒤에 단락이 있습니다. 퓨즈만 갈면 또 끊깁니다.","action":["규정 암페어 퓨즈로 교체","교체 전 등기구 커넥터·배선에 물기·단락 흔적 확인","교체 후 5분 두고 다시 확인"],"stop":"더 큰 용량 퓨즈로 버티면 배선이 타서 화재 위험.","codes":["등화 7핀(24N) 배열 — 국내 현장 기준"],"manual":"정션박스 퓨즈 배열 메모","handoff":"같은 퓨즈가 2번 끊기면 단락 추적."},"r_harness":{"type":"result","title":"등화 배선 단선·단락","cause":"퓨즈는 정상인데 등기구까지 전원이 없습니다. 프레임 통과부·행거·커넥터에서 눌리거나 쓸린 곳이 많습니다.","action":["정션박스에서 등기구까지 구간별로 24V 추적","프레임 구멍 통과부·타이어 근처 배선 피복 확인","단선 부위는 방수 커넥터로 재결선"],"stop":"테이프만 감은 임시 결선은 물이 들어와 3일 안에 재발합니다.","codes":["트레일러 ABS·EBS 퓨즈가 끊겼다","등화 7핀(24N) 배열 — 국내 현장 기준"],"manual":"샤시 정션박스 배선 메모","handoff":"프레임 내부 배선 교체는 현장 작업 범위. 용접이 필요하면 공장."},"r_tractor":{"type":"result","title":"트랙터(앞차) 등화 계통 문제","cause":"샤시가 아니라 앞차 스위치·퓨즈·헤드 모듈 문제입니다.","action":["트랙터 등화 퓨즈·스위치 확인","트랙터 후부 7핀 소켓 접지 확인","다른 샤시를 물려 증상이 따라오는지 비교"],"stop":"샤시 배선을 먼저 뜯지 말 것.","codes":["등화 7핀(24N) 배열 — 국내 현장 기준"],"manual":"트랙터·샤시 구분 점검표","handoff":"앞차 정비소 안내."},"r_main_ground":{"type":"result","title":"샤시 메인 접지 부식","cause":"프레임 메인 접지가 부식되면 모든 등화가 약해지고, 브레이크등·방향지시등이 같이 깜빡이는 증상도 생깁니다.","action":["배터리 메인 접지 볼트 풀어 녹·도장 제거","스타 와셔로 재조립 후 접점 그리스","등화 전부와 제동등 동시 점등 확인"],"stop":"접지 볼트를 풀기 전에 시동 OFF.","codes":["등화 7핀(24N) 배열 — 국내 현장 기준"],"manual":"프레임 접지 점검 메모","handoff":"프레임 접지 단자 교체가 필요하면 현장 작업."},"r_harness_all":{"type":"result","title":"등화 전원 공급 자체가 끊김","cause":"커넥터·퓨즈·접지가 모두 정상인데 전부 안 들어오면 트랙터-샤시 사이 등화 전원선 또는 정션박스 메인 피드가 끊겼습니다.","action":["정션박스 메인 입력 24V 확인","7핀 소켓 뒤 피그테일 흔들어 단선 찾기","메인 피드 단선이면 방수 커넥터로 재결선"],"stop":"메인 피드를 직접 점퍼로 태워 시험하지 말 것(과전류).","codes":["등화 7핀(24N) 배열 — 국내 현장 기준","보조 7핀(24S) 배열 — 백색 하우징"],"manual":"정션박스 입력 측정 메모","handoff":"메인 하네스 교체는 공장 의뢰 판단."},"r_water":{"type":"result","title":"수분·진동에 의한 간헐 접촉","cause":"커넥터·등기구에 물이 들어가거나 배선이 프레임에 쓸려 진동 시만 끊깁니다.","action":["커넥터 분해·건조 후 방수 그리스","등기구 배수 구멍 막힘 확인","배선에 슬리브·고정 클립 보강"],"stop":"물기 있는 상태에서 퓨즈를 자주 갈면 접점이 더 상합니다.","codes":["경고등이 가끔 켜졌다 꺼진다 (진동·비 올 때)","등화 7핀(24N) 배열 — 국내 현장 기준"],"manual":"장마철 등화 점검 글","handoff":"방수 커넥터 교체."}}},{"id":"ebs-abs","icon":"🛑","title":"EBS·ABS 경고등이 켜졌다","subtitle":"적색 / 황색 / 간헐","keywords":["EBS","ABS","경고등","WABCO","Knorr","7638","휠센서","ISO 11992"],"start":"q1","nodes":{"q1":{"type":"question","text":"경고등이 빨간색(적색)인가요?","help":"적색은 제동 압력·EBS 중대 고장, 황색은 ABS·EBS 제어 정지(기본 제동은 남음)입니다.","options":[{"label":"빨간색","next":"r_red"},{"label":"노란색","next":"q2"}]},"q2":{"type":"question","text":"시동 직후 2초 자기진단 뒤에도 계속 켜져 있나요?","options":[{"label":"계속 켜져 있다","next":"q3"},{"label":"주행 중 가끔 켜졌다 꺼진다","next":"q8"}]},"q3":{"type":"question","text":"10km/h 넘겨 100m쯤 주행하면 꺼지나요?","help":"7km/h 이상에서 저장 고장 램프를 끄는 설정이 많습니다.","options":[{"label":"꺼진다","next":"r_stored"},{"label":"안 꺼진다","next":"q4"}]},"q4":{"type":"question","text":"7핀 제동 커넥터(ISO 7638)에 핀 벌어짐·물기가 있나요?","help":"트랙터와 샤시의 제동 전원·경고등·CAN이 한 커넥터로 지나갑니다.","options":[{"label":"있다","next":"r_7638"},{"label":"깨끗하다","next":"q5"}]},"q5":{"type":"question","text":"트레일러 ABS·EBS 퓨즈(24V)가 정상인가요?","options":[{"label":"끊겼다","next":"r_fuse"},{"label":"정상이다","next":"q6"}]},"q6":{"type":"question","text":"휠센서 배선이 드럼·타이어에 쓸렸거나 커넥터가 빠졌나요?","options":[{"label":"있다","next":"r_sensor_wire"},{"label":"깨끗하다","next":"q7"}]},"q7":{"type":"question","text":"WABCO·Knorr 진단기로 고장코드를 읽을 수 있나요?","options":[{"label":"읽었다","next":"r_code"},{"label":"진단기가 없다","next":"r_ecu"}]},"q8":{"type":"question","text":"비 오거나 방금 물을 지나갔을 때만 켜지나요?","options":[{"label":"비·물 지날 때","next":"r_water"},{"label":"저속에서 한 바퀴만 논다","next":"r_tonewheel"},{"label":"아무 때나","next":"q4"}]},"r_red":{"type":"result","title":"적색 경고등 — 그 자리에서 정차","cause":"TEBS-E에서 적색은 제동 압력 부족 또는 EBS 중대 고장입니다. 제동거리가 늘고 한쪽 제동이 죽을 수 있습니다.","action":["안전한 곳에 즉시 정차","주차 브레이크·고임목 확보","공급 압력 게이지가 8bar 이상인지 확인","압력이 없으면 에어라인·커플링부터 확인"],"stop":"계속 주행 금지. 고속도로에서는 갓길 견인 요청.","codes":["적색 경고등이 켜졌다 — 그 자리에서 멈춤","공급 압력 센서 (시스템 압력)"],"manual":"EBS 경고등 글 sec.01","handoff":"압력이 회복되지 않으면 견인 후 공장 진단."},"r_stored":{"type":"result","title":"지난 주행 저장 고장 — 지금은 정상","cause":"과거에 잡힌 고장이 저장돼 있다가 일정 속도에서 꺼진 경우입니다. 원인은 남아 있을 수 있습니다.","action":["주행 후 다시 켜지는지 확인","커넥터·휠센서 배선을 눈으로 점검","가능하면 진단기로 저장 고장 삭제 전 코드 확인"],"stop":"코드 확인 없이 삭제만 하면 재발 시 원인을 잃습니다.","codes":["경고등이 가끔 켜졌다 꺼진다 (진동·비 올 때)","휠스피드 센서 단선 — 회로가 끊겼다"],"manual":"EBS 경고등 글","handoff":"한 달 내 2회 이상 반복되면 진단 장비로 확인."},"r_7638":{"type":"result","title":"ISO 7638 7핀 커넥터 접촉 불량","cause":"핀 벌어짐·물 유입이 가장 흔합니다. 6·7번 데이터선이 끊기면 ISO 11992 통신 두절로 경고등이 켜집니다.","action":["커넥터 분리 후 핀 7개·물기·녹 확인","암핀 벌어짐 소폭 조정","방수 그리스 후 래치까지 결합","시동 OFF/ON 후 주행 재확인"],"stop":"5핀(캔 없는) 케이블로 바꿔 물리지 말 것. EBS 통신이 죽습니다.","codes":["7핀 제동 커넥터 핀 배열과 측정값","트랙터–트레일러 데이터링크 두절 (ISO 11992)"],"manual":"EBS·ABS 커넥터 글","handoff":"커넥터 하우징 파손이면 피그테일 교체."},"r_fuse":{"type":"result","title":"ABS·EBS 퓨즈 단선","cause":"퓨즈가 끊기면 ECU 전원이 죽어 경고등이 켜집니다. 반복 단선은 배선 단락 신호입니다.","action":["규정 용량 퓨즈 교체","교체 전 ECU 커넥터·배선에 물기·단락 흔적 확인","교체 후 10km/h 주행으로 소등 확인"],"stop":"큰 용량 퓨즈 임시 장착 금지.","codes":["트레일러 ABS·EBS 퓨즈가 끊겼다","공급 전압 고장 (FMI 3·4·5)"],"manual":"EBS 퓨즈 위치 메모","handoff":"2회 반복 단선이면 단락 추적."},"r_sensor_wire":{"type":"result","title":"휠스피드 센서 배선 손상","cause":"센서 배선이 드럼·타이어에 쓸리거나 커넥터가 빠져 신호가 끊겼습니다. 황색 경고등의 가장 흔한 원인입니다.","action":["센서 커넥터 결합 확인","배선 피복 벗겨짐·쓸림 부위 찾아 슬리브 보강","센서를 끝까지 밀어 넣고 에어갭 확인","주행 후 소등 확인"],"stop":"센서를 망치로 두들기지 말 것. 톤휠이 깨집니다.","codes":["휠스피드 센서 단선 — 회로가 끊겼다","에어갭이 벌어졌다 (센서–톤휠 간극)"],"manual":"ABS 휠센서 글","handoff":"센서 교체·에어갭 조정은 현장에서 가능. 톤휠 손상이면 축 분해 공장."},"r_code":{"type":"result","title":"진단 코드 확인 — 코드별로 따라가기","cause":"휠센서(SPN 7xx 계열), 릴레이밸브, 공급 전압(FMI 3·4·5), CAN 두절이 대부분입니다.","action":["코드의 SPN(대상 부품)과 FMI(고장 형태)를 나눠 읽기","FMI 3·4·5면 전원·배선부터","센서 코드면 해당 바퀴 배선·에어갭","밸브 코드면 솔레노이드 저항·배기구"],"stop":"코드 하나로 부품부터 갈지 말 것. 전원·접지가 먼저입니다.","codes":["공급 전압 고장 (FMI 3·4·5)","EBS(ABS) 릴레이밸브 솔레노이드 고장","휠스피드 센서 단선 — 회로가 끊겼다"],"manual":"고장코드 검색기(WABCO TEBS-E SPN/FMI)","handoff":"ECU·밸브 교체 판단은 진단 장비로 확인."},"r_ecu":{"type":"result","title":"진단기 없이 확인할 수 있는 범위","cause":"코드를 못 읽으면 전원·커넥터·센서 배선·에어갭까지가 현장 한계입니다.","action":["7핀 커넥터·퓨즈·접지 확인","네 바퀴 센서 커넥터와 배선 쓸림 확인","센서를 끝까지 밀어 넣기","10km/h 100m 주행 후 소등 확인"],"stop":"ECU를 임의로 교체·교환하지 말 것. 파라미터가 맞지 않으면 제동이 달라집니다.","codes":["TEBS-E 세대 구분 — 명판과 진단 식별자","모듈레이터 교체 후 경고등이 안 꺼진다"],"manual":"EBS 경고등 글 / 진단기 없이 점검 순서","handoff":"위 조치 후에도 켜져 있으면 진단기 보유 정비소 의뢰."},"r_water":{"type":"result","title":"수분 유입에 의한 간헐 고장","cause":"커넥터·센서 커넥터에 물이 들어가 신호가 순간 끊깁니다.","action":["커넥터 분해·건조·방수 그리스","센서 배선 처짐(U자) 만들어 물 고임 방지","주행 후 재확인"],"stop":"물기 있는 커넥터에 전원 인가 반복 금지.","codes":["경고등이 가끔 켜졌다 꺼진다 (진동·비 올 때)"],"manual":"장마철 ABS 점검 글","handoff":"방수 커넥터 교체."},"r_tonewheel":{"type":"result","title":"톤휠 편심·에어갭 과대","cause":"저속에서만 ABS가 오작동하면 톤휠이 휘었거나 센서 에어갭이 벌어졌습니다.","action":["센서를 끝까지 밀어 넣고 에어갭 확인","톤휠 회전시키며 흔들림·이빨 손상 확인","센서 브래킷 볼트 조임 확인"],"stop":"톤휠을 정으로 때려 펴지 말 것.","codes":["톤휠 편심·특성 곡선 오류","저속에서만 ABS 램프가 깜빡이거나 한 바퀴만 논다"],"manual":"ABS 휠센서·톤휠 글","handoff":"톤휠·허브 교체는 축 분해 공장."}}},{"id":"air-leak","icon":"💨","title":"에어 압력이 안 참거나 새는 것 같다","subtitle":"누기 / 압력 상승 불량","keywords":["에어","누기","글래드핸드","릴레이밸브","에어탱크","드레인","에어드라이어"],"start":"q1","nodes":{"q1":{"type":"question","text":"주차 후 10분 안에 압력이 눈에 띄게 떨어지나요?","help":"8bar까지 채우고 시동을 끈 뒤 10분을 세워 보는 것이 기본입니다.","options":[{"label":"떨어진다","next":"q2"},{"label":"압력이 안 차오르거나 느리다","next":"q10"},{"label":"그대로다","next":"r_normal"}]},"q2":{"type":"question","text":"소리가 어디서 들리나요?","options":[{"label":"트랙터-샤시 연결부(글래드핸드)","next":"r_gladhand"},{"label":"릴레이밸브 배기구에서 쉬~","next":"r_relay"},{"label":"에어백·호스 쪽","next":"r_bellow"},{"label":"잘 모르겠다","next":"q3"}]},"q3":{"type":"question","text":"비눗물을 발라 거품이 올라오는 곳을 찾았나요?","help":"귀로 찾기보다 비눗물이 빠릅니다. 조인트·밸브·커플링 순서로.","options":[{"label":"찾았다","next":"r_soap"},{"label":"못 찾았다","next":"r_hidden"}]},"q10":{"type":"question","text":"컴프레서가 계속 돌거나, 에어드라이어에서 물이 많이 나오나요?","options":[{"label":"컴프레서 계속 작동","next":"r_compressor"},{"label":"드라이어 물·오일 다량","next":"r_dryer"},{"label":"잘 모르겠다","next":"r_gauge"}]},"r_normal":{"type":"result","title":"10분 기준으로는 정상 범위","cause":"압력계 눈금만 보고 걱정하는 경우가 많습니다. 1분에 0.1bar 이내는 정상 범위로 보는 현장 기준이 있습니다.","action":["8bar 채우고 10분·30분 간격으로 눈금 기록","주차 브레이크 걸린 상태와 풀린 상태를 나눠 비교","에어탱크 드레인을 열어 물 배출"],"stop":"드레인을 오래 열어 두면 탱크 내부가 상합니다.","codes":["에어 누기 찾는 순서","공급 압력 센서 (시스템 압력)"],"manual":"에어 누기 글 sec.03","handoff":"눈금이 계속 떨어지면 q2부터 다시."},"r_gladhand":{"type":"result","title":"글래드핸드 커플링 패킹 마모","cause":"고무 패킹이 눌리거나 갈라져 연결부에서 샙니다. 겨울에는 물이 얼어 더 잘 샙니다.","action":["패킹 상태 확인 후 교체","커플링 안쪽 이물질 제거","결합 시 끝까지 밀어 넣고 잠금 확인","비눗물로 재확인"],"stop":"패킹 없이 테이프 감아 쓰지 말 것.","codes":["에어 누기 찾는 순서","동절기 결빙 응급처치"],"manual":"에어 누기 글","handoff":"커플링 자체 파손이면 교체."},"r_relay":{"type":"result","title":"릴레이밸브 배기구 누기","cause":"릴레이밸브 내부 시트·다이어프램 마모로 배기구에서 계속 샙니다. 브레이크를 놓아도 압이 남는 증상과 함께 옵니다.","action":["배기구에 비눗물로 누기 확인","밸브 공기압 빼고 배기구 이물질 제거","그래도 새면 릴레이밸브 교체"],"stop":"밸브 분해는 공장 허가 영역. 현장에서는 교체 판단까지만.","codes":["릴레이밸브 배기구에서 계속 쉬~ 소리","잔류 압력 — 브레이크를 놓아도 압이 남는다"],"manual":"릴레이밸브 글","handoff":"밸브 교체."},"r_bellow":{"type":"result","title":"에어백·호스 누기","cause":"에어백 주름 갈라짐, 호스 접합부 풀림, 커넥터 오링 마모입니다.","action":["에어백 주름·호스 접합부 비눗물 확인","호스 커넥터 재조임","에어백 갈라짐이면 교체"],"stop":"에어백에 기름·용제 묻히면 고무가 빨리 삭습니다.","codes":["에어 누기 찾는 순서","하이트센서(높이센서) 신호 이상"],"manual":"에어서스펜션 점검 글","handoff":"에어백·호스 교체."},"r_soap":{"type":"result","title":"비눗물로 찾은 누기 지점","cause":"조인트·커넥터·밸브 씰 마모. 대부분 조임이나 오링 교체로 잡힙니다.","action":["누기 지점 표시","압력 뺀 뒤 조인트 재조임·오링 교체","재충전 후 비눗물 재확인"],"stop":"압력 걸린 상태에서 조인트 풀지 말 것.","codes":["에어 누기 찾는 순서"],"manual":"에어 누기 순서 메모","handoff":"2곳 이상이면 한 번에 정리."},"r_hidden":{"type":"result","title":"숨은 누기 — 내부 누기 의심","cause":"겉으로 안 보이면 밸브 내부 누기, 에어탱크 체크밸브, 컴프레서 리턴 누기입니다.","action":["에어탱크 드레인 열어 물·오일 배출","릴레이밸브·체크밸브 배기구 확인","압력 유지 시간을 10분 단위로 기록해 정비소에 전달"],"stop":"내부 누기를 현장에서 임의 분해하지 말 것.","codes":["에어 누기 찾는 순서","공급 압력 센서 (시스템 압력)"],"manual":"에어 누기 글","handoff":"기록지 들고 공장 진단."},"r_compressor":{"type":"result","title":"컴프레서·거버너 이상","cause":"컴프레서가 계속 돌면 거버너·체크밸브·리턴라인 문제로 압력이 새는 중입니다.","action":["거버너(압력 조절기) 설정·오링 확인","컴프레서 리턴라인 누기 확인","에어드라이어 막힘 확인"],"stop":"컴프레서를 장시간 무부하로 돌리지 말 것.","codes":["에어 누기 찾는 순서"],"manual":"에어 계통 점검 글","handoff":"컴프레서 교체는 공장."},"r_dryer":{"type":"result","title":"에어드라이어 카트리지 수명 초과","cause":"실리카겔이 수명을 넘기면 탱크에 물이 쌓이고 겨울에 얼어 제동이 잠깁니다.","action":["카트리지 교환 주기 확인(보통 2년/주행거리 기준)","탱크 드레인 전부 열어 물 배출","교환 후 드레인 물 양 재확인"],"stop":"드라이어를 건너뛰고 탱크만 배출하면 근본 원인이 남습니다.","codes":["동절기 결빙 응급처치","에어 누기 찾는 순서"],"manual":"겨울철 에어 계통 글","handoff":"카트리지 교체 가능."},"r_gauge":{"type":"result","title":"게이지·센서 값부터 확인","cause":"실제 압력과 게이지 값이 다르면 센서·게이지 문제일 수 있습니다.","action":["기계식 게이지로 실제 압력과 비교","센서 커넥터·배선 확인","시동 OFF 후 10분 유지 시간 기록"],"stop":"게이지 하나만 믿고 밸브를 갈지 말 것.","codes":["공급 압력 센서 (시스템 압력)"],"manual":"EBS 압력 센서 글","handoff":"센서 값 이상이면 진단 장비로 확인."}}},{"id":"lift-axle","icon":"⬆️","title":"리프팅축이 안 올라가거나 안 내려간다","subtitle":"버튼 무반응 / 올라가다 멈춤 / 한쪽만","keywords":["리프팅축","리프트","에어백","솔레노이드","TEBS","트랙션 헬프","높이센서"],"start":"q1","nodes":{"q1":{"type":"question","text":"버튼을 눌러도 아예 반응이 없나요?","options":[{"label":"아예 무반응","next":"q2"},{"label":"올라가다 멈춘다","next":"r_pressure"},{"label":"내려오지 않는다","next":"r_exhaust"},{"label":"한쪽만 안 된다","next":"r_one_side"}]},"q2":{"type":"question","text":"리프팅축 퓨즈·릴레이가 정상인가요?","options":[{"label":"끊겼다","next":"r_fuse"},{"label":"정상이다","next":"q3"}]},"q3":{"type":"question","text":"버튼 램프가 들어오나요?","help":"램프가 안 들어오면 스위치 전원·접지 문제입니다.","options":[{"label":"안 들어온다","next":"r_switch"},{"label":"들어온다","next":"q4"}]},"q4":{"type":"question","text":"밸브 솔레노이드에 24V가 오나요?","help":"버튼을 누른 상태에서 솔레노이드 커넥터를 찍어 봅니다.","options":[{"label":"전원이 온다","next":"r_solenoid"},{"label":"전원이 없다","next":"r_wiring"}]},"r_pressure":{"type":"result","title":"공급 압력 부족","cause":"올라가다 멈추면 리프트 벨로우·에어라인 누기 또는 시스템 압력 부족입니다.","action":["시스템 압력 8bar 확인","리프트 에어라인·벨로우 비눗물 확인","누기 있으면 호스·커넥터 조치 후 재시험"],"stop":"압력 부족 상태에서 버튼을 계속 누르지 말 것.","codes":["리프팅축이 안 올라가거나 안 내려간다","에어 누기 찾는 순서"],"manual":"리프팅축 글 sec.01","handoff":"벨로우 교체."},"r_exhaust":{"type":"result","title":"밸브 배기 막힘·잔압","cause":"내려오지 않으면 리프트 밸브 배기구 막힘 또는 잔류 압력입니다.","action":["밸브 배기구 이물질 제거","압력 뺀 뒤 수동 배기 확인","그래도 안 내려오면 밸브 교체 판단"],"stop":"차 밑에 손 넣고 배기 확인 금지. 먼저 고임목.","codes":["리프팅축 밸브 1·2 고장","잔류 압력 — 브레이크를 놓아도 압이 남는다"],"manual":"리프팅축 글","handoff":"밸브 교체."},"r_one_side":{"type":"result","title":"한쪽 벨로우·라인 누기","cause":"한쪽만 안 되면 그쪽 에어백 갈라짐, 호스 접합부, 높이센서 링크 문제입니다.","action":["좌우 에어백 높이·주름 비교","해당 쪽 호스·커넥터 비눗물 확인","높이센서 링크 휨·볼트 풀림 확인"],"stop":"한쪽만 올린 채 주행하지 말 것. 축이 틀어집니다.","codes":["하이트센서(높이센서) 신호 이상","리프팅축이 안 올라가거나 안 내려간다"],"manual":"리프팅축·높이센서 글","handoff":"에어백·센서 교체."},"r_fuse":{"type":"result","title":"리프트 퓨즈 단선","cause":"퓨즈 단선 뒤에는 단락이 있습니다. 솔레노이드 코일 단락이 흔합니다.","action":["규정 용량 퓨즈 교체","솔레노이드 커넥터 물기·단락 확인","교체 후 버튼 1회씩만 시험"],"stop":"큰 퓨즈로 버티지 말 것.","codes":["리프팅축 밸브 1·2 고장"],"manual":"리프팅축 전기 계통 메모","handoff":"반복 단선이면 솔레노이드 교체."},"r_switch":{"type":"result","title":"스위치 전원·접지 불량","cause":"버튼 램프가 안 들어오면 스위치까지 전원이 없거나 접지가 끊겼습니다.","action":["스위치 커넥터 전원·접지 측정","접지 볼트 부식 제거","스위치 단품 시험"],"stop":"스위치를 직접 배터리에 점퍼로 시험하지 말 것.","codes":["리프팅축 스위치·강제 하강 버튼"],"manual":"리프팅축 스위치 글","handoff":"스위치·배선 교체."},"r_solenoid":{"type":"result","title":"솔레노이드 코일 불량","cause":"전원은 오는데 밸브가 안 움직이면 코일 단선·단락입니다.","action":["코일 저항 측정(정상값과 비교)","커넥터 접점 확인","코일 불량이면 밸브 어셈블리 교체"],"stop":"솔레노이드 코일을 임의로 직결해 계속 통전하지 말 것.","codes":["리프팅축 밸브 1·2 고장","솔레노이드 코일 저항 측정값"],"manual":"리프팅축 밸브 글","handoff":"밸브 교체."},"r_wiring":{"type":"result","title":"버튼-밸브 사이 배선 단선","cause":"스위치는 살아 있는데 밸브까지 전원이 안 갑니다. 프레임 통과부·커넥터 단선입니다.","action":["스위치에서 밸브까지 구간별 24V 추적","프레임 통과부·행거 쓸림 확인","방수 커넥터로 재결선"],"stop":"배선을 프레임에 테이프로만 붙이지 말 것.","codes":["리프팅축 스위치·강제 하강 버튼"],"manual":"리프팅축 배선 메모","handoff":"하네스 교체."}}},{"id":"tire-wear","icon":"🛞","title":"타이어가 한쪽만 닳거나 차가 쏠린다","subtitle":"편마모 / 쏠림 / 제동 쏠림","keywords":["편마모","쏠림","축정렬","휠얼라인먼트","베어링","부싱","S-캠"],"start":"q1","nodes":{"q1":{"type":"question","text":"타이어 안쪽이나 바깥쪽만 닳았나요?","options":[{"label":"한쪽만 닳았다","next":"q2"},{"label":"차가 한쪽으로 쏠린다","next":"q5"},{"label":"가운데만 닳았다","next":"r_pressure_high"}]},"q2":{"type":"question","text":"같은 축 좌우 공기압 차이가 1bar 이상인가요?","options":[{"label":"차이 난다","next":"r_air"},{"label":"같다","next":"q3"}]},"q3":{"type":"question","text":"잭업 후 바퀴를 12시-6시로 흔들면 유격이 있나요?","help":"허브 베어링 유격은 편마모와 소음의 단골 원인입니다.","options":[{"label":"유격 있다","next":"r_bearing"},{"label":"없다","next":"q4"}]},"q4":{"type":"question","text":"S-캠·부싱·스프링 핀이 마모됐거나 한쪽으로 붙어 있나요?","options":[{"label":"마모·편심 있다","next":"r_bushing"},{"label":"깨끗하다","next":"r_align"}]},"q5":{"type":"question","text":"제동할 때만 한쪽으로 쏠리나요?","options":[{"label":"제동 때 쏠린다","next":"r_brake_balance"},{"label":"주행 내내 쏠린다","next":"q6"}]},"q6":{"type":"question","text":"좌우 차고(에어백 높이)가 다른가요?","options":[{"label":"다르다","next":"r_height"},{"label":"같다","next":"r_align_frame"}]},"r_pressure_high":{"type":"result","title":"공기압 과다 — 가운데 마모","cause":"규정보다 높은 공기압으로 타이어 가운데만 닿아 닳습니다.","action":["축별 규정 공기압 확인 후 조정","좌우 동일하게","마모 심하면 타이어 교체"],"stop":"편마모 타이어를 축 위치만 바꿔 재사용하지 말 것.","codes":["예방정비 주기표(sec.04) 타이어"],"manual":"예방정비 글","handoff":"타이어 교체는 타이어점."},"r_air":{"type":"result","title":"좌우 공기압 불균형","cause":"공기압 차이로 하중이 한쪽에 실려 편마모·쏠림이 생깁니다.","action":["규정 공기압으로 좌우 맞추기","주 1회 공기압 점검 습관","밸브 코어 누기 확인"],"stop":"임의로 낮춰 승차감을 맞추지 말 것. 발열·마모가 커집니다.","codes":["예방정비 주기표(sec.04) 타이어"],"manual":"타이어 공기압 글","handoff":"공기압으로 해결."},"r_bearing":{"type":"result","title":"휠 베어링 유격","cause":"허브 베어링 유격이 커지면 타이어가 흔들려 편마모되고 주행 소음이 납니다.","action":["유격 측정·규정값 비교","베어링 구리스 상태 확인","유격 초과면 베어링·허브 교체"],"stop":"유격 있는 채로 장거리 주행 금지. 축이 상합니다.","codes":["예방정비 주기표(sec.04) 허브 베어링","예방정비 주기표(sec.04) 허브 베어링"],"manual":"구리스·허브 베어링 글","handoff":"베어링 교체는 공장(축 분해)."},"r_bushing":{"type":"result","title":"S-캠·부싱·스프링 핀 마모","cause":"현가부 마모로 축 위치가 틀어져 편마모·쏠림이 생깁니다.","action":["S-캠·부싱·핀 마모 확인","그리스 급지 상태 확인","마모 부품 교체 후 축정렬"],"stop":"마모 부품을 그대로 두고 축정렬만 하면 금방 틀어집니다.","codes":["예방정비 주기표(sec.04) 현가부"],"manual":"샤시 구리스 글","handoff":"부싱·핀 교체와 정렬은 공장."},"r_align":{"type":"result","title":"축정렬(휠얼라인먼트) 틀어짐","cause":"공기압·베어링·부싱이 정상인데 편마모가 계속되면 축정렬 문제입니다.","action":["축정렬 장비 보유 정비소에서 측정","측정 전 타이어 공기압·하중 상태 맞추기","정렬 후 1만km 뒤 재점검"],"stop":"편마모 타이어로 정렬 측정하면 값이 틀립니다.","codes":["예방정비 주기표(sec.04) 축정렬"],"manual":"축정렬 글","handoff":"축정렬 전문점 안내."},"r_brake_balance":{"type":"result","title":"좌우 제동력 불균형","cause":"한쪽 라이닝 젖음·오일, 슬랙 조정 차이, 밸브 문제로 제동 시 쏠립니다.","action":["해당 바퀴 라이닝 오일·물 묻음 확인","슬랙 조정값 비교","릴레이밸브·압력 확인"],"stop":"제동 쏠림 상태로 운행 금지.","codes":["잔류 압력 — 브레이크를 놓아도 압이 남는다","요구압(브레이크 신호) 센서 이상"],"manual":"제동 계통 글","handoff":"라이닝·슬랙은 현장 조정, 밸브는 공장."},"r_height":{"type":"result","title":"좌우 차고 차이","cause":"에어백·높이센서·레벨링밸브 문제로 한쪽이 낮아 차가 쏠립니다.","action":["좌우 차고 측정","높이센서 링크·볼트 확인","에어백 누기 확인"],"stop":"차고 맞추려고 한쪽 에어라인만 막지 말 것.","codes":["하이트센서(높이센서) 신호 이상","에어 누기 찾는 순서"],"manual":"에어서스펜션 글","handoff":"센서·에어백 교체."},"r_align_frame":{"type":"result","title":"프레임·축 하우징 변형 의심","cause":"공기압·차고가 정상인데 계속 쏠리면 프레임·축 변형 또는 정렬 불량입니다.","action":["축정렬 측정","프레임 균열·변형 육안 확인","사고 이력 확인"],"stop":"변형 의심 상태로 적재 운행 금지.","codes":["예방정비 주기표(sec.04) 축정렬"],"manual":"프레임 점검 글","handoff":"프레임 수리는 공장."}}},{"id":"winter-brake","icon":"❄️","title":"겨울에 브레이크가 붙거나 안 풀린다","subtitle":"결빙 / 고착 / 잔압","keywords":["겨울","결빙","브레이크 고착","드레인","에어드라이어","글래드핸드","얼음"],"start":"q1","nodes":{"q1":{"type":"question","text":"브레이크가 풀리지 않고 바퀴가 잠긴 느낌인가요?","options":[{"label":"바퀴가 잠긴다","next":"q2"},{"label":"경고등·압력 이상이 먼저다","next":"q6"}]},"q2":{"type":"question","text":"기온이 영하이고 에어탱크 드레인을 최근에 안 했나요?","options":[{"label":"그렇다","next":"q3"},{"label":"드레인은 했다","next":"q4"}]},"q3":{"type":"question","text":"글래드핸드 커플링 패킹에 물·얼음이 보이나요?","options":[{"label":"얼음·물 있다","next":"r_gladhand_ice"},{"label":"깨끗하다","next":"q4"}]},"q4":{"type":"question","text":"릴레이밸브 배기구에서 김·물이 나오거나 막힌 느낌인가요?","options":[{"label":"그렇다","next":"r_relay_ice"},{"label":"아니다","next":"q5"}]},"q5":{"type":"question","text":"바퀴 드럼·라이닝 쪽에서만 붙는 느낌인가요?","options":[{"label":"드럼 쪽","next":"r_drum_ice"},{"label":"라인 전체가 의심","next":"r_line_ice"}]},"q6":{"type":"question","text":"에어드라이어 카트리지를 2년 넘게 안 갈았나요?","options":[{"label":"2년 넘었다","next":"r_dryer"},{"label":"최근 교환","next":"r_pressure_winter"}]},"r_gladhand_ice":{"type":"result","title":"글래드핸드 패킹 결빙","cause":"커플링 패킹에 물이 들어가 얼면서 공기 통로를 막습니다. 겨울철 가장 흔한 '브레이크 안 풀림' 원인입니다.","action":["엔진 OFF, 고임목 확보","따뜻한 물수건으로 커플링 감싸 녹이기","패킹 빼서 물기 제거·건조","재결합 후 압력 확인"],"stop":"토치·끓는 물 직접 부음 금지. 고무가 상하고 화재 위험.","codes":["동절기 결빙 응급처치","에어 누기 찾는 순서"],"manual":"겨울철 에어 계통 글","handoff":"패킹 경화·갈람이면 교체."},"r_relay_ice":{"type":"result","title":"릴레이밸브 배기구 결빙","cause":"밸브 내부 수분이 얼어 배기가 막히면 브레이크가 안 풀립니다.","action":["따뜻한 물수건으로 밸브 몸체 녹이기","배기구 이물질·얼음 제거","압력 뺀 뒤 수동 배기 확인"],"stop":"밸브 분해는 공장 영역. 현장은 녹이기까지.","codes":["동절기 결빙 응급처치","릴레이밸브 배기구에서 계속 쉬~ 소리"],"manual":"겨울철 제동 글","handoff":"녹여도 재발하면 밸브 교체."},"r_drum_ice":{"type":"result","title":"드럼·라이닝 동결","cause":"주차 브레이크를 젖은 상태로 오래 걸어 두면 라이닝이 드럼에 붙습니다.","action":["고임목 확보 후 시동","전후진을 짧게 반복해 떼어내기","따뜻한 물로 드럼 주변 녹이기(과열 주의)"],"stop":"브레이크를 밟은 채 억지로 출발하지 말 것. 라이닝이 뜯깁니다.","codes":["동절기 결빙 응급처치"],"manual":"겨울철 브레이크 글","handoff":"라이닝 손상 시 교체 공장."},"r_line_ice":{"type":"result","title":"에어라인 결빙","cause":"탱크·라인 수분이 얼어 좁아지거나 막혔습니다.","action":["따뜻한 물수건으로 라인·탱크 밸브 감싸기","드레인 열어 물 배출","압력 회복 후 천천히 시험"],"stop":"라인을 불로 직접 가열하지 말 것.","codes":["동절기 결빙 응급처치"],"manual":"동절기 에어라인 글","handoff":"반복 결빙은 드라이어·탱크 점검 공장."},"r_dryer":{"type":"result","title":"에어드라이어 수명 초과","cause":"실리카겔이 죽으면 수분이 계통 전체로 퍼져 겨울마다 얼어붙습니다.","action":["카트리지 교체","전 탱크 드레인","교체 후 물 배출량 확인"],"stop":"드레인만 하고 카트리지를 방치하면 매년 재발.","codes":["동절기 결빙 응급처치"],"manual":"에어드라이어 글","handoff":"카트리지 교체."},"r_pressure_winter":{"type":"result","title":"겨울철 압력 저하 — 누기·거버너 확인","cause":"드라이어가 정상이면 누기나 거버너 설정 문제입니다.","action":["비눗물로 누기 확인","거버너·컴프레서 리턴 확인","주차 후 10분 압력 유지 기록"],"stop":"압력 부족 상태로 출발 금지.","codes":["에어 누기 찾는 순서","공급 압력 센서 (시스템 압력)"],"manual":"겨울철 에어 계통 글","handoff":"누기 추적."}}},{"id":"brake-weak","icon":"🦶","title":"브레이크가 약하거나 밀린다","subtitle":"제동력 부족 / 잔압 / LSV","keywords":["제동력","브레이크 밀림","LSV","슬랙","라이닝","잔압"],"start":"q1","nodes":{"q1":{"type":"question","text":"브레이크를 밟으면 차가 한쪽으로 쏠리나요?","options":[{"label":"쏠린다","next":"q2"},{"label":"전체가 약하다","next":"q4"}]},"q2":{"type":"question","text":"해당 바퀴 라이닝이 젖었거나 오일이 묻었나요?","options":[{"label":"젖음·오일 있다","next":"r_oil"},{"label":"마르고 깨끗하다","next":"q3"}]},"q3":{"type":"question","text":"좌우 슬랙 조정값이 비슷한가요?","help":"슬랙 조정이 한쪽만 길면 그 바퀴 제동이 늦습니다.","options":[{"label":"차이 난다","next":"r_slack"},{"label":"비슷하다","next":"r_valve_side"}]},"q4":{"type":"question","text":"공차에서 뒤축이 잠기거나 빈 차 제동이 유난히 약한가요?","help":"LSV(하중 감응 밸브) 또는 EBS 파라미터 문제일 수 있습니다.","options":[{"label":"그렇다","next":"r_lsv"},{"label":"아니다","next":"q5"}]},"q5":{"type":"question","text":"공급 압력이 8bar 이상인가요?","options":[{"label":"8bar 미만","next":"r_air_low"},{"label":"8bar 이상","next":"q6"}]},"q6":{"type":"question","text":"브레이크를 놓아도 바퀴가 약간 끌리나요?","options":[{"label":"끌린다","next":"r_residual"},{"label":"아니다","next":"r_param"}]},"r_oil":{"type":"result","title":"라이닝 오일·수분 오염","cause":"휠 실 오일 누유나 물이 라이닝에 묻으면 그 바퀴만 제동이 죽습니다.","action":["휠 실·오일 누유 확인","라이닝 오염이면 교체","드럼 세척 후 재조립"],"stop":"오염된 라이닝을 연마해서 쓰지 말 것.","codes":["예방정비 주기표(sec.04) 브레이크 라이닝"],"manual":"브레이크 라이닝 글","handoff":"휠 실·라이닝 교체는 공장."},"r_slack":{"type":"result","title":"슬랙 조정 불량","cause":"슬랙 조정이 길면 브레이크 행정이 늘어 제동이 늦고 쏠립니다.","action":["규정 슬랙으로 좌우 동일 조정","푸시로드 행정 확인","조정 후 좌우 제동 비교"],"stop":"슬랙을 너무 조이면 잔압·과열이 생깁니다.","codes":["예방정비 주기표(sec.04) 브레이크 조정"],"manual":"브레이크 조정 글","handoff":"조정은 현장에서 가능."},"r_valve_side":{"type":"result","title":"좌우 밸브·압력 불균형","cause":"ABS 밸브·릴레이밸브 한쪽 이상 또는 압력 라인 막힘입니다.","action":["좌우 제동 압력 측정·비교","밸브 배기구·라인 확인","이상 밸브 교체 판단"],"stop":"밸브 임의 분해 금지.","codes":["EBS(ABS) 릴레이밸브 솔레노이드 고장","트레일러 모듈레이터(축 밸브) 솔레노이드"],"manual":"EBS 밸브 글","handoff":"밸브 교체·진단."},"r_lsv":{"type":"result","title":"LSV·하중 감응 밸브 설정","cause":"공차에서 뒤가 잠기거나 제동이 약하면 LSV 링크·설정 또는 EBS 파라미터 문제입니다.","action":["LSV 링크·레버 움직임 확인","EBS 파라미터(축하중) 확인","설정 변경은 진단기로만"],"stop":"LSV 링크를 임의로 고정하지 말 것.","codes":["공차에서 뒤가 잠기거나 제동이 약하다 (LSV)","축하중 센서 내부 고장"],"manual":"LSV·리프팅축 설정 글","handoff":"파라미터 설정은 진단 장비 필요."},"r_air_low":{"type":"result","title":"시스템 압력 부족","cause":"압력이 낮으면 제동력이 전체적으로 약합니다.","action":["누기 확인·드레인","컴프레서·거버너 확인","압력 회복 후 시험"],"stop":"압력 부족 상태로 운행 금지.","codes":["공급 압력 센서 (시스템 압력)","에어 누기 찾는 순서"],"manual":"에어 계통 글","handoff":"누기·컴프레서 점검 공장."},"r_residual":{"type":"result","title":"잔류 압력 — 브레이크가 안 풀림","cause":"릴레이밸브·ABS 밸브 배기 막힘, 슬랙 과조임으로 압이 남습니다.","action":["릴레이밸브 배기구 확인","슬랙 과조임 확인","압력 뺀 뒤 수동 배기"],"stop":"잔압 상태로 주행하면 드럼 과열·화재 위험.","codes":["잔류 압력 — 브레이크를 놓아도 압이 남는다","릴레이밸브 배기구에서 계속 쉬~ 소리"],"manual":"잔압 글","handoff":"밸브 교체 공장."},"r_param":{"type":"result","title":"EBS 파라미터·제동 밸런스","cause":"압력·라이닝·슬랙이 정상인데 약하면 EBS 파라미터(축하중·제동 비율) 문제입니다.","action":["진단기로 파라미터 확인","차량 규격·축 구성 확인","임의 변경 금지"],"stop":"파라미터를 추측으로 바꾸면 제동이 더 위험해집니다.","codes":["TEBS-E 파라미터 — PIN 없이 되는 일","하이트센서(높이센서) 신호 이상"],"manual":"EBS 파라미터 글","handoff":"진단기 보유 정비소."}}},{"id":"vibration","icon":"📳","title":"주행 중 떨리거나 소리가 난다","subtitle":"일정 속도 떨림 / 저속 소음","keywords":["떨림","소음","휠밸런스","베어링","타이어","축"],"start":"q1","nodes":{"q1":{"type":"question","text":"일정 속도(예: 80km/h)에서만 떨리나요?","options":[{"label":"일정 속도에서만","next":"q2"},{"label":"저속·회전할 때 소리","next":"q5"},{"label":"제동할 때만","next":"r_brake_shake"}]},"q2":{"type":"question","text":"타이어에 혹·편마모·이물질이 있나요?","options":[{"label":"있다","next":"r_tire"},{"label":"깨끗하다","next":"q3"}]},"q3":{"type":"question","text":"최근 타이어 교체·축정렬 후부터인가요?","options":[{"label":"그렇다","next":"r_balance"},{"label":"아니다","next":"q4"}]},"q4":{"type":"question","text":"휠 너트·허브 볼트 풀림이 있나요?","options":[{"label":"풀림·눈금 어긋남","next":"r_nut"},{"label":"정상","next":"r_driveshaft"}]},"q5":{"type":"question","text":"저속에서 '덜컹' 또는 '웅웅' 소리가 나나요?","options":[{"label":"덜컹(유격)","next":"r_bearing"},{"label":"웅웅(회전)","next":"r_gear_oil"}]},"r_tire":{"type":"result","title":"타이어 혹·편마모","cause":"타이어 변형·편마모가 일정 속도 떨림을 만듭니다.","action":["타이어 외관·공기압 확인","편마모면 교체·위치 조정","교체 후 밸런스"],"stop":"혹 있는 타이어로 고속 주행 금지.","codes":["예방정비 주기표(sec.04) 타이어"],"manual":"타이어 점검 글","handoff":"타이어점."},"r_balance":{"type":"result","title":"휠 밸런스·축정렬","cause":"타이어 교체·정렬 후 밸런스가 안 맞으면 떨림이 생깁니다.","action":["휠 밸런스 재측정","축정렬 값 확인","밸런스 웨이트 탈락 확인"],"stop":"밸런스 없이 고속 주행 반복 금지.","codes":["예방정비 주기표(sec.04) 축정렬"],"manual":"축정렬 글","handoff":"타이어점·정렬 전문점."},"r_nut":{"type":"result","title":"휠 너트 풀림 — 즉시 정차","cause":"휠 너트가 풀리면 바퀴가 빠질 수 있습니다. 눈금 표시가 어긋나면 위험 신호입니다.","action":["즉시 정차","토크렌치로 규정 토크 재조임","눈금 표시 다시 하기","주행 50km 후 재확인"],"stop":"풀린 채 주행 절대 금지.","codes":["예방정비 주기표(sec.04) 휠 너트"],"manual":"출차 전 30초 점검","handoff":"허브·볼트 손상 시 공장."},"r_driveshaft":{"type":"result","title":"구동계·축 밸런스 의심","cause":"타이어·너트가 정상이면 구동축 밸런스·유니버설조인트 문제입니다(트랙터 쪽 가능성).","action":["샤시와 트랙터 중 어디서 오는지 비교","구동축 조인트 유격 확인","트랙터 정비소 상담"],"stop":"구동축을 현장에서 분해하지 말 것.","codes":["예방정비 주기표(sec.04) 구동계"],"manual":"구동계 글","handoff":"트랙터 정비소."},"r_brake_shake":{"type":"result","title":"제동 시 떨림 — 드럼·라이닝","cause":"드럼 편심·라이닝 마모 불균일로 제동할 때만 떨립니다.","action":["드럼 편심·열변색 확인","라이닝 두께 비교","드럼·라이닝 교체 판단"],"stop":"드럼을 현장에서 연마하지 말 것.","codes":["예방정비 주기표(sec.04) 브레이크"],"manual":"브레이크 글","handoff":"드럼·라이닝 공장."},"r_bearing":{"type":"result","title":"휠 베어링 유격·소음","cause":"저속 덜컹·유격은 베어링 마모 신호입니다.","action":["잭업 후 유격 측정","구리스 상태 확인","유격 초과면 교체"],"stop":"유격 상태로 장거리 금지.","codes":["예방정비 주기표(sec.04) 허브 베어링"],"manual":"허브 베어링 글","handoff":"베어링 교체 공장."},"r_gear_oil":{"type":"result","title":"축 오일 부족·기어 소음","cause":"웅웅 소리는 축 오일 부족 또는 기어 마모일 수 있습니다.","action":["축 오일 레벨·누유 확인","오일 보충","금속 분말 있으면 공장 진단"],"stop":"오일 없이 주행 금지.","codes":["예방정비 주기표(sec.04) 축 오일"],"manual":"축 오일 글","handoff":"축 분해 공장."}}}]};
+
+(function(){
+  var dtStartEl = document.getElementById("dtStart");
+  var dtRunEl = document.getElementById("dtRun");
+  var dtBodyEl = document.getElementById("dtBody");
+  var dtStepEl = document.getElementById("dtStep");
+  var dtProgEl = document.getElementById("dtProg");
+  var dtBackEl = document.getElementById("dtBack");
+  var dtHomeEl = document.getElementById("dtHome");
+  if (!dtStartEl || !dtRunEl || !dtBodyEl || !DT) return;
+
+  var DTT = DT.trees || [];
+  var dtTree = null;
+  var dtPath = [];
+  var dtNodeId = null;
+  var dtDistCache = {};
+
+  function dtTreeById(id){
+    for (var i = 0; i < DTT.length; i++) if (DTT[i].id === id) return DTT[i];
+    return null;
+  }
+
+  /* 결과까지 남은 최소 질문 수 — 진행 막대 계산용 */
+  function dtSteps(t, id, onStack){
+    var key = t.id + "|" + id;
+    if (dtDistCache[key] != null) return dtDistCache[key];
+    var n = t.nodes ? t.nodes[id] : null;
+    if (!n) return 99;
+    if (n.type === "result" || !n.options || !n.options.length){ dtDistCache[key] = 0; return 0; }
+    if (onStack[key]) return 99;
+    onStack[key] = true;
+    var best = 99;
+    for (var i = 0; i < n.options.length; i++){
+      var d = dtSteps(t, n.options[i].next, onStack) + 1;
+      if (d < best) best = d;
+    }
+    delete onStack[key];
+    dtDistCache[key] = best;
+    return best;
+  }
+
+  function dtBarOffset(){
+    var bar = document.querySelector(".tabbar");
+    return (bar ? bar.getBoundingClientRect().height : 0) + 10;
+  }
+
+  function dtScrollTo(el){
+    if (!el) return;
+    var y = window.pageYOffset + el.getBoundingClientRect().top - dtBarOffset();
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  }
+
+  function dtStartHtml(){
+    var h = '<p class="dt-pick"><b>' + DTT.length + "가지 증상</b> 중 가까운 것을 고르십시오. 질문 하나에 답하면 다음 질문으로 넘어갑니다.</p>" +
+            '<div class="dt-cards">';
+    for (var i = 0; i < DTT.length; i++){
+      var t = DTT[i];
+      h += '<button class="dt-card" type="button" data-dt-open="' + escHtml(t.id) + '">' +
+             '<span class="dt-ico" aria-hidden="true">' + (t.icon || "•") + "</span>" +
+             '<span class="dt-ct"><b>' + escHtml(t.title) + "</b>" +
+             "<span>" + escHtml(t.subtitle || "") + "</span></span>" +
+           "</button>";
+    }
+    return h + "</div>";
+  }
+
+  function dtNeutral(label){
+    return /모르|못 |못봄|미확인/.test(label);
+  }
+
+  function dtDanger(res){
+    var s = (res.title || "") + " " + (res.stop || "");
+    return /정차|운행\s*중지|주행\s*금지|출고하지\s*말|멈추/.test(s);
+  }
+
+  function dtManualHtml(m){
+    var hit = String(m).match(/sec\.0(\d)/);
+    if (!hit) return escHtml(m);
+    var rest = String(m).replace(/\s*sec\.0\d\s*/, " ").replace(/\s+$/, "");
+    return escHtml(rest) + ' <button class="dt-sec" type="button" data-dt-sec="' + hit[1] + '">sec.0' + hit[1] + " 보기</button>";
+  }
+
+  function dtCodeChip(code){
+    if (/^예방정비\s*주기표/.test(code)){
+      var label = String(code).replace(/^예방정비\s*주기표\s*\(sec\.04\)\s*/, "") || "전체";
+      return '<button class="dt-code" type="button" data-dt-table="1"><span class="dt-cl">주기표</span>' + escHtml(label) + "</button>";
+    }
+    return '<button class="dt-code" type="button" data-dt-code="' + escHtml(code) + '">' + escHtml(code) + "</button>";
+  }
+
+  function dtResultHtml(res){
+    var danger = dtDanger(res);
+    var h = '<div class="dt-res' + (danger ? " danger" : "") + '">' +
+      '<div class="dt-rhead"><div class="dt-rk">' + (danger ? "먼저 안전 확보" : "판단 결과") + "</div>" +
+      "<h3>" + escHtml(res.title) + "</h3></div>";
+
+    h += '<div class="dt-block"><h4 class="dt-bh"><span class="dt-bn">1</span>원인</h4>' +
+         "<p>" + escHtml(res.cause || "") + "</p></div>";
+
+    h += '<div class="dt-block"><h4 class="dt-bh"><span class="dt-bn">2</span>지금 할 일</h4><ol class="dt-acts">';
+    var acts = res.action || [];
+    for (var i = 0; i < acts.length; i++) h += "<li>" + escHtml(acts[i]) + "</li>";
+    h += "</ol></div>";
+
+    if (res.stop){
+      h += '<div class="dt-block dt-stop"><h4 class="dt-bh"><span class="dt-bn">3</span>하면 안 되는 일</h4>' +
+           "<p>" + escHtml(res.stop) + "</p></div>";
+    }
+
+    var codes = res.codes || [];
+    if (codes.length){
+      h += '<div class="dt-block"><h4 class="dt-bh"><span class="dt-bn">4</span>관련 고장코드</h4><div class="dt-codes">';
+      for (var j = 0; j < codes.length; j++) h += dtCodeChip(codes[j]);
+      h += '</div><p class="dt-hint">코드를 누르면 sec.05 고장코드 검색으로 넘어갑니다.</p></div>';
+    }
+
+    var foot = "";
+    if (res.manual) foot += '<div class="dt-fr"><span class="dt-fl">참고</span><span>' + dtManualHtml(res.manual) + "</span></div>";
+    if (res.handoff) foot += '<div class="dt-fr"><span class="dt-fl">정비 범위</span><span>' + escHtml(res.handoff) + "</span></div>";
+    if (foot) h += '<div class="dt-foot">' + foot + "</div>";
+
+    h += '<div class="dt-end">' +
+           '<button class="dt-btn" type="button" data-dt-restart="1">같은 증상 처음부터</button>' +
+           '<button class="dt-btn" type="button" data-dt-home="1">다른 증상 고르기</button>' +
+         "</div>";
+    return h + "</div>";
+  }
+
+  function dtRender(){
+    if (!dtTree) return;
+    var node = dtTree.nodes[dtNodeId];
+    if (!node) return;
+
+    var isResult = node.type === "result";
+    var done = dtPath.length;
+    var pct = 100;
+    if (!isResult){
+      var left = dtSteps(dtTree, dtNodeId, {});
+      var total = done + Math.max(0, left);
+      pct = total > 0 ? Math.round(done * 100 / total) : 10;
+      if (pct > 92) pct = 92;
+      if (pct < 6) pct = 6;
+    }
+    dtProgEl.style.width = pct + "%";
+    dtStepEl.textContent = isResult ? "결과" : "질문 " + (done + 1);
+    dtBackEl.disabled = done === 0;
+
+    if (isResult){ dtBodyEl.innerHTML = dtResultHtml(node); return; }
+
+    var h = '<div class="dt-q">' +
+      '<p class="dt-qn">Q' + (done + 1) + " · " + escHtml(dtTree.title) + "</p>" +
+      '<h3 class="dt-question">' + escHtml(node.text) + "</h3>";
+    if (node.help) h += '<p class="dt-help">' + escHtml(node.help) + "</p>";
+    h += '<div class="dt-opts">';
+    var opts = node.options || [];
+    for (var i = 0; i < opts.length; i++){
+      h += '<button class="dt-opt" type="button" data-dt-go="' + escHtml(opts[i].next) + '"' +
+           (dtNeutral(opts[i].label) ? ' data-neutral="true"' : "") + ">" +
+           '<span class="dt-oi" aria-hidden="true">' + (i + 1) + "</span>" +
+           "<span>" + escHtml(opts[i].label) + "</span>" +
+           '<span class="dt-ar" aria-hidden="true">→</span></button>';
+    }
+    dtBodyEl.innerHTML = h + "</div></div>";
+  }
+
+  function dtOpen(id){
+    var t = dtTreeById(id);
+    if (!t) return;
+    dtTree = t;
+    dtPath = [];
+    dtNodeId = t.start;
+    dtStartEl.hidden = true;
+    dtRunEl.hidden = false;
+    dtRender();
+    dtScrollTo(dtRunEl);
+  }
+
+  function dtHome(){
+    dtTree = null;
+    dtPath = [];
+    dtNodeId = null;
+    dtRunEl.hidden = true;
+    dtStartEl.hidden = false;
+    dtScrollTo(dtStartEl);
+  }
+
+  function dtGotoTab(n){
+    var tab = document.getElementById("tab-" + n);
+    if (tab) selectTab(tab, false);
+    return tab;
+  }
+
+  function dtGotoTable(){
+    dtGotoTab(4);
+    var h = document.getElementById("maint-h");
+    setTimeout(function(){ dtScrollTo(h); }, 60);
+  }
+
+  function dtGotoCode(code){
+    dtGotoTab(5);
+    if (!fqEl) return;
+    fqEl.value = code;
+    fstate.q = code;
+    setType("all");
+    setTimeout(scrollToResults, 60);
+  }
+
+  dtStartEl.innerHTML = dtStartHtml();
+
+  function dtClick(e){
+    var t = e.target;
+    var open = pick(t, "[data-dt-open]");
+    if (open){ dtOpen(open.getAttribute("data-dt-open")); return; }
+    var go = pick(t, "[data-dt-go]");
+    if (go){
+      dtPath.push(dtNodeId);
+      dtNodeId = go.getAttribute("data-dt-go");
+      dtRender();
+      dtScrollTo(document.querySelector("#dtBody .dt-q, #dtBody .dt-res"));
+      return;
+    }
+    if (pick(t, "[data-dt-restart]")){
+      dtPath = [];
+      dtNodeId = dtTree.start;
+      dtRender();
+      dtScrollTo(dtRunEl);
+      return;
+    }
+    if (pick(t, "[data-dt-home]")){ dtHome(); return; }
+    var sec = pick(t, "[data-dt-sec]");
+    if (sec){ dtGotoTab(parseInt(sec.getAttribute("data-dt-sec"), 10)); return; }
+    if (pick(t, "[data-dt-table]")){ dtGotoTable(); return; }
+    var code = pick(t, "[data-dt-code]");
+    if (code){ dtGotoCode(code.getAttribute("data-dt-code")); return; }
+  }
+
+  dtStartEl.addEventListener("click", dtClick);
+  dtBodyEl.addEventListener("click", dtClick);
+
+  dtBackEl.addEventListener("click", function(){
+    if (!dtPath.length) return;
+    dtNodeId = dtPath.pop();
+    dtRender();
+    dtScrollTo(document.querySelector("#dtBody .dt-q, #dtBody .dt-res"));
+  });
+  if (dtHomeEl) dtHomeEl.addEventListener("click", dtHome);
+})();
+
+/* ============================================================
+   sec.07 — 전국 샤시·특장 정비소 : 권역·태그·검색 필터
+   ============================================================ */
+(function(){
+  var listEl = document.getElementById("wsList");
+  var regionEl = document.getElementById("wsRegion");
+  var tagEl = document.getElementById("wsTag");
+  var qEl = document.getElementById("wsQ");
+  var countEl = document.getElementById("wsCount");
+  var resetEl = document.getElementById("wsReset");
+  var emptyEl = document.getElementById("wsEmpty");
+  if (!listEl || !regionEl || !tagEl) return;
+
+  var wsState = { region: "all", tag: "all", q: "" };
+  var cards = Array.prototype.slice.call(listEl.querySelectorAll(".ws-card"));
+  var groups = Array.prototype.slice.call(listEl.querySelectorAll(".ws-grp"));
+
+  function chipOn(el, attr, val){
+    Array.prototype.forEach.call(el.querySelectorAll(".fchip"), function(b){
+      b.setAttribute("aria-pressed", b.getAttribute(attr) === val ? "true" : "false");
+    });
+  }
+
+  function visible(card){
+    if (wsState.region !== "all" && card.getAttribute("data-region") !== wsState.region) return false;
+    if (wsState.tag !== "all"){
+      var tags = " " + (card.getAttribute("data-tags") || "") + " ";
+      if (tags.indexOf("|" + wsState.tag + "|") < 0) return false;
+    }
+    if (wsState.q){
+      var toks = terms(wsState.q);
+      var hay = norm(card.getAttribute("data-hay") || "");
+      for (var i = 0; i < toks.length; i++){
+        var t = norm(toks[i]);
+        if (t && hay.indexOf(t) < 0) return false;
+      }
+    }
+    return true;
+  }
+
+  function render(){
+    var shown = 0;
+    for (var i = 0; i < cards.length; i++){
+      var v = visible(cards[i]);
+      cards[i].hidden = !v;
+      if (v) shown++;
+    }
+    var grouped = wsState.region === "all" && !wsState.q;
+    for (var j = 0; j < groups.length; j++){
+      if (!grouped){ groups[j].hidden = true; continue; }
+      var any = false;
+      for (var k = 0; k < cards.length; k++){
+        if (!cards[k].hidden && cards[k].getAttribute("data-region") === groups[j].getAttribute("data-g")){ any = true; break; }
+      }
+      groups[j].hidden = !any;
+    }
+    countEl.innerHTML = "<b>" + shown + "</b>곳 표시 · 전체 " + cards.length + "곳";
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+    var resetNote = wsState.region !== "all" || wsState.tag !== "all" || wsState.q;
+    if (resetEl) resetEl.hidden = !resetNote;
+  }
+
+  regionEl.addEventListener("click", function(e){
+    var b = pick(e.target, "[data-wsr]");
+    if (!b) return;
+    wsState.region = b.getAttribute("data-wsr");
+    chipOn(regionEl, "data-wsr", wsState.region);
+    render();
+  });
+
+  tagEl.addEventListener("click", function(e){
+    var b = pick(e.target, "[data-wst]");
+    if (!b) return;
+    wsState.tag = b.getAttribute("data-wst");
+    chipOn(tagEl, "data-wst", wsState.tag);
+    render();
+  });
+
+  if (qEl){
+    qEl.addEventListener("input", function(){
+      wsState.q = qEl.value;
+      render();
+    });
+  }
+
+  if (resetEl){
+    resetEl.addEventListener("click", function(){
+      wsState = { region: "all", tag: "all", q: "" };
+      if (qEl) qEl.value = "";
+      chipOn(regionEl, "data-wsr", "all");
+      chipOn(tagEl, "data-wst", "all");
+      render();
+    });
+  }
+
+  chipOn(regionEl, "data-wsr", "all");
+  chipOn(tagEl, "data-wst", "all");
+  render();
+})();
 
 /* ---------------- restore tab / deep link ---------------- */
 var params = null;
