@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>샤시랩 — 트레일러·컨테이너 샤시 정비 필드 노트</title>
-<meta name="description" content="트레일러·컨테이너 샤시 정비를 공부하며 정리한 기술 노트. WABCO TEBS-E·Knorr 고장코드 47건 검색, 예방정비 주기표 13종, 증상별 자가진단 8종, 전국 샤시·특장 정비소 56곳, EBS·ABS 경고등·등화류 7핀·에어 누기 점검 순서와 현장 체크리스트. 학습·기록용 비영리 아카이브.">
+<meta name="description" content="트레일러·컨테이너 샤시 정비를 공부하며 정리한 기술 노트. WABCO TEBS-E·Knorr 고장코드 81건(SPN·FMI·블링크) 검색, 예방정비 주기표 13종, 증상별 자가진단 8종, 전국 샤시·특장·상용차 정비소 210곳, EBS·ABS 경고등·등화류 7핀·에어 누기 점검 순서와 현장 체크리스트. 학습·기록용 비영리 아카이브.">
 <meta name="theme-color" content="#0F172A">
 <meta name="application-name" content="샤시랩">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:title" content="샤시랩 — 샤시 정비 필드 노트">
-<meta property="og:description" content="트레일러·컨테이너 샤시 정비 기술 노트. 고장코드 47건, 예방정비 주기표 13종, 증상별 자가진단 8종, 전국 정비소 56곳.">
+<meta property="og:description" content="트레일러·컨테이너 샤시 정비 기술 노트. 고장코드 47건, 예방정비 주기표 13종, 증상별 자가진단 8종, 전국 정비소 210곳.">
 <meta property="og:site_name" content="샤시랩">
 <meta property="og:image" content="https://busanchassis.github.io/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -392,6 +392,16 @@ h3.mgrp .cnt{font-size:9.5px;font-weight:600;letter-spacing:.06em;color:var(--mu
 .fsteps{margin:6px 0 2px;padding:0;list-style:none;counter-reset:fs}
 .fsteps li{position:relative;margin:7px 0;padding-left:25px;font-size:13.5px;line-height:1.6;color:var(--ink2);counter-increment:fs}
 .fsteps li::before{content:counter(fs);position:absolute;left:0;top:.05em;width:17px;height:17px;display:grid;place-items:center;background:var(--steel-soft);border:1px solid var(--line2);font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--steel)}
+/* ---------- error code: 응급 조치 · 해독 카드 ---------- */
+.fem{margin:11px 0 2px;padding:10px 12px;border-left:3px solid var(--amber);background:var(--amber-bg);font-size:13.5px;line-height:1.6;color:var(--ink)}
+.fem b{display:block;margin-bottom:3px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.12em;color:var(--amber)}
+.xdec{margin:0 0 14px}
+.xdec .xcard{border-left-color:var(--amber);background:var(--sheet2);margin-bottom:0}
+.ws-notel{margin:9px 0 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--muted)}
+/* ---------- 면책 고지 ---------- */
+.disc{margin:18px 0 4px;padding:12px 13px;border:1px solid var(--red);border-left:4px solid var(--red);background:var(--sheet2)}
+.disc b{display:block;margin-bottom:5px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.14em;color:var(--red)}
+.disc p{margin:0;font-size:12.5px;line-height:1.62;color:var(--ink2)}
 .ftbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}
 .ftbl th{background:var(--navy);color:#DCE6F3;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-align:left;padding:6px 8px;font-weight:700}
 .ftbl td{padding:6px 8px;border-bottom:1px solid var(--line);color:var(--ink2)}
@@ -642,7 +652,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
       <span class="tn">04</span><span class="tlong">예방정비</span><span class="tshort">정비표</span>
     </button>
     <button class="tab" role="tab" id="tab-5" aria-controls="p-5" aria-selected="false" tabindex="-1">
-      <span class="tn">05</span><span class="tlong">코드 검색</span><span class="tshort">코드</span>
+      <span class="tn">05</span><span class="tlong">에러코드</span><span class="tshort">코드</span>
     </button>
     <button class="tab" role="tab" id="tab-6" aria-controls="p-6" aria-selected="false" tabindex="-1">
       <span class="tn">06</span><span class="tlong">자가진단</span><span class="tshort">진단</span>
@@ -658,11 +668,11 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 <div class="hero">
   <p class="kicker">비영리 기술 아카이브 · study notes</p>
   <h1>샤시의 <span class="accent">모든 것</span></h1>
-  <p class="lead">트레일러·컨테이너 샤시 정비를 공부하며 확인한 <b>경고등 판단 순서·고장코드·예방정비 주기</b>와 <b>증상별 자가진단 8종·전국 정비소 56곳</b>을 한 곳에 모은 개인 기술 노트입니다. 차 앞에서 3분 안에 훑을 수 있게, 현장 순서 그대로 적었습니다.</p>
+  <p class="lead">트레일러·컨테이너 샤시 정비를 공부하며 확인한 <b>경고등 판단 순서·고장코드·예방정비 주기</b>와 <b>증상별 자가진단 8종·전국 정비소 210곳</b>을 한 곳에 모은 개인 기술 노트입니다. 차 앞에서 3분 안에 훑을 수 있게, 현장 순서 그대로 적었습니다.</p>
   <div class="stats">
-    <div class="stat"><b id="stCodes">47</b><span>고장코드</span></div>
+    <div class="stat"><b id="stCodes">81</b><span>고장코드</span></div>
+    <div class="stat"><b id="stShops">210</b><span>정비소</span></div>
     <div class="stat"><b>13</b><span>예방정비</span></div>
-    <div class="stat"><b>21</b><span>점검 체크</span></div>
     <div class="stat"><b id="stBasics">44</b><span>기초 용어·팁</span></div>
   </div>
   <p class="herote">학습과 업무 효율을 위한 기록입니다. 수치·주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 항상 우선입니다.</p>
@@ -1126,13 +1136,13 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 <!-- ================= 5 : CODE FINDER ================= -->
 <section class="panel" id="p-5" role="tabpanel" aria-labelledby="tab-5" hidden>
 
-  <h2 class="sec-h"><span class="secnum">sec.05 · lookup</span>고장코드 · 기초 팁 검색</h2>
-  <p class="sec-sub">경고등 색, 코드(SPN·FMI·블링크), 증상, 부품 이름(라이닝·에어백·유볼트) 아무거나 넣으십시오.</p>
+  <h2 class="sec-h"><span class="secnum">sec.05 · error code lookup</span>에러코드 검색 <span class="sub13">WABCO · Knorr</span></h2>
+  <p class="sec-sub">경고등 색, 코드(SPN·FMI·블링크), 증상, 부품 이름 아무거나 넣으십시오. <b>SPN과 FMI를 같이</b>(예: <span class="key">SPN 7 FMI 3</span>) 넣거나 <b>블링크 두 자리</b>(예: <span class="key">4-3</span>)를 넣으면 원인·점검 순서·응급 조치를 한 장으로 묶어 보여 줍니다.</p>
 
   <div class="sfield">
     <span class="mag" aria-hidden="true">⌕</span>
     <input id="fq" type="search" inputmode="search" autocomplete="off" spellcheck="false"
-           placeholder="예: 라이닝 · 유볼트 · SPN 7" aria-label="고장코드·기초 팁 검색">
+           placeholder="예: SPN 7 FMI 3 · 4-3 · 에어갭 · 라이닝" aria-label="고장코드·기초 팁 검색">
     <button class="clr" id="fclr" type="button" aria-label="검색어 지우기">✕</button>
     <button id="fgo" type="button" aria-label="입력한 검색어로 검색">검색</button>
   </div>
@@ -1154,6 +1164,8 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <button class="fchip" type="button" data-cat="height" aria-pressed="false">LSV·높이</button>
     <button class="fchip" type="button" data-cat="lift" aria-pressed="false">리프팅축</button>
     <button class="fchip" type="button" data-cat="prs" aria-pressed="false">압력·에어</button>
+    <button class="fchip" type="button" data-cat="fmi" aria-pressed="false">FMI</button>
+    <button class="fchip" type="button" data-cat="blink" aria-pressed="false">블링크</button>
     <button class="fchip" type="button" data-cat="knorr" aria-pressed="false">Knorr</button>
   </div>
 
@@ -1166,6 +1178,8 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <button class="fchip" type="button" data-bg="maint" aria-pressed="false">정비 주기</button>
   </div>
 
+  <div class="xdec" id="xdec" hidden></div>
+
   <div class="fmeta">
     <span class="fcount" id="fcount"></span>
     <button class="freset" id="freset" type="button">초기화</button>
@@ -1174,6 +1188,8 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   <div class="qtbox" id="qtbox" hidden></div>
 
   <div class="flist" id="flist" aria-live="polite"></div>
+
+  <div class="disc" role="note"><b>면책 · 안전 고지</b><p>본 진단 및 코드 안내는 현장 참고용 사전 가이드이며, 실제 수리·주행 가능 여부 및 안전에 대한 최종 판단은 반드시 전문 정비소 또는 현장 정비사의 직접 점검을 통해 확인하시기 바랍니다. 샤시랩은 본 정보 활용으로 발생한 직접·간접 손해에 대해 법적 책임을 지지 않습니다.</p></div>
 
   <div class="acc" style="margin-top:18px">
     <button class="acc-h" aria-expanded="false" aria-controls="a5-1">
@@ -1213,13 +1229,15 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   <div class="note dt-note">
     <b>현장 참고용입니다.</b> 적색 제동 경고등이나 제동력 상실은 진단을 멈추고 안전한 곳에 세우는 것이 먼저입니다. 제동장치 분해, 용접·판금처럼 정비업 허가가 필요한 작업은 공장에 맡기십시오.
   </div>
+
+  <div class="disc" role="note"><b>면책 · 안전 고지</b><p>본 진단 및 코드 안내는 현장 참고용 사전 가이드이며, 실제 수리·주행 가능 여부 및 안전에 대한 최종 판단은 반드시 전문 정비소 또는 현장 정비사의 직접 점검을 통해 확인하시기 바랍니다. 샤시랩은 본 정보 활용으로 발생한 직접·간접 손해에 대해 법적 책임을 지지 않습니다.</p></div>
 </section>
 
 <!-- ================= 7 : WORKSHOP FINDER ================= -->
 <section class="panel" id="p-7" role="tabpanel" aria-labelledby="tab-7" hidden>
 
-  <h2 class="sec-h"><span class="secnum">sec.07 · workshop finder</span>전국 샤시·특장 정비소 <span class="sub13">56곳</span></h2>
-  <p class="sec-sub">제조사가 공개한 지정 정비망, 사업조합·공공데이터 목록에서 <b>주소와 전화가 확인된 곳</b>만 권역별로 모았습니다.</p>
+  <h2 class="sec-h"><span class="secnum">sec.07 · workshop finder</span>전국 샤시·특장 정비소 <span class="sub13">210곳</span></h2>
+  <p class="sec-sub">제조사가 공개한 지정 정비망과 사업조합·공공데이터 목록에서 <b>상호·주소·전화가 확인된 곳</b>만 권역별로 모았습니다. 트레일러·특장 지정정비, 3축·가변축 지정정비, 수입·국산 상용차 공식 사업소를 함께 두었습니다.</p>
 
   <div class="ws-alert" role="note">
     <span class="ws-ic" aria-hidden="true">!</span>
@@ -1234,576 +1252,16 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
            placeholder="지역·정비소 이름 (예: 김해, 3축, 특장)" aria-label="정비소 검색">
   </div>
 
-  <div class="ws-chips" id="wsRegion" role="group" aria-label="권역 선택">
-    <button class="fchip" type="button" data-wsr="all" aria-pressed="true">전체<span class="n">56</span></button>
-    <button class="fchip" type="button" data-wsr="busan-gyeongnam" aria-pressed="false">부산·경남<span class="n">17</span></button>
-    <button class="fchip" type="button" data-wsr="daegu-gyeongbuk" aria-pressed="false">대구·경북<span class="n">8</span></button>
-    <button class="fchip" type="button" data-wsr="honam" aria-pressed="false">호남<span class="n">8</span></button>
-    <button class="fchip" type="button" data-wsr="chungcheong" aria-pressed="false">충청<span class="n">10</span></button>
-    <button class="fchip" type="button" data-wsr="capital-gangwon" aria-pressed="false">수도권·강원<span class="n">13</span></button>
-  </div>
+  <div class="ws-chips" id="wsRegion" role="group" aria-label="권역 선택"></div>
 
-  <div class="ws-chips" id="wsTag" role="group" aria-label="태그 선택">
-    <button class="fchip" type="button" data-wst="all" aria-pressed="true">태그 전체</button>
-    <button class="fchip" type="button" data-wst="특장" aria-pressed="false">특장<span class="n">30</span></button>
-    <button class="fchip" type="button" data-wst="3축" aria-pressed="false">3축<span class="n">28</span></button>
-    <button class="fchip" type="button" data-wst="가변축" aria-pressed="false">가변축<span class="n">6</span></button>
-    <button class="fchip" type="button" data-wst="신항" aria-pressed="false">신항<span class="n">6</span></button>
-    <button class="fchip" type="button" data-wst="A/S" aria-pressed="false">A/S<span class="n">2</span></button>
-    <button class="fchip" type="button" data-wst="대형트럭" aria-pressed="false">대형트럭<span class="n">2</span></button>
-    <button class="fchip" type="button" data-wst="제조사" aria-pressed="false">제조사<span class="n">2</span></button>
-    <button class="fchip" type="button" data-wst="타이어" aria-pressed="false">타이어<span class="n">2</span></button>
-    <button class="fchip" type="button" data-wst="DPF" aria-pressed="false">DPF<span class="n">1</span></button>
-    <button class="fchip" type="button" data-wst="IVECO" aria-pressed="false">IVECO<span class="n">1</span></button>
-    <button class="fchip" type="button" data-wst="공식서비스" aria-pressed="false">공식서비스<span class="n">1</span></button>
-    <button class="fchip" type="button" data-wst="대형" aria-pressed="false">대형<span class="n">1</span></button>
-    <button class="fchip" type="button" data-wst="상용차" aria-pressed="false">상용차<span class="n">1</span></button>
-    <button class="fchip" type="button" data-wst="윙바디" aria-pressed="false">윙바디<span class="n">1</span></button>
-  </div>
+  <div class="ws-chips" id="wsTag" role="group" aria-label="태그 선택"></div>
 
   <div class="ws-meta">
     <span class="ws-count" id="wsCount"></span>
     <button class="freset" id="wsReset" type="button" hidden>초기화</button>
   </div>
 
-  <div class="ws-list" id="wsList">
-    <h3 class="ws-grp" data-g="busan-gyeongnam">부산·경남 <span class="cnt">17곳</span></h3>
-    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|3축|가변축|특장|" data-hay="한국기술종합정비 경남 창원시 진해구 경상남도 창원시 진해구 웅동로 212(두동) 가변축·3축 지정정비 특장 3축 가변축 특장 자동차종합정비업">
-      <div class="ws-top"><h4>한국기술종합정비</h4></div>
-      <p class="ws-loc">경남 창원시 진해구 · 자동차종합정비업</p>
-      <p class="ws-addr">경상남도 창원시 진해구 웅동로 212(두동)</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">가변축</span><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:0555415770"><span class="ws-tel-n">☎ 055-541-5770</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">한국쓰리축 부산·경남 A/S 연락 010-8734-5460.</p>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|3축|가변축|" data-hay="건운종합정비 경남 김해시 경상남도 김해시 진례면 서부로436번길 15 가변축·3축 지정정비 3축 가변축 종합정비">
-      <div class="ws-top"><h4>건운종합정비</h4></div>
-      <p class="ws-loc">경남 김해시 · 종합정비</p>
-      <p class="ws-addr">경상남도 김해시 진례면 서부로436번길 15</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">가변축</span></div>
-      <a class="ws-tel" href="tel:0553239085"><span class="ws-tel-n">☎ 055-323-9085</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|3축|가변축|" data-hay="이룸모터스 경남 함안군 경남 함안군 군북면 민등길 24 가변축·3축 지정정비 3축 가변축 종합정비">
-      <div class="ws-top"><h4>이룸모터스</h4></div>
-      <p class="ws-loc">경남 함안군 · 종합정비</p>
-      <p class="ws-addr">경남 함안군 군북면 민등길 24</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">가변축</span></div>
-      <a class="ws-tel" href="tel:01034771048"><span class="ws-tel-n">☎ 010-3477-1048</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|3축|가변축|" data-hay="지원정비 경남 사천시 경남 사천시 사천읍 구암두문로 133 가변축·3축 지정정비 3축 가변축 종합정비">
-      <div class="ws-top"><h4>지원정비</h4></div>
-      <p class="ws-loc">경남 사천시 · 종합정비</p>
-      <p class="ws-addr">경남 사천시 사천읍 구암두문로 133</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">가변축</span></div>
-      <a class="ws-tel" href="tel:0558558593"><span class="ws-tel-n">☎ 055-855-8593</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|특장|" data-hay="안전특장 경남 양산시 경남 양산시 하북면 삼각리 305-2 특장 지정정비(한성특장) 특장 특장 정비">
-      <div class="ws-top"><h4>안전특장</h4></div>
-      <p class="ws-loc">경남 양산시 · 특장 정비</p>
-      <p class="ws-addr">경남 양산시 하북면 삼각리 305-2</p>
-      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:01089100105"><span class="ws-tel-n">☎ 010-8910-0105</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|특장|" data-hay="부산정비사업소 경남 양산시 경남 양산시 하북면 양산대로 2075(내원사입구) 특장 지정정비(한성특장) 특장 특장 정비">
-      <div class="ws-top"><h4>부산정비사업소</h4></div>
-      <p class="ws-loc">경남 양산시 · 특장 정비</p>
-      <p class="ws-addr">경남 양산시 하북면 양산대로 2075(내원사입구)</p>
-      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:0553753456"><span class="ws-tel-n">☎ 055-375-3456</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">한성특장 네트워크의 양산 소재 정비사업소.</p>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|특장|" data-hay="프로정비 경남 김해시 경상남도 김해시 칠산로 443 특장 지정정비(한성특장) 특장 특장 정비">
-      <div class="ws-top"><h4>프로정비</h4></div>
-      <p class="ws-loc">경남 김해시 · 특장 정비</p>
-      <p class="ws-addr">경상남도 김해시 칠산로 443</p>
-      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:01038592798"><span class="ws-tel-n">☎ 010-3859-2798</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|특장|" data-hay="대복카정비 경남 김해시 경남 김해시 흥동 47-8번지 특장 지정정비(한성특장) 특장 특장 정비">
-      <div class="ws-top"><h4>대복카정비</h4><span class="ws-flag">확인 필요</span></div>
-      <p class="ws-loc">경남 김해시 · 특장 정비</p>
-      <p class="ws-addr">경남 김해시 흥동 47-8번지</p>
-      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:055334095"><span class="ws-tel-n">☎ 055-334-095</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">한성특장 홈페이지 표기 그대로. 전화번호 자릿수가 9자리로 보여 방문 전 확인 필요.</p>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|특장|A/S|" data-hay="에이엠특장써비스 부산 기장군 부산광역시 기장군 장안읍 에코산단2로 64(기룡리 1154-12) 에이엠특장 부산·경남 a/s 특장차 부품 특장 a/s 특장 a/s센터">
-      <div class="ws-top"><h4>에이엠특장써비스</h4><span class="ws-flag">확인 필요</span></div>
-      <p class="ws-loc">부산 기장군 · 특장 A/S센터</p>
-      <p class="ws-addr">부산광역시 기장군 장안읍 에코산단2로 64(기룡리 1154-12)</p>
-      <ul class="ws-spec"><li>에이엠특장 부산·경남 A/S</li><li>특장차 부품</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span><span class="ws-tag">A/S</span></div>
-      <a class="ws-tel" href="tel:0517042092"><span class="ws-tel-n">☎ 051-704-2092</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">A/S센터 번호와 공장등록 번호가 일치. 부산·울산·경남 영업사무소도 같은 번호.</p>
-      <div class="ws-foot"><span>에이엠특장써비스 공장등록 공개자료 · 에이엠특장 전국 서비스센터·영업소 목록(2차 정리)</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|대형트럭|공식서비스|" data-hay="볼보트럭코리아 신항사업소 부산 강서구 부산광역시 강서구 과학산단로 126(구랑동) 볼보 트럭 공식 정비 대형 상용차 대형트럭 공식서비스 대형트럭 공식 서비스">
-      <div class="ws-top"><h4>볼보트럭코리아 신항사업소</h4></div>
-      <p class="ws-loc">부산 강서구 · 대형트럭 공식 서비스</p>
-      <p class="ws-addr">부산광역시 강서구 과학산단로 126(구랑동)</p>
-      <ul class="ws-spec"><li>볼보 트럭 공식 정비</li><li>대형 상용차</li></ul>
-      <div class="ws-tags"><span class="ws-tag">대형트럭</span><span class="ws-tag">공식서비스</span></div>
-      <a class="ws-tel" href="tel:0517146050"><span class="ws-tel-n">☎ 051-714-6050</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">영업지점 대표전화 051-714-6052, 고객지원센터 080-038-1000.</p>
-      <div class="ws-foot"><span>볼보트럭 신항지점</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|신항|" data-hay="(주)신항자동차 부산 강서구 부산광역시 강서구 녹산산업북로 183(송정동) 공개자료상 전문분야 미기재 신항 자동차종합정비업">
-      <div class="ws-top"><h4>(주)신항자동차</h4></div>
-      <p class="ws-loc">부산 강서구 · 자동차종합정비업</p>
-      <p class="ws-addr">부산광역시 강서구 녹산산업북로 183(송정동)</p>
-      <ul class="ws-spec"><li>공개자료상 전문분야 미기재</li></ul>
-      <div class="ws-tags"><span class="ws-tag">신항</span></div>
-      <a class="ws-tel" href="tel:0518314500"><span class="ws-tel-n">☎ 051-831-4500</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">전국자동차정비업체표준데이터 기반. 대형·화물 취급 여부는 전화 확인.</p>
-      <div class="ws-foot"><span>전국자동차정비업체표준데이터 기반 부산 강서구 목록</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|신항|" data-hay="두산종합정비 부산 강서구 부산광역시 강서구 녹산산업북로 189 공개자료상 전문분야 미기재 신항 자동차종합정비업">
-      <div class="ws-top"><h4>두산종합정비</h4></div>
-      <p class="ws-loc">부산 강서구 · 자동차종합정비업</p>
-      <p class="ws-addr">부산광역시 강서구 녹산산업북로 189</p>
-      <ul class="ws-spec"><li>공개자료상 전문분야 미기재</li></ul>
-      <div class="ws-tags"><span class="ws-tag">신항</span></div>
-      <a class="ws-tel" href="tel:0518317979"><span class="ws-tel-n">☎ 051-831-7979</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>전국자동차정비업체표준데이터 기반 부산 강서구 목록</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|신항|대형|" data-hay="주진 대형 종합정비 부산 강서구 부산광역시 강서구 녹산산업북로 185 상호에 &#x27;대형&#x27; 표기 신항 대형 자동차종합정비업">
-      <div class="ws-top"><h4>주진 대형 종합정비</h4></div>
-      <p class="ws-loc">부산 강서구 · 자동차종합정비업</p>
-      <p class="ws-addr">부산광역시 강서구 녹산산업북로 185</p>
-      <ul class="ws-spec"><li>상호에 &#x27;대형&#x27; 표기</li></ul>
-      <div class="ws-tags"><span class="ws-tag">신항</span><span class="ws-tag">대형</span></div>
-      <a class="ws-tel" href="tel:0519711134"><span class="ws-tel-n">☎ 051-971-1134</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">상호 기준 표기이며 취급 차종은 전화 확인.</p>
-      <div class="ws-foot"><span>전국자동차정비업체표준데이터 기반 부산 강서구 목록</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|신항|" data-hay="(주)vt신항종합정비 부산 강서구 부산광역시 강서구 녹산산업북로 161-13(송정동) 공개자료상 전문분야 미기재 신항 자동차종합정비업">
-      <div class="ws-top"><h4>(주)VT신항종합정비</h4></div>
-      <p class="ws-loc">부산 강서구 · 자동차종합정비업</p>
-      <p class="ws-addr">부산광역시 강서구 녹산산업북로 161-13(송정동)</p>
-      <ul class="ws-spec"><li>공개자료상 전문분야 미기재</li></ul>
-      <div class="ws-tags"><span class="ws-tag">신항</span></div>
-      <a class="ws-tel" href="tel:0519720533"><span class="ws-tel-n">☎ 051-972-0533</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>전국자동차정비업체표준데이터 기반 부산 강서구 목록</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|신항|" data-hay="(주)세웅정비 부산 강서구 부산광역시 강서구 녹산산업북로193번길 35 공개자료상 전문분야 미기재 신항 자동차종합정비업">
-      <div class="ws-top"><h4>(주)세웅정비</h4></div>
-      <p class="ws-loc">부산 강서구 · 자동차종합정비업</p>
-      <p class="ws-addr">부산광역시 강서구 녹산산업북로193번길 35</p>
-      <ul class="ws-spec"><li>공개자료상 전문분야 미기재</li></ul>
-      <div class="ws-tags"><span class="ws-tag">신항</span></div>
-      <a class="ws-tel" href="tel:0518320999"><span class="ws-tel-n">☎ 051-832-0999</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>전국자동차정비업체표준데이터 기반 부산 강서구 목록</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|신항|DPF|" data-hay="디피에프서비스신항 부산 강서구 부산광역시 강서구 가락대로 1273 상호에 dpf 표기 신항 dpf 자동차전문정비업">
-      <div class="ws-top"><h4>디피에프서비스신항</h4></div>
-      <p class="ws-loc">부산 강서구 · 자동차전문정비업</p>
-      <p class="ws-addr">부산광역시 강서구 가락대로 1273</p>
-      <ul class="ws-spec"><li>상호에 DPF 표기</li></ul>
-      <div class="ws-tags"><span class="ws-tag">신항</span><span class="ws-tag">DPF</span></div>
-      <a class="ws-tel" href="tel:0519733220"><span class="ws-tel-n">☎ 051-973-3220</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">상호 기준 표기. DPF(매연저감장치) 취급 여부는 전화 확인.</p>
-      <div class="ws-foot"><span>전국자동차정비업체표준데이터 기반 부산 강서구 목록</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="busan-gyeongnam" data-tags="|대형트럭|상용차|" data-hay="대우상용부산서비스 부산 강서구 부산광역시 강서구 범방1로 6 대우상용차 서비스 대형 상용차 대형트럭 상용차 자동차종합정비업">
-      <div class="ws-top"><h4>대우상용부산서비스</h4></div>
-      <p class="ws-loc">부산 강서구 · 자동차종합정비업</p>
-      <p class="ws-addr">부산광역시 강서구 범방1로 6</p>
-      <ul class="ws-spec"><li>대우상용차 서비스</li><li>대형 상용차</li></ul>
-      <div class="ws-tags"><span class="ws-tag">대형트럭</span><span class="ws-tag">상용차</span></div>
-      <a class="ws-tel" href="tel:0519412212"><span class="ws-tel-n">☎ 051-941-2212</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">부산 조합 공개 목록의 전화번호와 공공데이터 주소를 결합. 팩스 051-941-2232.</p>
-      <div class="ws-foot"><span>부산광역시 자동차검사정비 사업조합 업종별 정비업체 · 전국자동차정비업체표준데이터 기반 부산 강서구 목록</span><span>확인 2026-12-05</span></div>
-    </article>
-    <h3 class="ws-grp" data-g="daegu-gyeongbuk">대구·경북 <span class="cnt">8곳</span></h3>
-    <article class="ws-card" data-region="daegu-gyeongbuk" data-tags="|3축|가변축|특장|" data-hay="남대구1급자동차정비센터(㈜남대구터미널) 대구 달서구 대구광역시 달서구 성서공단로 346(월성동 890) 가변축·3축 지정정비 특장 3축 가변축 특장 자동차종합정비업">
-      <div class="ws-top"><h4>남대구1급자동차정비센터(㈜남대구터미널)</h4></div>
-      <p class="ws-loc">대구 달서구 · 자동차종합정비업</p>
-      <p class="ws-addr">대구광역시 달서구 성서공단로 346(월성동 890)</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">가변축</span><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:01042624615"><span class="ws-tel-n">☎ 010-4262-4615</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크 · (주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="daegu-gyeongbuk" data-tags="|특장|" data-hay="대경카 대구 달성군 대구광역시 달성군 화원읍 비슬로481길 38 특장 지정정비(한성특장) 특장 특장 정비">
-      <div class="ws-top"><h4>대경카</h4></div>
-      <p class="ws-loc">대구 달성군 · 특장 정비</p>
-      <p class="ws-addr">대구광역시 달성군 화원읍 비슬로481길 38</p>
-      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:01044443433"><span class="ws-tel-n">☎ 010-4444-3433</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="daegu-gyeongbuk" data-tags="|특장|윙바디|" data-hay="광범특장 대구 달성군 대구광역시 달성군 현풍읍 지동길 216 특장(윙·탑 협력정비점) 특장 윙바디 특장 정비">
-      <div class="ws-top"><h4>광범특장</h4></div>
-      <p class="ws-loc">대구 달성군 · 특장 정비</p>
-      <p class="ws-addr">대구광역시 달성군 현풍읍 지동길 216</p>
-      <ul class="ws-spec"><li>특장(윙·탑 협력정비점)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span><span class="ws-tag">윙바디</span></div>
-      <a class="ws-tel" href="tel:0533260325"><span class="ws-tel-n">☎ 053-326-0325</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">한성특장 목록에서 &#x27;윙·탑 협력정비점&#x27;으로 표기.</p>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="daegu-gyeongbuk" data-tags="|3축|특장|" data-hay="구미특장정비 경북 구미시 경북 구미시 거양길 255(양호동) 가변축·3축 지정정비 특장 3축 특장 특장 정비">
-      <div class="ws-top"><h4>구미특장정비</h4></div>
-      <p class="ws-loc">경북 구미시 · 특장 정비</p>
-      <p class="ws-addr">경북 구미시 거양길 255(양호동)</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:0544615333"><span class="ws-tel-n">☎ 054-461-5333</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크 · (주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="daegu-gyeongbuk" data-tags="|특장|" data-hay="수정카 경북 칠곡군 경북 칠곡군 왜관읍 삼청6길 10 특장 지정정비(한성특장) 특장 특장 정비">
-      <div class="ws-top"><h4>수정카</h4></div>
-      <p class="ws-loc">경북 칠곡군 · 특장 정비</p>
-      <p class="ws-addr">경북 칠곡군 왜관읍 삼청6길 10</p>
-      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:07042484224"><span class="ws-tel-n">☎ 070-4248-4224</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="daegu-gyeongbuk" data-tags="|3축|" data-hay="삼정정비 경북 경산시 경북 경산시 진량읍 대구대로 622 가변축·3축 지정정비 3축 종합정비">
-      <div class="ws-top"><h4>삼정정비</h4></div>
-      <p class="ws-loc">경북 경산시 · 종합정비</p>
-      <p class="ws-addr">경북 경산시 진량읍 대구대로 622</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span></div>
-      <a class="ws-tel" href="tel:01075433505"><span class="ws-tel-n">☎ 010-7543-3505</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="daegu-gyeongbuk" data-tags="|3축|타이어|" data-hay="대화타이어카센터 경북 경주시 경북 경주시 외동읍 산업로 2246 가변축·3축 지정정비 타이어 3축 타이어 타이어·정비">
-      <div class="ws-top"><h4>대화타이어카센터</h4></div>
-      <p class="ws-loc">경북 경주시 · 타이어·정비</p>
-      <p class="ws-addr">경북 경주시 외동읍 산업로 2246</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>타이어</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">타이어</span></div>
-      <a class="ws-tel" href="tel:01090528460"><span class="ws-tel-n">☎ 010-9052-8460</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="daegu-gyeongbuk" data-tags="|3축|타이어|" data-hay="신흥타이어종합정비 경북 상주시 경북 상주시 북상주로 181 가변축·3축 지정정비 타이어 3축 타이어 타이어·정비">
-      <div class="ws-top"><h4>신흥타이어종합정비</h4></div>
-      <p class="ws-loc">경북 상주시 · 타이어·정비</p>
-      <p class="ws-addr">경북 상주시 북상주로 181</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>타이어</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">타이어</span></div>
-      <a class="ws-tel" href="tel:0545346304"><span class="ws-tel-n">☎ 054-534-6304</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <h3 class="ws-grp" data-g="honam">호남 <span class="cnt">8곳</span></h3>
-    <article class="ws-card" data-region="honam" data-tags="|특장|" data-hay="(주)강변 전남 광양시 전남 광양시 광양읍 초남2공단2길 80 특장 지정정비(한성특장) 특장 특장 정비">
-      <div class="ws-top"><h4>(주)강변</h4></div>
-      <p class="ws-loc">전남 광양시 · 특장 정비</p>
-      <p class="ws-addr">전남 광양시 광양읍 초남2공단2길 80</p>
-      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:0617628572"><span class="ws-tel-n">☎ 061-762-8572</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="honam" data-tags="|3축|특장|" data-hay="유로트럭 전남 목포시 전남광주통합특별시 목포시 대박길 118-50 가변축·3축 지정정비 특장 3축 특장 특장 정비">
-      <div class="ws-top"><h4>유로트럭</h4><span class="ws-flag">확인 필요</span></div>
-      <p class="ws-loc">전남 목포시 · 특장 정비</p>
-      <p class="ws-addr">전남광주통합특별시 목포시 대박길 118-50</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:0612819473"><span class="ws-tel-n">☎ 061-281-9473</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-alt">다른 번호 <a href="tel:01090129473">010-9012-9473</a></p>
-      <p class="ws-note">한국쓰리축은 대박길 118-50, 한성특장은 대양동 318-24로 주소가 다르게 표기. 방문 전 확인.</p>
-      <div class="ws-foot"><span>한성특장 정비네트워크 · (주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="honam" data-tags="|3축|특장|" data-hay="(주)한일특장 광주 광산구 전남광주통합특별시 광산구 도천남길 82 가변축·3축 지정정비 특장 3축 특장 특장 정비">
-      <div class="ws-top"><h4>(주)한일특장</h4></div>
-      <p class="ws-loc">광주 광산구 · 특장 정비</p>
-      <p class="ws-addr">전남광주통합특별시 광산구 도천남길 82</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:0629523780"><span class="ws-tel-n">☎ 062-952-3780</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크 · (주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="honam" data-tags="|특장|" data-hay="국도특장 전북 김제시 전북특별자치도 김제시 백구면 백구공단길 23 특장 지정정비(한성특장) 특장 특장 정비">
-      <div class="ws-top"><h4>국도특장</h4></div>
-      <p class="ws-loc">전북 김제시 · 특장 정비</p>
-      <p class="ws-addr">전북특별자치도 김제시 백구면 백구공단길 23</p>
-      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:0632123266"><span class="ws-tel-n">☎ 063-212-3266</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="honam" data-tags="|3축|" data-hay="문일자동차공업사 전북 군산시 전북특별자치도 군산시 외항로 377-7 가변축·3축 지정정비 3축 종합정비">
-      <div class="ws-top"><h4>문일자동차공업사</h4></div>
-      <p class="ws-loc">전북 군산시 · 종합정비</p>
-      <p class="ws-addr">전북특별자치도 군산시 외항로 377-7</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span></div>
-      <a class="ws-tel" href="tel:0634614844"><span class="ws-tel-n">☎ 063-461-4844</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="honam" data-tags="|3축|특장|" data-hay="대화특장 전남 장성군 전남광주통합특별시 장성군 동화면 수연로 68-11 가변축·3축 지정정비 특장 3축 특장 특장 정비">
-      <div class="ws-top"><h4>대화특장</h4></div>
-      <p class="ws-loc">전남 장성군 · 특장 정비</p>
-      <p class="ws-addr">전남광주통합특별시 장성군 동화면 수연로 68-11</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:01072257415"><span class="ws-tel-n">☎ 010-7225-7415</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="honam" data-tags="|3축|" data-hay="산단자동차정비(주) 전남 순천시 전남광주통합특별시 순천시 해룡면 여순로 1166 가변축·3축 지정정비 3축 종합정비">
-      <div class="ws-top"><h4>산단자동차정비(주)</h4></div>
-      <p class="ws-loc">전남 순천시 · 종합정비</p>
-      <p class="ws-addr">전남광주통합특별시 순천시 해룡면 여순로 1166</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span></div>
-      <a class="ws-tel" href="tel:01066695733"><span class="ws-tel-n">☎ 010-6669-5733</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="honam" data-tags="|3축|가변축|제조사|" data-hay="(주)한국쓰리축 본사·장성공장 전남 장성군 전남광주통합특별시 장성군 동화면 원남평길 15-21 가변축·3축 제조사 직영 서비스 3축 가변축 제조사 제조사 직영">
-      <div class="ws-top"><h4>(주)한국쓰리축 본사·장성공장</h4></div>
-      <p class="ws-loc">전남 장성군 · 제조사 직영</p>
-      <p class="ws-addr">전남광주통합특별시 장성군 동화면 원남평길 15-21</p>
-      <ul class="ws-spec"><li>가변축·3축 제조사 직영 서비스</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">가변축</span><span class="ws-tag">제조사</span></div>
-      <a class="ws-tel" href="tel:0613908700"><span class="ws-tel-n">☎ 061-390-8700</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">야간 010-8812-5460. 주간 061-390-8723/8724.</p>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <h3 class="ws-grp" data-g="chungcheong">충청 <span class="cnt">10곳</span></h3>
-    <article class="ws-card" data-region="chungcheong" data-tags="|3축|특장|" data-hay="신일카정비센터(대성사·신일정비) 대전 대덕구 대전광역시 대덕구 신탄진로315번길 50 가변축·3축 지정정비 특장 3축 특장 종합정비">
-      <div class="ws-top"><h4>신일카정비센터(대성사·신일정비)</h4></div>
-      <p class="ws-loc">대전 대덕구 · 종합정비</p>
-      <p class="ws-addr">대전광역시 대덕구 신탄진로315번길 50</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:0426234500"><span class="ws-tel-n">☎ 042-623-4500</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크 · (주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="chungcheong" data-tags="|3축|" data-hay="청룡자동차정비사업소 세종특별자치시 세종특별자치시 소정면 차령고개로 1081-1 가변축·3축 지정정비 3축 종합정비">
-      <div class="ws-top"><h4>청룡자동차정비사업소</h4></div>
-      <p class="ws-loc">세종특별자치시 · 종합정비</p>
-      <p class="ws-addr">세종특별자치시 소정면 차령고개로 1081-1</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span></div>
-      <a class="ws-tel" href="tel:0445634204"><span class="ws-tel-n">☎ 044-563-4204</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">대표전화 044-563-4204~5.</p>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="chungcheong" data-tags="|3축|" data-hay="성래카공업사 충남 서산시 충남 서산시 공림5길 24 가변축·3축 지정정비 3축 종합정비">
-      <div class="ws-top"><h4>성래카공업사</h4></div>
-      <p class="ws-loc">충남 서산시 · 종합정비</p>
-      <p class="ws-addr">충남 서산시 공림5길 24</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span></div>
-      <a class="ws-tel" href="tel:0416699977"><span class="ws-tel-n">☎ 041-669-9977</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="chungcheong" data-tags="|특장|" data-hay="신세계공업사 충남 천안시 충남 천안시 동남구 청당산업길 19-9 특장 지정정비(한성특장) 특장 특장 정비">
-      <div class="ws-top"><h4>신세계공업사</h4></div>
-      <p class="ws-loc">충남 천안시 · 특장 정비</p>
-      <p class="ws-addr">충남 천안시 동남구 청당산업길 19-9</p>
-      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:0415545444"><span class="ws-tel-n">☎ 041-554-5444</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="chungcheong" data-tags="|특장|" data-hay="피이테크 충남 아산시 충남 아산시 둔포면 봉신로 138-24 특장 지정정비(한성특장) 특장 특장 정비">
-      <div class="ws-top"><h4>피이테크</h4></div>
-      <p class="ws-loc">충남 아산시 · 특장 정비</p>
-      <p class="ws-addr">충남 아산시 둔포면 봉신로 138-24</p>
-      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:01020111300"><span class="ws-tel-n">☎ 010-2011-1300</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="chungcheong" data-tags="|3축|" data-hay="1급 신혁자동차공업사 충북 증평군 충북 증평군 증평읍 하평로 31-13 가변축·3축 지정정비 3축 종합정비">
-      <div class="ws-top"><h4>1급 신혁자동차공업사</h4></div>
-      <p class="ws-loc">충북 증평군 · 종합정비</p>
-      <p class="ws-addr">충북 증평군 증평읍 하평로 31-13</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span></div>
-      <a class="ws-tel" href="tel:0438384589"><span class="ws-tel-n">☎ 043-838-4589</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="chungcheong" data-tags="|3축|IVECO|" data-hay="상지공업사 충북 청주시 충북 청주시 청원구 토성로362번길 92 가변축·3축 지정정비(iveco 서비스센터 내) 3축 iveco 종합정비">
-      <div class="ws-top"><h4>상지공업사</h4></div>
-      <p class="ws-loc">충북 청주시 · 종합정비</p>
-      <p class="ws-addr">충북 청주시 청원구 토성로362번길 92</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비(IVECO 서비스센터 내)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">IVECO</span></div>
-      <a class="ws-tel" href="tel:01084838892"><span class="ws-tel-n">☎ 010-8483-8892</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">한국쓰리축 목록에 IVECO 서비스센터 내로 표기.</p>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="chungcheong" data-tags="|3축|" data-hay="성우이노웍스 충북 옥천군 충북 옥천군 옥천읍 중앙로 135 가변축·3축 지정정비 3축 종합정비">
-      <div class="ws-top"><h4>성우이노웍스</h4></div>
-      <p class="ws-loc">충북 옥천군 · 종합정비</p>
-      <p class="ws-addr">충북 옥천군 옥천읍 중앙로 135</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span></div>
-      <a class="ws-tel" href="tel:0439389990"><span class="ws-tel-n">☎ 043-938-9990</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">옥천IC 만남의광장 인근으로 표기.</p>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="chungcheong" data-tags="|특장|" data-hay="동진특장 충북 제천시 충북 제천시 원강저로 11 특장 지정정비(한성특장) 특장 특장 정비">
-      <div class="ws-top"><h4>동진특장</h4></div>
-      <p class="ws-loc">충북 제천시 · 특장 정비</p>
-      <p class="ws-addr">충북 제천시 원강저로 11</p>
-      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:0436471185"><span class="ws-tel-n">☎ 043-647-1185</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="chungcheong" data-tags="|제조사|특장|A/S|" data-hay="두성특장(주) 본사 충남 아산시 충남 아산시 인주면 아산호로 95(모원리 15-22) 무빙워킹카·트레일러 제조사 a/s 전국 12개 as 대리점 운영 제조사 특장 a/s 제조사 본사 a/s">
-      <div class="ws-top"><h4>두성특장(주) 본사</h4></div>
-      <p class="ws-loc">충남 아산시 · 제조사 본사 A/S</p>
-      <p class="ws-addr">충남 아산시 인주면 아산호로 95(모원리 15-22)</p>
-      <ul class="ws-spec"><li>무빙워킹카·트레일러 제조사 A/S</li><li>전국 12개 AS 대리점 운영</li></ul>
-      <div class="ws-tags"><span class="ws-tag">제조사</span><span class="ws-tag">특장</span><span class="ws-tag">A/S</span></div>
-      <a class="ws-tel" href="tel:0415360900"><span class="ws-tel-n">☎ 041-536-0900</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">본사 대표번호. 전국 AS 대리점은 별도 문의.</p>
-      <div class="ws-foot"><span>두성특장(주) 공장등록 공개자료 · 상용차매거진 — 두성특장 전국 AS 대리점망(12개 거점)</span><span>확인 2026-12-05</span></div>
-    </article>
-    <h3 class="ws-grp" data-g="capital-gangwon">수도권·강원 <span class="cnt">13곳</span></h3>
-    <article class="ws-card" data-region="capital-gangwon" data-tags="|3축|" data-hay="lk 쓰리축 인천 서구 인천광역시 서구 건진로 109번길 14 가변축·3축 지정정비 3축 특장 정비">
-      <div class="ws-top"><h4>LK 쓰리축</h4></div>
-      <p class="ws-loc">인천 서구 · 특장 정비</p>
-      <p class="ws-addr">인천광역시 서구 건진로 109번길 14</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span></div>
-      <a class="ws-tel" href="tel:01039680076"><span class="ws-tel-n">☎ 010-3968-0076</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="capital-gangwon" data-tags="|3축|" data-hay="모든쓰리축 인천 미추홀구 인천광역시 미추홀구 아암대로227번길 34-2 가변축·3축 지정정비 3축 종합정비">
-      <div class="ws-top"><h4>모든쓰리축</h4></div>
-      <p class="ws-loc">인천 미추홀구 · 종합정비</p>
-      <p class="ws-addr">인천광역시 미추홀구 아암대로227번길 34-2</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span></div>
-      <a class="ws-tel" href="tel:0328881275"><span class="ws-tel-n">☎ 032-888-1275</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">휴대 010-3795-1275.</p>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="capital-gangwon" data-tags="|특장|" data-hay="성광공업사 인천 서구 인천광역시 서구 북항로120번길 30 특장 지정정비(한성특장) 특장 특장 정비">
-      <div class="ws-top"><h4>성광공업사</h4></div>
-      <p class="ws-loc">인천 서구 · 특장 정비</p>
-      <p class="ws-addr">인천광역시 서구 북항로120번길 30</p>
-      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:01053113384"><span class="ws-tel-n">☎ 010-5311-3384</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="capital-gangwon" data-tags="|특장|" data-hay="대성자동차공업(주) 경기 포천시 경기 포천시 신북면 중앙로 350 특장 지정정비(한성특장) 특장 특장 정비">
-      <div class="ws-top"><h4>대성자동차공업(주)</h4></div>
-      <p class="ws-loc">경기 포천시 · 특장 정비</p>
-      <p class="ws-addr">경기 포천시 신북면 중앙로 350</p>
-      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:0315359711"><span class="ws-tel-n">☎ 031-535-9711</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="capital-gangwon" data-tags="|특장|" data-hay="비봉종합자동차공업사 경기 안성시 경기 안성시 죽산면 삼죽로 288 특장 지정정비(한성특장) 특장 특장 정비">
-      <div class="ws-top"><h4>비봉종합자동차공업사</h4></div>
-      <p class="ws-loc">경기 안성시 · 특장 정비</p>
-      <p class="ws-addr">경기 안성시 죽산면 삼죽로 288</p>
-      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:0316723894"><span class="ws-tel-n">☎ 031-672-3894</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="capital-gangwon" data-tags="|3축|" data-hay="서안성종합정비센터 경기 안성시 경기 안성시 원곡면 만세로 1188 가변축·3축 지정정비 3축 종합정비">
-      <div class="ws-top"><h4>서안성종합정비센터</h4></div>
-      <p class="ws-loc">경기 안성시 · 종합정비</p>
-      <p class="ws-addr">경기 안성시 원곡면 만세로 1188</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span></div>
-      <a class="ws-tel" href="tel:0316516124"><span class="ws-tel-n">☎ 031-651-6124</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="capital-gangwon" data-tags="|3축|특장|" data-hay="태영공업사 경기 양주시 경기 양주시 백석읍 중앙로 108 가변축·3축 지정정비 특장 3축 특장 특장 정비">
-      <div class="ws-top"><h4>태영공업사</h4></div>
-      <p class="ws-loc">경기 양주시 · 특장 정비</p>
-      <p class="ws-addr">경기 양주시 백석읍 중앙로 108</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:0318798036"><span class="ws-tel-n">☎ 031-879-8036</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">휴대 010-6332-7119.</p>
-      <div class="ws-foot"><span>한성특장 정비네트워크 · (주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="capital-gangwon" data-tags="|3축|특장|" data-hay="대정모터스 경기 평택시 경기 평택시 포승읍 포승향남로 399 가변축·3축 지정정비 특장 3축 특장 특장 정비">
-      <div class="ws-top"><h4>대정모터스</h4></div>
-      <p class="ws-loc">경기 평택시 · 특장 정비</p>
-      <p class="ws-addr">경기 평택시 포승읍 포승향남로 399</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:0316830121"><span class="ws-tel-n">☎ 031-683-0121</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-alt">다른 번호 <a href="tel:01063231074">010-6323-1074</a></p>
-      <p class="ws-note">휴대 010-6323-1074.</p>
-      <div class="ws-foot"><span>한성특장 정비네트워크 · (주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="capital-gangwon" data-tags="|특장|" data-hay="큰별공업사 경기 남양주시 경기 남양주시 화도읍 폭포로 207-11 특장 지정정비(한성특장) 특장 특장 정비">
-      <div class="ws-top"><h4>큰별공업사</h4></div>
-      <p class="ws-loc">경기 남양주시 · 특장 정비</p>
-      <p class="ws-addr">경기 남양주시 화도읍 폭포로 207-11</p>
-      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:01037122403"><span class="ws-tel-n">☎ 010-3712-2403</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="capital-gangwon" data-tags="|3축|" data-hay="무촌자동차공업사 경기 이천시 경기 이천시 부발읍 무촌로18번길 56-15 가변축·3축 지정정비 3축 종합정비">
-      <div class="ws-top"><h4>무촌자동차공업사</h4></div>
-      <p class="ws-loc">경기 이천시 · 종합정비</p>
-      <p class="ws-addr">경기 이천시 부발읍 무촌로18번길 56-15</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span></div>
-      <a class="ws-tel" href="tel:0316313887"><span class="ws-tel-n">☎ 031-631-3887</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">휴대 010-8474-8852.</p>
-      <div class="ws-foot"><span>(주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="capital-gangwon" data-tags="|특장|" data-hay="동영카 강원 홍천군 강원특별자치도 홍천군 북방면 홍천로 171 특장 지정정비(한성특장) 특장 특장 정비">
-      <div class="ws-top"><h4>동영카</h4></div>
-      <p class="ws-loc">강원 홍천군 · 특장 정비</p>
-      <p class="ws-addr">강원특별자치도 홍천군 북방면 홍천로 171</p>
-      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:0334339700"><span class="ws-tel-n">☎ 033-433-9700</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="capital-gangwon" data-tags="|3축|특장|" data-hay="성일상사 강원 동해시 강원특별자치도 동해시 삼화로 211 가변축·3축 지정정비 특장 3축 특장 특장 정비">
-      <div class="ws-top"><h4>성일상사</h4></div>
-      <p class="ws-loc">강원 동해시 · 특장 정비</p>
-      <p class="ws-addr">강원특별자치도 동해시 삼화로 211</p>
-      <ul class="ws-spec"><li>가변축·3축 지정정비</li><li>특장</li></ul>
-      <div class="ws-tags"><span class="ws-tag">3축</span><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:0335348817"><span class="ws-tel-n">☎ 033-534-8817</span><span class="ws-tel-go">전화</span></a>
-      <p class="ws-note">휴대 010-8795-8024.</p>
-      <div class="ws-foot"><span>한성특장 정비네트워크 · (주)한국쓰리축 서비스 &amp; A/S</span><span>확인 2026-12-05</span></div>
-    </article>
-    <article class="ws-card" data-region="capital-gangwon" data-tags="|특장|" data-hay="rg공업사 강원 강릉시 강원특별자치도 강릉시 경강로2408번길 9 특장 지정정비(한성특장) 특장 특장 정비">
-      <div class="ws-top"><h4>RG공업사</h4></div>
-      <p class="ws-loc">강원 강릉시 · 특장 정비</p>
-      <p class="ws-addr">강원특별자치도 강릉시 경강로2408번길 9</p>
-      <ul class="ws-spec"><li>특장 지정정비(한성특장)</li></ul>
-      <div class="ws-tags"><span class="ws-tag">특장</span></div>
-      <a class="ws-tel" href="tel:01043306902"><span class="ws-tel-n">☎ 010-4330-6902</span><span class="ws-tel-go">전화</span></a>
-      <div class="ws-foot"><span>한성특장 정비네트워크</span><span>확인 2026-12-05</span></div>
-    </article>
-    <div class="fempty" id="wsEmpty" hidden>
-      <b>조건에 맞는 정비소가 없습니다</b>
-      <p>권역·태그를 바꾸거나 검색어를 짧게(예: 김해, 3축) 넣어 보십시오.</p>
-    </div>
-  </div>
+  <div class="ws-list" id="wsList" aria-live="polite"></div>
 
   <div class="ws-src">
     <h3>출처 · 공개 자료</h3>
@@ -1817,8 +1275,12 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
       <li><a href="https://www.dealer.volvotrucks.kr/busan-new-port/ko-kr/about-us/business.html" target="_blank" rel="noopener noreferrer">볼보트럭 신항지점</a><span class="ws-stype">제조사 공식</span></li>
       <li><a href="https://factory.wjsevin.com/data/2025-12-31/factory/442002025195448" target="_blank" rel="noopener noreferrer">두성특장(주) 공장등록 공개자료</a><span class="ws-stype">공공데이터</span></li>
       <li><a href="https://www.cvinfo.com/news/articleView.html?idxno=31317" target="_blank" rel="noopener noreferrer">상용차매거진 — 두성특장 전국 AS 대리점망(12개 거점)</a><span class="ws-stype">언론</span></li>
+      <li><a href="https://www.volvotrucks.kr/ko-kr/tools/dealer-locator.html" target="_blank" rel="noopener noreferrer">볼보트럭 서비스 네트워크 (사업소 31곳)</a><span class="ws-stype">제조사 공식</span></li>
+      <li><a href="https://roadefficiency.co.kr/network.html" target="_blank" rel="noopener noreferrer">다임러트럭코리아 메르세데스-벤츠 트럭 서비스센터 (18곳)</a><span class="ws-stype">제조사 공식</span></li>
+      <li><a href="https://www.scania.com/kr/ko/home/admin/misc/dealer.html" target="_blank" rel="noopener noreferrer">스카니아 공식 딜러·서비스 목록 (25곳)</a><span class="ws-stype">제조사 공식</span></li>
+      <li><a href="https://www.tata-daewoo.com/service_surport/network" target="_blank" rel="noopener noreferrer">타타대우모빌리티 서비스 네트워크 (전문·직영 정비)</a><span class="ws-stype">제조사 공식</span></li>
     </ol>
-    <p>각 목록의 공개 내용을 그대로 옮겼고, 자료에 전문분야가 없으면 ‘공개자료상 미기재’로 두었습니다. 전화번호 자릿수가 맞지 않는 곳과 두 출처의 주소가 다른 곳에는 ‘확인 필요’를 붙였습니다. 확인일 2026-12-05.</p>
+    <p>각 목록의 공개 내용을 그대로 옮겼고, 자료에 전문분야가 없으면 ‘공개자료상 미기재’로 두었습니다. 전화번호가 공개되지 않은 곳은 번호를 비워 두었고, 자료마다 번호가 다른 곳은 대표번호만 적었습니다. 수입 트럭 사업소의 1688·080 번호는 각 사 콜센터를 거쳐 해당 사업소로 연결됩니다. 확인일 2026-12-05.</p>
   </div>
 </section>
 
@@ -1834,7 +1296,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
       </div>
     </div>
     <p class="fn">개인 학습과 업무 효율을 위해 정리한 비영리 기술 아카이브입니다. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다. 제동 계통의 분해·교체는 장비와 규정이 갖춰진 곳에서 하십시오.</p>
-    <p class="mono">© 2026 샤시랩 · vol.01</p>
+    <p class="mono">© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
   </div>
 </footer>
 
@@ -1947,261 +1409,9 @@ Array.prototype.forEach.call(document.querySelectorAll(".chk"), function(btn){
 ["ebs","lamp","air","maint"].forEach(refreshCount);
 
 /* ---------------- data ---------------- */
-  var CODES = [
+  var CODES = [{"g": "lamp","c": "황색등","t": "주행해도 황색 경고등이 안 꺼진다","k": "황색 노랑 yellow 경고등 점등 소등 안됨 abs ebs lamp 계속","src": "WABCO 공통","m": "시동 후 2초 자기진단에서 이상이 없으면 꺼집니다. 주행해도 남아 있으면 지금 잡힌 고장이거나 지난 주행에서 저장된 고장입니다. 황색은 ABS·EBS 제어가 멈춘 상태이고 기본 제동은 남아 있습니다.","w": "휠스피드 센서 신호 이상이 가장 많고, 다음이 7핀 커넥터 접촉과 전원 부족입니다.","s": ["10km/h를 넘겨 100m 주행 — 7km/h 이상에서 저장 고장 램프를 끄는 설정이 많습니다.","7핀 커넥터를 빼서 핀 7개와 물기를 보고 래치까지 다시 결합.","트레일러 ABS·EBS 퓨즈를 뽑아 확인.","휠센서 배선이 드럼·타이어에 스쳤는지 훑어보기."],"e": "제동은 살아 있으니 서행으로 목적지까지 간다. 빗길·눈길이면 운행을 미루고, 만재로 고속도로에 오르지 않는다."},{"g": "lamp","c": "적색등","t": "적색 경고등이 켜졌다 — 그 자리에서 멈춤","k": "적색 빨강 red 경고등 제동 제동압 운행중지","src": "WABCO TEBS-E","m": "TEBS-E에서 적색은 제동 계통의 중대 고장(Class 2)입니다. 황색처럼 ABS만 꺼진 것이 아니라 제동력 배분·압력에 문제가 있을 수 있어 운행을 멈추고 확인해야 합니다.","w": "공급 압력 부족, 릴레이밸브·압력센서 고장, 같은 고장이 반복돼 전자 제동이 잠긴(래치) 경우입니다.","s": ["게이지 압력이 8bar 근처까지 차는지 확인.","커플링(적색·황색) 결합과 패킹 확인 — 황색 먼저, 적색 나중.","시동을 끄고 30초 뒤 다시 켜서 잔류 고장인지 확인.","주행하지 말고 차종·축수·등 색을 적어 두고, 진단기로 코드를 읽습니다."],"e": "안전한 곳에 즉시 정차·주차하고 견인이나 진단을 부른다. 적색이 켜진 채로는 한 블록도 달리지 않는다."},{"g": "lamp","c": "간헐 점등","t": "경고등이 가끔 켜졌다 꺼진다 (진동·비 올 때)","k": "간헐 깜빡 점멸 진동 비 세차 물기 접촉불량","src": "WABCO 공통","m": "순간적으로 끊겼다 붙는 고장입니다. 지속 고장이 아니면 코드가 저장만 되고 램프는 꺼져 있을 수 있습니다.","w": "커넥터 핀 텐션 저하, 하네스 마찰, 센서 케이블 눌림, 물 유입입니다.","s": ["비 온 뒤·세차 뒤·과속방지턱에서 재현되는지 기사에게 확인.","7핀과 휠센서 커넥터를 흔들어 램프가 흔들리는지 보기.","하네스에 프레임 마찰 자국·피복 벗겨짐이 있는지 확인.","커넥터 안쪽 청록 녹과 물기를 닦고 방수 캡 씌우기."],"e": "그날은 서행하고, 비·세차 직후에는 7핀을 다시 결합한다. 반복되면 커넥터 방수 전까지 장거리를 미룬다."},{"g": "lamp","c": "무점등","t": "시동을 걸어도 경고등이 아예 안 들어온다","k": "경고등 안들어옴 램프 계기판 점등 없음 핀5 경고장치","src": "ECE R13 · ISO 7638","m": "시동 시 경고등이 한 번도 안 들어오면 램프 자체나 경고등 회로(ISO 7638 5번)가 끊긴 것입니다. 고장이 없어서가 아니라 알려 줄 길이 없는 상태일 수 있습니다.","w": "계기판 램프, 7핀 5번 선, 트랙터 소켓 핀 벌어짐, 트레일러 쪽 경고등 배선 단선입니다.","s": ["정상 차량에 물려 램프가 들어오는지 확인 — 5분이면 구분됩니다.","5번 핀과 4번(밸브 −) 사이 전압이 5V 이상인지.","계기판 퓨즈와 램프 확인.","트레일러 헤드보드 램프가 있으면 그것부터 보기."],"e": "램프가 죽었는지 회로가 죽었는지 모르는 상태다. 계기판 램프와 퓨즈를 먼저 보고, 확인 전에는 ‘고장 없음’으로 믿지 않는다."},{"g": "sensor","c": "SPN 1~6 · FMI 5","a": "블링크 4-1~4-6","t": "휠스피드 센서 단선 — 회로가 끊겼다","k": "휠스피드 휠센서 센서 단선 오픈 open 단락 abs 센서a 센서b","src": "WABCO TEBS-E","m": "ECU가 센서 회로를 끊김으로 판정했습니다. SPN 1~6은 센서 a~f(축·위치별)를 뜻하고 FMI 5는 공급선 단선입니다.","w": "센서 케이블이 브레이크 드럼·서스펜션에 스쳐 갈라진 경우가 가장 많고, 커넥터 핀 부식과 센서 끝단 파손도 흔합니다.","s": ["센서 하네스를 손으로 훑어 눌린 자국·갈라짐 찾기.","커넥터를 빼서 물기·청록 녹을 닦고 다시 결합.","센서 저항이 900~2,000Ω 내외인지 확인(제조사 기준 우선).","바퀴를 30rpm으로 돌려 AC 0.2V 이상 나오는지."],"e": "ABS 없이 달리는 셈이니 빗길·내리막에서 속도를 줄이고 차간거리를 두 배로. 배선은 프레임에서 띄워 테이프로 고정하는 정도까지만."},{"g": "sensor","c": "SPN 1~6 · FMI 7","a": "블링크 3-1~3-6","t": "에어갭이 벌어졌다 (센서–톤휠 간극)","k": "에어갭 간극 톤휠 센서 밀어넣기 허브 유격 gap","src": "WABCO TEBS-E","m": "센서와 톤휠 사이 간극이 벌어졌다는 뜻입니다. 저속에서 신호가 약해 ABS가 바퀴 속도를 못 읽습니다.","w": "허브 베어링 유격, 센서 부시 마모, 휠 재조립 때 센서를 끝까지 안 밀어 넣은 경우입니다.","s": ["센서를 끝까지 밀어 넣고 바닥에 닿는지 확인.","허브를 흔들어 유격 확인 — 유격 있으면 베어링부터.","톤휠 이빨 깨짐·녹·이물 확인.","간극 게이지로 재고 매뉴얼 규정값과 비교."],"e": "저속 제동에서 바퀴가 잠길 수 있으니 빈 차라도 급제동을 피한다. 센서를 끝까지 밀어 넣는 것까지가 현장 조치, 허브 유격이면 입고."},{"g": "sensor","c": "SPN 1~6 · FMI 4","a": "블링크 4-1~4-6","t": "센서 배선이 접지와 붙었다 (단락)","k": "센서 단락 접지 합선 피복 벗겨짐 쇼트","src": "WABCO TEBS-E","m": "센서 선이 접지(프레임)에 닿아 있다는 뜻입니다. 단선보다 진단이 늦게 나옵니다.","w": "하네스 피복이 벗겨져 프레임·브레이크관에 닿은 경우, 커넥터에 물이 들어간 경우입니다.","s": ["배선을 프레임에서 띄워 보고 램프가 꺼지는지 확인.","저항 측정으로 선과 프레임 사이가 0Ω인지 확인.","물이 고인 커넥터는 닦고 방수 처리.","갈라진 곳은 테이프만 감지 말고 심을 교체."],"e": "피복 벗은 곳만 프레임에서 띄우고, 타지 않은 선은 손대지 않는다. 누전을 두면 ECU 출력이 잠긴다."},{"g": "sensor","c": "SPN 1~6 · FMI 8·9","a": "블링크 5-1~5-6","t": "신호는 오는데 값이 튄다 (슬립·신호 실패)","k": "슬립 신호 이상 펄스 톤휠 이빨 타이어 지름 차이","src": "WABCO TEBS-E","m": "센서가 살아 있는데 파형이 일정하지 않다는 뜻입니다. ABS가 늦게 개입하거나 저속에서 램프가 뜹니다.","w": "톤휠 이빨 손상, 허브 유격, 같은 축 타이어 지름 차이, 센서가 과도하게 깊이 박힌 경우입니다.","s": ["톤휠을 돌려 이빨 깨짐·녹 확인.","같은 축 좌우 타이어 규격·마모가 같은지 확인.","허브 유격과 휠 베어링 예압 확인.","센서를 살짝 빼서 간극을 다시 맞추기."],"e": "ABS 개입이 늦는 상태다. 젖은 노면·곡선에서 감속하고, 톤휠 이물과 타이어 지름 차이를 먼저 본다."},{"g": "sensor","c": "SPN 1~6 · FMI 13","a": "블링크 6-1~6-6","t": "톤휠 편심·특성 곡선 오류","k": "톤휠 폴휠 편심 흔들림 휨 녹","src": "WABCO TEBS-E","m": "톤휠이 한쪽으로 치우쳐 돌거나 휘어 센서가 같은 이빨 간격을 못 읽는다는 뜻입니다.","w": "톤휠을 두드려 끼운 흔적, 허브 휨, 톤휠 녹과 이물입니다.","s": ["바퀴를 천천히 돌려 톤휠 흔들림을 눈으로 확인.","톤휠 장착면 녹·이물 제거 후 재장착.","허브 런아웃(흔들림) 측정.","톤휠 교체 후 센서 간극 재조정."],"e": "톤휠 이빨 깨짐은 현장에서 못 고친다. 저속 ABS가 안 듣는 것만 감수하고 서행해 정비소로 넣는다."},{"g": "sensor","c": "저속 점멸","t": "저속에서만 ABS 램프가 깜빡이거나 한 바퀴만 논다","k": "저속 abs 램프 깜빡 한바퀴 센서 출력 약함","src": "현장 증상","m": "고속에서는 신호가 충분하고 저속에서만 모자라는 전형적인 간극·톤휠 문제입니다. ABS 개입이 한쪽만 되는 것처럼 느껴집니다.","w": "에어갭 과대, 센서 끝 마모, 톤휠 이빨 일부 손상입니다.","s": ["문제 축 센서를 끝까지 밀어 넣기.","바퀴를 손으로 돌리며 센서 출력을 비교.","톤휠 이빨을 하나씩 확인.","센서·톤휠 교체 후 도로 시험."],"e": "출발 직후 잠깐 떠도 주행 후 꺼지면 계속 갈 수 있다. 계속 켜지면 센서 밀어 넣기부터."},{"g": "sensor","c": "측정 기준","t": "휠센서 저항·출력 측정 기준","k": "저항 측정 900 2000 옴 ac 0.2v 30rpm 테스터","src": "WABCO ABS 매뉴얼","m": "휠센서는 저항과 출력 두 가지로 봅니다. 같은 축 좌우를 비교하는 것이 핵심입니다.","w": "한쪽만 값이 크게 다르면 그 센서나 배선을 의심합니다.","s": ["저항 900~2,000Ω 내외 — 좌우 차이가 크면 그 센서.","바퀴를 30rpm으로 돌려 AC 0.2V 이상.","센서 끝에 붙은 쇳가루·기름때 닦기.","도통은 커넥터 양단에서, ECU 분리 후 측정."],"e": "측정은 커넥터 물기·녹을 닦은 뒤에 한다. 규정 밖이면 센서를 바꾸기 전에 커넥터와 배선을 다시 본다."},{"g": "valve","c": "SPN 7","a": "블링크 2-1","t": "EBS(ABS) 릴레이밸브 솔레노이드 고장","k": "릴레이밸브 솔레노이드 모듈레이터 ebs abs 밸브 코일","src": "WABCO TEBS-E","m": "제동압을 만드는 EBS 릴레이밸브의 솔레노이드 회로 고장입니다. 황색등이 뜨고 ABS·EBS 제어가 빠집니다.","w": "밸브 코일 단선·합선, 하네스 물 유입, 밸브 내부 시트 손상입니다.","s": ["밸브 커넥터를 빼서 물기·핀 벌어짐 확인.","코일 저항 24V 계통 11~21Ω 내외(제조사 기준).","배기구에서 계속 새면 내부 손상 — 교환.","코드 지우고 시동 후 다시 확인."],"e": "ABS·EBS가 예비 채널로만 제동한다. 적색이 같이 떠 있으면 운행 중지, 황색만이면 제동감을 확인하며 저속 이동한다."},{"g": "valve","c": "SPN 9·10","t": "트레일러 모듈레이터(축 밸브) 솔레노이드","k": "모듈레이터 축밸브 솔레노이드 3축 밸브","src": "WABCO TEBS-E","m": "축별 제동을 담당하는 모듈레이터 밸브의 솔레노이드 회로 고장입니다. 해당 축 제어만 빠지는 경우가 많습니다.","w": "코일 손상, 커넥터 부식, 밸브 내부 이물·결빙입니다.","s": ["해당 축 밸브 커넥터와 코일 저항 확인.","드레인으로 물을 빼고 결빙 여부 확인.","다른 축 밸브와 저항값 비교.","교체 시 파라미터·초기 셋업 필요 여부 확인."],"e": "그 축의 ABS가 꺼진다. 빗길에서 그 축이 잠길 수 있으니 감속하고, 밸브를 바꾸기 전에 커넥터 물기부터 확인한다."},{"g": "valve","c": "SPN 58·61","t": "리던던시(예비 채널) 이상","k": "리던던시 예비채널 중복 redundancy","src": "WABCO TEBS-E","m": "이중으로 잡아 둔 제어 채널의 값이 서로 맞지 않는다는 뜻입니다. 단품 불량보다 밸브 내부나 배선에서 생깁니다.","w": "릴레이밸브 내부 손상, 모듈레이터 내부, 하네스 접촉입니다.","s": ["압력 테스트로 축별 제동압 편차 확인.","밸브 커넥터 재결합과 물기 제거.","코드 삭제 후 재현되는지 확인.","반복되면 밸브 교환 후 초기 셋업."],"e": "예비 채널까지 잃으면 적색이 동반된다. 황색 단독이면 저속 이동, 적색 동반이면 정차 후 입고."},{"g": "valve","c": "SPN 59·62·81","t": "밸브 내장 압력센서 값 이상","k": "압력센서 밸브센서 제동압 센서","src": "WABCO TEBS-E","m": "밸브에 붙은 압력센서가 범위를 벗어난 값을 보냅니다. 제동압 계산이 틀어져 제동이 약하거나 과해집니다.","w": "센서 일체형이라 대개 밸브 내부 문제, 물 유입, 배선입니다.","s": ["게이지 실측값과 진단기 표시값 비교.","커넥터 물기·녹 확인.","공급압 6.5~8.5bar 범위 확인.","값이 고정되면 밸브 교환 검토."],"e": "표시 압력과 실제 압력이 다를 수 있다. 게이지와 대조하고, 압이 차지 않으면 운행을 멈춘다."},{"g": "valve","c": "SPN 77·78·80","t": "요구압(브레이크 신호) 센서 이상","k": "요구압 제동신호 24n 브레이크 신호","src": "WABCO TEBS-E","m": "트랙터가 보내는 제동 요구압 또는 내부 요구압 센서 신호가 이상하다는 뜻입니다. 밟아도 제동이 늦거나 약합니다.","w": "ISO 7638 CAN(6·7번), 24N 비상 전원, 요구압 센서 배선입니다.","s": ["다른 트랙터에 물려 재현되는지 확인.","7핀 6·7번 핀과 배선 확인.","24N(등화 7핀) 연결 상태 확인.","센서·밸브 일체형이면 교환 검토."],"e": "브레이크를 밟아도 EBS가 요구를 못 읽어 배분이 흐트러진다. 서행하고 트랙터 쪽 브레이크 신호(7638 5번)도 함께 본다."},{"g": "valve","c": "배기음","t": "릴레이밸브 배기구에서 계속 쉬~ 소리","k": "배기 소리 누기 쉬 소리 릴레이밸브 시트","src": "현장 증상","m": "제동을 놓아도 배기구에서 공기가 계속 나오면 밸브 내부 시트가 닫히지 않는 상태입니다. 제동 해제가 늦고 압이 떨어집니다.","w": "내부 시트·스프링 손상, 이물, 결빙입니다.","s": ["배기구에 비눗물 — 거품이 계속 부풀면 내부 손상.","드레인으로 물을 빼고 결빙 확인.","공급압이 규정보다 높지 않은지 확인.","밸브 교환 후 압력 테스트."],"e": "계속 쉬~ 소리가 나면 밸브 내부 누기다. 예비 제동이 약해지므로 장거리를 미루고 입고한다."},{"g": "valve","c": "코일 저항","t": "솔레노이드 코일 저항 측정값","k": "코일 저항 11 21 옴 측정 밸브","src": "WABCO ABS 매뉴얼","m": "24V 계통 ABS·EBS 밸브 코일은 11~21Ω 내외가 참고값입니다. 0Ω이면 합선, 무한대면 단선입니다.","w": "값이 범위를 벗어나면 밸브 또는 배선 문제입니다.","s": ["시동 OFF, 커넥터 분리 후 측정.","같은 차의 다른 밸브와 비교.","코일 단자와 차체 접지 사이가 0Ω이면 합선.","배선 도통을 따로 확인한 뒤 밸브 판단."],"e": "코일이 끊겼으면 밸브가 움직이지 않는다. 코일에 전원을 직접 넣어 시험하지 않는다(ECU 출력 손상)."},{"g": "power","c": "SPN 251","t": "공급 전압 고장 (FMI 3·4·5)","k": "전원 전압 부족 과전압 단선 24v 배터리 방전","src": "WABCO TEBS-E","m": "ECU에 들어오는 전압이 높거나(FMI 3) 낮거나(FMI 4) 끊겼다(FMI 5)는 뜻입니다. 전원이 부족하면 경고등을 끄지 못합니다.","w": "7핀 커넥터 핀 벌어짐, 코일 케이블 단선, 트랙터 퓨즈, 배터리 방전입니다.","s": ["핀1–4 사이 26V 내외 확인(무부하).","점화 ON에서 핀2–3 사이 26V 내외 확인.","트랙터 ABS·EBS 퓨즈 확인.","부하를 걸었을 때 1~2V 이상 떨어지면 배선 부식."],"e": "전압이 낮으면 EBS가 스스로 꺼진다. 배터리·충전을 먼저 확인하고 야간 주행은 삼간다."},{"g": "power","c": "SPN 114","t": "진단 전원 부족","k": "진단 전원 진단기 연결 안됨 gio 전원","src": "WABCO TEBS-E","m": "진단 커넥터·GIO 쪽 전원이 부족해 진단기나 연결 장치가 동작하지 않는 상태입니다.","w": "진단 케이블, 7핀 전원, ECU 내부 공급입니다.","s": ["진단 케이블과 7핀 전원을 먼저 확인.","점화 ON에서 ECU 공급압 6.5bar 이상인지.","다른 케이블로 연결해 보기.","계속되면 ECU 측 점검."],"e": "진단 전원이 약한 상태다. 시동을 건 채 7638 1·2번 전압이 24V 근처인지 확인한다."},{"g": "power","c": "ISO 7638","t": "7핀 제동 커넥터 핀 배열과 측정값","k": "7핀 7638 핀맵 배열 커넥터 배선 캔 전원","src": "ISO 7638-1","m": "트랙터와 트레일러의 제동 전원·경고등·CAN이 한 커넥터로 지나갑니다. 핀 배열을 헷갈리면 엉뚱한 곳을 재게 됩니다.","w": "가장 흔한 것은 핀 벌어짐과 물 유입입니다.","s": ["핀1–4(밸브) 26V 내외, 점화 ON에서 핀2–3(전자) 26V 내외.","핀5는 정상일 때 개방 — 경고등 선.","핀6·7은 ISO 11992 CAN, 일반 CAN처럼 60Ω이 나오지 않음.","핀을 하나씩 흔들어 텐션 확인, 물기·녹 제거."],"tbl": {"h": ["핀","전선","기능"],"r": [["1","적색 4mm²","밸브 + (30, 상시)"],["2","흑색 1.5mm²","전자장치 + (15, 점화)"],["3","황색 1.5mm²","전자장치 − (31)"],["4","갈색 4mm²","밸브 − (31)"],["5","백색 1.5mm²","경고장치(램프)"],["6","백록 1.5mm²","CAN-H (ISO 11992)"],["7","백갈 1.5mm²","CAN-L (ISO 11992)"]]},"e": "핀 벌어짐과 물기만 정리해도 살아나는 차가 많다. 래치가 ‘딸깍’ 걸리게 끝까지 결합한다."},{"g": "power","c": "24N","t": "등화 7핀(24N) 배열 — 국내 현장 기준","k": "24n 등화 7핀 미등 브레이크 깜빡이 후진 접지 결선","src": "ISO 1185 · 국내 배열","m": "등화용 7핀입니다. 1번이 접지라서 등이 약해지면 여기부터 봅니다. 수입 트랙터는 유럽식 배열이 다를 수 있으니 소켓 뚜껑 각인을 확인하십시오.","w": "등이 약하거나 같이 깜빡이면 접지 불량이 대부분입니다.","s": ["1번 흰색 선과 프레임 접지 볼트 녹 제거.","등기구 금속부에 임시 접지선을 대 보기.","소켓 안쪽 물기·부식 확인.","퓨즈를 새로 넣었는데 또 나가면 합선 — 다시 넣지 말 것."],"tbl": {"h": ["핀","색","기능"],"r": [["1","흰색","접지"],["2","흑색","미등·후미등"],["3","황색","좌측 깜빡이"],["4","적색","브레이크등"],["5","녹색","우측 깜빡이"],["6","갈색","후진등"],["7","—","예비(차종에 따라 안개등)"]]},"e": "등이 깜빡이면 이 커넥터부터 본다. 주행 전 미등·제동등·좌우 방향등 네 개를 확인한다."},{"g": "power","c": "24S","t": "보조 7핀(24S) 배열 — 백색 하우징","k": "24s 보조 상시전원 안개등 후진 결선","src": "ISO 3731","m": "기본 등화로 부족한 기능(상시 전원·후진·안개등)을 보내는 보조 커넥터입니다. 24N과 하우징 색이 달라 서로 끼워지지 않습니다.","w": "상시 전원이 안 들어오면 4번, 후진등이 안 들어오면 3번을 봅니다.","s": ["4번(적색)에 상시 24V가 있는지 확인.","6번(갈색)은 점화로 들어오는 전원.","3번(황색)은 후진, 7번(청색)은 안개등.","2번은 규격상 예비 — 차종에 따라 ABS 표시등으로 쓰기도 함."],"tbl": {"h": ["핀","색","기능"],"r": [["1","흰색","공통 접지"],["2","흑색","예비(차종에 따라 ABS 표시)"],["3","황색","후진등"],["4","적색","상시 전원 (30)"],["5","녹색","접지 제어 신호"],["6","갈색","점화 전원 (15)"],["7","청색","후진 안개등"]]},"e": "보조등·후진등이 안 들어오면 24S다. 백색 하우징 위치와 핀을 확인한다."},{"g": "power","c": "15핀","t": "15핀(ISO 12098) 배열 — 24N·24S 통합","k": "15핀 12098 핀맵 등화 통합 커넥터","src": "ISO 12098:2020","m": "등화와 보조 기능을 한 커넥터로 모은 규격입니다. 24N·24S와 번호가 다르므로 어댑터를 쓸 때 반드시 대조해야 합니다. 10·11번 보조 접점은 제작사·연식에 따라 다릅니다.","w": "같은 기능이 다른 번호에 있어 어댑터 결선 오류가 잦습니다.","s": ["제동등은 7번 (24N에서는 4번).","깜빡이는 1·2번 (24N에서는 3·5번).","14·15번은 제동이 아닌 일반 CAN.","어댑터를 만들었으면 기능을 하나씩 끝까지 시험."],"tbl": {"h": ["핀","기능","색"],"r": [["1","좌측 깜빡이","황"],["2","우측 깜빡이","녹"],["3","후진 안개등","청"],["4","공통 접지","백"],["5","좌 미등·폭등·번호판","흑"],["6","우 미등·폭등·번호판","갈"],["7","제동등","적"],["8","후진등","분홍"],["9","상시 전원","주황"],["10","보조(연식별)","회"],["11","보조(연식별)","백/흑"],["12","축 리프트 장치","백/청"],["13","데이터 공통 접지","백/적"],["14","CAN-H","백/녹"],["15","CAN-L","백/갈"]]},"e": "15핀 차량에 24N·24S 어댑터를 끼우지 않는다. 끼우면 신호가 겹치고 핀이 눌린다."},{"g": "power","c": "퓨즈","t": "트레일러 ABS·EBS 퓨즈가 끊겼다","k": "퓨즈 15a 20a 끊어짐 합선 차단기","src": "현장 기준","m": "트랙터 퓨즈박스의 트레일러 ABS·EBS 퓨즈(보통 15~20A)가 끊기면 트레일러 제동 전원이 통째로 빠집니다.","w": "배선 합선, 커넥터 물 유입, 과부하입니다.","s": ["퓨즈를 뽑아 눈으로 확인.","같은 용량으로만 교체 — 절대 키우지 말 것.","새 퓨즈가 바로 나가면 합선 — 다시 넣지 말고 배선부터.","철사·은박지로 때우면 다음은 배선 화재입니다."],"e": "같은 퓨즈가 또 끊기면 합선이다. 퓨즈 용량을 키우지 말고 합선 부위를 찾는다."},{"g": "power","c": "24N 비상전원","t": "7638이 죽었는데 브레이크등 전원으로 버티는 차","k": "24n 비상 전원 브레이크등 전원 대체 rss ecas 정지","src": "WABCO TEBS-E","m": "TEBS-E는 7638 전원이 끊기면 브레이크등(24N) 전원으로 ECU를 살리는 안전 기능이 있습니다. 이때 LSV 제동 배분과 제한된 ABS만 동작하고 RSS·ECAS·GIO는 꺼집니다.","w": "7핀 코일 케이블 손상이 원인인데, 브레이크를 밟아야만 램프가 뜨거나 동작이 되는 것처럼 보입니다.","s": ["브레이크를 밟을 때만 경고등이 살아나는지 확인.","7핀 핀1·2 전원과 코일 케이블 단선 확인.","브레이크등 회로(24N 4번) 퓨즈도 함께 확인.","이 상태로 장거리 운행하지 말 것 — 리프팅·ECAS가 안 움직입니다."],"e": "제동등이 들어올 때만 EBS가 사는 상태다. 등화 계통 고장을 먼저 고치고, 그 전에는 야간 주행을 피한다."},{"g": "can","c": "SPN 220","t": "트랙터–트레일러 데이터링크 두절 (ISO 11992)","k": "캔 can 통신 데이터링크 11992 두절 6번 7번","src": "WABCO TEBS-E","m": "EBS가 트랙터와 주고받는 제동 데이터가 끊겼다는 뜻입니다. ISO 7638 6·7번 선 또는 5핀 케이블이 원인인 경우가 많습니다.","w": "핀 벌어짐·물 유입, 5핀(캔 없는) 케이블 사용, 트랙터 쪽 CAN 고장입니다.","s": ["다른 트랙터에 물려 보기 — 트랙터/트레일러 구분.","7핀 6·7번 핀 상태와 꼬임 유지 확인.","5핀 케이블이 아닌지 확인(5핀은 CAN 없음).","트랙터 쪽 진단으로 CAN 이상 확인."],"e": "트랙터와 통신이 끊기면 트레일러가 독립 모드로 제동한다. 7638 6·7번(CAN)과 트랙터 쪽 소켓을 확인한다."},{"g": "can","c": "SPN 231·639","t": "J1939 차량 CAN 통신 고장","k": "j1939 차량캔 통신 ecu","src": "WABCO ABS/EBS","m": "차량 쪽 J1939 CAN에서 메시지를 받지 못하는 상태입니다. 트레일러 단독으로는 해결되지 않는 경우가 많습니다.","w": "트랙터 배선, 진단 포트, 다른 ECU의 CAN 이상입니다.","s": ["다른 트랙터에 물려 코드가 사라지는지 확인.","진단 포트와 CAN 배선 확인.","차량 쪽 ECU 고장 코드 함께 보기.","트레일러 단독 교체는 마지막."],"e": "CAN 선로 이상이다. 종단저항과 배선 눌림을 확인하고, 임의로 선을 자르거나 잇지 않는다."},{"g": "can","c": "CAN 측정","t": "CAN 전압·종단 확인 (일반 CAN과 다름)","k": "can 전압 종단저항 60옴 120옴 125k","src": "ISO 11992","m": "ISO 7638 6·7번은 ISO 11992라 125kbit/s, 트랙터-트레일러 점대점입니다. 종단은 트랜시버 안에 있어 일반 CAN처럼 60Ω이 나오지 않습니다.","w": "60Ω이 안 나온다고 케이블 불량으로 단정하면 멀쩡한 케이블을 갈게 됩니다.","s": ["핀6·7과 핀4 사이 전압이 각각 8~16V(1/3~2/3)인지.","6·7 사이에 120Ω 저항을 임의로 달지 말 것.","꼬임이 풀리거나 극성이 바뀌지 않았는지 확인.","일반 CAN 인터페이스로는 못 읽음 — ISO 11992 변환 필요."],"e": "CAN-H·L 전압이 시동 OFF에서 2.5V 근처인지 본다. 0V나 5V에 붙어 있으면 단선·합선이다."},{"g": "height","c": "SPN 120·121·127·128","t": "하이트센서(높이센서) 신호 이상","k": "하이트 높이 레벨센서 에어서스 ecas 링크","src": "WABCO TEBS-E","m": "에어서스펜션 차고를 읽는 높이센서 값이 이상하다는 뜻입니다. EBS가 축 하중을 잘못 계산하고, 리프팅축·ECAS도 같이 흔들립니다.","w": "링크 휨·볼트 풀림, 커넥터 물 유입, 센서 마모입니다.","s": ["링크가 휘었거나 빠졌는지 눈으로 확인.","링크 볼트를 조이고 각도 확인.","커넥터 물기·녹 제거.","값이 고정되면 센서 교체 후 레벨 캘리브레이션."],"e": "높이 신호가 죽으면 차고가 틀어져 축 하중 배분이 흐트러진다. 링크 로드 파손과 볼트 풀림부터 본다."},{"g": "height","c": "SPN 69","t": "축하중 센서 내부 고장","k": "축하중 하중센서 알엘 ALR 압력","src": "WABCO TEBS-E","m": "EBS가 축 하중을 읽는 내부 센서 고장입니다. 공차·만차 제동력 배분이 틀어져 제동이 과하거나 모자랍니다.","w": "센서 내부 손상, 에어벨로우 압력 신호 이상입니다.","s": ["에어벨로우 압력 실측값과 진단기 표시 비교.","공차·적차 파라미터 값이 실제와 맞는지.","에어라인 누기 확인.","반복되면 모듈레이터 점검."],"e": "과적 판정이 아니라 센서 값 문제다. 센서 브래킷 변형과 볼트를 확인한다."},{"g": "height","c": "LSV","t": "공차에서 뒤가 잠기거나 제동이 약하다 (LSV)","k": "lsv 공차 잠김 제동력 배분 적차 플랫스팟","src": "WABCO TEBS-E","m": "LSV는 하중에 맞춰 제동압을 나눠 주는 기능입니다. 공차에서 과하면 뒤 바퀴가 잠기고 플랫스팟이 생기며, 만차에서 모자라면 제동거리가 늘어납니다.","w": "하중 판단값(파라미터·하이트센서) 오류, 에어벨로우 압력 신호 오류입니다.","s": ["진단기 공차·적차 제동압 값과 실측 압력 비교.","하이트센서 링크·커넥터 확인.","에어벨로우 압력과 축중이 맞는지.","파라미터는 PIN 권한 — 임의로 바꾸지 말 것."],"e": "공차에서 뒤가 잠기는 것은 위험하다. 빈 차 급제동을 피하고 LSV 링크 연결 상태를 확인한다."},{"g": "lift","c": "SPN 141·142","t": "리프팅축 밸브 1·2 고장","k": "리프팅 리프트 축밸브 승강 올라감 내려감","src": "WABCO TEBS-E","m": "리프팅축을 올리고 내리는 솔레노이드 밸브 회로 고장입니다. 축이 안 올라가거나 공기가 계속 새면 여기부터 봅니다.","w": "코일 단선, 커넥터 부식, 밸브 내부 이물·결빙입니다.","s": ["밸브 커넥터와 코일 저항 확인.","공급압과 리프트 벨로우 압력 확인.","버튼을 눌렀을 때 밸브가 딸깍하는지.","결빙이면 따뜻한 물수건으로 녹이기."],"e": "축을 올린 채 고속으로 달리지 않는다. 내려서 하중을 나눈 뒤 이동한다."},{"g": "lift","c": "SPN 140","t": "트랙션 헬프(잔압 유지) 밸브","k": "트랙션헬프 기동보조 잔압 견인력","src": "WABCO TEBS-E","m": "미끄러운 노면에서 구동축 접지력을 올리려고 리프팅축 압을 빼는 기능의 밸브입니다. 이게 안 되면 ABS 고장처럼 보입니다.","w": "밸브 코일, 에어라인 누기, 높이센서 값입니다.","s": ["리프팅축 에어라인 누기 확인.","높이센서·축하중 값 확인.","밸브 커넥터와 코일 확인.","파라미터에서 트랙션 헬프 설정 확인."],"e": "잔압 유지가 죽으면 출발이 밀린다. 언덕 정차에서는 주차브레이크를 확실히 잡는다."},{"g": "lift","c": "SPN 112·158·159","t": "리프팅축 스위치·강제 하강 버튼","k": "리프팅 스위치 버튼 강제하강 상승 하강","src": "WABCO TEBS-E","m": "운전석 스위치나 차체 버튼 신호가 ECU에 제대로 들어오지 않는다는 뜻입니다.","w": "스위치 접점, 버튼 커넥터 물 유입, 배선 단선입니다.","s": ["버튼을 눌렀을 때 진단기 입력값이 바뀌는지.","스위치 커넥터와 배선 확인.","비 온 뒤 증상이면 물 유입 처리.","스위치 교체로 확인."],"e": "버튼이 눌린 채 복귀하지 않으면 임시로 축을 내리고 주행한다. 스위치 접점이 원인인 경우가 대부분이다."},{"g": "lift","c": "리프팅축 증상","t": "리프팅축이 안 올라가거나 안 내려간다","k": "리프팅축 안올라감 안내려감 에어 누기 벨로우","src": "현장 증상","m": "밸브·공급압·높이센서·버튼 중 하나입니다. 올라가다 멈추면 압력 부족, 내려오지 않으면 배기 막힘입니다.","w": "리프트 벨로우 손상, 에어라인 누기, 밸브 배기 막힘, 높이센서 오류입니다.","s": ["공급압과 리프트 벨로우 압력 확인.","에어라인·피팅 비눗물로 누기 확인.","밸브 배기구 막힘·결빙 확인.","높이센서 링크 상태 확인."],"e": "축을 올린 채 방치하면 타이어가 편마모된다. 에어 공급 → 밸브 → 스위치 순서로 확인한다."},{"g": "prs","c": "SPN 144","t": "공급 압력 센서 (시스템 압력)","k": "공급압 시스템압 6.5 8.5 게이지","src": "WABCO TEBS-E","m": "트레일러가 받는 공급 압력이 기준 범위를 벗어났다는 뜻입니다. 공급압이 낮으면 제동 해제도 늦습니다.","w": "트랙터 공급압 부족, 커플링 패킹, 드레인 방치로 인한 수분·결빙입니다.","s": ["게이지로 공급압 6.5~8.5bar 확인.","적색 커플링 패킹 갈라짐·이물 확인.","드레인으로 물 빼기.","다른 트랙터에 물려 압력 비교."],"e": "공급 압력이 5.5bar 아래면 제동 여유가 없다. 압이 차지 않으면 운행을 멈춘다."},{"g": "prs","c": "FMI 15","t": "잔류 압력 — 브레이크를 놓아도 압이 남는다","k": "잔류압 잔압 브레이크 안풀림 드래그","src": "WABCO TEBS-E","m": "제동을 해제했는데도 실린더에 압력이 남아 있다는 뜻입니다. 주행 중 브레이크가 끌려 디스크·드럼이 타고 연비가 떨어집니다.","w": "밸브 시트 불량, 배기 막힘, 챔버 스프링, 배관 눌림입니다.","s": ["바퀴별로 제동 해제 후 드럼 온도 비교 — 뜨거운 바퀴가 범인.","릴레이밸브 배기구 막힘 확인.","에어라인 눌림·꺾임 확인.","챔버·슬랙 조정 상태 확인."],"e": "브레이크가 끌려 드럼이 탄다. 바퀴를 손으로 만져 뜨거우면 즉시 정차해 식힌 뒤 입고한다."},{"g": "prs","c": "에어 누기","t": "에어 누기 찾는 순서","k": "에어 누기 비눗물 0.5bar 릴레이밸브 조인트","src": "현장 기준","m": "누기는 귀로 찾기보다 비눗물로 찾는 것이 빠릅니다. 8bar까지 채우고 시동을 끈 뒤 10분을 세워 두고 봅니다.","w": "릴레이밸브 배기구, 조인트, 커플링 패킹, 에어벨로우 순으로 많이 생깁니다.","s": ["8bar 채우고 시동 OFF, 10분 후 게이지 확인 (참고: 1분 0.5bar 이상이면 큰 편).","비눗물을 배기구·조인트·커플링에 뿌리기.","거품이 부푸는 자리가 그 지점.","조인트는 재조립, 배기구는 밸브 교환."],"e": "누기음이 있으면 주차 후 압 저하를 잰다. 1시간에 2bar 이상 떨어지면 운행하지 않는다."},{"g": "prs","c": "동절기","t": "동절기 결빙 응급처치","k": "겨울 결빙 얼음 드레인 에어드라이어 토치 금지","src": "현장 기준","m": "겨울에 서는 차는 커플링 패킹, 드레인, 릴레이밸브 세 곳이 대부분입니다. 얼은 라인은 따뜻한 물수건으로 감싸 녹입니다.","w": "드레인 미실시로 탱크에 물이 쌓이고, 에어드라이어(실리카겔)가 수명을 넘긴 경우입니다.","s": ["드레인을 완전히 열어 물이 마를 때까지 빼기.","얼은 밸브·호스는 따뜻한 물수건 — 토치·라이터 금지.","물이 계속 나오면 에어드라이어 교환 시기.","주차 전 드레인 습관화."],"e": "결빙은 뜨거운 물이 아니라 에어드라이어와 알코올로 푼다. 얼어붙은 라인을 압으로 밀지 않는다."},{"g": "knorr","c": "Knorr 읽는 법","t": "크노르(Knorr) 블링크 코드 읽는 순서","k": "크노르 크노르브렘제 knorr kb4ta blink 블링크 진단","src": "Knorr-Bremse KB4TA","m": "크노르 ABS·TEBS는 진단기 없이 경고등 깜빡임으로 코드를 볼 수 있습니다. 앞자리가 위치, 뒷자리가 내용입니다.","w": "브레이크를 밟아 코드를 부르는 방식이라 순서를 틀리면 코드가 안 나옵니다.","s": ["차를 세우고 제동을 풀어 둔 채 시동 ON.","15초 안에 풋브레이크를 3번(현재 고장) 또는 4번(저장 고장) 밟았다 놓기.","약 5초 뒤 램프가 두 블록으로 깜빡임.","기록해 두고 표와 대조 — 5번은 삭제, 6번은 구성, 7번은 주행거리."],"e": "램프가 깜빡인 횟수를 앞자리·뒷자리로 나눠 종이에 적는다. 그 두 자리로 코드를 찾는다."},{"g": "knorr","c": "Knorr 6-2","t": "크노르 — 전원부 전압 낮음","k": "크노르 전원 전압낮음 6-2 6-1 6-3 저전압","src": "Knorr-Bremse KB4TA","m": "크노르 블링크 6번은 전원, 2번은 전압 낮음입니다. 6-1은 과전압, 6-3은 ISO 7638 1번 핀의 과도한 저항입니다.","w": "핀 벌어짐, 코일 케이블 저항 증가, 트랙터 배터리·퓨즈입니다.","s": ["7핀 1번(밸브 +)과 4번(−) 사이 전압 확인.","다른 트랙터로 시험 — 전원 문제는 대개 트랙터 쪽.","퓨즈와 소켓 핀 텐션 확인.","부하 시 전압 강하(1~2V) 확인."],"e": "전압 강하다. 배터리와 커넥터를 확인하고 시동을 껐다 켜 재확인한다."},{"g": "knorr","c": "Knorr 2-1","t": "크노르 — 센서 에어갭 과대","k": "크노르 에어갭 2-1 3-2 5-4 센서","src": "Knorr-Bremse KB4TA","m": "크노르 블링크 2-1은 왼쪽 센서(SL) 에어갭 과대, 3-2는 오른쪽 센서(SR) 신호 상실, 5-4는 단선·단락입니다.","w": "센서가 빠져 있거나 부시가 마모된 경우가 흔합니다.","s": ["센서를 끝까지 밀어 넣기.","허브 유격과 톤휠 확인.","센서 저항·출력 비교.","교체 후 도로 시험으로 코드 삭제 확인."],"e": "센서를 끝까지 밀어 넣고 다시 본다. 에어갭이 계속 벌어지면 허브 유격이다."},{"g": "knorr","c": "Knorr TEBS","t": "크노르 TEBS G2 — TIM·ECUtalk로 코드 읽기","k": "크노르 크노르브렘제 tebs g2 tim ecutalk 진단 매직아이","src": "Knorr-Bremse","m": "크노르 TEBS G2는 차체에 붙은 TIM(또는 Magic Eye) 모듈이나 ECUtalk로 고장을 읽습니다. 경고등은 트랙터 계기판의 황색(7638 5번)과 적색(CAN)으로 나옵니다.","w": "경고등이 뜨는데 코드가 없으면 트랙터 전원·CAN부터 — 크노르도 전원 문제가 절반입니다.","s": ["다른 트랙터에 물려 경고등 재현 확인.","TIM이 있으면 활성·저장 고장을 직접 확인.","7638 5번(램프)·6·7번(CAN) 확인.","ECUtalk는 PIN과 전용 케이블이 필요."],"e": "TIM 없이 램프만 볼 때는 블록 두 개를 순서대로 적는다. 세대에 따라 자리 뜻이 바뀐다."},{"g": "ecu","c": "E5·E6·E7","t": "TEBS-E 세대 구분 — 명판과 진단 식별자","k": "tebs-e 세대 e5 e6 e7 버전 명판 식별자 소프트웨어","src": "WABCO TEBS-E","m": "같은 TEBS-E라도 세대마다 전원 관리와 파라미터가 다릅니다. 부품 주문과 진단 전에 명판 품번과 진단 식별자로 세대를 먼저 확인하십시오.","w": "구세대용 소프트웨어로 신형 ECU를 열면 파라미터가 일부만 보이거나 쓰기가 막힙니다.","s": ["모듈레이터 명판의 품번과 세대 표기 확인.","진단기 첫 화면의 식별자(E5·E6·E7) 기록.","E6 이상은 진단 SW v6.02 이상인지 확인.","E7은 PIN 6자리 — 4자리 PIN은 맞지 않습니다."],"tbl": {"h": ["세대","시기","달라진 점"],"r": [["E0~E2.5","2007~2012","기본 EBS·ABS·RSS, 국내에 아직 많음"],["E4~E5","2014~2015","계절 출발 보조, 점화 OFF 후 레벨 제어, TailGUARD"],["E6","2021","점화 OFF 시 Subsystem 1번 핀 전원 차단, 대기 시간 파라미터"],["E6.5","2023","E6 정비, SW v6.02 이상 필요"],["E7","2025","PIN 6자리, SUMS Mode, TRC·OptiLink·외부 ECAS 제외"]]},"e": "명판으로 세대를 먼저 확인한다. 세대가 다르면 같은 코드도 뜻이 다르다."},{"g": "ecu","c": "Start-up","t": "모듈레이터 교체 후 경고등이 안 꺼진다","k": "스타트업 셋업 초기화 교체 경고등 안꺼짐 센서 할당","src": "WABCO TEBS-E","m": "모듈레이터를 갈고 초기 셋업(Start-up)을 마치지 않으면 ECU가 미완료 상태로 남아 경고등이 계속 켜집니다. 고장이 아니라 절차가 남은 상태입니다.","w": "압력 테스트·백업 테스트·ABS 센서 할당·경고등 네 단계 중 빠진 단계가 있습니다.","s": ["진단기 Start-up 메뉴에서 네 단계 완료 여부 확인.","ABS 센서 할당은 바퀴를 2km/h 이상으로 순서대로 돌려야 함.","공급압 6.5~8.5bar 유지 확인.","마친 뒤 저속과 30km/h 도로 시험."],"e": "교체 후에도 램프가 남으면 파라미터 미설정이다. 10km/h 이상 주행에서 다시 확인한다."},{"g": "ecu","c": "PIN","t": "TEBS-E 파라미터 — PIN 없이 되는 일","k": "pin 파라미터 쓰기 권한 잠금 초기화 보안","src": "WABCO TEBS-E","m": "고장코드 읽기·삭제, 실시간 값, 차량 정보는 PIN 없이 됩니다. 파라미터 쓰기와 초기 셋업은 PIN이 필요합니다.","w": "PIN을 여러 번 틀리면 잠깁니다. 반복 입력으로는 풀리지 않습니다.","s": ["읽기·삭제는 그대로 진행.","쓰기 전 원본 파라미터를 파일로 백업.","PIN은 교육 이수 경로로 확인 — 추측 입력 금지.","파라미터를 바꿨으면 반드시 Start-up."],"e": "PIN 없이 되는 것은 조회뿐이다. 설정 변경은 하지 않는다."},{"g": "fmi","c": "FMI 1","t": "값이 정상 범위보다 낮다 (가장 심하지 않음)","k": "fmi1 fmi 1 낮음 low 범위 아래 측정값","src": "SAE J1939-73","m": "부품이 살아 있는데 내는 값이 정상 범위 아래로 내려갔다는 뜻입니다. 단선·단락처럼 확실한 고장이 아니라 ‘조금 낮다’는 신호입니다.","w": "센서 노후, 접지 저항 증가, 기준값(캘리브레이션) 어긋남에서 나옵니다.","s": ["같은 부품의 다른 코드가 함께 있는지 본다 — 함께 있으면 배선·전원 문제다.","시동 OFF에서 센서 기준전압과 접지를 잰다.","값이 살짝 낮은 정도면 주행 후 저장 고장으로 남는지 확인한다."],"e": "제동에 직접 영향이 없는 값이면 황색 상태로 서행 가능. 적색이 동반되면 그때는 세우고 본다."},{"g": "fmi","c": "FMI 2","t": "값이 불규칙하다 (간헐·튀는 값)","k": "fmi2 fmi 2 불규칙 간헐 튐 intermittent","src": "SAE J1939-73","m": "데이터가 왔다 안 왔다 하거나 순간적으로 튄다는 뜻입니다. 접촉불량이 코드로 나타나는 대표적인 모양입니다.","w": "핀 텐션 저하, 커넥터 물기, 하네스 마찰, 진동으로 접점이 떠는 경우입니다.","s": ["비 온 뒤·과속방지턱에서 재현되는지 기사에게 확인한다.","커넥터를 흔들면서 값이 튀는지 본다.","하네스에 프레임 마찰 자국이 있는지 훑어본다."],"e": "지금 램프가 꺼져 있어도 저장된 고장이다. 장거리 전에 커넥터를 다시 결합하고 방수 처리한다."},{"g": "fmi","c": "FMI 3","t": "전압이 정상보다 높다 — 전원 단락","k": "fmi3 fmi 3 전압 높음 과전압 단락 short to power 24v","src": "SAE J1939-73","m": "센서·밸브 선이 전원(+)과 붙었다는 뜻입니다. ECU가 내는 5V 신호선에 24V가 실리면 값이 끝까지 올라갑니다.","w": "피복 벗겨진 선이 다른 전원선과 붙은 경우, 커넥터 안에서 핀이 휘어 닿은 경우입니다.","s": ["시동 OFF에서 해당 선과 전원선 사이 저항을 잰다(0Ω이면 단락).","커넥터 핀 휨·이물을 확인한다.","단락 부위를 찾기 전에는 퓨즈를 키우지 않는다."],"e": "전원이 실린 채 달리면 ECU 출력이 탈 수 있다. 램프가 적색이면 정차, 황색이면 그 회로를 쓰지 않는 선에서 가까운 곳까지."},{"g": "fmi","c": "FMI 4","t": "전압이 정상보다 낮다 — 접지 단락","k": "fmi4 fmi 4 전압 낮음 접지 단락 short to ground 0v","src": "SAE J1939-73","m": "신호선이 프레임·접지와 붙어 0V에 가깝게 붙어 있다는 뜻입니다. 단선(FMI 5)보다 진단이 늦게 나옵니다.","w": "하네스 피복이 프레임·브레이크관에 닿아 벗겨진 경우, 커넥터에 물이 찬 경우입니다.","s": ["배선을 프레임에서 띄워 램프가 꺼지는지 본다.","선과 프레임 사이 저항이 0Ω인지 잰다.","물이 고인 커넥터는 닦고 방수 캡을 씌운다."],"e": "합선 부위를 방치하면 ECU가 그 출력을 잠근다. 띄우기만 하고 타지 않은 선은 건드리지 않는다."},{"g": "fmi","c": "FMI 5","t": "전류가 정상보다 낮다 — 회로 단선","k": "fmi5 fmi 5 전류 낮음 단선 오픈 open 끊김 배선","src": "SAE J1939-73","m": "회로가 끊겨 전류가 흐르지 않는다는 뜻입니다. 센서·솔레노이드·램프 어디서나 나오는 가장 흔한 코드입니다.","w": "커넥터 핀 빠짐·벌어짐, 하네스 절단, 코일 단선, 램프 필라멘트 끊김입니다.","s": ["커넥터를 빼서 핀이 안쪽으로 밀려 있지 않은지 본다.","해당 부품 코일·필라멘트 저항을 잰다(무한대면 단선).","커넥터 뒤 30cm를 손으로 훑어 눌린 자국을 찾는다."],"e": "그 부품은 지금 동작하지 않는다. 제동 계통이면 서행, 등화면 주행 전 대체 등화를 확인한다."},{"g": "fmi","c": "FMI 6","t": "전류가 정상보다 높다 — 접지 단락","k": "fmi6 fmi 6 전류 높음 과전류 합선 short 접지","src": "SAE J1939-73","m": "회로에 전류가 너무 많이 흐른다는 뜻입니다. 대개 선이 접지와 붙었거나 코일이 탔을 때 나옵니다.","w": "피복 손상으로 인한 합선, 코일 소손, 커넥터 내부 탄 자국입니다.","s": ["퓨즈가 끊겼는지 먼저 본다.","해당 부품 커넥터를 빼고도 전류가 흐르는지 확인한다.","탄 자국·녹은 냄새가 나는 커넥터를 찾는다."],"e": "합선 상태로 계속 전원을 넣으면 ECU 출력이 탄다. 같은 퓨즈를 재투입하지 말고 원인을 찾는다."},{"g": "fmi","c": "FMI 7","t": "기계계가 응답하지 않는다","k": "fmi7 fmi 7 기계 응답 없음 에어갭 밸브 걸림 메커니컬","src": "SAE J1939-73","m": "전기 신호는 정상인데 실제 기계 동작이 따라오지 않는다는 뜻입니다. 에어갭 벌어짐, 밸브 걸림, 압력 미달이 여기 들어갑니다.","w": "허브 유격으로 센서–톤휠 간극이 벌어짐, 릴레이밸브 내부 이물·동결, 공급 압 부족입니다.","s": ["센서를 끝까지 밀어 넣고 에어갭을 본다.","허브를 흔들어 유격을 확인한다.","공급 압력과 밸브 배기음을 확인한다."],"e": "기계가 안 움직이면 그 기능은 없는 것으로 본다. 제동 계통이면 서행, 에어갭이면 저속 ABS를 믿지 않는다."},{"g": "fmi","c": "FMI 8","t": "주파수·펄스폭이 이상하다","k": "fmi8 fmi 8 주파수 펄스폭 톤휠 파형 신호","src": "SAE J1939-73","m": "신호는 오는데 파형의 주기나 폭이 기준을 벗어난다는 뜻입니다. 휠스피드 센서에서 가장 많이 나옵니다.","w": "톤휠 이빨 깨짐·편심, 센서와 톤휠 간극 불균일, 센서 끝단 손상입니다.","s": ["톤휠 이빨과 이물을 손전등으로 본다.","바퀴를 돌려 파형이 일정한지 본다(가능하면 오실로스코프).","타이어 지름이 축마다 다른지 확인한다."],"e": "ABS 개입이 늦거나 헛도는 상태다. 젖은 노면·곡선에서 감속하고, 톤휠이 깨졌으면 입고한다."},{"g": "fmi","c": "FMI 9","t": "갱신 주기가 이상하다 — 데이터가 안 온다","k": "fmi9 fmi 9 갱신율 업데이트 안옴 통신 can timeout","src": "SAE J1939-73","m": "다른 ECU가 보내야 할 데이터가 일정 시간 들어오지 않는다는 뜻입니다. CAN 통신 두절의 대표 코드입니다.","w": "CAN 배선 단선·합선, 종단저항 탈락, 트랙터–트레일러 커넥터 접촉, 상대 ECU 전원 꺼짐입니다.","s": ["7638 6·7번(CAN-H·L)과 트랙터 소켓을 확인한다.","CAN 전압이 2.5V 근처인지 잰다.","같은 순간에 다른 ECU 코드도 함께 떴는지 본다."],"e": "통신이 끊기면 트레일러가 독립 모드로 제동한다. 제동등·방향등이 정상인지 확인하고 서행한다."},{"g": "fmi","c": "FMI 10","t": "값의 변화율이 이상하다","k": "fmi10 fmi 10 변화율 rate 드리프트 급변","src": "SAE J1939-73","m": "값이 물리적으로 나올 수 없을 만큼 빨리 변한다는 뜻입니다. 센서는 살아 있지만 신호가 오염된 상태입니다.","w": "접지 불량으로 기준이 흔들림, 센서 노후, 옆 선과의 간섭입니다.","s": ["센서 접지선을 프레임에서 직접 잡아 접지 저항을 잰다.","같은 하네스에 고전류 선이 묶여 있는지 본다.","센서를 교체해 증상이 사라지는지 확인한다."],"e": "값이 튀면 제어가 오작동한다. 제동 계통이면 서행, 높이·하중 센서면 차고를 눈으로 확인하고 달린다."},{"g": "fmi","c": "FMI 11","t": "원인을 특정할 수 없다","k": "fmi11 fmi 11 원인 불명 루트코즈 unknown 내부","src": "SAE J1939-73","m": "ECU가 스스로 원인을 특정하지 못했다는 뜻입니다. 같은 코드가 반복되면 내부 회로나 전원 품질을 의심합니다.","w": "순간 전압 강하, ECU 내부 접점, 반복되는 간헐 고장입니다.","s": ["시동을 껐다 켜 재현되는지 본다.","배터리·충전 전압과 접지를 확인한다.","같은 자리에서 반복되면 ECU·밸브 교체 순서를 정한다."],"e": "원인 불명이라도 램프 색을 기준으로 판단한다. 적색이면 정차, 황색이면 서행하며 재현 조건을 적어 둔다."},{"g": "fmi","c": "FMI 12","t": "장치·메모리 불량 (ECU 내부)","k": "fmi12 fmi 12 장치 메모리 불량 ecu 내부 고장","src": "SAE J1939-73","m": "ECU나 모듈의 내부 메모리·처리장치에 문제가 있다는 뜻입니다. 배선을 아무리 봐도 사라지지 않습니다.","w": "전압 이상으로 인한 내부 손상, 소프트웨어 오류, 실제 ECU 고장입니다.","s": ["전원·접지를 먼저 확인한다(내부 고장으로 오인되는 경우가 많다).","코드를 지우고 재시동해 다시 뜨는지 본다.","계속 뜨면 ECU 교체와 파라미터 입력을 준비한다."],"e": "내부 고장이 확정되면 제동 기능 일부가 잠긴다. 적색 동반 시 운행 중지, 황색이면 저속으로 정비소까지."},{"g": "fmi","c": "FMI 13","t": "캘리브레이션이 안 됐거나 범위를 벗어났다","k": "fmi13 fmi 13 캘리브레이션 설정 파라미터 초기화 미설정","src": "SAE J1939-73","m": "부품은 정상인데 기준값(캘리브레이션)이 맞지 않는다는 뜻입니다. ECU 교체·파라미터 초기화 뒤에 자주 나옵니다.","w": "ECU 교체 후 파라미터 미입력, 축수·차종 설정 불일치, 하이트센서 초기 설정 누락입니다.","s": ["명판과 프로그램된 차종·축수가 맞는지 확인한다.","하이트·축하중 센서 설정값을 다시 입력한다.","교체 전 값을 적어 두었는지 확인한다."],"e": "설정이 틀리면 제동 배분이 어긋난다. 설정이 맞을 때까지 만재 주행을 피한다."},{"g": "fmi","c": "FMI 14","t": "특별 지시 — 제조사 자료를 봐야 한다","k": "fmi14 fmi 14 특별 지시 매뉴얼 special instruction","src": "SAE J1939-73","m": "표준 표로는 뜻이 정해지지 않고, 차종·부품사 매뉴얼에 따로 적힌 조치를 보라는 뜻입니다.","w": "특수 옵션(리프팅축·EBS 옵션) 관련 설정, 시운전 모드 등입니다.","s": ["차종과 ECU 명판을 적는다.","부품사 매뉴얼의 해당 코드 항목을 찾는다.","임의로 설정을 바꾸지 않는다."],"e": "뜻을 모르는 채로 설정을 건드리지 않는다. 램프 색 기준으로 서행하고 매뉴얼 확인 후 조치한다."},{"g": "fmi","c": "FMI 15","t": "값이 정상보다 높다 (가장 심하지 않음)","k": "fmi15 fmi 15 높음 high 범위 위 잔류압","src": "SAE J1939-73","m": "값이 정상 범위 위로 올라갔다는 뜻입니다. 압력이면 잔류압, 온도면 과열로 읽습니다.","w": "브레이크가 끌림, 배기 막힘, 센서 기준값 어긋남입니다.","s": ["주행 후 바퀴 허브 온도를 손으로 비교한다.","압력이면 브레이크를 놓은 뒤 잔압이 빠지는지 본다.","배기·에어라인 막힘을 확인한다."],"e": "바퀴가 뜨거우면 화재·베어링 손상 위험이 있다. 즉시 정차해 식히고 원인 부위를 입고한다."},{"g": "fmi","c": "FMI 16","t": "값이 정상보다 높다 (중간 단계)","k": "fmi16 fmi 16 높음 중간 단계 심각","src": "SAE J1939-73","m": "FMI 15보다 심한 단계의 과다 값입니다. 경고등이 함께 뜨는 경우가 많습니다.","w": "지속적인 과열·과압, 센서 자체 편차입니다.","s": ["FMI 15와 같은 순서로 보되 서두른다.","경고등 색을 확인한다.","부하를 줄여 목적지까지 갈 수 있는지 판단한다."],"e": "심한 과다 값은 부품을 태운다. 황색이면 부하를 줄여 이동, 적색이면 정차한다."},{"g": "fmi","c": "FMI 17","t": "값이 정상보다 낮다 (가장 심하지 않음)","k": "fmi17 fmi 17 낮음 low 범위 아래","src": "SAE J1939-73","m": "FMI 1과 비슷하지만 단계가 더 낮은 값입니다. 압력이면 압 부족으로 읽습니다.","w": "느린 누기, 센서 노후, 필터 막힘입니다.","s": ["압력이면 시동 후 게이지가 차오르는 시간을 잰다.","누기음을 찾는다.","센서 값을 게이지와 대조한다."],"e": "압이 천천히 새는 상태다. 주차 후 압 저하를 재고, 1시간에 2bar 이상이면 운행하지 않는다."},{"g": "fmi","c": "FMI 18","t": "값이 정상보다 낮다 (중간 단계)","k": "fmi18 fmi 18 낮음 중간 단계 심각","src": "SAE J1939-73","m": "FMI 17보다 심한 저하입니다. 제동 계통이면 공급 압 부족으로 바로 이어집니다.","w": "에어 누기 확대, 컴프레서 성능 저하, 드라이어 막힘입니다.","s": ["공급 압력이 규정까지 차는지 본다.","컴프레서 토출과 드라이어를 확인한다.","누기 부위를 비눗물로 찾는다."],"e": "제동 여유가 줄었다. 만재·내리막 주행을 피하고 압이 회복되지 않으면 정차한다."},{"g": "fmi","c": "FMI 19","t": "받은 네트워크 데이터가 틀렸다","k": "fmi19 fmi 19 수신 데이터 오류 can 신호 이상 checksum","src": "SAE J1939-73","m": "CAN으로 받은 값이 규격에 맞지 않는다는 뜻입니다. 배선은 살아 있는데 데이터가 깨진 상태입니다.","w": "커넥터 접촉 저항, 종단저항 불량, 상대 ECU 고장, 전자파 간섭입니다.","s": ["7638 커넥터를 다시 결합한다.","같은 순간 다른 ECU 코드가 있는지 본다.","인버터·무전기 등 간섭원이 가까이 있는지 본다."],"e": "깨진 데이터로 제어하면 오작동한다. 서행하고 반복되면 통신 계통을 입고해 점검한다."},{"g": "fmi","c": "FMI 20","t": "값이 위로 흘러 올라간다 (드리프트)","k": "fmi20 fmi 20 드리프트 위로 상승 편차","src": "SAE J1939-73","m": "급변은 아닌데 값이 서서히 기준에서 벗어난다는 뜻입니다. 센서 노후나 접지 저항 증가에서 나옵니다.","w": "센서 열화, 접지 저항 증가, 기준전압 불안정입니다.","s": ["시동 직후 값과 30분 뒤 값을 비교한다.","접지 저항을 잰다.","같은 부품의 다른 센서와 값을 비교한다."],"e": "즉시 위험한 값은 아니다. 다만 제동 배분이 서서히 틀어지므로 다음 정비 때 센서·접지를 정리한다."},{"g": "fmi","c": "FMI 21","t": "값이 아래로 흘러 내려간다 (드리프트)","k": "fmi21 fmi 21 드리프트 아래로 하강 편차","src": "SAE J1939-73","m": "값이 서서히 낮아지는 상태입니다. 누기나 센서 열화에서 나옵니다.","w": "미세 누기, 센서 열화, 기준값 어긋남입니다.","s": ["압력이면 시간당 저하를 잰다.","센서 값을 게이지와 대조한다.","누기 부위를 찾아 표시해 둔다."],"e": "미세 누기는 커지면서 갑자기 압이 떨어진다. 주차 후 압 저하를 재고, 심하면 운행을 미룬다."},{"g": "fmi","c": "FMI 31","t": "조건이 있다 — 상태만 알리는 코드","k": "fmi31 fmi 31 조건 존재 상태 condition exists","src": "SAE J1939-73","m": "고장이 아니라 ‘지금 그 조건이 성립했다’는 뜻입니다. 경고등이 잠깐 뜨는 경우가 많습니다.","w": "리프팅축 작동 중, 시운전 모드, 브레이크를 오래 밟고 있는 상태 등입니다.","s": ["언제 뜨는지(출발·정차·리프팅축 조작) 적어 둔다.","같은 순간 다른 코드가 있는지 본다.","반복되지 않으면 저장 코드만 지운다."],"e": "다른 코드가 없으면 주행에 지장 없다. 같은 조건에서 반복되면 그 기능(리프팅축 등)을 쓰지 않고 입고한다."},{"g": "blink","c": "블링크 2-x","a": "밸브","t": "블링크 앞자리 2 — 밸브(모듈레이터) 고장","k": "블링크 2 밸브 모듈레이터 솔레노이드 점멸 두번","src": "WABCO ABS 블링크","m": "앞자리 2는 밸브 계통입니다. 뒷자리가 어느 축인지 알려 줍니다(1 우전·2 좌전·3 우후·4 좌후·5·6 추가축).","w": "솔레노이드 코일 단선, 커넥터 물기, 밸브 내부 이물·동결입니다.","s": ["해당 축 밸브 커넥터를 빼서 핀과 물기를 본다.","코일 저항을 잰다(무한대면 단선).","밸브 배기구에 이물이 없는지 본다."],"e": "그 축의 ABS가 꺼진다. 빗길에서 그 축이 잠길 수 있으니 감속하고, 밸브 교체는 입고해서 한다."},{"g": "blink","c": "블링크 3-x","a": "에어갭","t": "블링크 앞자리 3 — 에어갭(센서–톤휠 간극)","k": "블링크 3 에어갭 간극 톤휠 센서 밀어넣기","src": "WABCO ABS 블링크","m": "앞자리 3은 센서와 톤휠 사이 간극이 벌어졌다는 뜻입니다.","w": "센서를 끝까지 안 밀어 넣음, 허브 베어링 유격, 센서 부시 마모입니다.","s": ["센서를 끝까지 밀어 넣고 바닥에 닿는지 본다.","허브를 흔들어 유격을 확인한다.","톤휠 녹·이물을 닦는다."],"e": "저속 제동에서 바퀴가 잠길 수 있다. 급제동을 피하고, 허브 유격이면 운행을 미루고 입고한다."},{"g": "blink","c": "블링크 4-x","a": "단선·단락","t": "블링크 앞자리 4 — 단선 또는 단락","k": "블링크 4 단선 단락 오픈 쇼트 배선","src": "WABCO ABS 블링크","m": "앞자리 4는 배선이 끊겼거나 붙었다는 뜻입니다. 단선인지 단락인지는 저항 측정으로 가릅니다.","w": "하네스 눌림·갈라짐, 커넥터 핀 벌어짐, 물 유입입니다.","s": ["커넥터를 빼고 핀을 정면에서 본다.","선과 프레임 사이 저항을 잰다.","센서 저항이 900~2,000Ω 내외인지 확인한다."],"e": "ABS 없이 달리는 셈이다. 서행하고, 갈라진 곳은 테이프만 감지 말고 심을 교체한다."},{"g": "blink","c": "블링크 5-x","a": "신호 이상","t": "블링크 앞자리 5 — 신호는 오는데 값이 이상하다","k": "블링크 5 신호 이상 파형 슬립 톤휠","src": "WABCO ABS 블링크","m": "앞자리 5는 센서가 살아 있는데 파형·주기가 기준을 벗어난 상태입니다.","w": "톤휠 이빨 깨짐, 편심, 타이어 지름 차이, 센서 끝단 손상입니다.","s": ["톤휠 이빨을 손전등으로 본다.","축별 타이어 지름을 비교한다.","바퀴를 돌려 파형을 확인한다."],"e": "저속에서 ABS가 오작동할 수 있다. 서행하고 톤휠 손상이면 입고한다."},{"g": "blink","c": "블링크 6-x","a": "톤휠","t": "블링크 앞자리 6 — 톤휠(링) 자체 이상","k": "블링크 6 톤휠 링 이빨 깨짐 편심","src": "WABCO ABS 블링크","m": "앞자리 6은 톤휠의 이빨·편심·장착 상태가 원인이라는 뜻입니다.","w": "이빨 깨짐, 녹, 장착 볼트 풀림, 휠 재조립 시 톤휠 눌림입니다.","s": ["톤휠 전체를 돌려 보며 이빨과 높이를 확인한다.","허브를 흔들어 톤휠 흔들림을 본다.","휠 재조립 이력이 있는지 기사에게 확인한다."],"e": "현장에서 고칠 수 없다. 저속 ABS가 안 듣는 것만 감수하고 서행해 정비소로 넣는다."},{"g": "blink","c": "블링크 7-x","a": "시스템","t": "블링크 앞자리 7 — 시스템(배선·전원) 이상","k": "블링크 7 시스템 전원 배선 ecu 공통","src": "WABCO ABS 블링크","m": "앞자리 7은 특정 부품이 아니라 시스템 전체(전원·접지·공통 배선)를 가리킵니다.","w": "공급 전압 부족, 접지 불량, 7638 커넥터 접촉입니다.","s": ["7638 1·2번 전압과 3·4번 접지를 잰다.","커넥터 물기와 핀을 확인한다.","배터리 충전 전압을 확인한다."],"e": "전원이 불안하면 ABS가 제멋대로 꺼진다. 서행하고 야간·우천 주행을 피한다."},{"g": "blink","c": "블링크 8-x","a": "ECU","t": "블링크 앞자리 8 — ECU 내부","k": "블링크 8 ecu 내부 고장 메모리","src": "WABCO ABS 블링크","m": "앞자리 8은 ECU 내부 문제입니다. 배선과 전원을 확인한 뒤에도 남으면 ECU를 봅니다.","w": "전압 이상으로 인한 내부 손상, 메모리 오류입니다.","s": ["전원·접지를 먼저 확인한다.","코드를 지우고 재시동해 재현되는지 본다.","재현되면 ECU 교체와 파라미터 입력을 준비한다."],"e": "내부 고장이면 제동 제어 일부가 잠긴다. 적색 동반 시 정차, 황색이면 저속으로 정비소까지."},{"g": "blink","c": "블링크 뒷자리","a": "축 위치","t": "블링크 뒷자리 1~6 — 어느 바퀴인가","k": "블링크 뒷자리 축 위치 우전륜 좌전륜 우후륜 좌후륜 추가축","src": "WABCO ABS 블링크","m": "뒷자리는 위치입니다. 1 우전륜 · 2 좌전륜 · 3 우후륜 · 4 좌후륜 · 5·6 추가축(리프팅축 등) 순입니다.","w": "위치를 잘못 읽으면 엉뚱한 바퀴를 분해하게 됩니다.","s": ["차 앞에서 바라본 기준인지 운전석 기준인지 매뉴얼로 확인한다.","앞자리(고장 종류)와 뒷자리(위치)를 따로 적는다.","해당 바퀴부터 커넥터와 센서를 본다."],"e": "위치를 확인하면 그 바퀴만 서행 점검한다. 다른 바퀴를 분해하지 않는다."},{"g": "lamp","c": "저장 고장","a": "간헐","t": "코드는 남아 있는데 램프는 꺼져 있다","k": "저장 고장 스토어드 stored 이력 코드 램프 꺼짐","src": "현장 기준","m": "지난 주행에서 잡힌 고장이 메모리에 남아 있는 상태입니다. 지금은 정상이라 램프가 꺼져 있습니다.","w": "한 번 끊겼다 붙은 접촉불량, 세차·비 뒤 물기, 순간 전압 강하입니다.","s": ["언제 뜨는지(비·세차·과속방지턱) 기사에게 확인한다.","커넥터를 다시 결합하고 방수 처리를 한다.","코드를 지우고 같은 조건에서 재발하는지 본다."],"e": "지금 달리는 데는 지장 없다. 다만 같은 조건에서 또 뜨면 그때는 부품을 바꾼다."},{"g": "lamp","c": "동시 다발","t": "코드가 여러 개 한꺼번에 뜬다 — 읽는 순서","k": "여러 코드 동시 다발 읽는 순서 전원 접지 can 우선","src": "현장 기준","m": "코드가 서너 개씩 뜨면 부품이 여럿 고장 난 것이 아니라, 공통되는 전원·접지·통신이 흔들린 경우가 대부분입니다.","w": "공급 전압 강하, 접지 불량, 7638 커넥터 접촉, CAN 두절입니다.","s": ["전원(SPN 251·114)과 통신(SPN 220·231) 코드가 있는지 먼저 본다.","7638 커넥터를 빼서 핀·물기를 확인하고 다시 결합한다.","공통 코드를 고친 뒤 나머지 코드를 지우고 재확인한다."],"e": "공통 원인을 먼저 잡지 않으면 부품만 계속 갈게 된다. 증상이 심하면 정차 후 점검한다."},{"g": "lamp","c": "클리어 후 재발","t": "코드를 지워도 같은 자리에서 다시 뜬다","k": "클리어 삭제 재발 반복 지속 고장 액티브","src": "현장 기준","m": "지운 뒤 곧바로 다시 뜨면 지속 고장(액티브)입니다. 간헐이면 지우고 한참 뒤에 남습니다.","w": "실제 부품 고장, 배선 단락, 커넥터 물기입니다.","s": ["지운 직후 재발인지, 주행 후 재발인지 구분해 적는다.","재발한 코드의 위치(뒷자리)를 확인한다.","그 부품의 저항·전압·에어갭을 순서대로 잰다."],"e": "지속 고장이면 그 기능은 지금 없다. 제동 계통이면 서행, 적색 동반 시 정차한다."},{"g": "lamp","c": "진단기 없이","t": "진단기가 없을 때 코드 대신 확인할 것","k": "진단기 없음 램프 점멸 블링크 수동 점검 순서","src": "현장 기준","m": "진단기가 없어도 램프 색과 점멸 횟수, 커넥터 상태로 절반은 가릴 수 있습니다.","w": "진단기 미보유, 출장 중 장비 없음입니다.","s": ["시동 ON에서 램프가 몇 번 깜빡이는지 영상으로 찍어 둔다.","7638 커넥터를 빼서 핀 7개와 물기를 본다.","휠센서 커넥터를 하나씩 빼서 램프 변화를 본다."],"e": "코드를 확정하지 못한 채 부품을 바꾸지 않는다. 확인된 범위까지 조치하고 진단기 있는 곳으로 넘긴다."}];
 
-  /* ---- 경고등 ---- */
-  {g:"lamp", c:"황색등", t:"주행해도 황색 경고등이 안 꺼진다", k:"황색 노랑 yellow 경고등 점등 소등 안됨 abs ebs lamp 계속", src:"WABCO 공통",
-   m:"시동 후 2초 자기진단에서 이상이 없으면 꺼집니다. 주행해도 남아 있으면 지금 잡힌 고장이거나 지난 주행에서 저장된 고장입니다. 황색은 ABS·EBS 제어가 멈춘 상태이고 기본 제동은 남아 있습니다.",
-   w:"휠스피드 센서 신호 이상이 가장 많고, 다음이 7핀 커넥터 접촉과 전원 부족입니다.",
-   s:["10km/h를 넘겨 100m 주행 — 7km/h 이상에서 저장 고장 램프를 끄는 설정이 많습니다.","7핀 커넥터를 빼서 핀 7개와 물기를 보고 래치까지 다시 결합.","트레일러 ABS·EBS 퓨즈를 뽑아 확인.","휠센서 배선이 드럼·타이어에 스쳤는지 훑어보기."]},
-
-  {g:"lamp", c:"적색등", t:"적색 경고등이 켜졌다 — 그 자리에서 멈춤", k:"적색 빨강 red 경고등 제동 제동압 운행중지", src:"WABCO TEBS-E",
-   m:"TEBS-E에서 적색은 제동 계통의 중대 고장(Class 2)입니다. 황색처럼 ABS만 꺼진 것이 아니라 제동력 배분·압력에 문제가 있을 수 있어 운행을 멈추고 확인해야 합니다.",
-   w:"공급 압력 부족, 릴레이밸브·압력센서 고장, 같은 고장이 반복돼 전자 제동이 잠긴(래치) 경우입니다.",
-   s:["게이지 압력이 8bar 근처까지 차는지 확인.","커플링(적색·황색) 결합과 패킹 확인 — 황색 먼저, 적색 나중.","시동을 끄고 30초 뒤 다시 켜서 잔류 고장인지 확인.","주행하지 말고 차종·축수·등 색을 적어 두고, 진단기로 코드를 읽습니다."]},
-
-  {g:"lamp", c:"간헐 점등", t:"경고등이 가끔 켜졌다 꺼진다 (진동·비 올 때)", k:"간헐 깜빡 점멸 진동 비 세차 물기 접촉불량", src:"WABCO 공통",
-   m:"순간적으로 끊겼다 붙는 고장입니다. 지속 고장이 아니면 코드가 저장만 되고 램프는 꺼져 있을 수 있습니다.",
-   w:"커넥터 핀 텐션 저하, 하네스 마찰, 센서 케이블 눌림, 물 유입입니다.",
-   s:["비 온 뒤·세차 뒤·과속방지턱에서 재현되는지 기사에게 확인.","7핀과 휠센서 커넥터를 흔들어 램프가 흔들리는지 보기.","하네스에 프레임 마찰 자국·피복 벗겨짐이 있는지 확인.","커넥터 안쪽 청록 녹과 물기를 닦고 방수 캡 씌우기."]},
-
-  {g:"lamp", c:"무점등", t:"시동을 걸어도 경고등이 아예 안 들어온다", k:"경고등 안들어옴 램프 계기판 점등 없음 핀5 경고장치", src:"ECE R13 · ISO 7638",
-   m:"시동 시 경고등이 한 번도 안 들어오면 램프 자체나 경고등 회로(ISO 7638 5번)가 끊긴 것입니다. 고장이 없어서가 아니라 알려 줄 길이 없는 상태일 수 있습니다.",
-   w:"계기판 램프, 7핀 5번 선, 트랙터 소켓 핀 벌어짐, 트레일러 쪽 경고등 배선 단선입니다.",
-   s:["정상 차량에 물려 램프가 들어오는지 확인 — 5분이면 구분됩니다.","5번 핀과 4번(밸브 −) 사이 전압이 5V 이상인지.","계기판 퓨즈와 램프 확인.","트레일러 헤드보드 램프가 있으면 그것부터 보기."]},
-
-  /* ---- 휠스피드 센서 ---- */
-  {g:"sensor", c:"SPN 1~6 · FMI 5", a:"블링크 4-1~4-6", t:"휠스피드 센서 단선 — 회로가 끊겼다", k:"휠스피드 휠센서 센서 단선 오픈 open 단락 abs 센서a 센서b", src:"WABCO TEBS-E",
-   m:"ECU가 센서 회로를 끊김으로 판정했습니다. SPN 1~6은 센서 a~f(축·위치별)를 뜻하고 FMI 5는 공급선 단선입니다.",
-   w:"센서 케이블이 브레이크 드럼·서스펜션에 스쳐 갈라진 경우가 가장 많고, 커넥터 핀 부식과 센서 끝단 파손도 흔합니다.",
-   s:["센서 하네스를 손으로 훑어 눌린 자국·갈라짐 찾기.","커넥터를 빼서 물기·청록 녹을 닦고 다시 결합.","센서 저항이 900~2,000Ω 내외인지 확인(제조사 기준 우선).","바퀴를 30rpm으로 돌려 AC 0.2V 이상 나오는지."]},
-
-  {g:"sensor", c:"SPN 1~6 · FMI 7", a:"블링크 3-1~3-6", t:"에어갭이 벌어졌다 (센서–톤휠 간극)", k:"에어갭 간극 톤휠 센서 밀어넣기 허브 유격 gap", src:"WABCO TEBS-E",
-   m:"센서와 톤휠 사이 간극이 벌어졌다는 뜻입니다. 저속에서 신호가 약해 ABS가 바퀴 속도를 못 읽습니다.",
-   w:"허브 베어링 유격, 센서 부시 마모, 휠 재조립 때 센서를 끝까지 안 밀어 넣은 경우입니다.",
-   s:["센서를 끝까지 밀어 넣고 바닥에 닿는지 확인.","허브를 흔들어 유격 확인 — 유격 있으면 베어링부터.","톤휠 이빨 깨짐·녹·이물 확인.","간극 게이지로 재고 매뉴얼 규정값과 비교."]},
-
-  {g:"sensor", c:"SPN 1~6 · FMI 4", a:"블링크 4-1~4-6", t:"센서 배선이 접지와 붙었다 (단락)", k:"센서 단락 접지 합선 피복 벗겨짐 쇼트", src:"WABCO TEBS-E",
-   m:"센서 선이 접지(프레임)에 닿아 있다는 뜻입니다. 단선보다 진단이 늦게 나옵니다.",
-   w:"하네스 피복이 벗겨져 프레임·브레이크관에 닿은 경우, 커넥터에 물이 들어간 경우입니다.",
-   s:["배선을 프레임에서 띄워 보고 램프가 꺼지는지 확인.","저항 측정으로 선과 프레임 사이가 0Ω인지 확인.","물이 고인 커넥터는 닦고 방수 처리.","갈라진 곳은 테이프만 감지 말고 심을 교체."]},
-
-  {g:"sensor", c:"SPN 1~6 · FMI 8·9", a:"블링크 5-1~5-6", t:"신호는 오는데 값이 튄다 (슬립·신호 실패)", k:"슬립 신호 이상 펄스 톤휠 이빨 타이어 지름 차이", src:"WABCO TEBS-E",
-   m:"센서가 살아 있는데 파형이 일정하지 않다는 뜻입니다. ABS가 늦게 개입하거나 저속에서 램프가 뜹니다.",
-   w:"톤휠 이빨 손상, 허브 유격, 같은 축 타이어 지름 차이, 센서가 과도하게 깊이 박힌 경우입니다.",
-   s:["톤휠을 돌려 이빨 깨짐·녹 확인.","같은 축 좌우 타이어 규격·마모가 같은지 확인.","허브 유격과 휠 베어링 예압 확인.","센서를 살짝 빼서 간극을 다시 맞추기."]},
-
-  {g:"sensor", c:"SPN 1~6 · FMI 13", a:"블링크 6-1~6-6", t:"톤휠 편심·특성 곡선 오류", k:"톤휠 폴휠 편심 흔들림 휨 녹", src:"WABCO TEBS-E",
-   m:"톤휠이 한쪽으로 치우쳐 돌거나 휘어 센서가 같은 이빨 간격을 못 읽는다는 뜻입니다.",
-   w:"톤휠을 두드려 끼운 흔적, 허브 휨, 톤휠 녹과 이물입니다.",
-   s:["바퀴를 천천히 돌려 톤휠 흔들림을 눈으로 확인.","톤휠 장착면 녹·이물 제거 후 재장착.","허브 런아웃(흔들림) 측정.","톤휠 교체 후 센서 간극 재조정."]},
-
-  {g:"sensor", c:"저속 점멸", t:"저속에서만 ABS 램프가 깜빡이거나 한 바퀴만 논다", k:"저속 abs 램프 깜빡 한바퀴 센서 출력 약함", src:"현장 증상",
-   m:"고속에서는 신호가 충분하고 저속에서만 모자라는 전형적인 간극·톤휠 문제입니다. ABS 개입이 한쪽만 되는 것처럼 느껴집니다.",
-   w:"에어갭 과대, 센서 끝 마모, 톤휠 이빨 일부 손상입니다.",
-   s:["문제 축 센서를 끝까지 밀어 넣기.","바퀴를 손으로 돌리며 센서 출력을 비교.","톤휠 이빨을 하나씩 확인.","센서·톤휠 교체 후 도로 시험."]},
-
-  {g:"sensor", c:"측정 기준", t:"휠센서 저항·출력 측정 기준", k:"저항 측정 900 2000 옴 ac 0.2v 30rpm 테스터", src:"WABCO ABS 매뉴얼",
-   m:"휠센서는 저항과 출력 두 가지로 봅니다. 같은 축 좌우를 비교하는 것이 핵심입니다.",
-   w:"한쪽만 값이 크게 다르면 그 센서나 배선을 의심합니다.",
-   s:["저항 900~2,000Ω 내외 — 좌우 차이가 크면 그 센서.","바퀴를 30rpm으로 돌려 AC 0.2V 이상.","센서 끝에 붙은 쇳가루·기름때 닦기.","도통은 커넥터 양단에서, ECU 분리 후 측정."]},
-
-  /* ---- 밸브 ---- */
-  {g:"valve", c:"SPN 7", a:"블링크 2-1", t:"EBS(ABS) 릴레이밸브 솔레노이드 고장", k:"릴레이밸브 솔레노이드 모듈레이터 ebs abs 밸브 코일", src:"WABCO TEBS-E",
-   m:"제동압을 만드는 EBS 릴레이밸브의 솔레노이드 회로 고장입니다. 황색등이 뜨고 ABS·EBS 제어가 빠집니다.",
-   w:"밸브 코일 단선·합선, 하네스 물 유입, 밸브 내부 시트 손상입니다.",
-   s:["밸브 커넥터를 빼서 물기·핀 벌어짐 확인.","코일 저항 24V 계통 11~21Ω 내외(제조사 기준).","배기구에서 계속 새면 내부 손상 — 교환.","코드 지우고 시동 후 다시 확인."]},
-
-  {g:"valve", c:"SPN 9·10", t:"트레일러 모듈레이터(축 밸브) 솔레노이드", k:"모듈레이터 축밸브 솔레노이드 3축 밸브", src:"WABCO TEBS-E",
-   m:"축별 제동을 담당하는 모듈레이터 밸브의 솔레노이드 회로 고장입니다. 해당 축 제어만 빠지는 경우가 많습니다.",
-   w:"코일 손상, 커넥터 부식, 밸브 내부 이물·결빙입니다.",
-   s:["해당 축 밸브 커넥터와 코일 저항 확인.","드레인으로 물을 빼고 결빙 여부 확인.","다른 축 밸브와 저항값 비교.","교체 시 파라미터·초기 셋업 필요 여부 확인."]},
-
-  {g:"valve", c:"SPN 58·61", t:"리던던시(예비 채널) 이상", k:"리던던시 예비채널 중복 redundancy", src:"WABCO TEBS-E",
-   m:"이중으로 잡아 둔 제어 채널의 값이 서로 맞지 않는다는 뜻입니다. 단품 불량보다 밸브 내부나 배선에서 생깁니다.",
-   w:"릴레이밸브 내부 손상, 모듈레이터 내부, 하네스 접촉입니다.",
-   s:["압력 테스트로 축별 제동압 편차 확인.","밸브 커넥터 재결합과 물기 제거.","코드 삭제 후 재현되는지 확인.","반복되면 밸브 교환 후 초기 셋업."]},
-
-  {g:"valve", c:"SPN 59·62·81", t:"밸브 내장 압력센서 값 이상", k:"압력센서 밸브센서 제동압 센서", src:"WABCO TEBS-E",
-   m:"밸브에 붙은 압력센서가 범위를 벗어난 값을 보냅니다. 제동압 계산이 틀어져 제동이 약하거나 과해집니다.",
-   w:"센서 일체형이라 대개 밸브 내부 문제, 물 유입, 배선입니다.",
-   s:["게이지 실측값과 진단기 표시값 비교.","커넥터 물기·녹 확인.","공급압 6.5~8.5bar 범위 확인.","값이 고정되면 밸브 교환 검토."]},
-
-  {g:"valve", c:"SPN 77·78·80", t:"요구압(브레이크 신호) 센서 이상", k:"요구압 제동신호 24n 브레이크 신호", src:"WABCO TEBS-E",
-   m:"트랙터가 보내는 제동 요구압 또는 내부 요구압 센서 신호가 이상하다는 뜻입니다. 밟아도 제동이 늦거나 약합니다.",
-   w:"ISO 7638 CAN(6·7번), 24N 비상 전원, 요구압 센서 배선입니다.",
-   s:["다른 트랙터에 물려 재현되는지 확인.","7핀 6·7번 핀과 배선 확인.","24N(등화 7핀) 연결 상태 확인.","센서·밸브 일체형이면 교환 검토."]},
-
-  {g:"valve", c:"배기음", t:"릴레이밸브 배기구에서 계속 쉬~ 소리", k:"배기 소리 누기 쉬 소리 릴레이밸브 시트", src:"현장 증상",
-   m:"제동을 놓아도 배기구에서 공기가 계속 나오면 밸브 내부 시트가 닫히지 않는 상태입니다. 제동 해제가 늦고 압이 떨어집니다.",
-   w:"내부 시트·스프링 손상, 이물, 결빙입니다.",
-   s:["배기구에 비눗물 — 거품이 계속 부풀면 내부 손상.","드레인으로 물을 빼고 결빙 확인.","공급압이 규정보다 높지 않은지 확인.","밸브 교환 후 압력 테스트."]},
-
-  {g:"valve", c:"코일 저항", t:"솔레노이드 코일 저항 측정값", k:"코일 저항 11 21 옴 측정 밸브", src:"WABCO ABS 매뉴얼",
-   m:"24V 계통 ABS·EBS 밸브 코일은 11~21Ω 내외가 참고값입니다. 0Ω이면 합선, 무한대면 단선입니다.",
-   w:"값이 범위를 벗어나면 밸브 또는 배선 문제입니다.",
-   s:["시동 OFF, 커넥터 분리 후 측정.","같은 차의 다른 밸브와 비교.","코일 단자와 차체 접지 사이가 0Ω이면 합선.","배선 도통을 따로 확인한 뒤 밸브 판단."]},
-
-  /* ---- 전원 · 핀맵 ---- */
-  {g:"power", c:"SPN 251", t:"공급 전압 고장 (FMI 3·4·5)", k:"전원 전압 부족 과전압 단선 24v 배터리 방전", src:"WABCO TEBS-E",
-   m:"ECU에 들어오는 전압이 높거나(FMI 3) 낮거나(FMI 4) 끊겼다(FMI 5)는 뜻입니다. 전원이 부족하면 경고등을 끄지 못합니다.",
-   w:"7핀 커넥터 핀 벌어짐, 코일 케이블 단선, 트랙터 퓨즈, 배터리 방전입니다.",
-   s:["핀1–4 사이 26V 내외 확인(무부하).","점화 ON에서 핀2–3 사이 26V 내외 확인.","트랙터 ABS·EBS 퓨즈 확인.","부하를 걸었을 때 1~2V 이상 떨어지면 배선 부식."]},
-
-  {g:"power", c:"SPN 114", t:"진단 전원 부족", k:"진단 전원 진단기 연결 안됨 gio 전원", src:"WABCO TEBS-E",
-   m:"진단 커넥터·GIO 쪽 전원이 부족해 진단기나 연결 장치가 동작하지 않는 상태입니다.",
-   w:"진단 케이블, 7핀 전원, ECU 내부 공급입니다.",
-   s:["진단 케이블과 7핀 전원을 먼저 확인.","점화 ON에서 ECU 공급압 6.5bar 이상인지.","다른 케이블로 연결해 보기.","계속되면 ECU 측 점검."]},
-
-  {g:"power", c:"ISO 7638", t:"7핀 제동 커넥터 핀 배열과 측정값", k:"7핀 7638 핀맵 배열 커넥터 배선 캔 전원", src:"ISO 7638-1",
-   m:"트랙터와 트레일러의 제동 전원·경고등·CAN이 한 커넥터로 지나갑니다. 핀 배열을 헷갈리면 엉뚱한 곳을 재게 됩니다.",
-   w:"가장 흔한 것은 핀 벌어짐과 물 유입입니다.",
-   s:["핀1–4(밸브) 26V 내외, 점화 ON에서 핀2–3(전자) 26V 내외.","핀5는 정상일 때 개방 — 경고등 선.","핀6·7은 ISO 11992 CAN, 일반 CAN처럼 60Ω이 나오지 않음.","핀을 하나씩 흔들어 텐션 확인, 물기·녹 제거."],
-   tbl:{h:["핀","전선","기능"], r:[["1","적색 4mm²","밸브 + (30, 상시)"],["2","흑색 1.5mm²","전자장치 + (15, 점화)"],["3","황색 1.5mm²","전자장치 − (31)"],["4","갈색 4mm²","밸브 − (31)"],["5","백색 1.5mm²","경고장치(램프)"],["6","백록 1.5mm²","CAN-H (ISO 11992)"],["7","백갈 1.5mm²","CAN-L (ISO 11992)"]]}},
-
-  {g:"power", c:"24N", t:"등화 7핀(24N) 배열 — 국내 현장 기준", k:"24n 등화 7핀 미등 브레이크 깜빡이 후진 접지 결선", src:"ISO 1185 · 국내 배열",
-   m:"등화용 7핀입니다. 1번이 접지라서 등이 약해지면 여기부터 봅니다. 수입 트랙터는 유럽식 배열이 다를 수 있으니 소켓 뚜껑 각인을 확인하십시오.",
-   w:"등이 약하거나 같이 깜빡이면 접지 불량이 대부분입니다.",
-   s:["1번 흰색 선과 프레임 접지 볼트 녹 제거.","등기구 금속부에 임시 접지선을 대 보기.","소켓 안쪽 물기·부식 확인.","퓨즈를 새로 넣었는데 또 나가면 합선 — 다시 넣지 말 것."],
-   tbl:{h:["핀","색","기능"], r:[["1","흰색","접지"],["2","흑색","미등·후미등"],["3","황색","좌측 깜빡이"],["4","적색","브레이크등"],["5","녹색","우측 깜빡이"],["6","갈색","후진등"],["7","—","예비(차종에 따라 안개등)"]]}},
-
-  {g:"power", c:"24S", t:"보조 7핀(24S) 배열 — 백색 하우징", k:"24s 보조 상시전원 안개등 후진 결선", src:"ISO 3731",
-   m:"기본 등화로 부족한 기능(상시 전원·후진·안개등)을 보내는 보조 커넥터입니다. 24N과 하우징 색이 달라 서로 끼워지지 않습니다.",
-   w:"상시 전원이 안 들어오면 4번, 후진등이 안 들어오면 3번을 봅니다.",
-   s:["4번(적색)에 상시 24V가 있는지 확인.","6번(갈색)은 점화로 들어오는 전원.","3번(황색)은 후진, 7번(청색)은 안개등.","2번은 규격상 예비 — 차종에 따라 ABS 표시등으로 쓰기도 함."],
-   tbl:{h:["핀","색","기능"], r:[["1","흰색","공통 접지"],["2","흑색","예비(차종에 따라 ABS 표시)"],["3","황색","후진등"],["4","적색","상시 전원 (30)"],["5","녹색","접지 제어 신호"],["6","갈색","점화 전원 (15)"],["7","청색","후진 안개등"]]}},
-
-  {g:"power", c:"15핀", t:"15핀(ISO 12098) 배열 — 24N·24S 통합", k:"15핀 12098 핀맵 등화 통합 커넥터", src:"ISO 12098:2020",
-   m:"등화와 보조 기능을 한 커넥터로 모은 규격입니다. 24N·24S와 번호가 다르므로 어댑터를 쓸 때 반드시 대조해야 합니다. 10·11번 보조 접점은 제작사·연식에 따라 다릅니다.",
-   w:"같은 기능이 다른 번호에 있어 어댑터 결선 오류가 잦습니다.",
-   s:["제동등은 7번 (24N에서는 4번).","깜빡이는 1·2번 (24N에서는 3·5번).","14·15번은 제동이 아닌 일반 CAN.","어댑터를 만들었으면 기능을 하나씩 끝까지 시험."],
-   tbl:{h:["핀","기능","색"], r:[["1","좌측 깜빡이","황"],["2","우측 깜빡이","녹"],["3","후진 안개등","청"],["4","공통 접지","백"],["5","좌 미등·폭등·번호판","흑"],["6","우 미등·폭등·번호판","갈"],["7","제동등","적"],["8","후진등","분홍"],["9","상시 전원","주황"],["10","보조(연식별)","회"],["11","보조(연식별)","백/흑"],["12","축 리프트 장치","백/청"],["13","데이터 공통 접지","백/적"],["14","CAN-H","백/녹"],["15","CAN-L","백/갈"]]}},
-
-  {g:"power", c:"퓨즈", t:"트레일러 ABS·EBS 퓨즈가 끊겼다", k:"퓨즈 15a 20a 끊어짐 합선 차단기", src:"현장 기준",
-   m:"트랙터 퓨즈박스의 트레일러 ABS·EBS 퓨즈(보통 15~20A)가 끊기면 트레일러 제동 전원이 통째로 빠집니다.",
-   w:"배선 합선, 커넥터 물 유입, 과부하입니다.",
-   s:["퓨즈를 뽑아 눈으로 확인.","같은 용량으로만 교체 — 절대 키우지 말 것.","새 퓨즈가 바로 나가면 합선 — 다시 넣지 말고 배선부터.","철사·은박지로 때우면 다음은 배선 화재입니다."]},
-
-  {g:"power", c:"24N 비상전원", t:"7638이 죽었는데 브레이크등 전원으로 버티는 차", k:"24n 비상 전원 브레이크등 전원 대체 rss ecas 정지", src:"WABCO TEBS-E",
-   m:"TEBS-E는 7638 전원이 끊기면 브레이크등(24N) 전원으로 ECU를 살리는 안전 기능이 있습니다. 이때 LSV 제동 배분과 제한된 ABS만 동작하고 RSS·ECAS·GIO는 꺼집니다.",
-   w:"7핀 코일 케이블 손상이 원인인데, 브레이크를 밟아야만 램프가 뜨거나 동작이 되는 것처럼 보입니다.",
-   s:["브레이크를 밟을 때만 경고등이 살아나는지 확인.","7핀 핀1·2 전원과 코일 케이블 단선 확인.","브레이크등 회로(24N 4번) 퓨즈도 함께 확인.","이 상태로 장거리 운행하지 말 것 — 리프팅·ECAS가 안 움직입니다."]},
-
-  /* ---- CAN ---- */
-  {g:"can", c:"SPN 220", t:"트랙터–트레일러 데이터링크 두절 (ISO 11992)", k:"캔 can 통신 데이터링크 11992 두절 6번 7번", src:"WABCO TEBS-E",
-   m:"EBS가 트랙터와 주고받는 제동 데이터가 끊겼다는 뜻입니다. ISO 7638 6·7번 선 또는 5핀 케이블이 원인인 경우가 많습니다.",
-   w:"핀 벌어짐·물 유입, 5핀(캔 없는) 케이블 사용, 트랙터 쪽 CAN 고장입니다.",
-   s:["다른 트랙터에 물려 보기 — 트랙터/트레일러 구분.","7핀 6·7번 핀 상태와 꼬임 유지 확인.","5핀 케이블이 아닌지 확인(5핀은 CAN 없음).","트랙터 쪽 진단으로 CAN 이상 확인."]},
-
-  {g:"can", c:"SPN 231·639", t:"J1939 차량 CAN 통신 고장", k:"j1939 차량캔 통신 ecu", src:"WABCO ABS/EBS",
-   m:"차량 쪽 J1939 CAN에서 메시지를 받지 못하는 상태입니다. 트레일러 단독으로는 해결되지 않는 경우가 많습니다.",
-   w:"트랙터 배선, 진단 포트, 다른 ECU의 CAN 이상입니다.",
-   s:["다른 트랙터에 물려 코드가 사라지는지 확인.","진단 포트와 CAN 배선 확인.","차량 쪽 ECU 고장 코드 함께 보기.","트레일러 단독 교체는 마지막."]},
-
-  {g:"can", c:"CAN 측정", t:"CAN 전압·종단 확인 (일반 CAN과 다름)", k:"can 전압 종단저항 60옴 120옴 125k", src:"ISO 11992",
-   m:"ISO 7638 6·7번은 ISO 11992라 125kbit/s, 트랙터-트레일러 점대점입니다. 종단은 트랜시버 안에 있어 일반 CAN처럼 60Ω이 나오지 않습니다.",
-   w:"60Ω이 안 나온다고 케이블 불량으로 단정하면 멀쩡한 케이블을 갈게 됩니다.",
-   s:["핀6·7과 핀4 사이 전압이 각각 8~16V(1/3~2/3)인지.","6·7 사이에 120Ω 저항을 임의로 달지 말 것.","꼬임이 풀리거나 극성이 바뀌지 않았는지 확인.","일반 CAN 인터페이스로는 못 읽음 — ISO 11992 변환 필요."]},
-
-  /* ---- LSV · 높이 ---- */
-  {g:"height", c:"SPN 120·121·127·128", t:"하이트센서(높이센서) 신호 이상", k:"하이트 높이 레벨센서 에어서스 ecas 링크", src:"WABCO TEBS-E",
-   m:"에어서스펜션 차고를 읽는 높이센서 값이 이상하다는 뜻입니다. EBS가 축 하중을 잘못 계산하고, 리프팅축·ECAS도 같이 흔들립니다.",
-   w:"링크 휨·볼트 풀림, 커넥터 물 유입, 센서 마모입니다.",
-   s:["링크가 휘었거나 빠졌는지 눈으로 확인.","링크 볼트를 조이고 각도 확인.","커넥터 물기·녹 제거.","값이 고정되면 센서 교체 후 레벨 캘리브레이션."]},
-
-  {g:"height", c:"SPN 69", t:"축하중 센서 내부 고장", k:"축하중 하중센서 알엘 ALR 압력", src:"WABCO TEBS-E",
-   m:"EBS가 축 하중을 읽는 내부 센서 고장입니다. 공차·만차 제동력 배분이 틀어져 제동이 과하거나 모자랍니다.",
-   w:"센서 내부 손상, 에어벨로우 압력 신호 이상입니다.",
-   s:["에어벨로우 압력 실측값과 진단기 표시 비교.","공차·적차 파라미터 값이 실제와 맞는지.","에어라인 누기 확인.","반복되면 모듈레이터 점검."]},
-
-  {g:"height", c:"LSV", t:"공차에서 뒤가 잠기거나 제동이 약하다 (LSV)", k:"lsv 공차 잠김 제동력 배분 적차 플랫스팟", src:"WABCO TEBS-E",
-   m:"LSV는 하중에 맞춰 제동압을 나눠 주는 기능입니다. 공차에서 과하면 뒤 바퀴가 잠기고 플랫스팟이 생기며, 만차에서 모자라면 제동거리가 늘어납니다.",
-   w:"하중 판단값(파라미터·하이트센서) 오류, 에어벨로우 압력 신호 오류입니다.",
-   s:["진단기 공차·적차 제동압 값과 실측 압력 비교.","하이트센서 링크·커넥터 확인.","에어벨로우 압력과 축중이 맞는지.","파라미터는 PIN 권한 — 임의로 바꾸지 말 것."]},
-
-  /* ---- 리프팅축 ---- */
-  {g:"lift", c:"SPN 141·142", t:"리프팅축 밸브 1·2 고장", k:"리프팅 리프트 축밸브 승강 올라감 내려감", src:"WABCO TEBS-E",
-   m:"리프팅축을 올리고 내리는 솔레노이드 밸브 회로 고장입니다. 축이 안 올라가거나 공기가 계속 새면 여기부터 봅니다.",
-   w:"코일 단선, 커넥터 부식, 밸브 내부 이물·결빙입니다.",
-   s:["밸브 커넥터와 코일 저항 확인.","공급압과 리프트 벨로우 압력 확인.","버튼을 눌렀을 때 밸브가 딸깍하는지.","결빙이면 따뜻한 물수건으로 녹이기."]},
-
-  {g:"lift", c:"SPN 140", t:"트랙션 헬프(잔압 유지) 밸브", k:"트랙션헬프 기동보조 잔압 견인력", src:"WABCO TEBS-E",
-   m:"미끄러운 노면에서 구동축 접지력을 올리려고 리프팅축 압을 빼는 기능의 밸브입니다. 이게 안 되면 ABS 고장처럼 보입니다.",
-   w:"밸브 코일, 에어라인 누기, 높이센서 값입니다.",
-   s:["리프팅축 에어라인 누기 확인.","높이센서·축하중 값 확인.","밸브 커넥터와 코일 확인.","파라미터에서 트랙션 헬프 설정 확인."]},
-
-  {g:"lift", c:"SPN 112·158·159", t:"리프팅축 스위치·강제 하강 버튼", k:"리프팅 스위치 버튼 강제하강 상승 하강", src:"WABCO TEBS-E",
-   m:"운전석 스위치나 차체 버튼 신호가 ECU에 제대로 들어오지 않는다는 뜻입니다.",
-   w:"스위치 접점, 버튼 커넥터 물 유입, 배선 단선입니다.",
-   s:["버튼을 눌렀을 때 진단기 입력값이 바뀌는지.","스위치 커넥터와 배선 확인.","비 온 뒤 증상이면 물 유입 처리.","스위치 교체로 확인."]},
-
-  {g:"lift", c:"리프팅축 증상", t:"리프팅축이 안 올라가거나 안 내려간다", k:"리프팅축 안올라감 안내려감 에어 누기 벨로우", src:"현장 증상",
-   m:"밸브·공급압·높이센서·버튼 중 하나입니다. 올라가다 멈추면 압력 부족, 내려오지 않으면 배기 막힘입니다.",
-   w:"리프트 벨로우 손상, 에어라인 누기, 밸브 배기 막힘, 높이센서 오류입니다.",
-   s:["공급압과 리프트 벨로우 압력 확인.","에어라인·피팅 비눗물로 누기 확인.","밸브 배기구 막힘·결빙 확인.","높이센서 링크 상태 확인."]},
-
-  /* ---- 압력 · 에어 ---- */
-  {g:"prs", c:"SPN 144", t:"공급 압력 센서 (시스템 압력)", k:"공급압 시스템압 6.5 8.5 게이지", src:"WABCO TEBS-E",
-   m:"트레일러가 받는 공급 압력이 기준 범위를 벗어났다는 뜻입니다. 공급압이 낮으면 제동 해제도 늦습니다.",
-   w:"트랙터 공급압 부족, 커플링 패킹, 드레인 방치로 인한 수분·결빙입니다.",
-   s:["게이지로 공급압 6.5~8.5bar 확인.","적색 커플링 패킹 갈라짐·이물 확인.","드레인으로 물 빼기.","다른 트랙터에 물려 압력 비교."]},
-
-  {g:"prs", c:"FMI 15", t:"잔류 압력 — 브레이크를 놓아도 압이 남는다", k:"잔류압 잔압 브레이크 안풀림 드래그", src:"WABCO TEBS-E",
-   m:"제동을 해제했는데도 실린더에 압력이 남아 있다는 뜻입니다. 주행 중 브레이크가 끌려 디스크·드럼이 타고 연비가 떨어집니다.",
-   w:"밸브 시트 불량, 배기 막힘, 챔버 스프링, 배관 눌림입니다.",
-   s:["바퀴별로 제동 해제 후 드럼 온도 비교 — 뜨거운 바퀴가 범인.","릴레이밸브 배기구 막힘 확인.","에어라인 눌림·꺾임 확인.","챔버·슬랙 조정 상태 확인."]},
-
-  {g:"prs", c:"에어 누기", t:"에어 누기 찾는 순서", k:"에어 누기 비눗물 0.5bar 릴레이밸브 조인트", src:"현장 기준",
-   m:"누기는 귀로 찾기보다 비눗물로 찾는 것이 빠릅니다. 8bar까지 채우고 시동을 끈 뒤 10분을 세워 두고 봅니다.",
-   w:"릴레이밸브 배기구, 조인트, 커플링 패킹, 에어벨로우 순으로 많이 생깁니다.",
-   s:["8bar 채우고 시동 OFF, 10분 후 게이지 확인 (참고: 1분 0.5bar 이상이면 큰 편).","비눗물을 배기구·조인트·커플링에 뿌리기.","거품이 부푸는 자리가 그 지점.","조인트는 재조립, 배기구는 밸브 교환."]},
-
-  {g:"prs", c:"동절기", t:"동절기 결빙 응급처치", k:"겨울 결빙 얼음 드레인 에어드라이어 토치 금지", src:"현장 기준",
-   m:"겨울에 서는 차는 커플링 패킹, 드레인, 릴레이밸브 세 곳이 대부분입니다. 얼은 라인은 따뜻한 물수건으로 감싸 녹입니다.",
-   w:"드레인 미실시로 탱크에 물이 쌓이고, 에어드라이어(실리카겔)가 수명을 넘긴 경우입니다.",
-   s:["드레인을 완전히 열어 물이 마를 때까지 빼기.","얼은 밸브·호스는 따뜻한 물수건 — 토치·라이터 금지.","물이 계속 나오면 에어드라이어 교환 시기.","주차 전 드레인 습관화."]},
-
-  /* ---- Knorr ---- */
-  {g:"knorr", c:"Knorr 읽는 법", t:"크노르(Knorr) 블링크 코드 읽는 순서", k:"크노르 크노르브렘제 knorr kb4ta blink 블링크 진단", src:"Knorr-Bremse KB4TA",
-   m:"크노르 ABS·TEBS는 진단기 없이 경고등 깜빡임으로 코드를 볼 수 있습니다. 앞자리가 위치, 뒷자리가 내용입니다.",
-   w:"브레이크를 밟아 코드를 부르는 방식이라 순서를 틀리면 코드가 안 나옵니다.",
-   s:["차를 세우고 제동을 풀어 둔 채 시동 ON.","15초 안에 풋브레이크를 3번(현재 고장) 또는 4번(저장 고장) 밟았다 놓기.","약 5초 뒤 램프가 두 블록으로 깜빡임.","기록해 두고 표와 대조 — 5번은 삭제, 6번은 구성, 7번은 주행거리."]},
-
-  {g:"knorr", c:"Knorr 6-2", t:"크노르 — 전원부 전압 낮음", k:"크노르 전원 전압낮음 6-2 6-1 6-3 저전압", src:"Knorr-Bremse KB4TA",
-   m:"크노르 블링크 6번은 전원, 2번은 전압 낮음입니다. 6-1은 과전압, 6-3은 ISO 7638 1번 핀의 과도한 저항입니다.",
-   w:"핀 벌어짐, 코일 케이블 저항 증가, 트랙터 배터리·퓨즈입니다.",
-   s:["7핀 1번(밸브 +)과 4번(−) 사이 전압 확인.","다른 트랙터로 시험 — 전원 문제는 대개 트랙터 쪽.","퓨즈와 소켓 핀 텐션 확인.","부하 시 전압 강하(1~2V) 확인."]},
-
-  {g:"knorr", c:"Knorr 2-1", t:"크노르 — 센서 에어갭 과대", k:"크노르 에어갭 2-1 3-2 5-4 센서", src:"Knorr-Bremse KB4TA",
-   m:"크노르 블링크 2-1은 왼쪽 센서(SL) 에어갭 과대, 3-2는 오른쪽 센서(SR) 신호 상실, 5-4는 단선·단락입니다.",
-   w:"센서가 빠져 있거나 부시가 마모된 경우가 흔합니다.",
-   s:["센서를 끝까지 밀어 넣기.","허브 유격과 톤휠 확인.","센서 저항·출력 비교.","교체 후 도로 시험으로 코드 삭제 확인."]},
-
-  {g:"knorr", c:"Knorr TEBS", t:"크노르 TEBS G2 — TIM·ECUtalk로 코드 읽기", k:"크노르 크노르브렘제 tebs g2 tim ecutalk 진단 매직아이", src:"Knorr-Bremse",
-   m:"크노르 TEBS G2는 차체에 붙은 TIM(또는 Magic Eye) 모듈이나 ECUtalk로 고장을 읽습니다. 경고등은 트랙터 계기판의 황색(7638 5번)과 적색(CAN)으로 나옵니다.",
-   w:"경고등이 뜨는데 코드가 없으면 트랙터 전원·CAN부터 — 크노르도 전원 문제가 절반입니다.",
-   s:["다른 트랙터에 물려 경고등 재현 확인.","TIM이 있으면 활성·저장 고장을 직접 확인.","7638 5번(램프)·6·7번(CAN) 확인.","ECUtalk는 PIN과 전용 케이블이 필요."]},
-
-  /* ---- TEBS-E 세대·절차 ---- */
-  {g:"ecu", c:"E5·E6·E7", t:"TEBS-E 세대 구분 — 명판과 진단 식별자", k:"tebs-e 세대 e5 e6 e7 버전 명판 식별자 소프트웨어", src:"WABCO TEBS-E",
-   m:"같은 TEBS-E라도 세대마다 전원 관리와 파라미터가 다릅니다. 부품 주문과 진단 전에 명판 품번과 진단 식별자로 세대를 먼저 확인하십시오.",
-   w:"구세대용 소프트웨어로 신형 ECU를 열면 파라미터가 일부만 보이거나 쓰기가 막힙니다.",
-   s:["모듈레이터 명판의 품번과 세대 표기 확인.","진단기 첫 화면의 식별자(E5·E6·E7) 기록.","E6 이상은 진단 SW v6.02 이상인지 확인.","E7은 PIN 6자리 — 4자리 PIN은 맞지 않습니다."],
-   tbl:{h:["세대","시기","달라진 점"], r:[["E0~E2.5","2007~2012","기본 EBS·ABS·RSS, 국내에 아직 많음"],["E4~E5","2014~2015","계절 출발 보조, 점화 OFF 후 레벨 제어, TailGUARD"],["E6","2021","점화 OFF 시 Subsystem 1번 핀 전원 차단, 대기 시간 파라미터"],["E6.5","2023","E6 정비, SW v6.02 이상 필요"],["E7","2025","PIN 6자리, SUMS Mode, TRC·OptiLink·외부 ECAS 제외"]]}},
-
-  {g:"ecu", c:"Start-up", t:"모듈레이터 교체 후 경고등이 안 꺼진다", k:"스타트업 셋업 초기화 교체 경고등 안꺼짐 센서 할당", src:"WABCO TEBS-E",
-   m:"모듈레이터를 갈고 초기 셋업(Start-up)을 마치지 않으면 ECU가 미완료 상태로 남아 경고등이 계속 켜집니다. 고장이 아니라 절차가 남은 상태입니다.",
-   w:"압력 테스트·백업 테스트·ABS 센서 할당·경고등 네 단계 중 빠진 단계가 있습니다.",
-   s:["진단기 Start-up 메뉴에서 네 단계 완료 여부 확인.","ABS 센서 할당은 바퀴를 2km/h 이상으로 순서대로 돌려야 함.","공급압 6.5~8.5bar 유지 확인.","마친 뒤 저속과 30km/h 도로 시험."]},
-
-  {g:"ecu", c:"PIN", t:"TEBS-E 파라미터 — PIN 없이 되는 일", k:"pin 파라미터 쓰기 권한 잠금 초기화 보안", src:"WABCO TEBS-E",
-   m:"고장코드 읽기·삭제, 실시간 값, 차량 정보는 PIN 없이 됩니다. 파라미터 쓰기와 초기 셋업은 PIN이 필요합니다.",
-   w:"PIN을 여러 번 틀리면 잠깁니다. 반복 입력으로는 풀리지 않습니다.",
-   s:["읽기·삭제는 그대로 진행.","쓰기 전 원본 파라미터를 파일로 백업.","PIN은 교육 이수 경로로 확인 — 추측 입력 금지.","파라미터를 바꿨으면 반드시 Start-up."]}
-
-  ];
-
-  var BASICS = [
+var BASICS = [
 
   /* ---- 구조 · 결합 ---- */
   {n:"유볼트", en:"U-Bolt", g:"struct",
@@ -2649,6 +1859,7 @@ var freset = document.getElementById("freset");
 var cchipsEl = document.getElementById("cchips");
 var bchipsEl = document.getElementById("bchips");
 var qtbox = document.getElementById("qtbox");
+var xdecEl = document.getElementById("xdec");
 var fstate = { q: "", type: "all", cat: "all", bg: "all" };
 
 var stCodes = document.getElementById("stCodes");
@@ -2732,7 +1943,8 @@ function cardHtml(e, toks){
     '<p class="frow"><span class="lb2">의미</span>' + escHtml(e.m) + "</p>" +
     tbl +
     (e.w ? '<p class="frow"><span class="lb2">흔한 원인</span>' + escHtml(e.w) + "</p>" : "") +
-    (steps ? '<p class="frow"><span class="lb2">3분 점검</span></p><ol class="fsteps">' + steps + "</ol>" : "") +
+    (steps ? '<p class="frow"><span class="lb2">현장 점검 순서</span></p><ol class="fsteps">' + steps + "</ol>" : "") +
+    (e.e ? '<div class="fem"><b>응급 조치 · 안전선</b>' + escHtml(e.e) + "</div>" : "") +
     "</article>";
 }
 
@@ -2772,6 +1984,91 @@ function qtHtml(){
   h += "</div>";
   h += '<button class="qtmore" type="button" data-type-jump="1">기초 팁 ' + BASICS.length + '개 전체 보기 →</button>';
   return h;
+}
+
+
+/* ---------- 코드 해독: SPN+FMI, 블링크 두 자리 ---------- */
+function spnNums(c){
+  if (!/^SPN/i.test(c)) return [];
+  var out = [];
+  c.replace(/^SPN\s*/, "").split(/[·,\/]/).some(function(p){
+    p = p.trim();
+    if (/FMI/i.test(p)) return true;
+    var r = p.match(/^(\d+)\s*[~\-]\s*(\d+)$/);
+    if (r){ for (var i = +r[1]; i <= +r[2]; i++) out.push(i); }
+    else { var m = p.match(/\d+/); if (m) out.push(+m[0]); }
+    return false;
+  });
+  return out;
+}
+var BLINK_POS = { "1": "우전륜(1축 오른쪽)", "2": "좌전륜(1축 왼쪽)", "3": "우후륜", "4": "좌후륜", "5": "추가축 1", "6": "추가축 2" };
+
+function decodeQuery(q){
+  var s = String(q || "").toUpperCase().replace(/[–—]/g, "-").trim();
+  if (!s) return null;
+  var mB = s.match(/^([1-9])\s*-\s*([1-6])$/);
+  if (mB) return { kind: "blink", a: mB[1], b: mB[2] };
+  var mS = s.match(/SPN\s*([0-9]{1,4})/);
+  var mF = s.match(/FMI\s*([0-9]{1,2})/);
+  if (mS || (mF && /^FMI/.test(s))) return { kind: "spnfmi", spn: mS ? +mS[1] : null, fmi: mF ? +mF[1] : null };
+  return null;
+}
+function xCard(inner){ return '<article class="fcard xcard">' + inner + "</article>"; }
+function xFindSpn(n){
+  for (var i = 0; i < CODES.length; i++){
+    if (CODES[i].g === "fmi") continue;
+    if (spnNums(CODES[i].c).indexOf(n) > -1) return CODES[i];
+  }
+  return null;
+}
+function xFindFmi(n){
+  for (var i = 0; i < CODES.length; i++) if (CODES[i].c === "FMI " + n) return CODES[i];
+  return null;
+}
+function xFindBlink(d){
+  for (var i = 0; i < CODES.length; i++) if (CODES[i].c === "블링크 " + d + "-x") return CODES[i];
+  return null;
+}
+function stList(arr){
+  return (arr || []).map(function(x){ return "<li>" + escHtml(x) + "</li>"; }).join("");
+}
+function decodeHtml(d){
+  if (!d) return "";
+  if (d.kind === "blink"){
+    var t = xFindBlink(d.a), pos = BLINK_POS[d.b] || (d.b + "번 위치");
+    if (!t) return "";
+    return xCard(
+      '<div class="top"><span class="fcode">블링크 ' + d.a + "-" + d.b + "</span>" +
+      '<span class="falt">앞자리 ' + d.a + " · " + pos + "</span>" +
+      '<span class="fsrc">해독</span></div>' +
+      "<h4>" + escHtml(t.t) + " — " + escHtml(pos) + " 쪽</h4>" +
+      '<p class="frow"><span class="lb2">뜻</span>' + escHtml(t.m) + "</p>" +
+      '<p class="frow"><span class="lb2">원인</span>' + escHtml(t.w) + "</p>" +
+      '<p class="frow"><span class="lb2">점검 순서</span></p><ol class="fsteps">' +
+      stList([pos + " 커넥터를 빼서 핀·물기를 먼저 본다."].concat(t.s || [])) + "</ol>" +
+      (t.e ? '<div class="fem"><b>응급 조치 · 안전선</b>' + escHtml(t.e) + "</div>" : "")
+    );
+  }
+  var f = d.fmi ? xFindFmi(d.fmi) : null;
+  if (!f) return "";
+  var c = d.spn ? xFindSpn(d.spn) : null;
+  var title = (d.spn ? "SPN " + d.spn + " · " : "") + "FMI " + d.fmi;
+  var head = c ? escHtml(c.t) + " + " + escHtml(f.t) : escHtml(f.t);
+  var steps = [].concat(c ? (c.s || []) : []).concat(f.s || []);
+  var em = [].concat(c && c.e ? [c.e] : []).concat(f.e ? [f.e] : []).join(" ");
+  return xCard(
+    '<div class="top"><span class="fcode">' + title + "</span>" +
+    '<span class="falt">' + (c ? escHtml(c.c) : "부품 코드 없음") + "</span>" +
+    '<span class="fsrc">해독 · ' + escHtml(f.src) + "</span></div>" +
+    "<h4>" + head + "</h4>" +
+    (c ? '<p class="frow"><span class="lb2">부품</span>' + escHtml(c.m) + "</p>" : "") +
+    '<p class="frow"><span class="lb2">고장 형태</span>' + escHtml(f.m) + "</p>" +
+    '<p class="frow"><span class="lb2">흔한 원인</span>' +
+      escHtml([c && c.w, f.w].filter(Boolean).join(" / ")) + "</p>" +
+    '<p class="frow"><span class="lb2">현장 점검 순서</span></p><ol class="fsteps">' +
+      stList(steps.slice(0, 7)) + "</ol>" +
+    (em ? '<div class="fem"><b>응급 조치 · 안전선</b>' + escHtml(em) + "</div>" : "")
+  );
 }
 
 function renderSearch(){
@@ -2816,6 +2113,11 @@ function renderSearch(){
     html = codes.length ? codes.map(function(e){ return cardHtml(e, toks); }).join("") : emptyHtml();
   }
 
+  var dec = fstate.type === "basic" ? "" : decodeHtml(decodeQuery(fstate.q));
+  if (xdecEl){
+    xdecEl.innerHTML = dec;
+    xdecEl.hidden = !dec;
+  }
   flistEl.innerHTML = html;
 
   var nC = codes.length, nB = basics.length;
@@ -3172,8 +2474,17 @@ var DT = {"version":"1.0","updated":"2026-12-05","trees":[{"id":"lights","icon":
 })();
 
 /* ============================================================
-   sec.07 — 전국 샤시·특장 정비소 : 권역·태그·검색 필터
+   sec.07 — 전국 샤시·특장·상용차 정비소 (데이터 렌더)
    ============================================================ */
+var SHOPS = [{"n": "(주)VT신항종합정비","r": "bg","loc": "부산 강서구 · 자동차종합정비업","addr": "부산광역시 강서구 녹산산업북로 161-13(송정동)","tel": "051-972-0533","tags": ["신항"],"spec": "공개자료상 전문분야 미기재","note": "","src": "전국자동차정비업체표준데이터 기반 부산 강서구 목록"},{"n": "(주)세웅정비","r": "bg","loc": "부산 강서구 · 자동차종합정비업","addr": "부산광역시 강서구 녹산산업북로193번길 35","tel": "051-832-0999","tags": ["신항"],"spec": "공개자료상 전문분야 미기재","note": "","src": "전국자동차정비업체표준데이터 기반 부산 강서구 목록"},{"n": "(주)신항자동차","r": "bg","loc": "부산 강서구 · 자동차종합정비업","addr": "부산광역시 강서구 녹산산업북로 183(송정동)","tel": "051-831-4500","tags": ["신항"],"spec": "공개자료상 전문분야 미기재","note": "전국자동차정비업체표준데이터 기반. 대형·화물 취급 여부는 전화 확인.","src": "전국자동차정비업체표준데이터 기반 부산 강서구 목록"},{"n": "건운종합정비","r": "bg","loc": "경남 김해시 · 종합정비","addr": "경상남도 김해시 진례면 서부로436번길 15","tel": "055-323-9085","tags": ["3축","가변축"],"spec": "가변축·3축 지정정비","note": "","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "남부산모터스","r": "bg","loc": "부산 남구","addr": "부산광역시 남구 신선로 261","tel": "051-611-0600","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품 (용당화물차휴게소 내)","note": "","src": "스카니아 공식 딜러"},{"n": "대복카정비","r": "bg","loc": "경남 김해시 · 특장 정비","addr": "경남 김해시 흥동 47-8번지","tel": "055-334-095","tags": ["특장"],"spec": "특장 지정정비(한성특장)","note": "한성특장 홈페이지 표기 그대로. 전화번호 자릿수가 9자리로 보여 방문 전 확인 필요.","src": "한성특장 정비네트워크"},{"n": "대성검사정비","r": "bg","loc": "경남 창원시 마산회원구","addr": "경남 창원시 마산회원구 내서읍 중리공단로 179","tel": "055-232-2800","tags": ["타타대우","상용차"],"spec": "타타대우 정비·자동차검사","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대영기공사","r": "bg","loc": "경남 진주시","addr": "경남 진주시 남강로 1049","tel": "055-762-0388","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대우상용부산서비스","r": "bg","loc": "부산 강서구 · 자동차종합정비업","addr": "부산광역시 강서구 범방1로 6","tel": "051-941-2212","tags": ["대형트럭","상용차"],"spec": "대우상용차 서비스","note": "부산 조합 공개 목록의 전화번호와 공공데이터 주소를 결합. 팩스 051-941-2232.","src": "부산광역시 자동차검사정비 사업조합 업종별 정비업체 · 전국자동차정비업체표준데이터 기반 부산 강서구 목록"},{"n": "대우트럭통영정비사업소","r": "bg","loc": "경남 통영시","addr": "경남 통영시 통영해안로 571","tel": "055-645-2900","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "더원상용차서비스","r": "bg","loc": "경남 김해시","addr": "경남 김해시 진영읍 김해대로 245","tel": "055-724-0610","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "동문종합정비","r": "bg","loc": "울산 북구","addr": "울산광역시 북구 효자로 21","tel": "052-287-4545","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "두산종합정비","r": "bg","loc": "부산 강서구 · 자동차종합정비업","addr": "부산광역시 강서구 녹산산업북로 189","tel": "051-831-7979","tags": ["신항"],"spec": "공개자료상 전문분야 미기재","note": "","src": "전국자동차정비업체표준데이터 기반 부산 강서구 목록"},{"n": "디피에프서비스신항","r": "bg","loc": "부산 강서구 · 자동차전문정비업","addr": "부산광역시 강서구 가락대로 1273","tel": "051-973-3220","tags": ["신항","DPF"],"spec": "상호에 DPF 표기","note": "상호 기준 표기. DPF(매연저감장치) 취급 여부는 전화 확인.","src": "전국자동차정비업체표준데이터 기반 부산 강서구 목록"},{"n": "벤츠트럭 부산신항 서비스센터","r": "bg","loc": "경남 창원시 진해구","addr": "경남 창원시 진해구 안골로 52","tel": "055-552-4458","tags": ["벤츠","공식서비스","대형트럭","신항"],"spec": "액트로스 정비·부품","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "벤츠트럭 서부산 서비스센터","r": "bg","loc": "부산 강서구","addr": "부산광역시 강서구 과학산단로 126","tel": "051-972-6000","tags": ["벤츠","공식서비스","대형트럭"],"spec": "액트로스 정비·사고수리·판금도장","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "벤츠트럭 양산 서비스센터","r": "bg","loc": "경남 양산시","addr": "경남 양산시 물금읍 제방로 225","tel": "055-371-3867","tags": ["벤츠","공식서비스","대형트럭"],"spec": "액트로스 정비·부품","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "벤츠트럭 함안 서비스센터","r": "bg","loc": "경남 함안군","addr": "경남 함안군 군북면 장지4길 4","tel": "055-582-5432","tags": ["벤츠","공식서비스","대형트럭"],"spec": "액트로스 정비·부품","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "볼보트럭 남부산사업소","r": "bg","loc": "부산 남구","addr": "부산광역시 남구 신선로 235","tel": "051-621-6484","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 부산사업소","r": "bg","loc": "경남 양산시","addr": "경남 양산시 상북면 와곡3길 10","tel": "055-375-1160","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 부산신항사업소","r": "bg","loc": "경남 창원시 진해구","addr": "경남 창원시 진해구 신항2로 13-19","tel": "051-714-6050","tags": ["볼보","공식서비스","대형트럭","신항"],"spec": "볼보 트럭 정비·부품 (평일 야간조 운영)","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 사천사업소","r": "bg","loc": "경남 사천시","addr": "경남 사천시 축동면 두량로 59","tel": "055-852-4960","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 울산사업소","r": "bg","loc": "울산 울주군","addr": "울산광역시 울주군 온산읍 처용산업1길 82","tel": "052-237-7600","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 창녕사업소","r": "bg","loc": "경남 창녕군","addr": "경남 창녕군 영산면 영산도천로 448","tel": "055-521-0240","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭센터 김해","r": "bg","loc": "경남 김해시","addr": "경남 김해시 한림면 김해대로1538번길 14","tel": "1688-6040","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭코리아 신항사업소","r": "bg","loc": "부산 강서구 · 대형트럭 공식 서비스","addr": "부산광역시 강서구 과학산단로 126(구랑동)","tel": "051-714-6050","tags": ["대형트럭","공식서비스"],"spec": "볼보 트럭 공식 정비","note": "영업지점 대표전화 051-714-6052, 고객지원센터 080-038-1000.","src": "볼보트럭 신항지점"},{"n": "부경트럭모터스","r": "bg","loc": "부산 남구","addr": "부산 남구 우암로 114","tel": "051-714-1989","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "부산정비사업소","r": "bg","loc": "경남 양산시 · 특장 정비","addr": "경남 양산시 하북면 양산대로 2075(내원사입구)","tel": "055-375-3456","tags": ["특장"],"spec": "특장 지정정비(한성특장)","note": "한성특장 네트워크의 양산 소재 정비사업소.","src": "한성특장 정비네트워크"},{"n": "스카니아 신항","r": "bg","loc": "경남 창원시 진해구","addr": "경남 창원시 진해구 신항2로 19","tel": "055-543-5656","tags": ["스카니아","공식서비스","대형트럭","신항"],"spec": "스카니아 트랙터 정비·부품 (토요일 15시까지)","note": "","src": "스카니아 공식 딜러"},{"n": "스카니아 양산","r": "bg","loc": "경남 양산시","addr": "경남 양산시 동면 남양산2길 38","tel": "055-370-4000","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "스카니아 창원","r": "bg","loc": "경남 김해시","addr": "경남 김해시 진영읍 김해대로 245","tel": "055-346-5381","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "신동아정비","r": "bg","loc": "부산 사하구","addr": "부산 사하구 을숙도대로 581","tel": "051-205-9922","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "안전특장","r": "bg","loc": "경남 양산시 · 특장 정비","addr": "경남 양산시 하북면 삼각리 305-2","tel": "010-8910-0105","tags": ["특장"],"spec": "특장 지정정비(한성특장)","note": "","src": "한성특장 정비네트워크"},{"n": "에이엠특장써비스","r": "bg","loc": "부산 기장군 · 특장 A/S센터","addr": "부산광역시 기장군 장안읍 에코산단2로 64(기룡리 1154-12)","tel": "051-704-2092","tags": ["특장","A/S"],"spec": "에이엠특장 부산·경남 A/S","note": "A/S센터 번호와 공장등록 번호가 일치. 부산·울산·경남 영업사무소도 같은 번호.","src": "에이엠특장써비스 공장등록 공개자료 · 에이엠특장 전국 서비스센터·영업소 목록(2차 정리)"},{"n": "오성모터스","r": "bg","loc": "경남 사천시","addr": "경남 사천시 사천읍 구암두문로 154-13","tel": "","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "오토종합정비","r": "bg","loc": "울산 남구","addr": "울산광역시 남구 산업로 100","tel": "052-912-0011","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "유니카","r": "bg","loc": "울산 울주군","addr": "울산광역시 울주군 온양읍 남창로 24","tel": "052-239-3634","tags": ["3축","가변축"],"spec": "가변축·3축 지정정비","note": "","src": "한국쓰리축 A/S"},{"n": "이룸모터스","r": "bg","loc": "경남 함안군 · 종합정비","addr": "경남 함안군 군북면 민등길 24","tel": "010-3477-1048","tags": ["3축","가변축"],"spec": "가변축·3축 지정정비","note": "","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "일신종합특장","r": "bg","loc": "울산 울주군","addr": "울산광역시 울주군 청량읍 남창로 1369","tel": "052-267-9303","tags": ["특장","3축"],"spec": "특장 지정정비","note": "","src": "한성특장 네트워크"},{"n": "주진 대형 종합정비","r": "bg","loc": "부산 강서구 · 자동차종합정비업","addr": "부산광역시 강서구 녹산산업북로 185","tel": "051-971-1134","tags": ["신항","대형"],"spec": "상호에 '대형' 표기","note": "상호 기준 표기이며 취급 차종은 전화 확인.","src": "전국자동차정비업체표준데이터 기반 부산 강서구 목록"},{"n": "지원정비","r": "bg","loc": "경남 사천시 · 종합정비","addr": "경남 사천시 사천읍 구암두문로 133","tel": "055-855-8593","tags": ["3축","가변축"],"spec": "가변축·3축 지정정비","note": "","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "타타대우 직영정비 부산사업소","r": "bg","loc": "경남 양산시","addr": "경남 양산시 상북면 충렬로 477","tel": "055-375-4200","tags": ["타타대우","공식서비스","상용차"],"spec": "타타대우 직영 정비 (예약 08:30~16:50)","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "태명종합정비","r": "bg","loc": "울산 울주군","addr": "울산광역시 울주군 청량면 온산로 344-13","tel": "052-238-1844","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "프로정비","r": "bg","loc": "경남 김해시 · 특장 정비","addr": "경상남도 김해시 칠산로 443","tel": "010-3859-2798","tags": ["특장"],"spec": "특장 지정정비(한성특장)","note": "","src": "한성특장 정비네트워크"},{"n": "한국기술종합정비","r": "bg","loc": "경남 창원시 진해구 · 자동차종합정비업","addr": "경상남도 창원시 진해구 웅동로 212(두동)","tel": "055-541-5770","tags": ["3축","가변축","특장"],"spec": "가변축·3축 지정정비","note": "한국쓰리축 부산·경남 A/S 연락 010-8734-5460.","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "한진 부산지점","r": "bg","loc": "경남 양산시","addr": "경남 양산시 물금읍 제방로 225","tel": "055-371-3861","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품 (양산 ICD 내)","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "LK 쓰리축","r": "cap","loc": "인천 서구 · 특장 정비","addr": "인천광역시 서구 건진로 109번길 14","tel": "010-3968-0076","tags": ["3축"],"spec": "가변축·3축 지정정비","note": "","src": "한성특장 정비네트워크"},{"n": "고백자동차","r": "cap","loc": "경기 이천시","addr": "경기 이천시 부발읍 고백리 3-7","tel": "010-8544-6793","tags": ["특장","3축"],"spec": "특장 지정정비","note": "","src": "한성특장 네트워크"},{"n": "길갈1급공업사","r": "cap","loc": "경기 화성시","addr": "경기 화성시 비봉면 화성로 1567","tel": "031-355-0986","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "남안성특장모터스","r": "cap","loc": "경기 안성시","addr": "경기 안성시 미양면 안성대로 690","tel": "031-671-1175","tags": ["타타대우","특장","상용차"],"spec": "타타대우 정비·특장(탑차) 취급","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대성자동차공업(주)","r": "cap","loc": "경기 포천시 · 특장 정비","addr": "경기 포천시 신북면 중앙로 350","tel": "031-535-9711","tags": ["특장"],"spec": "특장 지정정비(한성특장)","note": "","src": "한성특장 정비네트워크"},{"n": "대우여주서비스","r": "cap","loc": "경기 여주시","addr": "경기 여주시 가남읍 여주남로 761-1","tel": "031-885-5667","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대우트럭 서인천사업소","r": "cap","loc": "인천 서구","addr": "인천 서구 북항로45번길 61","tel": "032-566-9712","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대우트럭경기남부","r": "cap","loc": "경기 수원시","addr": "경기 수원시 권선구 매송고색로 490","tel": "031-292-9788","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대우트럭김포정비사업소","r": "cap","loc": "인천 서구","addr": "인천 서구 원당대로205번길 14","tel": "032-569-6347","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대우트럭동부정비사업소","r": "cap","loc": "경기 광주시","addr": "경기 광주시 회덕길 19-11","tel": "031-797-8111","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대우트럭화성정비사업소","r": "cap","loc": "경기 화성시","addr": "경기 화성시 우정읍 포승향남로 1104-17","tel": "031-366-2732","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대일상용자동차공업사","r": "cap","loc": "경기 여주시","addr": "경기 여주시 장여로 1604","tel": "031-881-4542","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대정모터스","r": "cap","loc": "경기 평택시 · 특장 정비","addr": "경기 평택시 포승읍 포승향남로 399","tel": "031-683-0121","tags": ["3축","특장"],"spec": "가변축·3축 지정정비","note": "휴대 010-6323-1074.","src": "한성특장 정비네트워크 · (주)한국쓰리축 서비스 & A/S"},{"n": "모든쓰리축","r": "cap","loc": "인천 미추홀구 · 종합정비","addr": "인천광역시 미추홀구 아암대로227번길 34-2","tel": "032-888-1275","tags": ["3축"],"spec": "가변축·3축 지정정비","note": "휴대 010-3795-1275.","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "무촌자동차공업사","r": "cap","loc": "경기 이천시 · 종합정비","addr": "경기 이천시 부발읍 무촌로18번길 56-15","tel": "031-631-3887","tags": ["3축"],"spec": "가변축·3축 지정정비","note": "휴대 010-8474-8852.","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "베스트모터스","r": "cap","loc": "인천 중구","addr": "인천 중구 서해대로 106","tel": "032-887-7775","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "벤츠트럭 곤지암 서비스센터","r": "cap","loc": "경기 광주시","addr": "경기 광주시 곤지암읍 평촌길 100-9","tel": "031-763-8162","tags": ["벤츠","공식서비스","대형트럭"],"spec": "액트로스 정비·부품","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "벤츠트럭 연천 서비스센터","r": "cap","loc": "경기 연천군","addr": "경기 연천군 전곡읍 양연로 703","tel": "031-833-5997","tags": ["벤츠","공식서비스","대형트럭"],"spec": "액트로스 정비·부품","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "벤츠트럭 오산 서비스센터","r": "cap","loc": "경기 평택시","addr": "경기 평택시 진위면 남부대로 552","tel": "031-665-0076","tags": ["벤츠","공식서비스","대형트럭"],"spec": "액트로스 정비·부품","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "벤츠트럭 인천동구 서비스센터","r": "cap","loc": "인천 동구","addr": "인천 동구 중봉대로68번길 48","tel": "032-763-1600","tags": ["벤츠","공식서비스","대형트럭"],"spec": "액트로스 정비·부품·판금","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "벤츠트럭 인천중구 서비스센터","r": "cap","loc": "인천 중구","addr": "인천 중구 월미로 94","tel": "032-772-3486","tags": ["벤츠","공식서비스","대형트럭"],"spec": "액트로스 정비·부품","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "볼보트럭 김포사업소","r": "cap","loc": "경기 김포시","addr": "경기 김포시 통진읍 김포대로2051번길 3","tel": "031-998-8703","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 FH·FMX 정비·부품·진단","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 남양주사업소","r": "cap","loc": "경기 남양주시","addr": "경기 남양주시 화도읍 폭포로 207-29","tel": "031-559-4884","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 FH·FMX 정비·부품·진단","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 남인천사업소","r": "cap","loc": "인천 중구","addr": "인천 중구 서해대로 106","tel": "032-888-8985","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 비봉사업소","r": "cap","loc": "경기 화성시","addr": "경기 화성시 비봉면 푸른들판로 1255","tel": "031-355-9939","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 양주사업소","r": "cap","loc": "경기 양주시","addr": "경기 양주시 광적면 삼일로 189","tel": "031-855-4373","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 FH·FMX 정비·부품·진단","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 이천사업소","r": "cap","loc": "경기 이천시","addr": "경기 이천시 장호원읍 서동대로8809번길 165","tel": "031-643-3716","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 평택사업소","r": "cap","loc": "경기 평택시","addr": "경기 평택시 청북면 오금길 14-22","tel": "031-686-8390","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭센터 동탄","r": "cap","loc": "경기 화성시","addr": "경기 화성시 동탄구 동탄기흥로 64-106","tel": "1688-6001","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭센터 인천","r": "cap","loc": "인천 동구","addr": "인천 동구 염전로40번길 62","tel": "1688-6050","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품 (월~목 야간 운영)","note": "","src": "볼보트럭 공식 사업소"},{"n": "비봉종합자동차공업사","r": "cap","loc": "경기 안성시 · 특장 정비","addr": "경기 안성시 죽산면 삼죽로 288","tel": "031-672-3894","tags": ["특장"],"spec": "특장 지정정비(한성특장)","note": "","src": "한성특장 정비네트워크"},{"n": "비엔에스오토테크","r": "cap","loc": "경기 평택시","addr": "경기 평택시 안중읍 포승장안로 52","tel": "031-662-3800","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "서안성종합정비센터","r": "cap","loc": "경기 안성시 · 종합정비","addr": "경기 안성시 원곡면 만세로 1188","tel": "031-651-6124","tags": ["3축"],"spec": "가변축·3축 지정정비","note": "","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "서울특별시차량정비센터","r": "cap","loc": "서울 성동구","addr": "서울 성동구 가람길 117","tel": "02-2204-0712","tags": ["타타대우","상용차","공식서비스"],"spec": "타타대우 전문 정비 (관공 차량 다수)","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "성광공업사","r": "cap","loc": "인천 서구 · 특장 정비","addr": "인천광역시 서구 북항로120번길 30","tel": "010-5311-3384","tags": ["특장"],"spec": "특장 지정정비(한성특장)","note": "","src": "한성특장 정비네트워크"},{"n": "성우자동차","r": "cap","loc": "경기 군포시","addr": "경기 군포시 번영로 82","tel": "031-460-2755","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "성흥자동차공업사","r": "cap","loc": "경기 여주시","addr": "경기 여주시 세종로 240","tel": "0507-1321-5108","tags": ["특장","3축"],"spec": "특장 지정정비","note": "","src": "한성특장 네트워크"},{"n": "스카니아 김포","r": "cap","loc": "경기 김포시","addr": "경기 김포시 양촌읍 황금산단2로 59","tel": "031-986-5031","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "스카니아 동탄","r": "cap","loc": "경기 화성시","addr": "경기 화성시 동탄산단8길 53","tel": "031-377-7092","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "스카니아 북부(포천)","r": "cap","loc": "경기 포천시","addr": "경기 포천시 내촌면 내진로 314","tel": "031-532-6991","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "스카니아 인천","r": "cap","loc": "인천 중구","addr": "인천광역시 중구 축항대로 291번길 10","tel": "032-885-5320","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "신여주상사","r": "cap","loc": "경기 여주시","addr": "경기 여주시 웅골로 3","tel": "031-882-2227","tags": ["3축","가변축","타이어"],"spec": "한국쓰리축 지정 — 타이어·가변축","note": "","src": "한국쓰리축 A/S"},{"n": "영원자동차공업 제2공장","r": "cap","loc": "경기 포천시","addr": "경기 포천시 소흘읍 광릉수목원로 1177-1","tel": "031-544-9001","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "영진모터스","r": "cap","loc": "경기 파주시","addr": "경기 파주시 월롱면 홀작로 107","tel": "031-945-7590","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "오토벤쳐","r": "cap","loc": "경기 파주시","addr": "경기 파주시 월롱면 통일로 834","tel": "031-927-9256","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "용인특장","r": "cap","loc": "경기 용인시","addr": "경기 용인시 처인구 이동읍 삼배울로 68","tel": "010-8872-9802","tags": ["특장","3축"],"spec": "특장 지정정비","note": "","src": "한성특장 네트워크"},{"n": "이맥스","r": "cap","loc": "경기 평택시","addr": "경기 평택시 포승읍 포승서로 295","tel": "031-683-5800","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "차세대공업사","r": "cap","loc": "인천 동구","addr": "인천 동구 중봉대로 77","tel": "032-887-8055","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "큰별공업사","r": "cap","loc": "경기 남양주시 · 특장 정비","addr": "경기 남양주시 화도읍 폭포로 207-11","tel": "010-3712-2403","tags": ["특장"],"spec": "특장 지정정비(한성특장)","note": "","src": "한성특장 정비네트워크"},{"n": "타타대우 직영정비 경인사업소","r": "cap","loc": "인천 서구","addr": "인천 서구 북항로31번길 52","tel": "032-584-5523","tags": ["타타대우","공식서비스","상용차"],"spec": "타타대우 직영 정비 (예약 08:30~16:50)","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "태영공업사","r": "cap","loc": "경기 양주시 · 특장 정비","addr": "경기 양주시 백석읍 중앙로 108","tel": "031-879-8036","tags": ["3축","특장"],"spec": "가변축·3축 지정정비","note": "휴대 010-6332-7119.","src": "한성특장 정비네트워크 · (주)한국쓰리축 서비스 & A/S"},{"n": "플라잉모터스","r": "cap","loc": "서울 강서구","addr": "서울 강서구 방화대로 22","tel": "02-2667-0453","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "한국특장","r": "cap","loc": "경기 화성시","addr": "경기 화성시 남양읍 주석로 370-10","tel": "031-366-2224","tags": ["특장","3축","상용차"],"spec": "탑차·윙바디 특장 정비","note": "","src": "한성특장 네트워크"},{"n": "한진 경기지점","r": "cap","loc": "경기 의왕시","addr": "경기 의왕시 창말로 39","tel": "031-461-7104","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "1급 신혁자동차공업사","r": "cc","loc": "충북 증평군 · 종합정비","addr": "충북 증평군 증평읍 하평로 31-13","tel": "043-838-4589","tags": ["3축"],"spec": "가변축·3축 지정정비","note": "","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "고대모터스","r": "cc","loc": "충남 당진시","addr": "충남 당진시 고대면 보덕포로 488","tel": "041-353-3803","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품 (당진항 인근)","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "금강자동차서비스","r": "cc","loc": "세종 부강면","addr": "세종특별자치시 부강면 연청로 745-46","tel": "044-263-3901","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비 (중부복합물류 내)","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "뉴오토홈","r": "cc","loc": "충남 논산시","addr": "충남 논산시 은진면 매죽헌로 94-48","tel": "041-742-2239","tags": ["타타대우","특장","상용차"],"spec": "타타대우 정비·특장 정비","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "당진모터스","r": "cc","loc": "충남 당진시","addr": "충남 당진시 신평면 신평길 214","tel": "041-363-5361","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대성사","r": "cc","loc": "대전 대덕구","addr": "대전 대덕구 상서동 325-5","tel": "042-932-6620","tags": ["특장","3축"],"spec": "특장 지정정비","note": "","src": "한성특장 네트워크"},{"n": "대우대덕정비사업소","r": "cc","loc": "대전 대덕구","addr": "대전 대덕구 신일동로 7","tel": "042-935-0981","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대우오창정비사업소","r": "cc","loc": "충북 진천군","addr": "충북 진천군 문백면 문진로 426","tel": "043-537-9733","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대우트럭예산정비사업소","r": "cc","loc": "충남 예산군","addr": "충남 예산군 예산읍 충서로 1298","tel": "041-335-3371","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "동진특장","r": "cc","loc": "충북 제천시 · 특장 정비","addr": "충북 제천시 원강저로 11","tel": "043-647-1185","tags": ["특장"],"spec": "특장 지정정비(한성특장)","note": "","src": "한성특장 정비네트워크"},{"n": "두성특장(주) 본사","r": "cc","loc": "충남 아산시 · 제조사 본사 A/S","addr": "충남 아산시 인주면 아산호로 95(모원리 15-22)","tel": "041-536-0900","tags": ["제조사","특장","A/S"],"spec": "무빙워킹카·트레일러 제조사 A/S","note": "본사 대표번호. 전국 AS 대리점은 별도 문의.","src": "두성특장(주) 공장등록 공개자료 · 상용차매거진 — 두성특장 전국 AS 대리점망(12개 거점)"},{"n": "명성모터스","r": "cc","loc": "충북 음성군","addr": "충북 음성군 감곡면 중간말길16번길 61","tel": "043-882-9191","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "벤츠트럭 서산 서비스센터","r": "cc","loc": "충남 서산시","addr": "충남 서산시 성연면 메지골길 3","tel": "041-664-6116","tags": ["벤츠","공식서비스","대형트럭"],"spec": "액트로스 정비·부품","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "벤츠트럭 제천 서비스센터","r": "cc","loc": "충북 제천시","addr": "충북 제천시 강저로 47","tel": "043-642-0120","tags": ["벤츠","공식서비스","대형트럭"],"spec": "액트로스 정비·부품·판금도장","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "벤츠트럭 청원 서비스센터","r": "cc","loc": "충북 청주시","addr": "충북 청주시 서원구 남이면 연청로 1288-8","tel": "043-260-6611","tags": ["벤츠","공식서비스","대형트럭"],"spec": "액트로스 정비·부품","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "보령건설기계서비스","r": "cc","loc": "충남 보령시","addr": "충남 보령시 보령남로 130-10","tel": "041-936-1945","tags": ["타타대우","상용차","건설기계"],"spec": "타타대우·건설기계 정비","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "볼보트럭 부여사업소","r": "cc","loc": "충남 부여군","addr": "충남 부여군 구룡면 흥수로 397-4","tel": "041-832-8884","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 서산사업소","r": "cc","loc": "충남 서산시","addr": "충남 서산시 음암면 운암로 648-10","tel": "041-668-0114","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 제천사업소","r": "cc","loc": "충북 제천시","addr": "충북 제천시 청풍호로 510","tel": "043-643-3716","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 천안사업소","r": "cc","loc": "세종 소정면","addr": "세종특별자치시 소정면 세종로 4243","tel": "044-865-7575","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 청원사업소","r": "cc","loc": "충북 청주시","addr": "충북 청주시 서원구 현도면 우록길 15-26","tel": "043-269-4491","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품 (대전지점 병설)","note": "","src": "볼보트럭 공식 사업소"},{"n": "상지공업사","r": "cc","loc": "충북 청주시 · 종합정비","addr": "충북 청주시 청원구 토성로362번길 92","tel": "010-8483-8892","tags": ["3축","IVECO"],"spec": "가변축·3축 지정정비(IVECO 서비스센터 내)","note": "한국쓰리축 목록에 IVECO 서비스센터 내로 표기.","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "서울모터스","r": "cc","loc": "대전 대덕구","addr": "대전 대덕구 갑천도시고속도로 1079","tel": "042-639-4646","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "선경공업사","r": "cc","loc": "충북 제천시","addr": "충북 제천시 장평천로 49","tel": "043-645-4677","tags": ["3축","가변축"],"spec": "가변축·3축 지정정비","note": "","src": "한국쓰리축 A/S"},{"n": "선광모터스 예산센터","r": "cc","loc": "충남 예산군","addr": "충남 예산군 응봉면 응봉로 98","tel": "041-404-7241","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "선광모터스 청주","r": "cc","loc": "충북 청주시","addr": "충북 청주시 서원구 현도면 선동2길 241","tel": "043-260-3243","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "성래카공업사","r": "cc","loc": "충남 서산시 · 종합정비","addr": "충남 서산시 공림5길 24","tel": "041-669-9977","tags": ["3축"],"spec": "가변축·3축 지정정비","note": "","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "성우이노웍스","r": "cc","loc": "충북 옥천군 · 종합정비","addr": "충북 옥천군 옥천읍 중앙로 135","tel": "043-938-9990","tags": ["3축"],"spec": "가변축·3축 지정정비","note": "옥천IC 만남의광장 인근으로 표기.","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "신세계공업사","r": "cc","loc": "충남 천안시 · 특장 정비","addr": "충남 천안시 동남구 청당산업길 19-9","tel": "041-554-5444","tags": ["특장"],"spec": "특장 지정정비(한성특장)","note": "","src": "한성특장 정비네트워크"},{"n": "신일카정비센터(대성사·신일정비)","r": "cc","loc": "대전 대덕구 · 종합정비","addr": "대전광역시 대덕구 신탄진로315번길 50","tel": "042-623-4500","tags": ["3축","특장"],"spec": "가변축·3축 지정정비","note": "","src": "한성특장 정비네트워크 · (주)한국쓰리축 서비스 & A/S"},{"n": "아산대우상사","r": "cc","loc": "충남 아산시","addr": "충남 아산시 둔포면 장영실로 929-35","tel": "041-534-0794","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "자일청주서비스","r": "cc","loc": "충북 청주시","addr": "충북 청주시 흥덕구 사운로 370","tel": "043-267-9091","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "제천대우","r": "cc","loc": "충북 제천시","addr": "충북 제천시 단양로 3084","tel": "043-647-7290","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "중원모터스 옥천","r": "cc","loc": "충북 옥천군","addr": "충북 옥천군 옥천읍 매동로 68","tel": "043-731-7838","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "청룡자동차정비사업소","r": "cc","loc": "세종특별자치시 · 종합정비","addr": "세종특별자치시 소정면 차령고개로 1081-1","tel": "044-563-4204","tags": ["3축"],"spec": "가변축·3축 지정정비","note": "대표전화 044-563-4204~5.","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "피이테크","r": "cc","loc": "충남 아산시 · 특장 정비","addr": "충남 아산시 둔포면 봉신로 138-24","tel": "010-2011-1300","tags": ["특장"],"spec": "특장 지정정비(한성특장)","note": "","src": "한성특장 정비네트워크"},{"n": "해운공업 제천","r": "cc","loc": "충북 제천시","addr": "충북 제천시 단양로 3316","tel": "043-644-8500","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "현대공업사","r": "cc","loc": "충북 충주시","addr": "충북 충주시 충주호수로 59","tel": "043-843-8500","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "(주)강변","r": "hn","loc": "전남 광양시 · 특장 정비","addr": "전남 광양시 광양읍 초남2공단2길 80","tel": "061-762-8572","tags": ["특장"],"spec": "특장 지정정비(한성특장)","note": "","src": "한성특장 정비네트워크"},{"n": "(주)한국쓰리축 본사·장성공장","r": "hn","loc": "전남 장성군 · 제조사 직영","addr": "전남광주통합특별시 장성군 동화면 원남평길 15-21","tel": "061-390-8700","tags": ["3축","가변축","제조사"],"spec": "가변축·3축 제조사 직영 서비스","note": "야간 010-8812-5460. 주간 061-390-8723/8724.","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "(주)한일특장","r": "hn","loc": "광주 광산구 · 특장 정비","addr": "전남광주통합특별시 광산구 도천남길 82","tel": "062-952-3780","tags": ["3축","특장"],"spec": "가변축·3축 지정정비","note": "","src": "한성특장 정비네트워크 · (주)한국쓰리축 서비스 & A/S"},{"n": "국도특장","r": "hn","loc": "전북 김제시 · 특장 정비","addr": "전북특별자치도 김제시 백구면 백구공단길 23","tel": "063-212-3266","tags": ["특장"],"spec": "특장 지정정비(한성특장)","note": "","src": "한성특장 정비네트워크"},{"n": "대우남원정비사업소","r": "hn","loc": "전북 남원시","addr": "전북 남원시 춘향로 351","tel": "063-625-9666","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대우상용전북","r": "hn","loc": "전북 완주군","addr": "전북 완주군 삼례읍 삼봉로 171","tel": "063-291-7500","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대우트럭동양","r": "hn","loc": "광주 광산구","addr": "광주광역시 광산구 소촌로 111","tel": "062-945-0104","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대우트럭동양 광주남구","r": "hn","loc": "광주 남구","addr": "광주광역시 남구 송암로58번길 24","tel": "062-716-1800","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대우트럭동양순천광양사업소","r": "hn","loc": "전남 광양시","addr": "전남 광양시 광양읍 초남2공단2길 88","tel": "061-761-8660","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품 (광양항 배후)","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대화특장","r": "hn","loc": "전남 장성군 · 특장 정비","addr": "전남광주통합특별시 장성군 동화면 수연로 68-11","tel": "010-7225-7415","tags": ["3축","특장"],"spec": "가변축·3축 지정정비","note": "","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "동양 광주센터","r": "hn","loc": "광주 남구","addr": "광주광역시 남구 송암로 58번길 45","tel": "062-673-5568","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "동양 목포센터","r": "hn","loc": "전남 목포시","addr": "전남 목포시 대양동 1183","tel": "","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "동양 순천센터","r": "hn","loc": "전남 순천시","addr": "전남 순천시 서면 매천로 375","tel": "061-753-8500","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "무왕1급자동차공업사","r": "hn","loc": "전북 익산시","addr": "전북 익산시 무왕로31길 416","tel": "063-833-9621","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "문일자동차공업사","r": "hn","loc": "전북 군산시 · 종합정비","addr": "전북특별자치도 군산시 외항로 377-7","tel": "063-461-4844","tags": ["3축"],"spec": "가변축·3축 지정정비","note": "","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "벤츠트럭 광양 서비스센터","r": "hn","loc": "전남 광양시","addr": "전남 광양시 광양읍 제철로 256","tel": "061-794-0675","tags": ["벤츠","공식서비스","대형트럭"],"spec": "액트로스 정비·부품","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "벤츠트럭 광주 서비스센터","r": "hn","loc": "광주 광산구","addr": "광주광역시 광산구 평동산단3번로 105","tel": "062-944-4936","tags": ["벤츠","공식서비스","대형트럭"],"spec": "액트로스 정비·부품","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "벤츠트럭 전주 서비스센터","r": "hn","loc": "전북 김제시","addr": "전북 김제시 금구면 용지리 430-1","tel": "063-544-1118","tags": ["벤츠","공식서비스","대형트럭"],"spec": "액트로스 정비·부품","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "볼보트럭 광양사업소","r": "hn","loc": "전남 광양시","addr": "전남 광양시 광양읍 익신산단3길 5","tel": "061-761-8119","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 광주사업소","r": "hn","loc": "광주 광산구","addr": "광주광역시 광산구 상완길 190","tel": "062-951-8122","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 동광양사업소","r": "hn","loc": "전남 광양시","addr": "전남 광양시 옥곡면 신금산단5길 5","tel": "061-772-9988","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 목포사업소","r": "hn","loc": "전남 무안군","addr": "전남 무안군 삼향읍 국사로 5-5","tel": "061-287-1148","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 전주사업소","r": "hn","loc": "전북 김제시","addr": "전북 김제시 금구면 애통길 122","tel": "063-546-2355","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "부광자동차정비공업사","r": "hn","loc": "전남 여수시","addr": "전남 여수시 여수산단로 238","tel": "061-685-9899","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품 (여수산단 내)","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "산단자동차정비(주)","r": "hn","loc": "전남 순천시 · 종합정비","addr": "전남광주통합특별시 순천시 해룡면 여순로 1166","tel": "010-6669-5733","tags": ["3축"],"spec": "가변축·3축 지정정비","note": "","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "우성모터스","r": "hn","loc": "전북 완주군","addr": "전북 완주군 삼례읍 효행로 93","tel": "063-291-0220","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "유로트럭","r": "hn","loc": "전남 목포시 · 특장 정비","addr": "전남광주통합특별시 목포시 대박길 118-50","tel": "061-281-9473","tags": ["3축","특장"],"spec": "가변축·3축 지정정비","note": "한국쓰리축은 대박길 118-50, 한성특장은 대양동 318-24로 주소가 다르게 표기. 방문 전 확인.","src": "한성특장 정비네트워크 · (주)한국쓰리축 서비스 & A/S"},{"n": "제일정비","r": "hn","loc": "전북 전주시","addr": "전북 전주시 덕진구 신행로 73","tel": "063-211-8991","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "타타대우 직영정비 충호남사업소","r": "hn","loc": "전북 군산시","addr": "전북특별자치도 군산시 성산면 안정길 8-89","tel": "063-453-1900","tags": ["타타대우","공식서비스","상용차"],"spec": "타타대우 직영 정비 (예약 08:30~16:50)","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "태인모터스","r": "hn","loc": "전북 정읍시","addr": "전북 정읍시 태인면 석지로 1288","tel": "063-538-1200","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "평화상사","r": "hn","loc": "전남 여수시","addr": "전남 여수시 여수산단로 292","tel": "061-685-6344","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "가산아이씨종합정비","r": "dg","loc": "경북 칠곡군","addr": "경북 칠곡군 가산면 경북대로 1735","tel": "054-972-1800","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "갑을종합정비","r": "dg","loc": "경북 경산시","addr": "경북 경산시 진량읍 동자1길 25","tel": "053-853-7562","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "광범특장","r": "dg","loc": "대구 달성군 · 특장 정비","addr": "대구광역시 달성군 현풍읍 지동길 216","tel": "053-326-0325","tags": ["특장","윙바디"],"spec": "특장(윙·탑 협력정비점)","note": "한성특장 목록에서 '윙·탑 협력정비점'으로 표기.","src": "한성특장 정비네트워크"},{"n": "구미특장정비","r": "dg","loc": "경북 구미시 · 특장 정비","addr": "경북 구미시 거양길 255(양호동)","tel": "054-461-5333","tags": ["3축","특장"],"spec": "가변축·3축 지정정비","note": "","src": "한성특장 정비네트워크 · (주)한국쓰리축 서비스 & A/S"},{"n": "구일건설기계공업","r": "dg","loc": "대구 달서구","addr": "대구광역시 달서구 호산로 48","tel": "053-592-9191","tags": ["타타대우","상용차","건설기계"],"spec": "타타대우·건설기계 정비","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "남대구1급자동차정비센터(㈜남대구터미널)","r": "dg","loc": "대구 달서구 · 자동차종합정비업","addr": "대구광역시 달서구 성서공단로 346(월성동 890)","tel": "010-4262-4615","tags": ["3축","가변축","특장"],"spec": "가변축·3축 지정정비","note": "","src": "한성특장 정비네트워크 · (주)한국쓰리축 서비스 & A/S"},{"n": "대경카","r": "dg","loc": "대구 달성군 · 특장 정비","addr": "대구광역시 달성군 화원읍 비슬로481길 38","tel": "010-4444-3433","tags": ["특장"],"spec": "특장 지정정비(한성특장)","note": "","src": "한성특장 정비네트워크"},{"n": "대우트럭대구경북판매","r": "dg","loc": "경북 칠곡군","addr": "경북 칠곡군 왜관읍 칠곡대로 1921","tel": "054-971-9300","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대화타이어카센터","r": "dg","loc": "경북 경주시 · 타이어·정비","addr": "경북 경주시 외동읍 산업로 2246","tel": "010-9052-8460","tags": ["3축","타이어"],"spec": "가변축·3축 지정정비","note": "","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "동성건설기계","r": "dg","loc": "경북 울진군","addr": "경북 울진군 평해읍 동해대로 720-11","tel": "054-787-0628","tags": ["타타대우","상용차","건설기계"],"spec": "타타대우·건설기계 정비","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "명성갑을정비","r": "dg","loc": "경북 안동시","addr": "경북 안동시 풍산읍 유통단지길 147","tel": "054-855-7562","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "벤츠트럭 대구 서비스센터","r": "dg","loc": "경북 칠곡군","addr": "경북 칠곡군 왜관읍 현대로 133","tel": "054-701-0015","tags": ["벤츠","공식서비스","대형트럭"],"spec": "액트로스 정비·부품","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "벤츠트럭 포항 서비스센터","r": "dg","loc": "경북 포항시","addr": "경북 포항시 남구 대송면 철강산단로 34번길 28","tel": "054-286-3838","tags": ["벤츠","공식서비스","대형트럭"],"spec": "액트로스 정비·종합검사·부품","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "볼보트럭 대구사업소","r": "dg","loc": "대구 달서구","addr": "대구광역시 달서구 호산로 48","tel": "053-591-9177","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 왜관사업소","r": "dg","loc": "경북 칠곡군","addr": "경북 칠곡군 지천면 칠곡대로 1937","tel": "054-973-5900","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 포항사업소","r": "dg","loc": "경북 포항시","addr": "경북 포항시 남구 섬안로45번길 26","tel": "054-285-6000","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "삼정정비","r": "dg","loc": "경북 경산시 · 종합정비","addr": "경북 경산시 진량읍 대구대로 622","tel": "010-7543-3505","tags": ["3축"],"spec": "가변축·3축 지정정비","note": "","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "성은종합정비","r": "dg","loc": "경북 구미시","addr": "경북 구미시 비산로 71-2","tel": "054-464-0061","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "수정카","r": "dg","loc": "경북 칠곡군 · 특장 정비","addr": "경북 칠곡군 왜관읍 삼청6길 10","tel": "070-4248-4224","tags": ["특장"],"spec": "특장 지정정비(한성특장)","note": "","src": "한성특장 정비네트워크"},{"n": "신흥타이어종합정비","r": "dg","loc": "경북 상주시 · 타이어·정비","addr": "경북 상주시 북상주로 181","tel": "054-534-6304","tags": ["3축","타이어"],"spec": "가변축·3축 지정정비","note": "","src": "(주)한국쓰리축 서비스 & A/S"},{"n": "자일포항서비스","r": "dg","loc": "경북 포항시","addr": "경북 포항시 남구 연일읍 철강로 119","tel": "054-285-1122","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "제일자동차정비공장","r": "dg","loc": "경북 상주시","addr": "경북 상주시 함창읍 함창로 503","tel": "054-541-6130","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "지엔비모터스","r": "dg","loc": "경북 칠곡군","addr": "경북 칠곡군 지천면 금호로 296","tel": "054-976-9933","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "지엔비모터스 포항센터","r": "dg","loc": "경북 포항시","addr": "경북 포항시 흥해읍 소티재로 422-4","tel": "054-262-9495","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "(주)평화로공업사","r": "gw","loc": "제주 제주시","addr": "제주특별자치도 제주시 애월읍 평화로 2551-3","tel": "064-799-3238","tags": ["3축","특장"],"spec": "가변축·3축 지정정비","note": "","src": "한국쓰리축 A/S"},{"n": "JT모터스","r": "gw","loc": "제주 서귀포시","addr": "제주특별자치도 서귀포시 토평공단로 115번길 39","tel": "064-732-9971","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "RG공업사","r": "gw","loc": "강원 강릉시 · 특장 정비","addr": "강원특별자치도 강릉시 경강로2408번길 9","tel": "010-4330-6902","tags": ["특장"],"spec": "특장 지정정비(한성특장)","note": "","src": "한성특장 정비네트워크"},{"n": "강원대우자동차","r": "gw","loc": "강원 강릉시","addr": "강원특별자치도 강릉시 강변로534번길 11","tel": "033-653-3516","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "금동종합정비","r": "gw","loc": "강원 동해시","addr": "강원특별자치도 동해시 공단2로 7-11","tel": "033-521-5000","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "대우트럭제주정비사업소","r": "gw","loc": "제주 제주시","addr": "제주특별자치도 제주시 선반로 99","tel": "064-756-6246","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "동영카","r": "gw","loc": "강원 홍천군 · 특장 정비","addr": "강원특별자치도 홍천군 북방면 홍천로 171","tel": "033-433-9700","tags": ["특장"],"spec": "특장 지정정비(한성특장)","note": "","src": "한성특장 정비네트워크"},{"n": "벤츠트럭 제주 서비스센터","r": "gw","loc": "제주 제주시","addr": "제주특별자치도 제주시 애월읍 항몽로 505","tel": "064-799-4398","tags": ["벤츠","공식서비스","대형트럭"],"spec": "액트로스 정비·부품","note": "","src": "메르세데스-벤츠 트럭 공식"},{"n": "볼보트럭 동해사업소","r": "gw","loc": "강원 동해시","addr": "강원특별자치도 동해시 동해대로 4497","tel": "033-534-7799","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "볼보트럭 제주사업소","r": "gw","loc": "제주 제주시","addr": "제주특별자치도 제주시 애월읍 하소로 702","tel": "064-803-8099","tags": ["볼보","공식서비스","대형트럭"],"spec": "볼보 트럭 정비·부품","note": "","src": "볼보트럭 공식 사업소"},{"n": "성일상사","r": "gw","loc": "강원 동해시 · 특장 정비","addr": "강원특별자치도 동해시 삼화로 211","tel": "033-534-8817","tags": ["3축","특장"],"spec": "가변축·3축 지정정비","note": "휴대 010-8795-8024.","src": "한성특장 정비네트워크 · (주)한국쓰리축 서비스 & A/S"},{"n": "양양베스트모터스","r": "gw","loc": "강원 양양군","addr": "강원특별자치도 양양군 양양읍 정손길 12","tel": "033-671-5504","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "원주대우상용정비","r": "gw","loc": "강원 원주시","addr": "강원특별자치도 원주시 우산로 244","tel": "033-747-9998","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"},{"n": "춘천모터스","r": "gw","loc": "강원 춘천시","addr": "강원특별자치도 춘천시 남산면 한치로 228-2","tel": "033-262-2777","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "해운공업 동해","r": "gw","loc": "강원 동해시","addr": "강원특별자치도 동해시 동해대로 4549","tel": "033-522-2671","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "해운공업 원주센터","r": "gw","loc": "강원 원주시","addr": "강원특별자치도 원주시 문막읍 원문로 2100-1","tel": "033-733-4941","tags": ["스카니아","공식서비스","대형트럭"],"spec": "스카니아 트랙터 정비·부품","note": "","src": "스카니아 공식 딜러"},{"n": "화천정비사업소","r": "gw","loc": "강원 화천군","addr": "강원특별자치도 화천군 화천읍 노신로 67-1","tel": "033-441-4417","tags": ["타타대우","상용차"],"spec": "타타대우 전문 정비·부품","note": "","src": "타타대우모빌리티 공식 목록"}];
+var WREGIONS = [
+  { id: "bg", h: "부산·경남·울산" },
+  { id: "cap", h: "수도권" },
+  { id: "cc", h: "충청·대전" },
+  { id: "hn", h: "호남" },
+  { id: "dg", h: "대구·경북" },
+  { id: "gw", h: "강원·제주" }
+];
 (function(){
   var listEl = document.getElementById("wsList");
   var regionEl = document.getElementById("wsRegion");
@@ -3181,30 +2492,78 @@ var DT = {"version":"1.0","updated":"2026-12-05","trees":[{"id":"lights","icon":
   var qEl = document.getElementById("wsQ");
   var countEl = document.getElementById("wsCount");
   var resetEl = document.getElementById("wsReset");
-  var emptyEl = document.getElementById("wsEmpty");
   if (!listEl || !regionEl || !tagEl) return;
 
   var wsState = { region: "all", tag: "all", q: "" };
-  var cards = Array.prototype.slice.call(listEl.querySelectorAll(".ws-card"));
-  var groups = Array.prototype.slice.call(listEl.querySelectorAll(".ws-grp"));
+  var stShops = document.getElementById("stShops");
+  if (stShops) stShops.textContent = SHOPS.length;
 
-  function chipOn(el, attr, val){
-    Array.prototype.forEach.call(el.querySelectorAll(".fchip"), function(b){
-      b.setAttribute("aria-pressed", b.getAttribute(attr) === val ? "true" : "false");
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
+  function regionCount(id){
+    var n = 0;
+    for (var i = 0; i < SHOPS.length; i++) if (SHOPS[i].r === id) n++;
+    return n;
+  }
+  var tagCount = {};
+  SHOPS.forEach(function(s){
+    (s.tags || []).forEach(function(t){ tagCount[t] = (tagCount[t] || 0) + 1; });
+  });
+  var topTags = Object.keys(tagCount).sort(function(a, b){
+    if (tagCount[b] !== tagCount[a]) return tagCount[b] - tagCount[a];
+    return a.localeCompare(b);
+  }).slice(0, 12);
 
-  function visible(card){
-    if (wsState.region !== "all" && card.getAttribute("data-region") !== wsState.region) return false;
-    if (wsState.tag !== "all"){
-      var tags = " " + (card.getAttribute("data-tags") || "") + " ";
-      if (tags.indexOf("|" + wsState.tag + "|") < 0) return false;
-    }
+  function chips(){
+    var r = '<button class="fchip" type="button" data-wsr="all" aria-pressed="true">전체<span class="n">' + SHOPS.length + "</span></button>";
+    WREGIONS.forEach(function(g){
+      r += '<button class="fchip" type="button" data-wsr="' + g.id + '" aria-pressed="false">' + g.h +
+           '<span class="n">' + regionCount(g.id) + "</span></button>";
+    });
+    regionEl.innerHTML = r;
+    var t = '<button class="fchip" type="button" data-wst="all" aria-pressed="true">태그 전체</button>';
+    topTags.forEach(function(name){
+      t += '<button class="fchip" type="button" data-wst="' + esc(name) + '" aria-pressed="false">' + esc(name) +
+           '<span class="n">' + tagCount[name] + "</span></button>";
+    });
+    tagEl.innerHTML = t;
+  }
+
+  function card(s){
+    var tags = (s.tags || []).map(function(t){ return '<span class="ws-tag">' + esc(t) + "</span>"; }).join("");
+    var hay = [s.n, s.loc, s.addr, s.spec, (s.tags || []).join(" "), s.note].join(" ");
+    var tel = s.tel
+      ? '<a class="ws-tel" href="tel:' + s.tel.replace(/[^0-9]/g, "") + '"><span class="ws-tel-n">☎ ' + esc(s.tel) +
+        '</span><span class="ws-tel-go">전화</span></a>'
+      : '<p class="ws-notel">공개된 대표번호 없음 — 지도 앱에서 상호로 검색</p>';
+    return '<article class="ws-card" data-region="' + s.r + '" data-tag="|' + (s.tags || []).join("|") + '|" data-hay="' + esc(hay) + '">' +
+      '<div class="ws-top"><h4>' + esc(s.n) + "</h4></div>" +
+      '<p class="ws-loc">' + esc(s.loc) + (s.spec && !/^공개자료상/.test(s.spec) && s.loc.indexOf(s.spec) < 0 ? " · " + esc(s.spec) : "") + "</p>" +
+      '<p class="ws-addr">' + esc(s.addr) + "</p>" +
+      (tags ? '<div class="ws-tags">' + tags + "</div>" : "") +
+      (s.note ? '<p class="ws-note">' + esc(s.note) + "</p>" : "") +
+      tel +
+      '<div class="ws-foot"><span>' + esc(s.src) + "</span><span>확인 2026-12-05</span></div>" +
+      "</article>";
+  }
+
+  function emptyBox(){
+    return '<div class="fempty"><b>조건에 맞는 정비소가 없습니다</b>' +
+      "<p>권역·태그를 바꾸거나 검색어를 짧게(예: 김해, 3축, 볼보) 넣어 보십시오.</p></div>";
+  }
+
+  function visible(s){
+    if (wsState.region !== "all" && s.r !== wsState.region) return false;
+    if (wsState.tag !== "all" && (s.tags || []).indexOf(wsState.tag) < 0) return false;
     if (wsState.q){
-      var toks = terms(wsState.q);
-      var hay = norm(card.getAttribute("data-hay") || "");
+      var toks = wsState.q.toLowerCase().split(/[\s,]+/).filter(function(x){ return x; });
+      var hay = [s.n, s.loc, s.addr, s.spec, (s.tags || []).join(" "), s.note].join(" ").toLowerCase()
+        .replace(/[\s\-\.]/g, "");
       for (var i = 0; i < toks.length; i++){
-        var t = norm(toks[i]);
+        var t = toks[i].toLowerCase().replace(/[\s\-\.]/g, "");
         if (t && hay.indexOf(t) < 0) return false;
       }
     }
@@ -3212,25 +2571,28 @@ var DT = {"version":"1.0","updated":"2026-12-05","trees":[{"id":"lights","icon":
   }
 
   function render(){
-    var shown = 0;
-    for (var i = 0; i < cards.length; i++){
-      var v = visible(cards[i]);
-      cards[i].hidden = !v;
-      if (v) shown++;
+    var shown = SHOPS.filter(visible);
+    var html = "";
+    if (wsState.region === "all" && !wsState.q && wsState.tag === "all"){
+      WREGIONS.forEach(function(g){
+        var list = shown.filter(function(s){ return s.r === g.id; });
+        if (!list.length) return;
+        html += '<h3 class="ws-grp">' + g.h + ' <span class="cnt">' + list.length + "곳</span></h3>" +
+          list.map(card).join("");
+      });
+    } else {
+      html = shown.length ? shown.map(card).join("") : emptyBox();
     }
-    var grouped = wsState.region === "all" && !wsState.q;
-    for (var j = 0; j < groups.length; j++){
-      if (!grouped){ groups[j].hidden = true; continue; }
-      var any = false;
-      for (var k = 0; k < cards.length; k++){
-        if (!cards[k].hidden && cards[k].getAttribute("data-region") === groups[j].getAttribute("data-g")){ any = true; break; }
-      }
-      groups[j].hidden = !any;
-    }
-    countEl.innerHTML = "<b>" + shown + "</b>곳 표시 · 전체 " + cards.length + "곳";
-    if (emptyEl) emptyEl.hidden = shown !== 0;
-    var resetNote = wsState.region !== "all" || wsState.tag !== "all" || wsState.q;
-    if (resetEl) resetEl.hidden = !resetNote;
+    listEl.innerHTML = html;
+    if (countEl) countEl.innerHTML = "<b>" + shown.length + "</b>곳 표시 · 전체 " + SHOPS.length + "곳";
+    var on = wsState.region !== "all" || wsState.tag !== "all" || wsState.q;
+    if (resetEl) resetEl.hidden = !on;
+  }
+
+  function chipOn(el, attr, val){
+    Array.prototype.forEach.call(el.querySelectorAll(".fchip"), function(b){
+      b.setAttribute("aria-pressed", b.getAttribute(attr) === val ? "true" : "false");
+    });
   }
 
   regionEl.addEventListener("click", function(e){
@@ -3240,7 +2602,6 @@ var DT = {"version":"1.0","updated":"2026-12-05","trees":[{"id":"lights","icon":
     chipOn(regionEl, "data-wsr", wsState.region);
     render();
   });
-
   tagEl.addEventListener("click", function(e){
     var b = pick(e.target, "[data-wst]");
     if (!b) return;
@@ -3248,26 +2609,16 @@ var DT = {"version":"1.0","updated":"2026-12-05","trees":[{"id":"lights","icon":
     chipOn(tagEl, "data-wst", wsState.tag);
     render();
   });
+  if (qEl) qEl.addEventListener("input", function(){ wsState.q = qEl.value; render(); });
+  if (resetEl) resetEl.addEventListener("click", function(){
+    wsState = { region: "all", tag: "all", q: "" };
+    if (qEl) qEl.value = "";
+    chipOn(regionEl, "data-wsr", "all");
+    chipOn(tagEl, "data-wst", "all");
+    render();
+  });
 
-  if (qEl){
-    qEl.addEventListener("input", function(){
-      wsState.q = qEl.value;
-      render();
-    });
-  }
-
-  if (resetEl){
-    resetEl.addEventListener("click", function(){
-      wsState = { region: "all", tag: "all", q: "" };
-      if (qEl) qEl.value = "";
-      chipOn(regionEl, "data-wsr", "all");
-      chipOn(tagEl, "data-wst", "all");
-      render();
-    });
-  }
-
-  chipOn(regionEl, "data-wsr", "all");
-  chipOn(tagEl, "data-wst", "all");
+  chips();
   render();
 })();
 
