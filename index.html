@@ -465,6 +465,27 @@ mark{background:var(--amber-bg);color:inherit;padding:0 1px;box-shadow:inset 0 -
   .panel[hidden]{display:block!important}
   .acc-b[hidden]{display:block!important}
 }
+
+/* ---------- checklist reset & self-diag ---------- */
+.chkreset{border:1px solid var(--line2);background:none;color:var(--muted);font-size:11px;font-weight:600;padding:2px 8px;cursor:pointer}
+.chkreset:hover{border-color:var(--amber);color:var(--ink)}
+.diaggrid{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 18px}
+@media (min-width:620px){.diaggrid{grid-template-columns:1fr 1fr}}
+.diagbtn{
+  display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;
+  border:1px solid var(--line2);background:var(--sheet);padding:12px 13px;
+  color:var(--ink);font-size:14px;font-weight:700;line-height:1.4;
+}
+.diagbtn .dn{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--steel);flex:0 0 22px}
+.diagbtn:hover{border-color:var(--steel);background:var(--steel-soft)}
+.diagbtn[aria-pressed="true"]{border-color:var(--amber);border-left:3px solid var(--amber);background:var(--steel-soft)}
+.diagres{border:1px solid var(--line2);border-left:3px solid var(--amber);background:var(--sheet);padding:16px 16px 18px}
+.diagres h3{margin:0 0 10px;font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.diagjump{
+  display:inline-block;margin-top:12px;border:0;background:var(--accent-solid);color:var(--accent-on);
+  font-size:12.5px;font-weight:700;padding:9px 14px;cursor:pointer;
+}
+
 </style>
 </head>
 
@@ -497,6 +518,9 @@ mark{background:var(--amber-bg);color:inherit;padding:0 1px;box-shadow:inset 0 -
     </button>
     <button class="tab" role="tab" id="tab-5" aria-controls="p-5" aria-selected="false" tabindex="-1">
       <span class="tn">05</span><span class="tlong">코드 검색</span><span class="tshort">코드</span>
+    </button>
+    <button class="tab" role="tab" id="tab-6" aria-controls="p-6" aria-selected="false" tabindex="-1">
+      <span class="tn">06</span><span class="tlong">자가진단</span><span class="tshort">진단</span>
     </button>
   </div>
 </nav>
@@ -636,7 +660,7 @@ mark{background:var(--amber-bg);color:inherit;padding:0 1px;box-shadow:inset 0 -
   </div>
 
   <div class="chkbox">
-    <h3><span class="dot"></span>출차 전 30초 점검 <span class="chkcount" data-count-for="ebs">0/5</span></h3>
+    <h3><span class="dot"></span>출차 전 30초 점검 <span class="chkcount" data-count-for="ebs">0/5</span> <button class="chkreset" type="button" data-reset-for="ebs">초기화</button></h3>
     <p class="hint">눌러서 체크하세요. 이 기기에 기억됩니다.</p>
     <button class="chk" data-g="ebs" data-k="1" aria-pressed="false"><span class="box"></span><span>7핀 커넥터 잠금쇠가 끝까지 잠겼다</span></button>
     <button class="chk" data-g="ebs" data-k="2" aria-pressed="false"><span class="box"></span><span>커넥터 핀 7개에 벌어짐·물기가 없다</span></button>
@@ -741,7 +765,7 @@ mark{background:var(--amber-bg);color:inherit;padding:0 1px;box-shadow:inset 0 -
   </div>
 
   <div class="chkbox">
-    <h3><span class="dot"></span>등화류 출차 점검 <span class="chkcount" data-count-for="lamp">0/4</span></h3>
+    <h3><span class="dot"></span>등화류 출차 점검 <span class="chkcount" data-count-for="lamp">0/4</span> <button class="chkreset" type="button" data-reset-for="lamp">초기화</button></h3>
     <p class="hint">어두워지기 전에 한 번에 돌리십시오.</p>
     <button class="chk" data-g="lamp" data-k="1" aria-pressed="false"><span class="box"></span><span>프레임 접지 볼트에 녹이 없다</span></button>
     <button class="chk" data-g="lamp" data-k="2" aria-pressed="false"><span class="box"></span><span>7핀 소켓에 물기·부식이 없다</span></button>
@@ -803,7 +827,7 @@ mark{background:var(--amber-bg);color:inherit;padding:0 1px;box-shadow:inset 0 -
   </div>
 
   <div class="chkbox">
-    <h3><span class="dot"></span>겨울철 출차 전 <span class="chkcount" data-count-for="air">0/4</span></h3>
+    <h3><span class="dot"></span>겨울철 출차 전 <span class="chkcount" data-count-for="air">0/4</span> <button class="chkreset" type="button" data-reset-for="air">초기화</button></h3>
     <p class="hint">영하로 떨어지는 날엔 이 네 개만 보십시오.</p>
     <button class="chk" data-g="air" data-k="1" aria-pressed="false"><span class="box"></span><span>커플링 고무패킹이 갈라지지 않았다</span></button>
     <button class="chk" data-g="air" data-k="2" aria-pressed="false"><span class="box"></span><span>에어탱크 물을 완전히 뺐다</span></button>
@@ -964,7 +988,7 @@ mark{background:var(--amber-bg);color:inherit;padding:0 1px;box-shadow:inset 0 -
   </article>
 
   <div class="chkbox" style="margin-top:16px">
-    <h3><span class="dot"></span>이번 주 점검 <span class="chkcount" data-count-for="maint">0/8</span></h3>
+    <h3><span class="dot"></span>이번 주 점검 <span class="chkcount" data-count-for="maint">0/8</span> <button class="chkreset" type="button" data-reset-for="maint">초기화</button></h3>
     <p class="hint">눌러서 체크하세요. 이 기기에 기억됩니다.</p>
     <button class="chk" data-g="maint" data-k="1" aria-pressed="false"><span class="box"></span><span>라이닝 잔량이 3~4mm 이상으로 보인다</span></button>
     <button class="chk" data-g="maint" data-k="2" aria-pressed="false"><span class="box"></span><span>쇼바 로드에 오일 비침·부싱 찢어짐이 없다</span></button>
@@ -1072,6 +1096,16 @@ mark{background:var(--amber-bg);color:inherit;padding:0 1px;box-shadow:inset 0 -
   <p class="fdisk">코드와 측정값은 WABCO·Knorr-Bremse 공개 기술자료와 현장 기록을 정리한 것입니다. ECU 세대와 파라미터에 따라 다를 수 있고, 진단기에 뜬 코드가 항상 우선입니다. 제동 계통의 분해·교체는 장비와 규정이 갖춰진 곳에서 하십시오.</p>
 </section>
 
+
+
+<!-- ================= 6 : SELF DIAGNOSIS ================= -->
+<section class="panel" id="p-6" role="tabpanel" aria-labelledby="tab-6" hidden>
+  <h2 class="sec-h"><span class="secnum">sec.06 · quick diagnosis</span>증상별 자가진단 <span class="sub13">13종</span></h2>
+  <p class="sec-sub">지금 눈앞에 보이는 증상을 누르시면 <b>원인 · 지금 할 일 · 금지 사항 · 관련 코드</b>가 바로 나옵니다.</p>
+
+  <div class="diaggrid" id="diaggrid" role="group" aria-label="증상 선택"></div>
+  <div id="diagres"></div>
+</section>
 
 </main>
 
@@ -2404,10 +2438,122 @@ if (dq){
   window.addEventListener("appinstalled", function(){ wrap.hidden = true; });
   if ("serviceWorker" in navigator){
     window.addEventListener("load", function(){
-      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function(){});
+      navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function(r){ if(r && r.update) r.update(); }).catch(function(){});
     });
   }
 })();
+
+
+/* ---------------- checklist reset ---------------- */
+Array.prototype.forEach.call(document.querySelectorAll(".chkreset"), function(btn){
+  btn.addEventListener("click", function(){
+    var g = btn.getAttribute("data-reset-for");
+    Array.prototype.forEach.call(document.querySelectorAll('.chk[data-g="' + g + '"]'), function(chk){
+      chk.setAttribute("aria-pressed", "false");
+      store(NS + g + "." + chk.getAttribute("data-k"), "0");
+    });
+    refreshCount(g);
+  });
+});
+
+/* ---------------- 06 self diagnosis ---------------- */
+var DIAGS = [
+  {t:"EBS·ABS 황색/적색 경고등 점등", q:"황색등",
+   w:"7핀(ISO 7638) 핀 벌어짐·물기, 트랙터 ABS 퓨즈 단선, 휠센서 단선·에어갭 과대.",
+   s:["황색은 기본 제동이 살아 있으니 서행, 적색은 즉시 정차 후 압력(6.5~8.5bar) 확인.","7핀 커넥터 빼서 물기·청록 녹 확인 후 래치까지 끝까지 결합.","시동 후 10km/h 이상 100m 주행해 자기진단 소등 여부 확인."],
+   no:"적색 경고등을 켜 둔 채 고속 주행하거나, 끊긴 퓨즈를 더 큰 용량으로 바꾸지 마십시오."},
+  {t:"미등·차폭등이 약하거나 같이 깜빡임", q:"24N",
+   w:"등화 7핀(24N) 1번 흰색 접지선 또는 프레임 접지 볼트 녹·부식.",
+   s:["등기구 금속부와 프레임 사이에 임시 접지선을 대어 밝아지는지 확인.","프레임 접지 볼트를 풀어 녹을 닦고 다시 단단히 조이기.","7핀 소켓 안쪽 물기 제거 및 방수 처리."],
+   no:"등이 약하다고 등기구부터 통째로 갈면 같은 접지 문제로 새 등도 똑같이 약해집니다."},
+  {t:"한쪽 스톱등·깜빡이·후진등만 안 들어옴", q:"전자퓨즈",
+   w:"트레일러 배선 단선, 등기구 불량, 또는 수입 헤드 차체 모듈의 전자퓨즈 출력 차단.",
+   s:["7핀 소켓에서 3번(좌)·4번(제동)·5번(우)·6번(후진) 핀에 24V 테스트램프로 출력 확인.","소켓이 정상이면 트레일러 등기구·배선 확인, 안 나오면 트랙터 퓨즈 확인.","수입 헤드는 키를 완전히 뺐다 다시 시동(키 오프 리셋) 후 복구 여부 확인."],
+   no:"퓨즈를 갈았는데 바로 또 끊기면 합선이니 절대 다시 꽂지 마십시오."},
+  {t:"에어 압력이 안 차거나 금방 빠짐", q:"에어 누기",
+   w:"글래드핸드 고무 패킹 경화·찢어짐, 릴레이밸브 배기구 시트 손상, 드레인 밸브 덜 잠김.",
+   s:["8bar까지 채우고 시동 OFF, 10분간 게이지 강하 확인.","글래드핸드 패킹·릴레이밸브 배기구·조인트에 비눗물 뿌려 거품 찾기.","에어탱크 드레인 밸브가 끝까지 잠겼는지 확인."],
+   no:"압력이 6bar 아래로 떨어지는 상태로 출발하면 주차 브레이크가 주행 중 걸릴 수 있습니다."},
+  {t:"겨울철 브레이크 고착·라인 결빙", q:"결빙",
+   w:"에어탱크 드레인 미실시로 응축수 동결, 에어드라이어 카트리지 수명 초과.",
+   s:["에어탱크 하단 드레인 밸브를 열어 물이 완전히 마를 때까지 빼기.","얼어붙은 커플링·밸브는 따뜻한 물수건이나 온풍으로 감싸 녹이기.","녹인 뒤 비눗물 누기 및 제동 해제 여부 재확인."],
+   no:"토치나 라이터 직화는 절대 금지입니다. 호스가 타고 고무 패킹이 녹아 화재로 이어집니다."},
+  {t:"연결 후 브레이크가 안 풀림 (밀림·끌림)", q:"안풀림",
+   w:"적색(비상) 글래드핸드 패킹 이탈, 파킹 릴리즈 버튼 미조작, 릴레이 비상 밸브 고착.",
+   s:["황색(서비스) 먼저, 적색(비상) 나중 순서로 커플링이 끝까지 물렸는지 확인.","파킹 릴리즈(적색) 버튼이 안으로 완전히 눌렸는지 확인.","공급압 6.5bar 이상인지 게이지 확인 후 드럼 과열 여부 점검."],
+   no:"바퀴가 잠긴 채 억지로 끌고 가면 타이어 플랫스팟과 라이닝 화재가 발생합니다."},
+  {t:"리프팅축이 안 올라가거나 안 내려감", q:"리프팅축",
+   w:"리프트 밸브 코일 단선·결빙, 리프트 벨로우·에어라인 누기, 높이센서 링크 이탈.",
+   s:["공급압 6.5bar 이상 확인 후 상승·하강 버튼 입력 시 밸브 딸깍 소리 확인.","리프트 에어백·피팅에 비눗물로 누기 확인.","높이센서(하이트센서) 링크가 빠지거나 휘지 않았는지 육안 확인."],
+   no:"만재 상태에서 리프팅축을 억지로 올리고 달리면 남은 축 과적 및 2차 파손이 납니다."},
+  {t:"트레일러 차고가 한쪽으로 기울거나 주저앉음", q:"에어백",
+   w:"에어백(벨로우즈) 찢어짐·접합부 누기, 레벨링(높이조절) 밸브 로드 이탈·고착.",
+   s:["평지에 세워 좌우 에어백 주름 사이 크랙·바람 새는 소리 확인.","레벨링 밸브 링크 로드가 빠졌거나 꺾였는지 확인.","차단 밸브(Dump) 위치가 반대로 잠겨 있지 않은지 확인."],
+   no:"에어백이 터져 주저앉은 상태로 주행하면 타이어가 프레임에 닿아 파열됩니다."},
+  {t:"타이어 편마모·주행 중 한쪽 쏠림", q:"유볼트",
+   w:"유볼트 풀림으로 차축 틀어짐, 이퀄라이저·토크로드 부싱 마모, 공기압 좌우 불균형.",
+   s:["유볼트 너트 주변에 세로 녹물·백화(움직인 흔적)가 있는지 확인.","토크로드·이퀄라이저 부싱 유격과 판스프링 중심 볼트 확인.","냉간 시 좌우 타이어 공기압과 복륜 안쪽 마모 상태 점검."],
+   no:"편마모를 타이어 문제로만 보고 타이어만 갈면 새 타이어도 금방 똑같이 닳습니다."},
+  {t:"제동력이 부족하거나 한쪽으로 쏠림", q:"라이닝",
+   w:"라이닝 잔량 부족(3~4mm 이하), 허브 오일 씰(리데나) 누유로 라이닝 오염, 슬랙 간극 불량.",
+   s:["백플레이트 점검창으로 좌우 라이닝 두께 및 오일 비침 확인.","챔버 푸시로드 스트로크가 과도하게 길지 않은지 확인.","드럼 뒤쪽에 허브 오일이 번져 있으면 리데나와 라이닝 동시 점검."],
+   no:"오일이 묻은 라이닝은 닦아도 제동력이 안 돌아오므로 그대로 주행하지 마십시오."},
+  {t:"주행 중 하체 떨림·쇠 부딪는 소음", q:"휠너트",
+   w:"휠너트 풀림, 허브 베어링 유격·과열, 유압 쇼바 누유, 이퀄라이저 부싱 파손.",
+   s:["즉시 정차 후 휠너트 주변 갈색 녹물·백화 흔적 확인.","주행 후 허브캡을 손등으로 살짝 대어 과열 여부 비교.","쇼바 오일 비침·부싱 찢어짐 및 복륜 사이 돌 끼임 확인."],
+   no:"진동과 소음을 무시하고 고속 주행하면 바퀴 이탈이나 베어링 소착으로 이어집니다."},
+  {t:"컨테이너 트위스트락 잠금·해제 불량", q:"트위스트락",
+   w:"코너캐스팅과 핀 중심 어긋남, 핀 내부 녹·모래 고착, 핀 휨·스프링 파손.",
+   s:["컨테이너가 샤시 핀 위에 바르게 앉았는지 네 모서리 위치 확인.","녹·모래를 털어 내고 윤활제를 얇게 뿌린 뒤 레버 조작.","반잠금(하프록)이 아닌 스토퍼 끝까지 걸렸는지 손으로 당겨 확인."],
+   no:"안 돌아간다고 해머로 무리하게 내리치면 핀 목이 부러지거나 크랙이 생깁니다."},
+  {t:"출발·제동 시 킹핀 부위 '뚝뚝' 충격음", q:"킹핀",
+   w:"킹핀 외경 마모(2인치 기준 49mm 미만), 트랙터 5th 휠 커플러 조(Jaw) 유격, 마운팅 볼트 풀림.",
+   s:["킹핀 마모 게이지로 외경 및 목 부분 편마모 측정.","트랙터 5th 휠 커플러 조 유격 및 세이프티 래치 체결 상태 확인.","킹핀 플레이트·5th 휠 고정 볼트 풀림과 용접부 크랙 점검."],
+   no:"유격이 큰 상태로 급제동·장거리 운행을 반복하면 커플러 파손 위험이 커집니다."}
+];
+
+var diagGrid = document.getElementById("diaggrid");
+var diagRes = document.getElementById("diagres");
+function showDiag(idx){
+  var d = DIAGS[idx];
+  if (!d || !diagRes) return;
+  Array.prototype.forEach.call(diagGrid.querySelectorAll(".diagbtn"), function(b, i){
+    b.setAttribute("aria-pressed", i === idx ? "true" : "false");
+  });
+  diagRes.innerHTML =
+    '<div class="diagres">' +
+    "<h3>" + escHtml(d.t) + "</h3>" +
+    '<p class="frow"><span class="lb2">가장 흔한 원인</span>' + escHtml(d.w) + "</p>" +
+    '<p class="frow"><span class="lb2">지금 할 일</span></p>' +
+    '<ol class="fsteps">' + d.s.map(function(x){ return "<li>" + escHtml(x) + "</li>"; }).join("") + "</ol>" +
+    '<p class="bwarn"><b>금지</b> ' + escHtml(d.no) + "</p>" +
+    '<button class="diagjump" type="button" data-diag-q="' + escHtml(d.q) + '">관련 코드·정비 팁 바로 검색 →</button>' +
+    "</div>";
+}
+if (diagGrid){
+  diagGrid.innerHTML = DIAGS.map(function(d, i){
+    var n = (i + 1 < 10 ? "0" : "") + (i + 1);
+    return '<button class="diagbtn" type="button" data-diag="' + i + '" aria-pressed="' + (i === 0 ? "true" : "false") + '">' +
+      '<span class="dn">' + n + '</span><span>' + escHtml(d.t) + "</span></button>";
+  }).join("");
+  diagGrid.addEventListener("click", function(e){
+    var b = pick(e.target, "[data-diag]");
+    if (b) showDiag(parseInt(b.getAttribute("data-diag"), 10));
+  });
+  showDiag(0);
+}
+if (diagRes){
+  diagRes.addEventListener("click", function(e){
+    var j = pick(e.target, "[data-diag-q]");
+    if (!j) return;
+    var t5 = document.getElementById("tab-5");
+    if (t5) selectTab(t5, false);
+    fqEl.value = j.getAttribute("data-diag-q");
+    fstate.q = fqEl.value;
+    setType("all");
+    scrollToResults();
+  });
+}
 
 })();
 </script>
