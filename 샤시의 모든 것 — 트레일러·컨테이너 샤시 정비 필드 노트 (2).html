@@ -1,0 +1,2415 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>샤시의 모든 것 — 트레일러·컨테이너 샤시 정비 필드 노트</title>
+<meta name="description" content="트레일러·컨테이너 샤시 정비를 공부하며 정리한 기술 노트. WABCO TEBS-E·Knorr 고장코드 47건 검색, 예방정비 주기표 13종, EBS·ABS 경고등·등화류 7핀·에어 누기 점검 순서와 현장 체크리스트. 학습·기록용 비영리 아카이브.">
+<meta name="theme-color" content="#0F172A">
+<meta name="application-name" content="샤시의 모든 것">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="샤시의 모든 것">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="샤시의 모든 것 — 샤시 정비 필드 노트">
+<meta property="og:description" content="트레일러·컨테이너 샤시 정비 기술 노트. 고장코드 47건, 예방정비 주기표 13종, 경고등·등화류·에어 점검 순서.">
+<meta property="og:site_name" content="샤시의 모든 것">
+<meta property="og:image" content="https://busanchassis.github.io/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F172A'/%3E%3Cpath d='M14 24h36M14 40h36M22 40v6M42 40v6M22 24v-6M42 24v-6' stroke='%237FB2E5' stroke-width='4'/%3E%3Ccircle cx='25' cy='48' r='4' fill='%23F2B24A'/%3E%3Ccircle cx='39' cy='48' r='4' fill='%23F2B24A'/%3E%3C/svg%3E">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem("sasshi.theme");
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  }catch(e){}
+})();
+</script>
+<style>
+/* ============================================================
+   샤시의 모든 것 — field manual theme
+   deep navy + steel blue + amber · light & dark
+   ============================================================ */
+:root{
+  color-scheme:dark;
+  --paper:#0B1220;
+  --sheet:#111B2A;
+  --sheet2:#0E1726;
+  --ink:#E9EFF8;
+  --ink2:#C3D0E1;
+  --muted:#8FA1B9;
+  --line:#22314A;
+  --line2:#33465F;
+  --navy:#0F172A;
+  --navy-ink:#E8EEF7;
+  --steel:#7FB2E5;
+  --steel-soft:#152436;
+  --amber:#F2B24A;
+  --amber-ink:#FFD9A3;
+  --amber-bg:#33260F;
+  --accent-solid:#7FB2E5;
+  --accent-on:#07101C;
+  --grid:rgba(127,178,229,.055);
+  --red:#F07A6E;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono","D2Coding","Noto Sans Mono CJK KR",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme]){
+    color-scheme:light;
+    --paper:#F3F5F8;
+    --sheet:#FFFFFF;
+    --sheet2:#F8FAFC;
+    --ink:#0F172A;
+    --ink2:#334155;
+    --muted:#5B6B80;
+    --line:#DCE4EE;
+    --line2:#C4D0DE;
+    --navy:#0F172A;
+    --navy-ink:#E8EEF7;
+    --steel:#1F5C93;
+    --steel-soft:#EAF1F8;
+    --amber:#B87503;
+    --amber-ink:#7A4B00;
+    --amber-bg:#FBEFD6;
+    --accent-solid:#0F172A;
+    --accent-on:#FFFFFF;
+    --grid:rgba(15,23,42,.05);
+    --red:#C0392B;
+  }
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --paper:#F3F5F8;
+  --sheet:#FFFFFF;
+  --sheet2:#F8FAFC;
+  --ink:#0F172A;
+  --ink2:#334155;
+  --muted:#5B6B80;
+  --line:#DCE4EE;
+  --line2:#C4D0DE;
+  --navy:#0F172A;
+  --navy-ink:#E8EEF7;
+  --steel:#1F5C93;
+  --steel-soft:#EAF1F8;
+  --amber:#B87503;
+  --amber-ink:#7A4B00;
+  --amber-bg:#FBEFD6;
+  --accent-solid:#0F172A;
+  --accent-on:#FFFFFF;
+  --grid:rgba(15,23,42,.05);
+  --red:#C0392B;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  color:var(--ink);
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.62;
+  letter-spacing:-.012em;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+img{max-width:100%;height:auto}
+button{font-family:inherit}
+:focus-visible{outline:2.5px solid var(--amber);outline-offset:2px}
+::selection{background:var(--amber);color:#0F172A}
+
+/* ---------- masthead ---------- */
+.masthead{background:var(--navy);color:var(--navy-ink);border-bottom:3px solid var(--amber)}
+.mast-in{max-width:1080px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.logo{
+  width:44px;height:44px;flex:0 0 44px;border:1.5px solid var(--amber);color:var(--amber);
+  display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:-.06em;
+  background:linear-gradient(135deg,rgba(242,178,74,.14),rgba(242,178,74,0) 62%);
+}
+.brand{min-width:0}
+.brand b{display:block;font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1.25;color:#F2F6FC}
+.brand span{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#8CA0BA;margin-top:3px}
+.themebtn{
+  margin-left:auto;width:38px;height:38px;flex:0 0 38px;background:transparent;
+  border:1px solid rgba(232,238,247,.28);color:#DCE6F3;cursor:pointer;font-size:15px;line-height:1;
+  display:grid;place-items:center;
+}
+.themebtn:hover{border-color:var(--amber);color:var(--amber)}
+
+/* ---------- tabs ---------- */
+.tabbar{position:sticky;top:0;z-index:40;background:var(--navy);border-bottom:1px solid rgba(232,238,247,.12);box-shadow:0 1px 0 rgba(15,23,42,.35)}
+.tabs{
+  max-width:1080px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;
+  padding:0 3px;gap:0;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;cursor:pointer;
+  background:none;border:0;border-bottom:3px solid transparent;color:#9FB0C6;
+  padding:11px 2px 8px;font-size:12px;font-weight:700;letter-spacing:-.02em;
+}
+.tab .tn{font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.02em;color:#6E829C}
+.tlong{display:none}
+.tshort{display:inline}
+@media (min-width:620px){
+  .tab{flex:0 0 auto;gap:7px;padding:12px 15px 9px;font-size:13.5px}
+  .tab .tn{font-size:9.5px;letter-spacing:.08em}
+  .tlong{display:inline}
+  .tshort{display:none}
+}
+.tab:hover{color:#E8EEF7}
+.tab[aria-selected="true"]{color:#FFFFFF;border-bottom-color:var(--amber);background:linear-gradient(180deg,rgba(242,178,74,.13),rgba(242,178,74,0))}
+.tab[aria-selected="true"] .tn{color:var(--amber)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+main.wrap{padding-bottom:8px}
+
+.hero{padding:30px 0 24px}
+.kicker{
+  margin:0 0 12px;font-family:var(--mono);font-size:10.5px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--steel);
+  display:flex;align-items:center;gap:8px;
+}
+.kicker::before{content:"";width:22px;height:2px;background:var(--amber);display:inline-block}
+.hero h1{
+  margin:0 0 14px;font-size:clamp(32px,8.4vw,46px);line-height:1.08;font-weight:800;letter-spacing:-.05em;
+}
+.hero h1 .accent{color:var(--amber)}
+.lead{margin:0;max-width:56ch;color:var(--ink2);font-size:15.5px}
+.lead b{color:var(--ink);font-weight:700}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 0;
+  border:1px solid var(--line2);background:var(--sheet);
+}
+.stat{padding:10px 8px 11px 12px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--mono);font-size:20px;font-weight:700;line-height:1.15;letter-spacing:-.03em;color:var(--ink)}
+.stat span{display:block;margin-top:3px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.herote{margin:12px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+
+/* ---------- install ---------- */
+.installwrap{margin:20px 0 0;border:1px solid var(--line2);background:var(--sheet)}
+.installband{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.ibadge{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.12em;color:var(--accent-on);background:var(--accent-solid);padding:3px 7px;flex:0 0 auto}
+.installband .itx{min-width:0;flex:1}
+.installband b{display:block;font-size:14px}
+.installband p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+#installgo{border:0;background:var(--accent-solid);color:var(--accent-on);font-size:12.5px;font-weight:700;padding:9px 14px;cursor:pointer;flex:0 0 auto}
+.iossteps{border-top:1px dashed var(--line);padding:12px 14px;font-size:13px;color:var(--ink2)}
+.iossteps p{margin:0 0 8px}
+.iossteps ol{margin:0;padding-left:20px}
+.iossteps li{margin:4px 0}
+
+/* ---------- section head ---------- */
+.panel[hidden]{display:none}
+.panel{padding:6px 0 44px;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:.35}to{opacity:1}}
+h2.sec-h{
+  display:block;
+  margin:22px 0 6px;padding-top:14px;border-top:2px solid var(--ink);
+  font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.3;
+}
+.secnum{display:block;margin-bottom:7px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.22em;color:var(--steel);text-transform:uppercase}
+.sec-h .sub13{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.sec-sub{margin:0 0 20px;padding-bottom:14px;border-bottom:1px dashed var(--line2);color:var(--ink2);font-size:14.5px}
+
+/* ---------- legend ---------- */
+.legend{display:grid;margin:0 0 22px;border:1px solid var(--line2);background:var(--sheet)}
+.lg{display:grid;grid-template-columns:26px 1fr;gap:14px;padding:14px 15px}
+.lg + .lg{border-top:1px dashed var(--line)}
+.lg b{display:block;font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.lg p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.6}
+.lamp{width:20px;height:20px;border-radius:50%;margin-top:3px}
+.lg.y .lamp{background:var(--amber);box-shadow:0 0 0 4px rgba(242,178,74,.16)}
+.lg.r .lamp{background:var(--red);box-shadow:0 0 0 4px rgba(240,122,110,.16)}
+
+/* ---------- accordion ---------- */
+.acc{background:var(--sheet);border:1px solid var(--line);border-top:0}
+.acc:first-of-type{border-top:1px solid var(--line)}
+.acc-h{
+  width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;cursor:pointer;
+  background:none;border:0;border-left:3px solid transparent;padding:14px 14px 14px 13px;
+  color:inherit;font:inherit;
+}
+.acc-h:hover{background:var(--steel-soft)}
+.acc[data-open="true"] .acc-h{border-left-color:var(--amber);background:var(--steel-soft)}
+.num{flex:0 0 20px;padding-top:3px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--steel)}
+.acc-t{flex:1;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.02em;color:var(--ink)}
+.chev{flex:0 0 auto;width:7px;height:7px;margin:8px 4px 0 0;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(45deg);transition:transform .18s ease}
+.acc[data-open="true"] .chev{transform:rotate(-135deg);border-color:var(--amber)}
+.acc-b{padding:4px 16px 18px 45px;border-top:1px dashed var(--line)}
+
+/* ---------- prose ---------- */
+.acc-b p{margin:12px 0;font-size:14.5px;line-height:1.66;color:var(--ink2)}
+.acc-b b{color:var(--ink);font-weight:700}
+.acc-b ul,.acc-b ol{margin:12px 0;padding:0;list-style:none}
+.acc-b li{position:relative;margin:9px 0;padding-left:17px;font-size:14.5px;line-height:1.62;color:var(--ink2)}
+.acc-b ul > li::before{content:"";position:absolute;left:2px;top:.63em;width:6px;height:6px;background:var(--steel)}
+.acc-b li b{color:var(--ink)}
+ol.steps{counter-reset:st}
+ol.steps > li{counter-increment:st;padding-left:31px;margin:11px 0}
+ol.steps > li::before{
+  content:counter(st,decimal-leading-zero);position:absolute;left:0;top:.02em;
+  width:21px;height:21px;display:grid;place-items:center;
+  background:var(--amber);color:#141008;font-family:var(--mono);font-size:10px;font-weight:700;
+}
+.key{
+  background:var(--amber-bg);color:var(--amber-ink);font-weight:700;
+  padding:0 4px;border-radius:1px;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+.note{
+  margin:16px 0 4px;padding:11px 13px;background:var(--steel-soft);
+  border-left:3px solid var(--steel);font-size:13.5px;line-height:1.62;color:var(--ink2);
+}
+.note b{color:var(--ink)}
+.tagline{
+  display:inline-block;margin:12px 0 0;padding:3px 7px;border:1px solid var(--line2);
+  font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);
+}
+.tagline.n{margin-top:14px}
+.fdisk{margin:20px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--muted)}
+
+/* ---------- pin table ---------- */
+table.pin{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;background:var(--sheet)}
+.pin th{
+  background:var(--navy);color:#DCE6F3;font-family:var(--mono);font-size:9.5px;font-weight:700;
+  letter-spacing:.12em;text-align:left;padding:7px 9px;
+}
+.pin td{padding:7px 9px;border-bottom:1px solid var(--line);color:var(--ink2)}
+.pin tr:last-child td{border-bottom:0}
+.pin td:first-child{font-family:var(--mono);font-weight:700;color:var(--steel);width:38px}
+.pin td:nth-child(2){white-space:nowrap}
+
+/* ---------- checklist ---------- */
+.chkbox{margin-top:26px;border:1px solid var(--line2);background:var(--sheet)}
+.chkbox h3{
+  display:flex;align-items:center;gap:9px;margin:0;padding:12px 14px;
+  border-bottom:1px solid var(--line);font-size:14.5px;font-weight:700;letter-spacing:-.02em;
+}
+.dot{width:8px;height:8px;background:var(--amber);flex:0 0 auto}
+.chkcount{margin-left:auto;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--accent-on);background:var(--accent-solid);padding:2px 7px}
+.hint{margin:0;padding:8px 14px;border-bottom:1px dashed var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--muted)}
+.chk{
+  display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;cursor:pointer;
+  background:none;border:0;border-bottom:1px solid var(--line);padding:12px 14px;
+  font:inherit;font-size:14px;line-height:1.55;color:var(--ink2);
+}
+.chk:last-child{border-bottom:0}
+.chk:hover{background:var(--steel-soft)}
+.chk .box{position:relative;flex:0 0 19px;width:19px;height:19px;margin-top:2px;border:1.5px solid var(--line2);background:var(--sheet);transition:background .12s}
+.chk[aria-pressed="true"]{background:var(--steel-soft);color:var(--muted)}
+.chk[aria-pressed="true"] .box{background:var(--accent-solid);border-color:var(--accent-solid)}
+.chk[aria-pressed="true"] .box::after{
+  content:"";position:absolute;left:5.5px;top:2px;width:5px;height:10px;
+  border-right:2.5px solid var(--accent-on);border-bottom:2.5px solid var(--accent-on);transform:rotate(42deg);
+}
+
+/* ---------- info cards ---------- */
+.cardlist{display:grid;border:1px solid var(--line2);background:var(--sheet)}
+.icard{padding:14px 15px;border-bottom:1px solid var(--line)}
+.icard:last-child{border-bottom:0}
+.icard h4{margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:15px;font-weight:700;letter-spacing:-.02em}
+.icard h4 .lb{
+  font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;
+  color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--line2);padding:2px 6px;
+}
+.icard p{margin:0;font-size:14px;line-height:1.6;color:var(--ink2)}
+.icard p b{color:var(--ink)}
+
+/* ---------- maintenance ---------- */
+h3.mgrp{
+  display:flex;align-items:center;gap:10px;margin:24px 0 0;
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);
+}
+h3.mgrp::after{content:"";flex:1;height:1px;background:var(--line)}
+h3.mgrp .cnt{font-size:9.5px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.mcard{border:1px solid var(--line);border-top:0;background:var(--sheet);padding:12px 15px 13px}
+.mcard:first-of-type{border-top:1px solid var(--line)}
+.mcard h4{margin:0 0 7px;font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+.mrow{display:grid;grid-template-columns:66px 1fr;gap:10px;padding:3px 0;font-size:13.5px;line-height:1.55}
+.mlb{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.04em;padding-top:3px;color:var(--muted)}
+.mv{color:var(--ink2)}
+.mrow.cv .mlb{color:var(--steel)}
+.mrow.cr .mlb{color:var(--amber)}
+
+/* ---------- search ---------- */
+.sfield{display:flex;align-items:stretch;gap:2px;margin:0 0 10px;padding:3px 3px 3px 12px;border:1.5px solid var(--ink);background:var(--sheet)}
+.sfield:focus-within{border-color:var(--steel);box-shadow:0 0 0 3px var(--amber-bg)}
+.mag{display:none}
+#fq{flex:1;min-width:0;border:0;background:transparent;padding:10px 0;color:var(--ink);font-size:16px;font-family:inherit;outline:none;appearance:none}
+#fq::-webkit-search-cancel-button{display:none}
+#fq::placeholder{color:var(--muted);font-size:14px}
+.clr{border:0;background:none;color:var(--muted);font-size:13px;cursor:pointer;padding:0 8px;display:none}
+.clr[data-on="true"]{display:block}
+#fgo{
+  border:0;background:var(--accent-solid);color:var(--accent-on);
+  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;padding:0 14px;cursor:pointer;
+}
+.seg{display:flex;margin:0 0 10px;border:1px solid var(--line2);background:var(--sheet)}
+.seg button{
+  flex:1;border:0;background:none;padding:9px 4px;cursor:pointer;
+  font-size:12.5px;font-weight:700;color:var(--muted);border-bottom:2px solid transparent;
+}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{color:var(--ink);background:var(--steel-soft);border-bottom-color:var(--amber)}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.fchip{
+  border:1px solid var(--line2);background:var(--sheet);padding:5px 9px;cursor:pointer;
+  font-size:12px;font-weight:600;color:var(--ink2);line-height:1.4;
+}
+.fchip:hover{border-color:var(--steel)}
+.fchip[aria-pressed="true"]{background:var(--accent-solid);border-color:var(--accent-solid);color:var(--accent-on)}
+.fmeta{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fcount{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.fcount b{font-size:12.5px;color:var(--ink)}
+.freset{margin-left:auto;border:1px solid var(--line2);background:none;color:var(--ink2);font-size:11px;font-weight:600;padding:4px 9px;cursor:pointer}
+.qtbox{margin:0 0 14px;padding:12px;border:1px dashed var(--line2);background:var(--steel-soft)}
+.qt-h{display:flex;align-items:center;gap:7px;margin-bottom:9px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+.qtgrid{display:flex;flex-wrap:wrap;gap:6px}
+.qt{border:1px solid var(--line2);background:var(--sheet);padding:5px 9px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.qt:hover{border-color:var(--amber);color:var(--ink)}
+.qtmore{margin-top:10px;border:0;border-bottom:1px solid var(--steel);background:none;padding:2px 0;cursor:pointer;font-size:11.5px;font-weight:700;color:var(--steel)}
+.flist{display:block}
+.fcard,.bcard{border:1px solid var(--line);border-left:3px solid var(--steel);background:var(--sheet);padding:13px 14px;margin-bottom:-1px}
+.fcard .top,.bcard .btop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.fcode{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.02em;color:var(--accent-on);background:var(--accent-solid);padding:2px 7px}
+.falt{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--steel);border:1px solid var(--line2);padding:2px 6px}
+.fsrc{margin-left:auto;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fcard h4,.bcard h4{margin:0 0 8px;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.02em}
+.frow{margin:8px 0;font-size:14px;line-height:1.62;color:var(--ink2)}
+.lb2{display:inline-block;margin-right:7px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;color:var(--steel);vertical-align:1px}
+.fsteps{margin:6px 0 2px;padding:0;list-style:none;counter-reset:fs}
+.fsteps li{position:relative;margin:7px 0;padding-left:25px;font-size:13.5px;line-height:1.6;color:var(--ink2);counter-increment:fs}
+.fsteps li::before{content:counter(fs);position:absolute;left:0;top:.05em;width:17px;height:17px;display:grid;place-items:center;background:var(--steel-soft);border:1px solid var(--line2);font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--steel)}
+.ftbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}
+.ftbl th{background:var(--navy);color:#DCE6F3;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-align:left;padding:6px 8px;font-weight:700}
+.ftbl td{padding:6px 8px;border-bottom:1px solid var(--line);color:var(--ink2)}
+.btop .bpill{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--line2);padding:2px 7px;text-transform:uppercase}
+.ben{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--muted)}
+.cyc{margin:8px 0 10px;border:1px solid var(--line);background:var(--sheet2)}
+.cyc .r{display:gap:8px;display:grid;grid-template-columns:62px 1fr;gap:9px;padding:6px 9px;font-size:12.5px}
+.cyc .r + .r{border-top:1px dashed var(--line)}
+.cyc .l{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.04em;color:var(--muted);padding-top:2px}
+.cyc .cv .l{color:var(--steel)}
+.cyc .cr .l{color:var(--amber)}
+.cyc .v{color:var(--ink2)}
+.blist{margin:8px 0;padding:0;list-style:none}
+.blist li{position:relative;margin:7px 0;padding-left:16px;font-size:13.5px;line-height:1.6;color:var(--ink2)}
+.blist li::before{content:"";position:absolute;left:2px;top:.6em;width:5px;height:5px;background:var(--steel)}
+.bwarn{margin:10px 0 0;padding:8px 10px;border-left:2px solid var(--amber);background:var(--amber-bg);font-size:12.5px;line-height:1.55;color:var(--ink2)}
+.bwarn b{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--amber-ink);margin-right:5px}
+.bgrp{margin:20px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--ink);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
+.bgrp:first-child{margin-top:0}
+mark{background:var(--amber-bg);color:inherit;padding:0 1px;box-shadow:inset 0 -2px 0 var(--amber)}
+.fempty{padding:26px 18px;border:1px dashed var(--line2);background:var(--sheet);text-align:center}
+.fempty b{display:block;font-size:15px;margin-bottom:6px}
+.fempty p{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.6}
+.fempty .btn{display:inline-block;border:1px solid var(--line2);background:none;color:var(--ink);font-size:12.5px;font-weight:700;padding:9px 14px;cursor:pointer}
+
+/* ---------- footer ---------- */
+.foot{margin-top:44px;background:var(--navy);color:#A6B6CB;border-top:3px solid var(--amber)}
+.foot-in{max-width:1080px;margin:0 auto;padding:26px 16px calc(30px + env(safe-area-inset-bottom))}
+.frow2{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.fmark{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1.5px solid var(--amber);color:var(--amber);font-family:var(--mono);font-size:11.5px;font-weight:700}
+.frow2 b{display:block;color:#F2F6FC;font-size:16px;font-weight:800;letter-spacing:-.03em}
+.frow2 p{margin:2px 0 0;font-size:12px;color:#8CA0BA}
+.fn{margin:0 0 16px;font-size:12px;line-height:1.7;color:#93A6BD;max-width:70ch}
+.mono{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6E829C}
+
+/* ---------- wide ---------- */
+@media (min-width:760px){
+  body{font-size:16.5px}
+  .mast-in{padding:14px 20px}
+  .brand b{font-size:21px}
+  .tab{padding:12px 17px 9px;font-size:13.5px}
+  .hero{padding:44px 0 30px}
+  .wrap{padding:0 20px}
+  .stats{grid-template-columns:repeat(4,minmax(0,150px));justify-content:start}
+  .stat{padding:12px 18px 13px}
+  .stat b{font-size:24px}
+  .acc-h{padding:16px 18px 16px 16px}
+  .acc-t{font-size:16px}
+  .acc-b{padding:6px 22px 20px 51px}
+  .acc-b p,.acc-b li{font-size:15px}
+  .lg{grid-template-columns:28px 1fr;padding:16px 18px}
+  .icard{padding:16px 18px}
+  .mcard{padding:14px 18px 15px}
+  h2.sec-h{font-size:25px}
+  .hero h1{font-size:48px}
+}
+@media (min-width:1000px){
+  .mast-in,.tabs{max-width:820px}
+  .hero{max-width:820px;margin-left:auto;margin-right:auto}
+  .installwrap{max-width:820px;margin:20px auto 0}
+  .panel{max-width:820px;margin-left:auto;margin-right:auto}
+  .sec-sub{max-width:76ch}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+@media print{
+  .tabbar,.themebtn,.installwrap,.chkbox h3 .chkcount{display:none}
+  body{background:#fff}
+  .panel[hidden]{display:block!important}
+  .acc-b[hidden]{display:block!important}
+}
+</style>
+</head>
+
+<body>
+
+<header class="masthead">
+  <div class="mast-in">
+    <div class="logo" aria-hidden="true">샤시</div>
+    <div class="brand">
+      <b>샤시의 모든 것</b>
+      <span>Chassis field manual · vol.01</span>
+    </div>
+    <button class="themebtn" id="themebtn" type="button" aria-label="라이트·다크 테마 바꾸기">◐</button>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="목차">
+  <div class="tabs" role="tablist" aria-label="점검 항목 선택">
+    <button class="tab" role="tab" id="tab-1" aria-controls="p-1" aria-selected="true">
+      <span class="tn">01</span><span class="tlong">EBS·ABS</span><span class="tshort">EBS</span>
+    </button>
+    <button class="tab" role="tab" id="tab-2" aria-controls="p-2" aria-selected="false" tabindex="-1">
+      <span class="tn">02</span><span class="tlong">등화류 7핀</span><span class="tshort">등화류</span>
+    </button>
+    <button class="tab" role="tab" id="tab-3" aria-controls="p-3" aria-selected="false" tabindex="-1">
+      <span class="tn">03</span><span class="tlong">에어·결빙</span><span class="tshort">에어</span>
+    </button>
+    <button class="tab" role="tab" id="tab-4" aria-controls="p-4" aria-selected="false" tabindex="-1">
+      <span class="tn">04</span><span class="tlong">예방정비</span><span class="tshort">정비표</span>
+    </button>
+    <button class="tab" role="tab" id="tab-5" aria-controls="p-5" aria-selected="false" tabindex="-1">
+      <span class="tn">05</span><span class="tlong">코드 검색</span><span class="tshort">코드</span>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<div class="hero">
+  <p class="kicker">비영리 기술 아카이브 · study notes</p>
+  <h1>샤시의 <span class="accent">모든 것</span></h1>
+  <p class="lead">트레일러·컨테이너 샤시 정비를 공부하며 확인한 <b>경고등 판단 순서·고장코드·예방정비 주기</b>를 한 곳에 모은 개인 기술 노트입니다. 차 앞에서 3분 안에 훑을 수 있게, 현장 순서 그대로 적었습니다.</p>
+  <div class="stats">
+    <div class="stat"><b id="stCodes">47</b><span>고장코드</span></div>
+    <div class="stat"><b>18</b><span>예방정비</span></div>
+    <div class="stat"><b>21</b><span>점검 체크</span></div>
+    <div class="stat"><b id="stBasics">44</b><span>기초 용어·팁</span></div>
+  </div>
+  <p class="herote">학습과 업무 효율을 위한 기록입니다. 수치·주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 항상 우선입니다.</p>
+</div>
+
+<div class="installwrap" id="installwrap" hidden>
+  <div class="installband">
+    <span class="ibadge">PWA</span>
+    <div class="itx">
+      <b>홈 화면에 추가</b>
+      <p id="installnote">한 번 열어 두면 신호가 약한 곳에서도 오프라인으로 열립니다.</p>
+    </div>
+    <button id="installgo" type="button">설치</button>
+  </div>
+  <div class="iossteps" id="iossteps" hidden>
+    <p><b>아이폰·아이패드는 사파리에서</b> 아래 순서로 추가합니다.</p>
+    <ol>
+      <li>사파리 하단(또는 상단)의 <b>공유</b> 버튼을 누릅니다.</li>
+      <li>목록을 내려 <b>홈 화면에 추가</b>를 누릅니다.</li>
+      <li>이름이 <b>샤시의 모든 것</b>인지 확인하고 <b>추가</b>를 누릅니다.</li>
+    </ol>
+    <p>홈 화면 아이콘으로 열면 주소창 없이 뜨고, 한 번 연 뒤에는 신호가 없어도 열립니다.</p>
+  </div>
+</div>
+
+<section class="panel" id="p-1" role="tabpanel" aria-labelledby="tab-1">
+
+  <h2 class="sec-h"><span class="secnum">sec.01 · brake electronics</span>WABCO EBS·ABS 경고등</h2>
+  <p class="sec-sub">불이 들어왔을 때 제일 먼저 할 일은 색을 보는 것입니다.</p>
+
+  <div class="legend">
+    <div class="lg y">
+      <div class="lamp" aria-hidden="true"></div>
+      <div>
+        <b>황색이 켜져 있다</b>
+        <p>ABS·EBS 기능이 멈춘 상태. <strong>기본 제동은 살아 있으니</strong> 서행해서 목적지까지 갈 수는 있습니다. 다만 미끄러운 노면에서는 바퀴가 잠깁니다.</p>
+      </div>
+    </div>
+    <div class="lg r">
+      <div class="lamp" aria-hidden="true"></div>
+      <div>
+        <b>적색이 켜져 있다</b>
+        <p>제동 압 부족이거나 EBS 중대 고장. <strong>운행을 멈추고</strong> 그 자리에서 확인하십시오. 적색을 켜 두고 달리는 것은 위험합니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="acc" data-open="true">
+    <button class="acc-h" aria-expanded="true" aria-controls="a1-1">
+      <span class="num">1</span><span class="acc-t">황색등이 계속 켜질 때 — 정상인지 고장인지</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="acc-b" id="a1-1">
+      <p>시동을 걸면 황색 램프가 <b>잠깐 들어왔다가 꺼지는 것이 정상</b>입니다. 그 뒤 <span class="key">주행 10km/h를 넘겼을 때</span> 꺼지면 자기진단이 통과한 것입니다.</p>
+      <ul>
+        <li>시동 후 <b>5~10km/h 이상으로 굴려도</b> 계속 켜져 있다 → 고장 코드가 남아 있는 상태</li>
+        <li>주행 중 <b>점멸</b>한다 → 배선·센서 단선, 커넥터 접촉불량을 먼저 의심</li>
+        <li>비 온 뒤·세차 뒤에만 켜진다 → 커넥터·하네스에 물이 들어간 것</li>
+      </ul>
+      <p>황색은 "ABS가 꺼졌다"는 뜻이지 "브레이크가 없다"는 뜻이 아닙니다. 그래도 <b>빗길·눈길에서는 ABS 없이 달리는 셈</b>이니 속도를 줄이십시오.</p>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-h" aria-expanded="false" aria-controls="a1-2">
+      <span class="num">2</span><span class="acc-t">ISO 7638 7핀 커넥터 — 여기서 8할이 끝납니다</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="acc-b" id="a1-2" hidden>
+      <span class="tagline">가장 흔한 원인</span>
+      <p>트랙터와 트레일러 사이 <b>동그란 7핀 커넥터</b> 하나로 EBS·ABS 전원과 신호가 다 오갑니다. 이 커넥터만 다시 물려도 경고등이 꺼지는 차가 적지 않습니다.</p>
+      <ul>
+        <li><b>핀 벌어짐</b> — 커넥터를 빼고 정면에서 핀 7개를 봅니다. 다른 핀보다 <span class="key">안쪽으로 밀려 있거나 벌어진 핀</span>이 있으면 그 회로가 끊긴 것입니다. 손이나 드라이버로 구부려 세우면 부러집니다. 교체가 답입니다.</li>
+        <li><b>접촉불량·부식</b> — 커넥터 안쪽이 <span class="key">청록색으로 변했거나 물기가 있으면</span> 접점 부활제를 아주 조금만 넣고 마른 뒤 결합합니다. 그리스·WD를 흠뻑 뿌리면 먼지가 붙어 더 나빠집니다.</li>
+        <li><b>케이블 눌림</b> — 커넥터 뒤 30cm를 손으로 훑어 갈라짐·눌린 자국을 확인. 캡이 없거나 걸레로 프레임에 묶여 있으면 빗물이 그대로 들어갑니다.</li>
+        <li><b>잠금쇠</b> — 결합 후 래치가 <b>'딸깍'</b> 소리로 끝까지 잠겨야 합니다. 반만 물린 채 달리면 진동으로 접점이 떨립니다.</li>
+      </ul>
+      <p class="note"><b>핀 배열:</b> 1번 밸브 +, 2번 전자 +, 3번 전자 −, 4번 밸브 −, 5번 경고등, 6·7번 CAN입니다. 1·4번과 2·3번이 확실하지 않으면 나머지는 볼 필요도 없습니다. 자세한 표는 5번 탭 ‘고장코드 · 기초 팁 검색’에 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-h" aria-expanded="false" aria-controls="a1-3">
+      <span class="num">3</span><span class="acc-t">24V 전원과 퓨즈 — 30초면 확인됩니다</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="acc-b" id="a1-3" hidden>
+      <p>트레일러 EBS는 트랙터에서 24V를 받아 씁니다. 전원이 부족하면 컴퓨터는 살아 있어도 경고등을 끄지 못합니다.</p>
+      <ul>
+        <li>시동을 켠 상태에서 7핀 <b>1번(밸브 +)·4번(밸브 −)</b> 사이가 <span class="key">26V 내외</span>, <b>2번(전자 +)·3번(전자 −)</b> 사이도 점화 ON에서 26V 내외여야 정상. 20V 아래로 떨어지면 배선 굵기·접점을 봅니다.</li>
+        <li>트랙터 퓨즈박스의 <b>트레일러 ABS·EBS 퓨즈</b>(보통 15~20A)를 뽑아 끊겼는지 확인. 끊겼으면 <b>같은 용량</b>으로 교체합니다.</li>
+        <li>철사·은박지·더 큰 용량으로 때우면 안 됩니다. 합선이면 그다음은 배선 화재입니다.</li>
+        <li>트레일러 쪽 <b>전원 차단 스위치</b>가 내려가 있으면 경고등이 계속 뜹니다. 의외로 자주 있습니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-h" aria-expanded="false" aria-controls="a1-4">
+      <span class="num">4</span><span class="acc-t">리프팅축·트랙션 헬프가 경고등과 엮이는 이유</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="acc-b" id="a1-4" hidden>
+      <p>EBS는 <b>축마다 제동력을 나눠 주는 장치</b>라서, 축을 올리고 내리면 하중 계산이 바뀝니다. 그래서 리프팅축을 다룬 직후에 램프가 뜨는 일이 있습니다.</p>
+      <ul>
+        <li><b>리프팅축(4~6축)</b>을 올리면 그 축의 제동이 빠집니다. 올린 채 고속으로 달리면 EBS가 하중을 다시 계산하다 <span class="key">황색 램프</span>를 올립니다. 내리고 잠시 주행하면 대개 꺼집니다.</li>
+        <li><b>하중센서·높이센서</b> 막대가 휘었거나 볼트가 풀리면 축 하중을 잘못 읽어 램프가 남습니다.</li>
+        <li><b>트랙션 헬프(기동 보조)</b>는 미끄러운 노면에서 구동축이 헛돌 때 리프팅축을 눌러 접지력을 올리는 기능입니다. 이게 안 먹으면 <span class="key">리프팅축 에어라인 누기와 높이센서</span>부터 보십시오. ABS 고장으로 보이는 경우가 많습니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-h" aria-expanded="false" aria-controls="a1-5">
+      <span class="num">5</span><span class="acc-t">그래도 안 꺼지면 — 이 순서대로</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="acc-b" id="a1-5" hidden>
+      <ol class="steps">
+        <li><b>시동 후 주행</b> — 10km/h 넘겨 100m. 자기진단이 다시 도는지 봅니다.</li>
+        <li><b>7핀 커넥터 재결합</b> — 핀 벌어짐·물기 확인 후 래치까지 잠급니다.</li>
+        <li><b>퓨즈</b> — 트레일러 ABS·EBS 퓨즈를 눈으로 뽑아 봅니다.</li>
+        <li><b>휠센서</b> — 센서 끝과 톤휠 사이 간극, 센서 배선이 브레이크 드럼에 스쳤는지 확인.</li>
+        <li><b>진단기</b> — 여기까지 왔으면 코드를 읽어야 합니다. 무작정 부품부터 갈면 비용만 나갑니다.</li>
+      </ol>
+      <p>5번까지 와도 코드가 남으면 그때는 진단기가 필요합니다. <b>차종·축수·경고등 색</b>을 적어 두면 진단 순서를 훨씬 빨리 좁힐 수 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="chkbox">
+    <h3><span class="dot"></span>출차 전 30초 점검 <span class="chkcount" data-count-for="ebs">0/5</span></h3>
+    <p class="hint">눌러서 체크하세요. 이 기기에 기억됩니다.</p>
+    <button class="chk" data-g="ebs" data-k="1" aria-pressed="false"><span class="box"></span><span>7핀 커넥터 잠금쇠가 끝까지 잠겼다</span></button>
+    <button class="chk" data-g="ebs" data-k="2" aria-pressed="false"><span class="box"></span><span>커넥터 핀 7개에 벌어짐·물기가 없다</span></button>
+    <button class="chk" data-g="ebs" data-k="3" aria-pressed="false"><span class="box"></span><span>트레일러 ABS·EBS 퓨즈가 살아 있다</span></button>
+    <button class="chk" data-g="ebs" data-k="4" aria-pressed="false"><span class="box"></span><span>휠센서 배선이 드럼에 안 닿는다</span></button>
+    <button class="chk" data-g="ebs" data-k="5" aria-pressed="false"><span class="box"></span><span>시동 후 10km/h에서 경고등이 꺼졌다</span></button>
+  </div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section class="panel" id="p-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+
+  <h2 class="sec-h"><span class="secnum">sec.02 · lighting</span>7핀 등화류 미등·브레이크등</h2>
+  <p class="sec-sub">등이 안 들어올 때, 등기구를 갈기 전에 접지부터 보십시오.</p>
+
+  <div class="legend">
+    <div class="lg y">
+      <div class="lamp" aria-hidden="true"></div>
+      <div>
+        <b>약하게 켜지거나 같이 깜빡인다</b>
+        <p>접지 불량입니다. 브레이크를 밟으면 미등이 같이 밝아지거나, 깜빡이를 켜면 다른 등이 흔들리면 <strong>100% 접지</strong>입니다.</p>
+      </div>
+    </div>
+    <div class="lg r">
+      <div class="lamp" aria-hidden="true"></div>
+      <div>
+        <b>한쪽만 완전히 죽었다</b>
+        <p>등기구·배선·퓨즈 순서로 봅니다. 퓨즈를 새로 넣었는데 또 나가면 <strong>합선</strong>이니 다시 넣지 마십시오.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="acc" data-open="true">
+    <button class="acc-h" aria-expanded="true" aria-controls="a2-1">
+      <span class="num">1</span><span class="acc-t">접지 불량이 80% — 1번 흰색 선</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="acc-b" id="a2-1">
+      <p>7핀의 <b>1번(흰색)이 접지</b>입니다. 등이 하나둘 이상해지면 대개 이 선이나 <span class="key">트레일러 프레임 접지 볼트</span>가 원인입니다.</p>
+      <ul>
+        <li>프레임에 붙은 <b>접지 볼트</b>를 풀어 봅니다. 녹과 흰 가루가 끼어 있으면 사포로 금속이 나올 때까지 닦고 다시 조입니다.</li>
+        <li>접지선 굵기가 얇거나, 길이가 길거나, 볼트 하나에 여러 선을 겹쳐 물리면 전압이 떨어져 등이 약해집니다.</li>
+        <li>등기구 자체가 프레임에 녹슨 채 붙어 있으면 등기구 접지도 같이 죽습니다. 등기구 발과 프레임 사이를 닦아 주십시오.</li>
+      </ul>
+      <p class="note"><b>판별법:</b> 등이 약할 때 <b>임시 접지선</b>을 등기구 금속부에서 프레임까지 대어 봅니다. 그 순간 밝아지면 접지 불량이 확정입니다.</p>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-h" aria-expanded="false" aria-controls="a2-2">
+      <span class="num">2</span><span class="acc-t">24V 테스트램프 10초 점검법</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="acc-b" id="a2-2" hidden>
+      <span class="tagline n">준비물: 24V 테스트램프</span>
+      <p>트레일러 7핀 소켓에서 <b>접지(프레임)와 핀 하나</b>에 램프 두 선을 대면 그 회로가 살았는지 바로 나옵니다. 운전석에서 등 스위치를 조작해 주는 사람이 한 명 필요합니다.</p>
+      <table class="pin">
+        <tr><th>핀</th><th>색</th><th>기능</th></tr>
+        <tr><td>1</td><td>흰색</td><td>접지 (기준)</td></tr>
+        <tr><td>2</td><td>흑색</td><td>미등·후미등</td></tr>
+        <tr><td>3</td><td>황색</td><td>좌측 깜빡이</td></tr>
+        <tr><td>4</td><td>적색</td><td>브레이크등</td></tr>
+        <tr><td>5</td><td>녹색</td><td>우측 깜빡이</td></tr>
+        <tr><td>6</td><td>갈색</td><td>후진등</td></tr>
+        <tr><td>7</td><td>—</td><td>예비 (차종에 따라 안개등)</td></tr>
+      </table>
+      <ul>
+        <li><b>12V용 램프를 24V에 대면 필라멘트가 바로 탑니다.</b> 반드시 24V용을 쓰십시오. LED 검사등은 12·24V 겸용 표기를 확인합니다.</li>
+        <li>미등 → 브레이크 → 좌 깜빡이 → 우 깜빡이, <b>네 번만</b> 하면 10초입니다.</li>
+        <li>램프가 들어오면 <b>트랙터 쪽은 정상</b>, 트레일러 등기구·배선 문제입니다. 안 들어오면 트랙터 퓨즈·스위치 쪽입니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-h" aria-expanded="false" aria-controls="a2-3">
+      <span class="num">3</span><span class="acc-t">등기구를 갈아야 하는 경우</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="acc-b" id="a2-3" hidden>
+      <ul>
+        <li><b>LED 콤비네이션 램프</b>는 한 칸이 나가도 기판 전체가 약해 보입니다. 낱개 전구가 없는 구조라 <b>등기구 통째 교체</b>가 빠를 때가 많습니다.</li>
+        <li>등기구 커넥터에 물이 고여 있으면 새 등도 곧 죽습니다. 커넥터를 위로 향하게 묶고 방수 캡을 씌우십시오.</li>
+        <li>프레임과 등기구 사이 배선이 진동으로 갈라지는 자리가 단골입니다. 갈라진 곳을 테이프로만 감으면 다시 벌어집니다. 케이블 타이로 장력을 빼 주십시오.</li>
+        <li>방향지시등이 <b>빨리 깜빡이면</b> 전구 하나가 나간 것입니다. 24V 규격·와트수를 맞춰야 합니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-h" aria-expanded="false" aria-controls="a2-4">
+      <span class="num">4</span><span class="acc-t">릴레이를 갈아도 한쪽만 안 들어올 때 — 수입 헤드 전자퓨즈</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="acc-b" id="a2-4" hidden>
+      <span class="tagline n">현장 사례 · MAN 등 수입 헤드</span>
+      <p>배선과 릴레이는 정상인데 <b>한쪽 등만 안 들어오고</b>, 시동을 껐다 켜니 다시 들어오는 경우가 있습니다. 헤드(트랙터)의 차체 제어 모듈이 <span class="key">전자퓨즈로 그 출력을 잠가 둔 상태</span>일 수 있습니다.</p>
+      <ul>
+        <li>수입 헤드는 퓨즈 대신 모듈이 회로를 지키는 경우가 많습니다. 과부하·단락이 감지되면 그 채널만 끊고, <b>시동을 완전히 끄면 다시 살아납니다</b>.</li>
+        <li>시동 OFF(키를 빼고 잠시) 후 재시동 → 문제의 등이 돌아오는지 봅니다. 돌아오면 배선은 살아 있고, 모듈이 잠갔던 것입니다.</li>
+        <li>다시 잠기면 그 회로에 <b>반단선·커넥터 수분·접지 불량</b>이 남아 있다는 뜻입니다. 등기구 커넥터 물기, 프레임 마찰 자국, 접지 볼트를 봅니다.</li>
+        <li>모듈 이름과 리셋 방법은 차종마다 다릅니다(예: MAN 차체 모듈의 출력 차단). <b>차량 매뉴얼이 우선</b>이고, 배터리 마이너스를 자주 분리하면 다른 모듈이 초기화될 수 있어 반복하지 않습니다.</li>
+      </ul>
+      <p class="note"><b>순서:</b> ① 등기구 전구·LED ② 퓨즈 ③ 릴레이 ④ 시동 OFF→ON 리셋 ⑤ 그래도 반복되면 그 회로 배선·커넥터·접지. 용어 설명은 <b>5번 탭 기초 팁</b>에 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="chkbox">
+    <h3><span class="dot"></span>등화류 출차 점검 <span class="chkcount" data-count-for="lamp">0/4</span></h3>
+    <p class="hint">어두워지기 전에 한 번에 돌리십시오.</p>
+    <button class="chk" data-g="lamp" data-k="1" aria-pressed="false"><span class="box"></span><span>프레임 접지 볼트에 녹이 없다</span></button>
+    <button class="chk" data-g="lamp" data-k="2" aria-pressed="false"><span class="box"></span><span>7핀 소켓에 물기·부식이 없다</span></button>
+    <button class="chk" data-g="lamp" data-k="3" aria-pressed="false"><span class="box"></span><span>미등·브레이크·좌우 깜빡이 4개 다 정상</span></button>
+    <button class="chk" data-g="lamp" data-k="4" aria-pressed="false"><span class="box"></span><span>등기구 배선이 프레임에 안 갈렸다</span></button>
+  </div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section class="panel" id="p-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+
+  <h2 class="sec-h"><span class="secnum">sec.03 · air system</span>에어 누기 · 동절기 결빙</h2>
+  <p class="sec-sub">겨울에 서는 차는 대개 이 세 곳입니다. 커플링, 드레인, 릴레이밸브.</p>
+
+  <div class="acc" data-open="true">
+    <button class="acc-h" aria-expanded="true" aria-controls="a3-1">
+      <span class="num">1</span><span class="acc-t">글래드핸드 커플링 — 적색·황색 고무패킹</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="acc-b" id="a3-1">
+      <p>적색은 <b>비상(공급) 라인</b>, 황색은 <b>서비스(제동) 라인</b>입니다. 결합 순서는 <span class="key">황색 먼저 → 적색</span>, 분리할 때는 <span class="key">적색 먼저 → 황색</span>입니다. 거꾸로 하면 라인이 남은 압으로 튀어 오릅니다.</p>
+      <ul>
+        <li><b>고무패킹(오링)</b>이 갈라졌거나 늘어났거나 이물질이 끼면 그 자리에서 <span class="key">쉭~</span> 소리가 납니다. 패킹만 바꾸면 끝나는 일이 많습니다. 커플링 통째로 갈 필요 없습니다.</li>
+        <li>패킹이 상하면 제동 해제가 안 되거나, 잠가도 계속 풀려 <b>주차 중 차가 밀립니다</b>.</li>
+        <li>겨울에는 패킹에 물기가 얼어 <b>결합이 안 됩니다</b>. 손으로 감싸 녹이거나 실내에 넣어 두십시오. 끓는 물을 붓거나 토치를 대면 고무가 상합니다.</li>
+        <li>커플링 입구 먼지 캡이 없으면 흙이 패킹에 붙습니다. 캡은 반드시 닫아 두십시오.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-h" aria-expanded="false" aria-controls="a3-2">
+      <span class="num">2</span><span class="acc-t">에어탱크 드레인 — 하루 한 번</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="acc-b" id="a3-2" hidden>
+      <p>탱크 밑 <b>드레인 밸브</b>를 열어 물을 뺍니다. <b>겨울·비 온 뒤에는 매일</b>, 평소에도 하루 한 번이 기준입니다.</p>
+      <ul>
+        <li>물이 나오면 <b>완전히 마를 때까지</b> 열어 두었다 닫습니다. 한 번 뺐다 닫으면 남은 물이 그대로 얼어붙습니다.</li>
+        <li>물이 계속 많이 나오면 <b>에어드라이어(실리카겔) 교환 시기</b>입니다. 드레인만 뺀다고 없어지지 않습니다.</li>
+        <li>얼어서 밸브가 안 열리면 <b>따뜻한 물수건</b>으로 감싸 녹입니다. 불꽃은 탱크·호스에 금지입니다.</li>
+        <li>드레인을 안 해 겨울에 라인이 얼면, 제동이 한 축만 걸리거나 풀리지 않습니다. 고속도로에서 이 증상이 나오면 위험합니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-h" aria-expanded="false" aria-controls="a3-3">
+      <span class="num">3</span><span class="acc-t">릴레이밸브·에어라인 누기 찾기</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="acc-b" id="a3-3" hidden>
+      <p>릴레이밸브는 <b>제동 신호를 축별로 나눠 주는 밸브</b>입니다. 여기 내부 시트가 상하면 배기구에서 공기가 계속 샙니다.</p>
+      <ol class="steps">
+        <li><b>8 bar까지 채우고</b> 시동을 끕니다.</li>
+        <li>10분 세워 두고 게이지를 봅니다. <b>1분에 0.5 bar 이상</b> 떨어지면 누기가 큰 편입니다. <span style="color:var(--muted)">(참고 기준 — 차량 매뉴얼이 우선입니다)</span></li>
+        <li><b>비눗물</b>을 릴레이밸브 배기구, 에어라인 조인트, 커플링에 뿌립니다. 거품이 부풀면 그 자리입니다.</li>
+        <li>배기구에서 계속 새면 내부 손상 → 밸브 교환. 조인트에서 새면 피팅 재조립 또는 테이프.</li>
+      </ol>
+      <p class="note"><b>겨울 응급:</b> 라인이 얼었을 때 뜨거운 물수건으로 감싸 녹이는 것이 안전합니다. <b>토치·라이터는 절대 금지</b> — 호스가 타고 화재로 이어집니다.</p>
+    </div>
+  </div>
+
+  <div class="chkbox">
+    <h3><span class="dot"></span>겨울철 출차 전 <span class="chkcount" data-count-for="air">0/4</span></h3>
+    <p class="hint">영하로 떨어지는 날엔 이 네 개만 보십시오.</p>
+    <button class="chk" data-g="air" data-k="1" aria-pressed="false"><span class="box"></span><span>커플링 고무패킹이 갈라지지 않았다</span></button>
+    <button class="chk" data-g="air" data-k="2" aria-pressed="false"><span class="box"></span><span>에어탱크 물을 완전히 뺐다</span></button>
+    <button class="chk" data-g="air" data-k="3" aria-pressed="false"><span class="box"></span><span>릴레이밸브 배기구에서 새지 않는다</span></button>
+    <button class="chk" data-g="air" data-k="4" aria-pressed="false"><span class="box"></span><span>10분 세워 두고 압이 안 떨어졌다</span></button>
+  </div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section class="panel" id="p-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+
+  <h2 class="sec-h"><span class="secnum">sec.04 · service items</span>주요 정비 항목 · 구리스</h2>
+  <p class="sec-sub">현장에서 자주 만나는 다섯 가지와, 그때 쓰는 판단 기준입니다.</p>
+
+  <div class="cardlist">
+    <div class="icard">
+      <h4><span class="lb">등화류</span>7핀 · 24V · LED 콤비네이션</h4>
+      <p>출차 전 매번 4개 등 확인. 접지 볼트 청소는 <b>월 1회</b>. 등기구 커넥터는 위로 향하게.</p>
+    </div>
+    <div class="icard">
+      <h4><span class="lb">에어라인</span>커플링 · 호스 · 릴레이밸브</h4>
+      <p>패킹은 갈라지면 즉시 교환. 호스가 프레임에 스치는 자리는 <b>보호 스파이럴</b>로 감싸기. 누기는 비눗물로 찾는 것이 가장 빠릅니다.</p>
+    </div>
+    <div class="icard">
+      <h4><span class="lb">EBS·ABS</span>WABCO · 7핀 · 휠센서</h4>
+      <p>커넥터 청소와 퓨즈 확인이 먼저. 그 뒤 휠센서 간극. <b>파라미터 변경과 초기 셋업은 진단기 권한</b>이 필요한 영역이라 현장에서 임의로 건드리지 않습니다.</p>
+    </div>
+    <div class="icard">
+      <h4><span class="lb">트위스트락</span>잠금핀 · 코너캐스팅</h4>
+      <p>핀과 스프링 마모, 컨테이너 코너캐스팅과의 물림 상태 확인. 잠금 레버가 <b>끝까지 걸리는지</b>가 핵심. 그리스는 얇게.</p>
+    </div>
+    <div class="icard">
+      <h4><span class="lb">구리스</span>휠허브 · 이퀄라이저</h4>
+      <p>휠허브는 <b>리튬 복합 그리스</b>, 5,000~10,000km 또는 분기 1회. 이퀄라이저 부싱은 니플로 <b>주 1회·세차 후</b>. <span style="color:var(--muted)">(현장 참고치 — 차량 매뉴얼 우선)</span></p>
+    </div>
+  </div>
+
+  <h2 class="sec-h" id="maint-h"><span class="secnum">sec.04-b · interval table</span>예방 정비 주기표 <span class="sub13">18종</span></h2>
+  <p class="sec-sub">현장에서 가장 많이 갈리는 소모품입니다. <b>점검 주기</b>(이때 봅니다)와 <b>교체 기준</b>(이러면 갈아야 합니다)을 섞지 않고 따로 적었습니다.</p>
+
+  <h3 class="mgrp">매일 · 매주 <span class="cnt">4종</span></h3>
+
+  <article class="mcard">
+    <h4>에어탱크 드레인</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">매일, 최소 2~3일마다 하단 밸브로 수분 배출</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">밸브가 굳거나 물이 안 나오면 밸브 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>글래드핸드 고무 패킹</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">연결할 때마다, 최소 주 1회 손끝으로 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">경화·찢어짐·눌린 자국, 누기(거품) 시 즉시 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>휠너트 · 허브볼트</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">탈부착 후 50~100km 재조임, 매주 녹물·백화 육안</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">풀림 흔적·너트 손상·볼트 나사산 뭉개짐 시 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>7핀 · 15핀 코일 케이블</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">연결할 때마다 수시 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">피복 손상·단자 부식·주행 중 깜빡임 시 교체</span></div>
+  </article>
+
+  <h3 class="mgrp">1개월 <span class="cnt">4종</span></h3>
+
+  <article class="mcard">
+    <h4>브레이크 라이닝 (슈 · 패드)</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">1개월마다(또는 5,000~10,000km) 점검창 육안 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">잔량 3~4mm 이하·리벳 닿기 전·편마모 시 즉시 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>트위스트락 &amp; 랜딩기어</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">월 1회 그리스 주유, 잠금 핀·변형 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">핀 변형·잠금 불량·나사산 손상 시 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>슬랙 어저스터 &amp; S-캠 부싱</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">1~3개월 그리스 주유(니플), S-캠 축 유격 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">자동 간극 조정 불량·부싱 헐거움 시 교체</span></div>
+  </article>
+
+
+  <article class="mcard">
+    <h4>7핀·15핀 소켓 접지 볼트 · 방수 캡</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">1개월마다 프레임 접지 볼트 녹·수분 유입 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">단자 청록색 부식·핀 벌어짐·캡 파손 시 즉시 교체</span></div>
+  </article>
+
+  <h3 class="mgrp">3개월 <span class="cnt">5종</span></h3>
+
+  <article class="mcard">
+    <h4>유압 쇼바 (쇼크업소버)</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">3개월마다(계절 바뀔 때) 오일 비침·부싱 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">누유·부싱 찢어짐·출렁임·타이어 컵핑 시 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>브레이크 챔버 (다이어프램)</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">3개월마다 누기(쉬익 소리)·로드 스트로크 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">다이어프램 파열·스트로크 과다 시 챔버 통째 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>리데나 (허브 오일 씰)</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">3~6개월 휠 안쪽·드럼 뒤 오일 비침 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">누유 시 씰 즉시 교체(오일 묻은 라이닝도 함께)</span></div>
+  </article>
+
+
+  <article class="mcard">
+    <h4>에어서스펜션 레벨링 밸브 · 로드</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">3개월마다 링크 로드 휨·유격 및 높이 제어 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">로드 이탈·밸브 누기·좌우 차고 불균형 시 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>릴레이 비상 밸브 · 파킹 릴리즈 밸브</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">3개월마다 제동 해제 응답·배기구 누기 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">연결 후 브레이크 미해제·배기구 지속 누기 시 교체</span></div>
+  </article>
+
+  <h3 class="mgrp">6개월 <span class="cnt">5종</span></h3>
+
+  <article class="mcard">
+    <h4>에어백 (에어스프링 · 벨로우즈)</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">출발 전·상하차 시 육안·청음, 6개월마다 크랙 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">크랙·부풀음·접합부 누기·차고 기울어짐 시 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>허브 베어링 &amp; 구리스</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">6개월~1년, 물 웅덩이·장거리 후 허브캡 온도·유격</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">과열·상하 유격·그리스 유출 시 교체(그리스는 보충)</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>토크로드 · 이퀄라이저 부싱</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">3~6개월 고무 갈라짐·철판 닿는 소리 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">유격·찢어짐 시 부싱 교체(타이어 편마모 예방)</span></div>
+  </article>
+
+
+  <article class="mcard">
+    <h4>킹핀(Kingpin) 마모 한계 · 마운팅 플레이트</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">6개월마다 마모 게이지 측정 및 플레이트 크랙 육안</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">2인치 기준 외경 49mm 미만·볼트·용접부 균열 시 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>프레임 크로스멤버 · 용접부 크랙</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">6개월마다 메인 빔·서스펜션 행거 용접부 점검</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">균열·리벳/볼트 풀림 발견 시 즉시 보강 용접·교체</span></div>
+  </article>
+
+  <div class="chkbox" style="margin-top:16px">
+    <h3><span class="dot"></span>이번 주 점검 <span class="chkcount" data-count-for="maint">0/8</span></h3>
+    <p class="hint">눌러서 체크하세요. 이 기기에 기억됩니다.</p>
+    <button class="chk" data-g="maint" data-k="1" aria-pressed="false"><span class="box"></span><span>라이닝 잔량이 3~4mm 이상으로 보인다</span></button>
+    <button class="chk" data-g="maint" data-k="2" aria-pressed="false"><span class="box"></span><span>쇼바 로드에 오일 비침·부싱 찢어짐이 없다</span></button>
+    <button class="chk" data-g="maint" data-k="3" aria-pressed="false"><span class="box"></span><span>에어백에 크랙·부풀음이 없고 좌우 차고가 같다</span></button>
+    <button class="chk" data-g="maint" data-k="4" aria-pressed="false"><span class="box"></span><span>글래드핸드 패킹이 말랑하고 찢어지지 않았다</span></button>
+    <button class="chk" data-g="maint" data-k="5" aria-pressed="false"><span class="box"></span><span>에어탱크 드레인으로 물을 뺐다</span></button>
+    <button class="chk" data-g="maint" data-k="6" aria-pressed="false"><span class="box"></span><span>휠너트에 녹물·백화(풀림) 흔적이 없다</span></button>
+    <button class="chk" data-g="maint" data-k="7" aria-pressed="false"><span class="box"></span><span>챔버·호스에서 쉬익 소리(누기)가 안 난다</span></button>
+    <button class="chk" data-g="maint" data-k="8" aria-pressed="false"><span class="box"></span><span>7핀 코일 피복·단자에 손상·부식이 없다</span></button>
+  </div>
+
+  <p class="fdisk" style="margin-top:14px">주기와 수치는 현장 실무 기준 참고치입니다. 차량 제조사·부품사 매뉴얼이 항상 우선이고, 제동 계통의 분해·교체는 장비와 규정이 갖춰진 곳에서 하십시오.</p>
+
+  <div class="acc" style="margin-top:16px">
+    <button class="acc-h" aria-expanded="false" aria-controls="a4-1">
+      <span class="num">+</span><span class="acc-t">정비 기록에 남겨 둘 네 가지</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="acc-b" id="a4-1" hidden>
+      <ol class="steps">
+        <li><b>차종과 축수</b> — 20ft·40ft, 3축·4축·리프팅축 유무</li>
+        <li><b>증상</b> — 경고등 색, 어느 등이 안 들어오는지, 어디서 공기 소리가 나는지</li>
+        <li><b>측정값</b> — 7핀 전압, 에어 압력, 휠센서 간극처럼 숫자로 남는 것</li>
+        <li><b>작업 전 사진</b> — 경고등·커넥터·등기구를 찍어 두면 다음 고장 때 비교가 됩니다</li>
+      </ol>
+      <p>같은 차가 다시 들어왔을 때 <b>지난 기록과 비교</b>하는 것이 진단의 절반입니다. 날짜·주행거리·바꾼 부품을 한 줄로 적어 두십시오.</p>
+    </div>
+  </div>
+
+  <div class="acc">
+    <button class="acc-h" aria-expanded="false" aria-controls="a4-2">
+      <span class="num">+</span><span class="acc-t">이 페이지에 대하여</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="acc-b" id="a4-2" hidden>
+      <p><b>샤시의 모든 것</b>은 트레일러·컨테이너 샤시 정비를 공부하고 현장 업무 효율을 높이려고 모은 <b>개인 기술 노트</b>입니다. 영리 목적 없는 학습·기록용 아카이브입니다.</p>
+      <p>제동 장치의 분해·교체처럼 <b>성능에 직접 영향이 있는 작업</b>은 장비와 규정이 갖춰진 곳에서 해야 합니다. 이 페이지의 수치는 현장 기준 참고치이며, 차량 제조사 매뉴얼이 항상 우선입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 : CODE FINDER ================= -->
+<section class="panel" id="p-5" role="tabpanel" aria-labelledby="tab-5" hidden>
+
+  <h2 class="sec-h"><span class="secnum">sec.05 · lookup</span>고장코드 · 기초 팁 검색</h2>
+  <p class="sec-sub">경고등 색, 코드(SPN·FMI·블링크), 증상, 부품 이름(라이닝·에어백·유볼트) 아무거나 넣으십시오.</p>
+
+  <div class="sfield">
+    <span class="mag" aria-hidden="true">⌕</span>
+    <input id="fq" type="search" inputmode="search" autocomplete="off" spellcheck="false"
+           placeholder="예: 라이닝 · 유볼트 · SPN 7" aria-label="고장코드·기초 팁 검색">
+    <button class="clr" id="fclr" type="button" aria-label="검색어 지우기">✕</button>
+    <button id="fgo" type="button" aria-label="입력한 검색어로 검색">검색</button>
+  </div>
+
+  <div class="seg" role="group" aria-label="검색 범위">
+    <button type="button" data-type="all" aria-pressed="true">전체</button>
+    <button type="button" data-type="code" aria-pressed="false">고장코드</button>
+    <button type="button" data-type="basic" aria-pressed="false">기초 팁</button>
+  </div>
+
+  <div class="fchips" id="cchips" role="group" aria-label="증상별 필터">
+    <button class="fchip" type="button" data-cat="all" aria-pressed="true">증상 전체</button>
+    <button class="fchip" type="button" data-cat="lamp" aria-pressed="false">경고등</button>
+    <button class="fchip" type="button" data-cat="sensor" aria-pressed="false">휠스피드</button>
+    <button class="fchip" type="button" data-cat="valve" aria-pressed="false">밸브</button>
+    <button class="fchip" type="button" data-cat="power" aria-pressed="false">전원·핀맵</button>
+    <button class="fchip" type="button" data-cat="ecu" aria-pressed="false">TEBS-E</button>
+    <button class="fchip" type="button" data-cat="can" aria-pressed="false">CAN</button>
+    <button class="fchip" type="button" data-cat="height" aria-pressed="false">LSV·높이</button>
+    <button class="fchip" type="button" data-cat="lift" aria-pressed="false">리프팅축</button>
+    <button class="fchip" type="button" data-cat="prs" aria-pressed="false">압력·에어</button>
+    <button class="fchip" type="button" data-cat="knorr" aria-pressed="false">Knorr</button>
+    <button class="fchip" type="button" data-cat="haldex" aria-pressed="false">Haldex</button>
+  </div>
+
+  <div class="fchips" id="bchips" role="group" aria-label="기초 팁 분류" hidden>
+    <button class="fchip" type="button" data-bg="all" aria-pressed="true">전체</button>
+    <button class="fchip" type="button" data-bg="struct" aria-pressed="false">구조·결합</button>
+    <button class="fchip" type="button" data-bg="air" aria-pressed="false">에어·제동</button>
+    <button class="fchip" type="button" data-bg="elec" aria-pressed="false">전기·등화</button>
+    <button class="fchip" type="button" data-bg="car" aria-pressed="false">차량·운행</button>
+    <button class="fchip" type="button" data-bg="maint" aria-pressed="false">정비 주기</button>
+  </div>
+
+  <div class="fmeta">
+    <span class="fcount" id="fcount"></span>
+    <button class="freset" id="freset" type="button">초기화</button>
+  </div>
+
+  <div class="qtbox" id="qtbox" hidden></div>
+
+  <div class="flist" id="flist" aria-live="polite"></div>
+
+  <div class="acc" style="margin-top:18px">
+    <button class="acc-h" aria-expanded="false" aria-controls="a5-1">
+      <span class="num">?</span><span class="acc-t">코드 읽는 법 — SPN·FMI와 블링크 코드</span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="acc-b" id="a5-1" hidden>
+      <p><b>SPN·FMI</b> — 진단기가 보여 주는 코드는 두 칸입니다. SPN은 <span class="key">어느 부품</span>인지(1~6 휠센서, 7 릴레이밸브, 220 트랙터-트레일러 통신, 251 전원), FMI는 <span class="key">어떻게 고장났는지</span>(3 전원 단락, 4 접지 단락, 5 단선, 7 에어갭 과대, 8 슬립, 15 잔류압)입니다.</p>
+      <p><b>WABCO ABS 블링크 코드</b> — 시동 ON, 정지 상태에서 블링크코드 스위치를 1초 이상 눌렀다 놓으면 ABS 램프가 두 자리로 깜빡입니다. 앞자리는 고장 종류(2 밸브 · 3 에어갭 · 4 단선/단락 · 5 신호 이상 · 6 톤휠 · 7 시스템 · 8 ECU), 뒷자리는 위치(1 우전륜 · 2 좌전륜 · 3 우후륜 · 4 좌후륜 · 5·6 추가축)입니다. <span class="key">4-3이면 좌후륜 센서 단선</span>입니다.</p>
+      <p><b>Knorr-Bremse KB4TA</b> — 시동 ON, 정지·제동 해제 상태에서 15초 안에 풋브레이크를 3번(현재 고장) 또는 4번(저장 고장) 밟았다 놓으면 약 5초 뒤 램프가 두 블록으로 깜빡입니다. 이때도 앞자리가 위치, 뒷자리가 내용입니다.</p>
+      <p class="note"><b>주의:</b> 블링크 코드는 ECU 세대(E5·E6·E7)에 따라 다릅니다. TEBS-E는 진단기의 SPN·FMI가 우선이고, 블링크는 진단기가 없을 때의 차선책으로 보십시오.</p>
+    </div>
+  </div>
+
+  <p class="fdisk">코드와 측정값은 WABCO·Knorr-Bremse 공개 기술자료와 현장 기록을 정리한 것입니다. ECU 세대와 파라미터에 따라 다를 수 있고, 진단기에 뜬 코드가 항상 우선입니다. 제동 계통의 분해·교체는 장비와 규정이 갖춰진 곳에서 하십시오.</p>
+</section>
+
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="frow2">
+      <span class="fmark" aria-hidden="true">샤시</span>
+      <div>
+        <b>샤시의 모든 것</b>
+        <p>트레일러 · 컨테이너 샤시 정비 필드 노트</p>
+      </div>
+    </div>
+    <p class="fn">개인 학습과 업무 효율을 위해 정리한 비영리 기술 아카이브입니다. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다. 제동 계통의 분해·교체는 장비와 규정이 갖춰진 곳에서 하십시오.</p>
+    <p class="mono">© 2026 샤시의 모든 것 · vol.01</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   샤시의 모든 것 — tabs · accordion · checklist · search · theme
+   ============================================================ */
+(function(){
+"use strict";
+
+/* ---------------- theme ---------------- */
+var root = document.documentElement;
+var tmeta = document.querySelector('meta[name="theme-color"]');
+var themebtn = document.getElementById("themebtn");
+function prefersDark(){
+  try{ return window.matchMedia("(prefers-color-scheme: dark)").matches; }catch(e){ return true; }
+}
+function applyTheme(t){
+  if (t === "light" || t === "dark"){ root.setAttribute("data-theme", t); }
+  else { root.removeAttribute("data-theme"); }
+  var dark = t ? t === "dark" : prefersDark();
+  if (tmeta) tmeta.setAttribute("content", dark ? "#0F172A" : "#F3F5F8");
+  if (themebtn) themebtn.setAttribute("aria-label", dark ? "라이트 테마로 보기" : "다크 테마로 보기");
+}
+if (themebtn){
+  themebtn.addEventListener("click", function(){
+    var cur = root.getAttribute("data-theme");
+    var dark = cur ? cur === "dark" : prefersDark();
+    var next = dark ? "light" : "dark";
+    try{ localStorage.setItem("sasshi.theme", next); }catch(e){}
+    applyTheme(next);
+  });
+}
+
+/* ---------------- tabs ---------------- */
+var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+var tabbar = document.querySelector(".tabbar");
+
+function selectTab(tab, focus, noScroll){
+  tabs.forEach(function(t){
+    var on = t === tab;
+    t.setAttribute("aria-selected", on ? "true" : "false");
+    t.tabIndex = on ? 0 : -1;
+    var panel = document.getElementById(t.getAttribute("aria-controls"));
+    if (panel) panel.hidden = !on;
+  });
+  if (focus) tab.focus();
+  tab.scrollIntoView({block:"nearest", inline:"nearest"});
+  try{ sessionStorage.setItem("sasshi.tab", tab.id); }catch(e){}
+  if (!noScroll && tabbar){
+    var panel = document.getElementById(tab.getAttribute("aria-controls"));
+    var h = tabbar.getBoundingClientRect().height;
+    var y = tabbar.getBoundingClientRect().top + window.pageYOffset;
+    if (panel) y = panel.getBoundingClientRect().top + window.pageYOffset - h + 10;
+    y = Math.max(0, y);
+    if (Math.abs(window.pageYOffset - y) > 8) window.scrollTo({top: y, behavior: "smooth"});
+  }
+}
+
+tabs.forEach(function(tab, i){
+  tab.addEventListener("click", function(){ selectTab(tab, false); });
+  tab.addEventListener("keydown", function(e){
+    var k = e.key, next = null;
+    if (k === "ArrowRight" || k === "ArrowDown") next = tabs[(i + 1) % tabs.length];
+    else if (k === "ArrowLeft" || k === "ArrowUp") next = tabs[(i - 1 + tabs.length) % tabs.length];
+    else if (k === "Home") next = tabs[0];
+    else if (k === "End") next = tabs[tabs.length - 1];
+    if (next){ e.preventDefault(); selectTab(next, true); }
+  });
+});
+
+/* ---------------- accordion ---------------- */
+Array.prototype.forEach.call(document.querySelectorAll(".acc"), function(acc){
+  var head = acc.querySelector(".acc-h");
+  var body = acc.querySelector(".acc-b");
+  if (!head || !body) return;
+  head.addEventListener("click", function(){
+    var open = acc.getAttribute("data-open") === "true";
+    acc.setAttribute("data-open", open ? "false" : "true");
+    head.setAttribute("aria-expanded", open ? "false" : "true");
+    body.hidden = open;
+  });
+});
+
+/* ---------------- checklist ---------------- */
+var NS = "sasshi.chk.v1.";
+function store(key, val){
+  try{
+    if (val === undefined) return localStorage.getItem(key);
+    localStorage.setItem(key, val);
+  }catch(e){}
+  return null;
+}
+function refreshCount(group){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.chk[data-g="' + group + '"]'));
+  var on = items.filter(function(b){ return b.getAttribute("aria-pressed") === "true"; }).length;
+  var label = document.querySelector('[data-count-for="' + group + '"]');
+  if (label) label.textContent = on + "/" + items.length;
+}
+Array.prototype.forEach.call(document.querySelectorAll(".chk"), function(btn){
+  var key = NS + btn.getAttribute("data-g") + "." + btn.getAttribute("data-k");
+  if (store(key) === "1") btn.setAttribute("aria-pressed", "true");
+  btn.addEventListener("click", function(){
+    var on = btn.getAttribute("aria-pressed") === "true";
+    btn.setAttribute("aria-pressed", on ? "false" : "true");
+    store(key, on ? "0" : "1");
+    refreshCount(btn.getAttribute("data-g"));
+  });
+});
+["ebs","lamp","air","maint"].forEach(refreshCount);
+
+/* ---------------- data ---------------- */
+  var CODES = [
+
+  /* ---- 경고등 ---- */
+  {g:"lamp", c:"황색등", t:"주행해도 황색 경고등이 안 꺼진다", k:"황색 노랑 yellow 경고등 점등 소등 안됨 abs ebs lamp 계속", src:"WABCO 공통",
+   m:"시동 후 2초 자기진단에서 이상이 없으면 꺼집니다. 주행해도 남아 있으면 지금 잡힌 고장이거나 지난 주행에서 저장된 고장입니다. 황색은 ABS·EBS 제어가 멈춘 상태이고 기본 제동은 남아 있습니다.",
+   w:"휠스피드 센서 신호 이상이 가장 많고, 다음이 7핀 커넥터 접촉과 전원 부족입니다.",
+   s:["10km/h를 넘겨 100m 주행 — 7km/h 이상에서 저장 고장 램프를 끄는 설정이 많습니다.","7핀 커넥터를 빼서 핀 7개와 물기를 보고 래치까지 다시 결합.","트레일러 ABS·EBS 퓨즈를 뽑아 확인.","휠센서 배선이 드럼·타이어에 스쳤는지 훑어보기."]},
+
+  {g:"lamp", c:"적색등", t:"적색 경고등이 켜졌다 — 그 자리에서 멈춤", k:"적색 빨강 red 경고등 제동 제동압 운행중지", src:"WABCO TEBS-E",
+   m:"TEBS-E에서 적색은 제동 계통의 중대 고장(Class 2)입니다. 황색처럼 ABS만 꺼진 것이 아니라 제동력 배분·압력에 문제가 있을 수 있어 운행을 멈추고 확인해야 합니다.",
+   w:"공급 압력 부족, 릴레이밸브·압력센서 고장, 같은 고장이 반복돼 전자 제동이 잠긴(래치) 경우입니다.",
+   s:["게이지 압력이 8bar 근처까지 차는지 확인.","커플링(적색·황색) 결합과 패킹 확인 — 황색 먼저, 적색 나중.","시동을 끄고 30초 뒤 다시 켜서 잔류 고장인지 확인.","주행하지 말고 차종·축수·등 색을 적어 두고, 진단기로 코드를 읽습니다."]},
+
+  {g:"lamp", c:"간헐 점등", t:"경고등이 가끔 켜졌다 꺼진다 (진동·비 올 때)", k:"간헐 깜빡 점멸 진동 비 세차 물기 접촉불량", src:"WABCO 공통",
+   m:"순간적으로 끊겼다 붙는 고장입니다. 지속 고장이 아니면 코드가 저장만 되고 램프는 꺼져 있을 수 있습니다.",
+   w:"커넥터 핀 텐션 저하, 하네스 마찰, 센서 케이블 눌림, 물 유입입니다.",
+   s:["비 온 뒤·세차 뒤·과속방지턱에서 재현되는지 기사에게 확인.","7핀과 휠센서 커넥터를 흔들어 램프가 흔들리는지 보기.","하네스에 프레임 마찰 자국·피복 벗겨짐이 있는지 확인.","커넥터 안쪽 청록 녹과 물기를 닦고 방수 캡 씌우기."]},
+
+  {g:"lamp", c:"무점등", t:"시동을 걸어도 경고등이 아예 안 들어온다", k:"경고등 안들어옴 램프 계기판 점등 없음 핀5 경고장치", src:"ECE R13 · ISO 7638",
+   m:"시동 시 경고등이 한 번도 안 들어오면 램프 자체나 경고등 회로(ISO 7638 5번)가 끊긴 것입니다. 고장이 없어서가 아니라 알려 줄 길이 없는 상태일 수 있습니다.",
+   w:"계기판 램프, 7핀 5번 선, 트랙터 소켓 핀 벌어짐, 트레일러 쪽 경고등 배선 단선입니다.",
+   s:["정상 차량에 물려 램프가 들어오는지 확인 — 5분이면 구분됩니다.","5번 핀과 4번(밸브 −) 사이 전압이 5V 이상인지.","계기판 퓨즈와 램프 확인.","트레일러 헤드보드 램프가 있으면 그것부터 보기."]},
+
+  /* ---- 휠스피드 센서 ---- */
+  {g:"sensor", c:"SPN 1~6 · FMI 5", a:"블링크 4-1~4-6", t:"휠스피드 센서 단선 — 회로가 끊겼다", k:"휠스피드 휠센서 센서 단선 오픈 open 단락 abs 센서a 센서b", src:"WABCO TEBS-E",
+   m:"ECU가 센서 회로를 끊김으로 판정했습니다. SPN 1~6은 센서 a~f(축·위치별)를 뜻하고 FMI 5는 공급선 단선입니다.",
+   w:"센서 케이블이 브레이크 드럼·서스펜션에 스쳐 갈라진 경우가 가장 많고, 커넥터 핀 부식과 센서 끝단 파손도 흔합니다.",
+   s:["센서 하네스를 손으로 훑어 눌린 자국·갈라짐 찾기.","커넥터를 빼서 물기·청록 녹을 닦고 다시 결합.","센서 저항이 900~2,000Ω 내외인지 확인(제조사 기준 우선).","바퀴를 30rpm으로 돌려 AC 0.2V 이상 나오는지."]},
+
+  {g:"sensor", c:"SPN 1~6 · FMI 7", a:"블링크 3-1~3-6", t:"에어갭이 벌어졌다 (센서–톤휠 간극)", k:"에어갭 간극 톤휠 센서 밀어넣기 허브 유격 gap", src:"WABCO TEBS-E",
+   m:"센서와 톤휠 사이 간극이 벌어졌다는 뜻입니다. 저속에서 신호가 약해 ABS가 바퀴 속도를 못 읽습니다.",
+   w:"허브 베어링 유격, 센서 부시 마모, 휠 재조립 때 센서를 끝까지 안 밀어 넣은 경우입니다.",
+   s:["센서를 끝까지 밀어 넣고 바닥에 닿는지 확인.","허브를 흔들어 유격 확인 — 유격 있으면 베어링부터.","톤휠 이빨 깨짐·녹·이물 확인.","간극 게이지로 재고 매뉴얼 규정값과 비교."]},
+
+  {g:"sensor", c:"SPN 1~6 · FMI 4", a:"블링크 4-1~4-6", t:"센서 배선이 접지와 붙었다 (단락)", k:"센서 단락 접지 합선 피복 벗겨짐 쇼트", src:"WABCO TEBS-E",
+   m:"센서 선이 접지(프레임)에 닿아 있다는 뜻입니다. 단선보다 진단이 늦게 나옵니다.",
+   w:"하네스 피복이 벗겨져 프레임·브레이크관에 닿은 경우, 커넥터에 물이 들어간 경우입니다.",
+   s:["배선을 프레임에서 띄워 보고 램프가 꺼지는지 확인.","저항 측정으로 선과 프레임 사이가 0Ω인지 확인.","물이 고인 커넥터는 닦고 방수 처리.","갈라진 곳은 테이프만 감지 말고 심을 교체."]},
+
+  {g:"sensor", c:"SPN 1~6 · FMI 8·9", a:"블링크 5-1~5-6", t:"신호는 오는데 값이 튄다 (슬립·신호 실패)", k:"슬립 신호 이상 펄스 톤휠 이빨 타이어 지름 차이", src:"WABCO TEBS-E",
+   m:"센서가 살아 있는데 파형이 일정하지 않다는 뜻입니다. ABS가 늦게 개입하거나 저속에서 램프가 뜹니다.",
+   w:"톤휠 이빨 손상, 허브 유격, 같은 축 타이어 지름 차이, 센서가 과도하게 깊이 박힌 경우입니다.",
+   s:["톤휠을 돌려 이빨 깨짐·녹 확인.","같은 축 좌우 타이어 규격·마모가 같은지 확인.","허브 유격과 휠 베어링 예압 확인.","센서를 살짝 빼서 간극을 다시 맞추기."]},
+
+  {g:"sensor", c:"SPN 1~6 · FMI 13", a:"블링크 6-1~6-6", t:"톤휠 편심·특성 곡선 오류", k:"톤휠 폴휠 편심 흔들림 휨 녹", src:"WABCO TEBS-E",
+   m:"톤휠이 한쪽으로 치우쳐 돌거나 휘어 센서가 같은 이빨 간격을 못 읽는다는 뜻입니다.",
+   w:"톤휠을 두드려 끼운 흔적, 허브 휨, 톤휠 녹과 이물입니다.",
+   s:["바퀴를 천천히 돌려 톤휠 흔들림을 눈으로 확인.","톤휠 장착면 녹·이물 제거 후 재장착.","허브 런아웃(흔들림) 측정.","톤휠 교체 후 센서 간극 재조정."]},
+
+  {g:"sensor", c:"저속 점멸", t:"저속에서만 ABS 램프가 깜빡이거나 한 바퀴만 논다", k:"저속 abs 램프 깜빡 한바퀴 센서 출력 약함", src:"현장 증상",
+   m:"고속에서는 신호가 충분하고 저속에서만 모자라는 전형적인 간극·톤휠 문제입니다. ABS 개입이 한쪽만 되는 것처럼 느껴집니다.",
+   w:"에어갭 과대, 센서 끝 마모, 톤휠 이빨 일부 손상입니다.",
+   s:["문제 축 센서를 끝까지 밀어 넣기.","바퀴를 손으로 돌리며 센서 출력을 비교.","톤휠 이빨을 하나씩 확인.","센서·톤휠 교체 후 도로 시험."]},
+
+  {g:"sensor", c:"측정 기준", t:"휠센서 저항·출력 측정 기준", k:"저항 측정 900 2000 옴 ac 0.2v 30rpm 테스터", src:"WABCO ABS 매뉴얼",
+   m:"휠센서는 저항과 출력 두 가지로 봅니다. 같은 축 좌우를 비교하는 것이 핵심입니다.",
+   w:"한쪽만 값이 크게 다르면 그 센서나 배선을 의심합니다.",
+   s:["저항 900~2,000Ω 내외 — 좌우 차이가 크면 그 센서.","바퀴를 30rpm으로 돌려 AC 0.2V 이상.","센서 끝에 붙은 쇳가루·기름때 닦기.","도통은 커넥터 양단에서, ECU 분리 후 측정."]},
+
+  /* ---- 밸브 ---- */
+  {g:"valve", c:"SPN 7", a:"블링크 2-1", t:"EBS(ABS) 릴레이밸브 솔레노이드 고장", k:"릴레이밸브 솔레노이드 모듈레이터 ebs abs 밸브 코일", src:"WABCO TEBS-E",
+   m:"제동압을 만드는 EBS 릴레이밸브의 솔레노이드 회로 고장입니다. 황색등이 뜨고 ABS·EBS 제어가 빠집니다.",
+   w:"밸브 코일 단선·합선, 하네스 물 유입, 밸브 내부 시트 손상입니다.",
+   s:["밸브 커넥터를 빼서 물기·핀 벌어짐 확인.","코일 저항 24V 계통 11~21Ω 내외(제조사 기준).","배기구에서 계속 새면 내부 손상 — 교환.","코드 지우고 시동 후 다시 확인."]},
+
+  {g:"valve", c:"SPN 9·10", t:"트레일러 모듈레이터(축 밸브) 솔레노이드", k:"모듈레이터 축밸브 솔레노이드 3축 밸브", src:"WABCO TEBS-E",
+   m:"축별 제동을 담당하는 모듈레이터 밸브의 솔레노이드 회로 고장입니다. 해당 축 제어만 빠지는 경우가 많습니다.",
+   w:"코일 손상, 커넥터 부식, 밸브 내부 이물·결빙입니다.",
+   s:["해당 축 밸브 커넥터와 코일 저항 확인.","드레인으로 물을 빼고 결빙 여부 확인.","다른 축 밸브와 저항값 비교.","교체 시 파라미터·초기 셋업 필요 여부 확인."]},
+
+  {g:"valve", c:"SPN 58·61", t:"리던던시(예비 채널) 이상", k:"리던던시 예비채널 중복 redundancy", src:"WABCO TEBS-E",
+   m:"이중으로 잡아 둔 제어 채널의 값이 서로 맞지 않는다는 뜻입니다. 단품 불량보다 밸브 내부나 배선에서 생깁니다.",
+   w:"릴레이밸브 내부 손상, 모듈레이터 내부, 하네스 접촉입니다.",
+   s:["압력 테스트로 축별 제동압 편차 확인.","밸브 커넥터 재결합과 물기 제거.","코드 삭제 후 재현되는지 확인.","반복되면 밸브 교환 후 초기 셋업."]},
+
+  {g:"valve", c:"SPN 59·62·81", t:"밸브 내장 압력센서 값 이상", k:"압력센서 밸브센서 제동압 센서", src:"WABCO TEBS-E",
+   m:"밸브에 붙은 압력센서가 범위를 벗어난 값을 보냅니다. 제동압 계산이 틀어져 제동이 약하거나 과해집니다.",
+   w:"센서 일체형이라 대개 밸브 내부 문제, 물 유입, 배선입니다.",
+   s:["게이지 실측값과 진단기 표시값 비교.","커넥터 물기·녹 확인.","공급압 6.5~8.5bar 범위 확인.","값이 고정되면 밸브 교환 검토."]},
+
+  {g:"valve", c:"SPN 77·78·80", t:"요구압(브레이크 신호) 센서 이상", k:"요구압 제동신호 24n 브레이크 신호", src:"WABCO TEBS-E",
+   m:"트랙터가 보내는 제동 요구압 또는 내부 요구압 센서 신호가 이상하다는 뜻입니다. 밟아도 제동이 늦거나 약합니다.",
+   w:"ISO 7638 CAN(6·7번), 24N 비상 전원, 요구압 센서 배선입니다.",
+   s:["다른 트랙터에 물려 재현되는지 확인.","7핀 6·7번 핀과 배선 확인.","24N(등화 7핀) 연결 상태 확인.","센서·밸브 일체형이면 교환 검토."]},
+
+  {g:"valve", c:"배기음", t:"릴레이밸브 배기구에서 계속 쉬~ 소리", k:"배기 소리 누기 쉬 소리 릴레이밸브 시트", src:"현장 증상",
+   m:"제동을 놓아도 배기구에서 공기가 계속 나오면 밸브 내부 시트가 닫히지 않는 상태입니다. 제동 해제가 늦고 압이 떨어집니다.",
+   w:"내부 시트·스프링 손상, 이물, 결빙입니다.",
+   s:["배기구에 비눗물 — 거품이 계속 부풀면 내부 손상.","드레인으로 물을 빼고 결빙 확인.","공급압이 규정보다 높지 않은지 확인.","밸브 교환 후 압력 테스트."]},
+
+  {g:"valve", c:"코일 저항", t:"솔레노이드 코일 저항 측정값", k:"코일 저항 11 21 옴 측정 밸브", src:"WABCO ABS 매뉴얼",
+   m:"24V 계통 ABS·EBS 밸브 코일은 11~21Ω 내외가 참고값입니다. 0Ω이면 합선, 무한대면 단선입니다.",
+   w:"값이 범위를 벗어나면 밸브 또는 배선 문제입니다.",
+   s:["시동 OFF, 커넥터 분리 후 측정.","같은 차의 다른 밸브와 비교.","코일 단자와 차체 접지 사이가 0Ω이면 합선.","배선 도통을 따로 확인한 뒤 밸브 판단."]},
+
+  /* ---- 전원 · 핀맵 ---- */
+  {g:"power", c:"SPN 251", t:"공급 전압 고장 (FMI 3·4·5)", k:"전원 전압 부족 과전압 단선 24v 배터리 방전", src:"WABCO TEBS-E",
+   m:"ECU에 들어오는 전압이 높거나(FMI 3) 낮거나(FMI 4) 끊겼다(FMI 5)는 뜻입니다. 전원이 부족하면 경고등을 끄지 못합니다.",
+   w:"7핀 커넥터 핀 벌어짐, 코일 케이블 단선, 트랙터 퓨즈, 배터리 방전입니다.",
+   s:["핀1–4 사이 26V 내외 확인(무부하).","점화 ON에서 핀2–3 사이 26V 내외 확인.","트랙터 ABS·EBS 퓨즈 확인.","부하를 걸었을 때 1~2V 이상 떨어지면 배선 부식."]},
+
+  {g:"power", c:"SPN 114", t:"진단 전원 부족", k:"진단 전원 진단기 연결 안됨 gio 전원", src:"WABCO TEBS-E",
+   m:"진단 커넥터·GIO 쪽 전원이 부족해 진단기나 연결 장치가 동작하지 않는 상태입니다.",
+   w:"진단 케이블, 7핀 전원, ECU 내부 공급입니다.",
+   s:["진단 케이블과 7핀 전원을 먼저 확인.","점화 ON에서 ECU 공급압 6.5bar 이상인지.","다른 케이블로 연결해 보기.","계속되면 ECU 측 점검."]},
+
+  {g:"power", c:"ISO 7638", t:"7핀 제동 커넥터 핀 배열과 측정값", k:"7핀 7638 핀맵 배열 커넥터 배선 캔 전원", src:"ISO 7638-1",
+   m:"트랙터와 트레일러의 제동 전원·경고등·CAN이 한 커넥터로 지나갑니다. 핀 배열을 헷갈리면 엉뚱한 곳을 재게 됩니다.",
+   w:"가장 흔한 것은 핀 벌어짐과 물 유입입니다.",
+   s:["핀1–4(밸브) 26V 내외, 점화 ON에서 핀2–3(전자) 26V 내외.","핀5는 정상일 때 개방 — 경고등 선.","핀6·7은 ISO 11992 CAN, 일반 CAN처럼 60Ω이 나오지 않음.","핀을 하나씩 흔들어 텐션 확인, 물기·녹 제거."],
+   tbl:{h:["핀","전선","기능"], r:[["1","적색 4mm²","밸브 + (30, 상시)"],["2","흑색 1.5mm²","전자장치 + (15, 점화)"],["3","황색 1.5mm²","전자장치 − (31)"],["4","갈색 4mm²","밸브 − (31)"],["5","백색 1.5mm²","경고장치(램프)"],["6","백록 1.5mm²","CAN-H (ISO 11992)"],["7","백갈 1.5mm²","CAN-L (ISO 11992)"]]}},
+
+  {g:"power", c:"24N", t:"등화 7핀(24N) 배열 — 국내 현장 기준", k:"24n 등화 7핀 미등 브레이크 깜빡이 후진 접지 결선", src:"ISO 1185 · 국내 배열",
+   m:"등화용 7핀입니다. 1번이 접지라서 등이 약해지면 여기부터 봅니다. 수입 트랙터는 유럽식 배열이 다를 수 있으니 소켓 뚜껑 각인을 확인하십시오.",
+   w:"등이 약하거나 같이 깜빡이면 접지 불량이 대부분입니다.",
+   s:["1번 흰색 선과 프레임 접지 볼트 녹 제거.","등기구 금속부에 임시 접지선을 대 보기.","소켓 안쪽 물기·부식 확인.","퓨즈를 새로 넣었는데 또 나가면 합선 — 다시 넣지 말 것."],
+   tbl:{h:["핀","색","기능"], r:[["1","흰색","접지"],["2","흑색","미등·후미등"],["3","황색","좌측 깜빡이"],["4","적색","브레이크등"],["5","녹색","우측 깜빡이"],["6","갈색","후진등"],["7","—","예비(차종에 따라 안개등)"]]}},
+
+  {g:"power", c:"24S", t:"보조 7핀(24S) 배열 — 백색 하우징", k:"24s 보조 상시전원 안개등 후진 결선", src:"ISO 3731",
+   m:"기본 등화로 부족한 기능(상시 전원·후진·안개등)을 보내는 보조 커넥터입니다. 24N과 하우징 색이 달라 서로 끼워지지 않습니다.",
+   w:"상시 전원이 안 들어오면 4번, 후진등이 안 들어오면 3번을 봅니다.",
+   s:["4번(적색)에 상시 24V가 있는지 확인.","6번(갈색)은 점화로 들어오는 전원.","3번(황색)은 후진, 7번(청색)은 안개등.","2번은 규격상 예비 — 차종에 따라 ABS 표시등으로 쓰기도 함."],
+   tbl:{h:["핀","색","기능"], r:[["1","흰색","공통 접지"],["2","흑색","예비(차종에 따라 ABS 표시)"],["3","황색","후진등"],["4","적색","상시 전원 (30)"],["5","녹색","접지 제어 신호"],["6","갈색","점화 전원 (15)"],["7","청색","후진 안개등"]]}},
+
+  {g:"power", c:"15핀", t:"15핀(ISO 12098) 배열 — 24N·24S 통합", k:"15핀 12098 핀맵 등화 통합 커넥터", src:"ISO 12098:2020",
+   m:"등화와 보조 기능을 한 커넥터로 모은 규격입니다. 24N·24S와 번호가 다르므로 어댑터를 쓸 때 반드시 대조해야 합니다. 10·11번 보조 접점은 제작사·연식에 따라 다릅니다.",
+   w:"같은 기능이 다른 번호에 있어 어댑터 결선 오류가 잦습니다.",
+   s:["제동등은 7번 (24N에서는 4번).","깜빡이는 1·2번 (24N에서는 3·5번).","14·15번은 제동이 아닌 일반 CAN.","어댑터를 만들었으면 기능을 하나씩 끝까지 시험."],
+   tbl:{h:["핀","기능","색"], r:[["1","좌측 깜빡이","황"],["2","우측 깜빡이","녹"],["3","후진 안개등","청"],["4","공통 접지","백"],["5","좌 미등·폭등·번호판","흑"],["6","우 미등·폭등·번호판","갈"],["7","제동등","적"],["8","후진등","분홍"],["9","상시 전원","주황"],["10","보조(연식별)","회"],["11","보조(연식별)","백/흑"],["12","축 리프트 장치","백/청"],["13","데이터 공통 접지","백/적"],["14","CAN-H","백/녹"],["15","CAN-L","백/갈"]]}},
+
+  {g:"power", c:"퓨즈", t:"트레일러 ABS·EBS 퓨즈가 끊겼다", k:"퓨즈 15a 20a 끊어짐 합선 차단기", src:"현장 기준",
+   m:"트랙터 퓨즈박스의 트레일러 ABS·EBS 퓨즈(보통 15~20A)가 끊기면 트레일러 제동 전원이 통째로 빠집니다.",
+   w:"배선 합선, 커넥터 물 유입, 과부하입니다.",
+   s:["퓨즈를 뽑아 눈으로 확인.","같은 용량으로만 교체 — 절대 키우지 말 것.","새 퓨즈가 바로 나가면 합선 — 다시 넣지 말고 배선부터.","철사·은박지로 때우면 다음은 배선 화재입니다."]},
+
+  {g:"power", c:"24N 비상전원", t:"7638이 죽었는데 브레이크등 전원으로 버티는 차", k:"24n 비상 전원 브레이크등 전원 대체 rss ecas 정지", src:"WABCO TEBS-E",
+   m:"TEBS-E는 7638 전원이 끊기면 브레이크등(24N) 전원으로 ECU를 살리는 안전 기능이 있습니다. 이때 LSV 제동 배분과 제한된 ABS만 동작하고 RSS·ECAS·GIO는 꺼집니다.",
+   w:"7핀 코일 케이블 손상이 원인인데, 브레이크를 밟아야만 램프가 뜨거나 동작이 되는 것처럼 보입니다.",
+   s:["브레이크를 밟을 때만 경고등이 살아나는지 확인.","7핀 핀1·2 전원과 코일 케이블 단선 확인.","브레이크등 회로(24N 4번) 퓨즈도 함께 확인.","이 상태로 장거리 운행하지 말 것 — 리프팅·ECAS가 안 움직입니다."]},
+
+  /* ---- CAN ---- */
+  {g:"can", c:"SPN 220", t:"트랙터–트레일러 데이터링크 두절 (ISO 11992)", k:"캔 can 통신 데이터링크 11992 두절 6번 7번", src:"WABCO TEBS-E",
+   m:"EBS가 트랙터와 주고받는 제동 데이터가 끊겼다는 뜻입니다. ISO 7638 6·7번 선 또는 5핀 케이블이 원인인 경우가 많습니다.",
+   w:"핀 벌어짐·물 유입, 5핀(캔 없는) 케이블 사용, 트랙터 쪽 CAN 고장입니다.",
+   s:["다른 트랙터에 물려 보기 — 트랙터/트레일러 구분.","7핀 6·7번 핀 상태와 꼬임 유지 확인.","5핀 케이블이 아닌지 확인(5핀은 CAN 없음).","트랙터 쪽 진단으로 CAN 이상 확인."]},
+
+  {g:"can", c:"SPN 231·639", t:"J1939 차량 CAN 통신 고장", k:"j1939 차량캔 통신 ecu", src:"WABCO ABS/EBS",
+   m:"차량 쪽 J1939 CAN에서 메시지를 받지 못하는 상태입니다. 트레일러 단독으로는 해결되지 않는 경우가 많습니다.",
+   w:"트랙터 배선, 진단 포트, 다른 ECU의 CAN 이상입니다.",
+   s:["다른 트랙터에 물려 코드가 사라지는지 확인.","진단 포트와 CAN 배선 확인.","차량 쪽 ECU 고장 코드 함께 보기.","트레일러 단독 교체는 마지막."]},
+
+  {g:"can", c:"CAN 측정", t:"CAN 전압·종단 확인 (일반 CAN과 다름)", k:"can 전압 종단저항 60옴 120옴 125k", src:"ISO 11992",
+   m:"ISO 7638 6·7번은 ISO 11992라 125kbit/s, 트랙터-트레일러 점대점입니다. 종단은 트랜시버 안에 있어 일반 CAN처럼 60Ω이 나오지 않습니다.",
+   w:"60Ω이 안 나온다고 케이블 불량으로 단정하면 멀쩡한 케이블을 갈게 됩니다.",
+   s:["핀6·7과 핀4 사이 전압이 각각 8~16V(1/3~2/3)인지.","6·7 사이에 120Ω 저항을 임의로 달지 말 것.","꼬임이 풀리거나 극성이 바뀌지 않았는지 확인.","일반 CAN 인터페이스로는 못 읽음 — ISO 11992 변환 필요."]},
+
+  /* ---- LSV · 높이 ---- */
+  {g:"height", c:"SPN 120·121·127·128", t:"하이트센서(높이센서) 신호 이상", k:"하이트 높이 레벨센서 에어서스 ecas 링크", src:"WABCO TEBS-E",
+   m:"에어서스펜션 차고를 읽는 높이센서 값이 이상하다는 뜻입니다. EBS가 축 하중을 잘못 계산하고, 리프팅축·ECAS도 같이 흔들립니다.",
+   w:"링크 휨·볼트 풀림, 커넥터 물 유입, 센서 마모입니다.",
+   s:["링크가 휘었거나 빠졌는지 눈으로 확인.","링크 볼트를 조이고 각도 확인.","커넥터 물기·녹 제거.","값이 고정되면 센서 교체 후 레벨 캘리브레이션."]},
+
+  {g:"height", c:"SPN 69", t:"축하중 센서 내부 고장", k:"축하중 하중센서 알엘 ALR 압력", src:"WABCO TEBS-E",
+   m:"EBS가 축 하중을 읽는 내부 센서 고장입니다. 공차·만차 제동력 배분이 틀어져 제동이 과하거나 모자랍니다.",
+   w:"센서 내부 손상, 에어벨로우 압력 신호 이상입니다.",
+   s:["에어벨로우 압력 실측값과 진단기 표시 비교.","공차·적차 파라미터 값이 실제와 맞는지.","에어라인 누기 확인.","반복되면 모듈레이터 점검."]},
+
+  {g:"height", c:"LSV", t:"공차에서 뒤가 잠기거나 제동이 약하다 (LSV)", k:"lsv 공차 잠김 제동력 배분 적차 플랫스팟", src:"WABCO TEBS-E",
+   m:"LSV는 하중에 맞춰 제동압을 나눠 주는 기능입니다. 공차에서 과하면 뒤 바퀴가 잠기고 플랫스팟이 생기며, 만차에서 모자라면 제동거리가 늘어납니다.",
+   w:"하중 판단값(파라미터·하이트센서) 오류, 에어벨로우 압력 신호 오류입니다.",
+   s:["진단기 공차·적차 제동압 값과 실측 압력 비교.","하이트센서 링크·커넥터 확인.","에어벨로우 압력과 축중이 맞는지.","파라미터는 PIN 권한 — 임의로 바꾸지 말 것."]},
+
+  /* ---- 리프팅축 ---- */
+  {g:"lift", c:"SPN 141·142", t:"리프팅축 밸브 1·2 고장", k:"리프팅 리프트 축밸브 승강 올라감 내려감", src:"WABCO TEBS-E",
+   m:"리프팅축을 올리고 내리는 솔레노이드 밸브 회로 고장입니다. 축이 안 올라가거나 공기가 계속 새면 여기부터 봅니다.",
+   w:"코일 단선, 커넥터 부식, 밸브 내부 이물·결빙입니다.",
+   s:["밸브 커넥터와 코일 저항 확인.","공급압과 리프트 벨로우 압력 확인.","버튼을 눌렀을 때 밸브가 딸깍하는지.","결빙이면 따뜻한 물수건으로 녹이기."]},
+
+  {g:"lift", c:"SPN 140", t:"트랙션 헬프(잔압 유지) 밸브", k:"트랙션헬프 기동보조 잔압 견인력", src:"WABCO TEBS-E",
+   m:"미끄러운 노면에서 구동축 접지력을 올리려고 리프팅축 압을 빼는 기능의 밸브입니다. 이게 안 되면 ABS 고장처럼 보입니다.",
+   w:"밸브 코일, 에어라인 누기, 높이센서 값입니다.",
+   s:["리프팅축 에어라인 누기 확인.","높이센서·축하중 값 확인.","밸브 커넥터와 코일 확인.","파라미터에서 트랙션 헬프 설정 확인."]},
+
+  {g:"lift", c:"SPN 112·158·159", t:"리프팅축 스위치·강제 하강 버튼", k:"리프팅 스위치 버튼 강제하강 상승 하강", src:"WABCO TEBS-E",
+   m:"운전석 스위치나 차체 버튼 신호가 ECU에 제대로 들어오지 않는다는 뜻입니다.",
+   w:"스위치 접점, 버튼 커넥터 물 유입, 배선 단선입니다.",
+   s:["버튼을 눌렀을 때 진단기 입력값이 바뀌는지.","스위치 커넥터와 배선 확인.","비 온 뒤 증상이면 물 유입 처리.","스위치 교체로 확인."]},
+
+  {g:"lift", c:"리프팅축 증상", t:"리프팅축이 안 올라가거나 안 내려간다", k:"리프팅축 안올라감 안내려감 에어 누기 벨로우", src:"현장 증상",
+   m:"밸브·공급압·높이센서·버튼 중 하나입니다. 올라가다 멈추면 압력 부족, 내려오지 않으면 배기 막힘입니다.",
+   w:"리프트 벨로우 손상, 에어라인 누기, 밸브 배기 막힘, 높이센서 오류입니다.",
+   s:["공급압과 리프트 벨로우 압력 확인.","에어라인·피팅 비눗물로 누기 확인.","밸브 배기구 막힘·결빙 확인.","높이센서 링크 상태 확인."]},
+
+  /* ---- 압력 · 에어 ---- */
+  {g:"prs", c:"SPN 144", t:"공급 압력 센서 (시스템 압력)", k:"공급압 시스템압 6.5 8.5 게이지", src:"WABCO TEBS-E",
+   m:"트레일러가 받는 공급 압력이 기준 범위를 벗어났다는 뜻입니다. 공급압이 낮으면 제동 해제도 늦습니다.",
+   w:"트랙터 공급압 부족, 커플링 패킹, 드레인 방치로 인한 수분·결빙입니다.",
+   s:["게이지로 공급압 6.5~8.5bar 확인.","적색 커플링 패킹 갈라짐·이물 확인.","드레인으로 물 빼기.","다른 트랙터에 물려 압력 비교."]},
+
+  {g:"prs", c:"FMI 15", t:"잔류 압력 — 브레이크를 놓아도 압이 남는다", k:"잔류압 잔압 브레이크 안풀림 드래그", src:"WABCO TEBS-E",
+   m:"제동을 해제했는데도 실린더에 압력이 남아 있다는 뜻입니다. 주행 중 브레이크가 끌려 디스크·드럼이 타고 연비가 떨어집니다.",
+   w:"밸브 시트 불량, 배기 막힘, 챔버 스프링, 배관 눌림입니다.",
+   s:["바퀴별로 제동 해제 후 드럼 온도 비교 — 뜨거운 바퀴가 범인.","릴레이밸브 배기구 막힘 확인.","에어라인 눌림·꺾임 확인.","챔버·슬랙 조정 상태 확인."]},
+
+  {g:"prs", c:"에어 누기", t:"에어 누기 찾는 순서", k:"에어 누기 비눗물 0.5bar 릴레이밸브 조인트", src:"현장 기준",
+   m:"누기는 귀로 찾기보다 비눗물로 찾는 것이 빠릅니다. 8bar까지 채우고 시동을 끈 뒤 10분을 세워 두고 봅니다.",
+   w:"릴레이밸브 배기구, 조인트, 커플링 패킹, 에어벨로우 순으로 많이 생깁니다.",
+   s:["8bar 채우고 시동 OFF, 10분 후 게이지 확인 (참고: 1분 0.5bar 이상이면 큰 편).","비눗물을 배기구·조인트·커플링에 뿌리기.","거품이 부푸는 자리가 그 지점.","조인트는 재조립, 배기구는 밸브 교환."]},
+
+  {g:"prs", c:"동절기", t:"동절기 결빙 응급처치", k:"겨울 결빙 얼음 드레인 에어드라이어 토치 금지", src:"현장 기준",
+   m:"겨울에 서는 차는 커플링 패킹, 드레인, 릴레이밸브 세 곳이 대부분입니다. 얼은 라인은 따뜻한 물수건으로 감싸 녹입니다.",
+   w:"드레인 미실시로 탱크에 물이 쌓이고, 에어드라이어(실리카겔)가 수명을 넘긴 경우입니다.",
+   s:["드레인을 완전히 열어 물이 마를 때까지 빼기.","얼은 밸브·호스는 따뜻한 물수건 — 토치·라이터 금지.","물이 계속 나오면 에어드라이어 교환 시기.","주차 전 드레인 습관화."]},
+
+  /* ---- Knorr ---- */
+  {g:"knorr", c:"Knorr 읽는 법", t:"크노르(Knorr) 블링크 코드 읽는 순서", k:"크노르 크노르브렘제 knorr kb4ta blink 블링크 진단", src:"Knorr-Bremse KB4TA",
+   m:"크노르 ABS·TEBS는 진단기 없이 경고등 깜빡임으로 코드를 볼 수 있습니다. 앞자리가 위치, 뒷자리가 내용입니다.",
+   w:"브레이크를 밟아 코드를 부르는 방식이라 순서를 틀리면 코드가 안 나옵니다.",
+   s:["차를 세우고 제동을 풀어 둔 채 시동 ON.","15초 안에 풋브레이크를 3번(현재 고장) 또는 4번(저장 고장) 밟았다 놓기.","약 5초 뒤 램프가 두 블록으로 깜빡임.","기록해 두고 표와 대조 — 5번은 삭제, 6번은 구성, 7번은 주행거리."]},
+
+  {g:"knorr", c:"Knorr 6-2", t:"크노르 — 전원부 전압 낮음", k:"크노르 전원 전압낮음 6-2 6-1 6-3 저전압", src:"Knorr-Bremse KB4TA",
+   m:"크노르 블링크 6번은 전원, 2번은 전압 낮음입니다. 6-1은 과전압, 6-3은 ISO 7638 1번 핀의 과도한 저항입니다.",
+   w:"핀 벌어짐, 코일 케이블 저항 증가, 트랙터 배터리·퓨즈입니다.",
+   s:["7핀 1번(밸브 +)과 4번(−) 사이 전압 확인.","다른 트랙터로 시험 — 전원 문제는 대개 트랙터 쪽.","퓨즈와 소켓 핀 텐션 확인.","부하 시 전압 강하(1~2V) 확인."]},
+
+  {g:"knorr", c:"Knorr 2-1", t:"크노르 — 센서 에어갭 과대", k:"크노르 에어갭 2-1 3-2 5-4 센서", src:"Knorr-Bremse KB4TA",
+   m:"크노르 블링크 2-1은 왼쪽 센서(SL) 에어갭 과대, 3-2는 오른쪽 센서(SR) 신호 상실, 5-4는 단선·단락입니다.",
+   w:"센서가 빠져 있거나 부시가 마모된 경우가 흔합니다.",
+   s:["센서를 끝까지 밀어 넣기.","허브 유격과 톤휠 확인.","센서 저항·출력 비교.","교체 후 도로 시험으로 코드 삭제 확인."]},
+
+  {g:"knorr", c:"Knorr TEBS", t:"크노르 TEBS G2 — TIM·ECUtalk로 코드 읽기", k:"크노르 크노르브렘제 tebs g2 tim ecutalk 진단 매직아이", src:"Knorr-Bremse",
+   m:"크노르 TEBS G2는 차체에 붙은 TIM(또는 Magic Eye) 모듈이나 ECUtalk로 고장을 읽습니다. 경고등은 트랙터 계기판의 황색(7638 5번)과 적색(CAN)으로 나옵니다.",
+   w:"경고등이 뜨는데 코드가 없으면 트랙터 전원·CAN부터 — 크노르도 전원 문제가 절반입니다.",
+   s:["다른 트랙터에 물려 경고등 재현 확인.","TIM이 있으면 활성·저장 고장을 직접 확인.","7638 5번(램프)·6·7번(CAN) 확인.","ECUtalk는 PIN과 전용 케이블이 필요."]},
+
+  /* ---- TEBS-E 세대·절차 ---- */
+  {g:"ecu", c:"E5·E6·E7", t:"TEBS-E 세대 구분 — 명판과 진단 식별자", k:"tebs-e 세대 e5 e6 e7 버전 명판 식별자 소프트웨어", src:"WABCO TEBS-E",
+   m:"같은 TEBS-E라도 세대마다 전원 관리와 파라미터가 다릅니다. 부품 주문과 진단 전에 명판 품번과 진단 식별자로 세대를 먼저 확인하십시오.",
+   w:"구세대용 소프트웨어로 신형 ECU를 열면 파라미터가 일부만 보이거나 쓰기가 막힙니다.",
+   s:["모듈레이터 명판의 품번과 세대 표기 확인.","진단기 첫 화면의 식별자(E5·E6·E7) 기록.","E6 이상은 진단 SW v6.02 이상인지 확인.","E7은 PIN 6자리 — 4자리 PIN은 맞지 않습니다."],
+   tbl:{h:["세대","시기","달라진 점"], r:[["E0~E2.5","2007~2012","기본 EBS·ABS·RSS, 국내에 아직 많음"],["E4~E5","2014~2015","계절 출발 보조, 점화 OFF 후 레벨 제어, TailGUARD"],["E6","2021","점화 OFF 시 Subsystem 1번 핀 전원 차단, 대기 시간 파라미터"],["E6.5","2023","E6 정비, SW v6.02 이상 필요"],["E7","2025","PIN 6자리, SUMS Mode, TRC·OptiLink·외부 ECAS 제외"]]}},
+
+  {g:"ecu", c:"Start-up", t:"모듈레이터 교체 후 경고등이 안 꺼진다", k:"스타트업 셋업 초기화 교체 경고등 안꺼짐 센서 할당", src:"WABCO TEBS-E",
+   m:"모듈레이터를 갈고 초기 셋업(Start-up)을 마치지 않으면 ECU가 미완료 상태로 남아 경고등이 계속 켜집니다. 고장이 아니라 절차가 남은 상태입니다.",
+   w:"압력 테스트·백업 테스트·ABS 센서 할당·경고등 네 단계 중 빠진 단계가 있습니다.",
+   s:["진단기 Start-up 메뉴에서 네 단계 완료 여부 확인.","ABS 센서 할당은 바퀴를 2km/h 이상으로 순서대로 돌려야 함.","공급압 6.5~8.5bar 유지 확인.","마친 뒤 저속과 30km/h 도로 시험."]},
+
+  {g:"ecu", c:"PIN", t:"TEBS-E 파라미터 — PIN 없이 되는 일", k:"pin 파라미터 쓰기 권한 잠금 초기화 보안", src:"WABCO TEBS-E",
+   m:"고장코드 읽기·삭제, 실시간 값, 차량 정보는 PIN 없이 됩니다. 파라미터 쓰기와 초기 셋업은 PIN이 필요합니다.",
+   w:"PIN을 여러 번 틀리면 잠깁니다. 반복 입력으로는 풀리지 않습니다.",
+   s:["읽기·삭제는 그대로 진행.","쓰기 전 원본 파라미터를 파일로 백업.","PIN은 교육 이수 경로로 확인 — 추측 입력 금지.","파라미터를 바꿨으면 반드시 Start-up."]}
+
+,
+
+  /* ---- 추가: SAE J1939 SPN 대표 번호 매핑 ---- */
+  {g:"sensor", c:"SPN 789~790", t:"1축 좌·우 휠스피드 센서 (J1939)", k:"spn 789 790 1축 휠스피드 센서 abs j1939", src:"SAE J1939",
+   m:"진단기에서 1축 좌(SPN 789)·우(SPN 790) 휠스피드 센서 이상을 뜻합니다.",
+   w:"센서 단선, 커넥터 수분 유입, 에어갭 과대, 톤휠 오염입니다.",
+   s:["센서 저항(약 900~2,000Ω) 측정 및 좌우 비교.","센서를 끝까지 밀어 에어갭 맞추기.","허브 안쪽 배선 꺾임·드럼 마찰 확인."]},
+
+  {g:"sensor", c:"SPN 791~792", t:"2축 좌·우 휠스피드 센서 (J1939)", k:"spn 791 792 2축 휠스피드 센서 abs j1939", src:"SAE J1939",
+   m:"진단기에서 2축 좌(SPN 791)·우(SPN 792) 휠스피드 센서 이상을 뜻합니다.",
+   w:"허브 안쪽 배선 피복 손상, 커넥터 부식, 베어링 유격입니다.",
+   s:["2축 허브를 흔들어 유격 여부 확인.","센서 커넥터 물기·청록 녹 제거.","배선 도통 및 AC 출력(30rpm 시 0.2V 이상) 확인."]},
+
+  {g:"sensor", c:"SPN 793~794", t:"3축 좌·우 휠스피드 센서 (J1939)", k:"spn 793 794 3축 휠스피드 센서 리프팅축 abs j1939", src:"SAE J1939",
+   m:"진단기에서 3축 좌(SPN 793)·우(SPN 794) 휠스피드 센서 이상을 뜻합니다. 리프팅축 상승 시 오검출이 포함될 수 있습니다.",
+   w:"리프팅축 센서 할당 오류, 하네스 단선, 에어갭 과대입니다.",
+   s:["리프팅축을 내린 상태에서 코드 재현 여부 확인.","모듈레이터 교체 후라면 ABS 센서 할당(Start-up) 점검.","센서 간극 및 하네스 단선 확인."]},
+
+  {g:"valve", c:"SPN 795~796", t:"1축 좌·우 모듈레이터 밸브 (J1939)", k:"spn 795 796 1축 모듈레이터 밸브 솔레노이드 j1939", src:"SAE J1939",
+   m:"진단기에서 1축 좌(SPN 795)·우(SPN 796) 압력 모듈레이터 밸브 고장을 뜻합니다.",
+   w:"밸브 솔레노이드 코일 단선·단락, 커넥터 핀 부식, 배기 막힘입니다.",
+   s:["밸브 커넥터 분리 후 물기·부식 확인.","코일 저항(24V 계통 11~21Ω 내외) 측정.","배기 포트 이물질·결빙 확인."]},
+
+  {g:"valve", c:"SPN 797~800", t:"2·3축 좌·우 모듈레이터 밸브 (J1939)", k:"spn 797 798 799 800 2축 3축 모듈레이터 밸브 j1939", src:"SAE J1939",
+   m:"진단기에서 2축(SPN 797~798)·3축(SPN 799~800) 모듈레이터 밸브 회로 또는 작동 이상을 뜻합니다.",
+   w:"솔레노이드 코일 불량, 하네스 단선, 밸브 내부 시트 손상입니다.",
+   s:["해당 축 밸브 커넥터와 코일 저항 비교.","제동 해제 시 배기구 지속 누기 여부(비눗물) 확인.","교환 시 압력 테스트·초기 셋업 진행."]},
+
+  {g:"power", c:"SPN 158 · 168", t:"키 스위치·배터리 전원 전압 이상 (J1939)", k:"spn 158 168 배터리 전압 키스위치 전원 저전압 과전압 j1939", src:"SAE J1939",
+   m:"ECU에 들어오는 키 스위치 전원(SPN 158) 또는 상시 배터리 전압(SPN 168)이 정상 범위를 벗어났습니다.",
+   w:"ISO 7638 1·2·4번 핀 접촉 불량, 배선 전압 강하, 트랙터 배터리 노후입니다.",
+   s:["시동 상태에서 7핀 1–4번, 2–3번 26V 내외 확인.","부하 시 20V 이하로 떨어지면 코일 케이블·접점 점검.","트랙터 ABS·EBS 퓨즈 상태 확인."]},
+
+  {g:"power", c:"SPN 627", t:"ECU 주전원 공급 이상 (J1939)", k:"spn 627 전원 공급 차단 저항 과다 퓨즈 j1939", src:"SAE J1939",
+   m:"시동 ON 상태에서 ECU 주전원이 순간 차단되거나 회로 저항이 과도하게 높을 때 뜹니다.",
+   w:"7핀 커플링 유격, 퓨즈 홀더 접촉 불량, 접지 볼트 녹입니다.",
+   s:["7핀 커넥터 래치 잠김과 핀 텐션 확인.","트랙터 퓨즈박스 접촉 불량 확인.","접지선·프레임 접지 볼트 청소."]},
+
+  {g:"ecu", c:"SPN 629", t:"컨트롤러 #1 내부 오류 (J1939)", k:"spn 629 컨트롤러 ecu 내부 오류 메모리 j1939", src:"SAE J1939",
+   m:"EBS/ABS 컨트롤러 내부 프로세서 또는 메모리 오류를 뜻합니다.",
+   w:"전원 불안정으로 인한 일시 오류이거나 ECU 내부 기판 손상입니다.",
+   s:["시동 OFF 후 30초 대기 뒤 재시동.","전원(24V)과 접지 안정성 먼저 확인.","코드가 지워지지 않고 반복되면 ECU 교체 검토."]},
+
+  {g:"lamp", c:"SPN 811", t:"ABS 경고등 회로 이상 (J1939)", k:"spn 811 경고등 램프 회로 단선 단락 5번핀 j1939", src:"SAE J1939",
+   m:"계기판 또는 트레일러 외부 ABS 경고등 출력 회로(ISO 7638 5번 핀)의 단선·단락을 뜻합니다.",
+   w:"경고등 전구 단선, 7핀 5번 핀 벌어짐, 배선 합선입니다.",
+   s:["정상 트랙터에 연결해 경고등 점등 확인.","7핀 5번 핀과 배선 단선·단락 점검.","트레일러 외부 경고등 전구/LED 확인."]},
+
+  {g:"ecu", c:"FMI 31", t:"FMI 31 — 특정 조건 발생 (Condition Exists)", k:"fmi 31 condition exists 특정 조건 발생 상태 알림", src:"SAE J1939-73",
+   m:"세부 고장 모드(단선·단락 등)가 아닌 특정 시스템 조건이나 상태가 충족됐을 때 뜹니다. 진단기에서 매우 자주 보입니다.",
+   w:"파라미터 불일치, 대기 조건 미충족, 동반 SPN의 부가 상태 알림입니다.",
+   s:["함께 뜬 SPN 번호와 진단기 상세 설명을 먼저 확인.","Start-up 미완료나 센서 할당 대기가 아닌지 확인.","단독 발생 시 일시 조건 해제 후 코드 삭제 여부 확인."]},
+
+  /* ---- 추가: Haldex EB+ 블링크·숫자 코드 ---- */
+  {g:"haldex", c:"Haldex 1~6회", a:"코드 01~06", t:"할덱스 EB+ — 휠스피드 센서 (1~6회 깜빡임)", k:"haldex 할덱스 eb+ 블링크 1 2 3 4 5 6 s1a s1b s2a s2b s3a s3b 휠센서", src:"Haldex EB+",
+   m:"램프 깜빡임 1~6회는 휠스피드 센서 위치(1: S1A, 2: S1B, 3: S2A, 4: S2B, 5: S3A, 6: S3B) 고장을 뜻합니다.",
+   w:"센서 단선·단락, 커넥터 수분, 에어갭 과대입니다.",
+   s:["깜빡임 횟수로 해당 바퀴 위치 확인.","센서 끝을 밀어 간극 조정 및 저항 측정.","커넥터 부식·배선 마찰 확인."]},
+
+  {g:"haldex", c:"Haldex 7회", a:"코드 61·67·71·77·81·87", t:"할덱스 EB+ — Red 밸브 솔레노이드 이상", k:"haldex 할덱스 eb+ 7회 red 밸브 61 67 71 77 81 87", src:"Haldex EB+",
+   m:"7회 깜빡임은 Red 계통 모듈레이터 밸브(솔레노이드·배선) 이상을 뜻합니다.",
+   w:"솔레노이드 코일 손상, 커넥터 접촉 불량, 배선 단락입니다.",
+   s:["Red 밸브 커넥터 분리 후 핀 부식 확인.","코일 저항 측정 및 다른 채널과 비교.","배기구 누기 여부 확인."]},
+
+  {g:"haldex", c:"Haldex 8회", a:"코드 62·68·72·78·82·88", t:"할덱스 EB+ — Blue 밸브 솔레노이드 이상", k:"haldex 할덱스 eb+ 8회 blue 밸브 62 68 72 78 82 88", src:"Haldex EB+",
+   m:"8회 깜빡임은 Blue 계통 모듈레이터 밸브(솔레노이드·배선) 이상을 뜻합니다.",
+   w:"밸브 커넥터 수분 유입, 코일 단선, 배기 포트 막힘입니다.",
+   s:["Blue 밸브 커넥터 건조 및 재결합.","솔레노이드 작동음(클릭) 및 저항 점검.","에어라인·배기 포트 이물질 제거."]},
+
+  {g:"haldex", c:"Haldex 9회", a:"코드 63·69·73·79·83·89", t:"할덱스 EB+ — Yellow 밸브 솔레노이드 이상", k:"haldex 할덱스 eb+ 9회 yellow 밸브 63 69 73 79 83 89", src:"Haldex EB+",
+   m:"9회 깜빡임은 Yellow 계통 모듈레이터 밸브(솔레노이드·배선) 이상을 뜻합니다.",
+   w:"배선 손상, 밸브 고착, 솔레노이드 코일 불량입니다.",
+   s:["Yellow 밸브 배선 및 커넥터 점검.","코일 저항 확인 후 이상 시 밸브 교환.","수리 후 저장 고장 삭제."]},
+
+  {g:"haldex", c:"Haldex 10회", a:"코드 90", t:"할덱스 EB+ — 저전압 (Low Voltage)", k:"haldex 할덱스 eb+ 10회 90 저전압 전원 배터리", src:"Haldex EB+",
+   m:"10회 깜빡임(코드 90)은 ECU 공급 전압이 기준치보다 낮음을 뜻합니다.",
+   w:"트랙터 배터리 약함, 7핀 접지 불량, 퓨즈·릴레이 접촉 저항입니다.",
+   s:["ISO 7638 전원선 전압 측정(24V 계통 기준).","프레임 접지 볼트 및 7핀 커넥터 청소.","다른 트랙터로 교차 확인."]},
+
+  {g:"haldex", c:"Haldex 11회", a:"코드 93·99·E-Codes", t:"할덱스 EB+ — ECU 컨트롤러 불량", k:"haldex 할덱스 eb+ 11회 93 99 e-code ecu 불량", src:"Haldex EB+",
+   m:"11회 깜빡임(93·99·E-Codes)은 ECU 내부 메모리 또는 컨트롤러 하드웨어 오류입니다.",
+   w:"전원 이상으로 인한 메모리 손상 또는 ECU 내부 고장입니다.",
+   s:["전원·접지가 깨끗한지 먼저 확인.","전원 재인가 후에도 동일 코드 지속 시 ECU 교체."]},
+
+  /* ---- 추가: WABCO 블링크 1-x 및 특수 코드 ---- */
+  {g:"lamp", c:"블링크 1-x", t:"WABCO 블링크 1-x — 정상 / 저장 고장 없음", k:"wabco 블링크 1 1-1 정상 저장고장 없음", src:"WABCO ABS 블링크",
+   m:"블링크 스위치 조작 시 1회 깜빡임은 현재 저장된 고장이 없거나 시스템이 정상 상태임을 뜻합니다.",
+   w:"고장이 없는데도 계기판 경고등이 켜져 있다면 7핀 5번 경고등 배선 오류일 수 있습니다.",
+   s:["주행 10km/h 이상에서 경고등이 꺼지는지 확인.","계속 켜져 있으면 7핀 5번 핀 단락 여부 점검."]},
+
+  {g:"valve", c:"블링크 10", t:"구형 WABCO Easy-Stop — 내부 인렛 밸브 #1", k:"wabco easy-stop 블링크 10 내부 모듈레이터 인렛 밸브", src:"WABCO Easy-Stop",
+   m:"구형 Easy-Stop ECU에서 10회 깜빡임은 내부 모듈레이터 인렛 밸브 #1 오류를 뜻합니다.",
+   w:"내부 밸브 코일 이상 또는 전원·접지 불량입니다.",
+   s:["7핀 전원 및 커넥터 상태 우선 확인.","코드 삭제 후 재현되면 모듈레이터 점검·교체."]},
+
+  {g:"valve", c:"블링크 11", t:"구형 WABCO Easy-Stop — 내부 아웃렛 밸브", k:"wabco easy-stop 블링크 11 내부 모듈레이터 아웃렛 밸브", src:"WABCO Easy-Stop",
+   m:"구형 Easy-Stop ECU에서 11회 깜빡임은 내부 모듈레이터 아웃렛 밸브 오류를 뜻합니다.",
+   w:"밸브 배기 막힘, 동절기 결빙, 내부 솔레노이드 이상입니다.",
+   s:["배기 포트 이물질·결빙 여부 확인.","지속 시 ECU/모듈레이터 어셈블리 교체 검토."]},
+
+  {g:"power", c:"블링크 14", t:"구형 WABCO Easy-Stop — 전원 공급 이상", k:"wabco easy-stop 블링크 14 전원 공급 전압", src:"WABCO Easy-Stop",
+   m:"구형 Easy-Stop ECU에서 14회 깜빡임은 전원 공급 전압 이상을 뜻합니다.",
+   w:"배터리 전압 부족, 7핀 커넥터 부식, 배선 단선입니다.",
+   s:["7핀 전원·접지 부하 전압 측정.","퓨즈 및 코일 케이블 상태 점검."]},
+
+  /* ---- 추가: Knorr-Bremse KB4TA 누락 대역 ---- */
+  {g:"knorr", c:"Knorr 1-x", t:"크노르 — 정상 / 활성 고장 없음", k:"크노르 knorr kb4ta 1-x 정상 고장없음", src:"Knorr-Bremse KB4TA",
+   m:"KB4TA 블링크에서 1-x는 시스템 정상(활성 고장 없음)을 의미합니다.",
+   w:"경고등이 계속 켜져 있다면 트랙터 쪽 램프 배선(5번 핀)이나 CAN 연결을 확인합니다.",
+   s:["주행 후 램프 소등 여부 확인.","다른 트랙터로 교차 테스트."]},
+
+  {g:"knorr", c:"Knorr 3-x", t:"크노르 — 톤휠·센서 신호 불규칙", k:"크노르 knorr kb4ta 3-x 톤휠 센서 신호", src:"Knorr-Bremse KB4TA",
+   m:"주행 중 휠스피드 센서 신호가 불규칙하거나 톤휠 이빨 이상이 감지됐을 때 뜹니다.",
+   w:"허브 베어링 유격, 톤휠 변형·녹, 센서 간극 틀어짐입니다.",
+   s:["허브 유격 및 톤휠 흔들림·이빨 파손 육안 확인.","센서 끝단 이물질 제거 후 간극 재조정."]},
+
+  {g:"knorr", c:"Knorr 5-x", t:"크노르 — 압력·차고 보조 센서 이상", k:"크노르 knorr kb4ta 5-x 압력 차고 높이 센서", src:"Knorr-Bremse KB4TA",
+   m:"에어서스펜션 압력/높이 센서 또는 보조 입출력 신호가 정상 범위를 벗어났습니다.",
+   w:"레벨링 링크 이탈, 센서 커넥터 수분 유입, 배선 단선입니다.",
+   s:["높이센서 링크 볼트·연결 상태 확인.","커넥터 건조 및 배선 도통 점검."]},
+
+  {g:"knorr", c:"Knorr 7-x · 8-x", t:"크노르 — CAN 통신·ECU 내부 오류", k:"크노르 knorr kb4ta 7-x 8-x can 통신 ecu 내부", src:"Knorr-Bremse KB4TA",
+   m:"CAN 버스 통신 오류(7-x) 또는 ECU 내부·파라미터 오류(8-x)를 뜻합니다.",
+   w:"ISO 7638 6·7번 CAN 배선 이상, 전원 불안정, ECU 내부 손상입니다.",
+   s:["7핀 6·7번 CAN 핀 상태 및 꼬임 확인.","전원 재인가 후 재발 시 ECUtalk로 파라미터·ECU 점검."]}
+
+  ];
+
+  var BASICS = [
+
+  /* ---- 구조 · 결합 ---- */
+  {n:"유볼트", en:"U-Bolt", g:"struct",
+   k:"유볼트 U볼트 유 볼트 U-Bolt ubolt 판스프링 리프스프링 액슬 차축 고정 너트 풀림 편마모 쏠림",
+   m:"판스프링과 액슬(차축)을 U자로 감싸 단단히 묶는 고장력 볼트입니다. 차축을 제자리에 붙잡아 두는 부품이라 풀리면 바로 주행에 영향이 갑니다.",
+   p:["상차 전후 너트 풀림·녹물 흔적·균열을 눈으로 봅니다. 녹물이 세로로 흘러내리면 볼트가 움직인 자국입니다.",
+      "너트 두 개를 번갈아 조여 토크를 맞춥니다. 한쪽만 세게 조이면 판스프링이 틀어집니다.",
+      "풀었다 다시 조이는 유볼트는 신품을 쓰는 것이 안전합니다. 제조사 토크가 우선입니다.",
+      "같은 축 좌우를 함께 보고, 판스프링 중심 볼트와 액슬 시트가 맞물렸는지 확인합니다."],
+   w:"풀리거나 부러지면 차축이 틀어져 <b>타이어 편마모·주행 중 쏠림</b>이 생기고, 심하면 축이 이탈합니다."},
+
+  {n:"트위스트락", en:"Twist Lock", g:"struct",
+   k:"트위스트락 트위스트 락 twist lock 컨테이너 고정 잠금 코너캐스팅 잠금핀 스프링 스토퍼",
+   m:"컨테이너 네 모서리(코너 캐스팅)에 샤시 잠금 핀을 넣고 돌려 고정하는 장치입니다. 컨테이너를 샤시에 붙잡아 두는 유일한 결속입니다.",
+   p:["네 모서리 모두 핀이 코너 캐스팅 구멍에 완전히 들어갔는지, 손잡이가 끝까지 돌아 걸리는지 확인합니다.",
+      "반만 잠기거나 헐거우면 주행 중 컨테이너가 들썩이며 이탈할 수 있습니다.",
+      "잠금 핀·스프링·스토퍼 마모와 녹을 봅니다. 손으로 흔들어 유격이 크면 교체 대상입니다.",
+      "그리스는 얇게 — 두껍게 바르면 먼지가 붙어 오히려 뻑뻑해집니다."],
+   w:"출발 전 네 곳을 손으로 하나씩 확인하는 것이 가장 확실합니다."},
+
+  {n:"킹핀 · 커플러(오륜)", en:"King Pin / Fifth Wheel", g:"struct",
+   k:"킹핀 킹 핀 오륜 커플러 fifth wheel 파이브휠 결합 트랙터 헤드 연결 잠금쇠",
+   m:"헤드(트랙터)와 샤시를 연결하는 중심 핀과, 그 핀을 물어 주는 커플러(오륜)입니다. 여기가 풀리면 샤시가 통째로 떨어집니다.",
+   p:["결합 후 앞으로 살짝 당기거나 후진을 한 번 걸어 잠금쇠가 물렸는지 확인합니다.",
+      "내려서 커플러 조(jaw)와 킹핀 사이 틈새를 눈으로 봅니다. 틈이 벌어졌으면 마모입니다.",
+      "킹핀 목과 커플러 플레이트에 그리스를 급지합니다. 마른 채로 돌면 킹핀과 조가 빨리 닳습니다.",
+      "해제 레버가 걸려 있지 않은지, 세이프티 래치가 내려가 있는지 확인합니다."],
+   w:"주행 중 탈락은 대형 사고입니다. 출발 전 확인을 생략하지 않습니다."},
+
+  {n:"랜딩기어(지지대)", en:"Landing Gear", g:"struct",
+   k:"랜딩기어 랜딩 기어 지지대 다리 landing gear 크랭크 기어 저속 고속 받침목",
+   m:"헤드를 분리한 뒤 샤시 앞부분을 받쳐 주는 두 다리입니다. 짐을 실은 채 오래 세울 때 이 다리가 차를 지탱합니다.",
+   p:["하강·상승 기어(저속·고속)가 각각 걸리는지, 크랭크가 헛돌지 않는지 확인합니다.",
+      "무른 땅에는 받침목을 받칩니다. 다리 밑이 가라앉으면 샤시 앞이 떨어집니다.",
+      "다리 안쪽 나사산에 흙·모래가 끼면 뻑뻑해집니다. 물청소 후 얇게 급지합니다.",
+      "만재 상태로 장기간 세우면 다리와 마운트에 무리가 갑니다."],
+   w:"한쪽 다리만 먼저 닿으면 지지대가 비틀려 휠 수 있습니다."},
+
+  {n:"코너캐스팅", en:"Corner Casting", g:"struct",
+   k:"코너캐스팅 코너 캐스팅 컨테이너 모서리 구멍 트위스트락 결합 리프팅",
+   m:"컨테이너 네 모서리에 붙은 두꺼운 주물 블록입니다. 트위스트락 핀이 들어가는 구멍과 크레인용 구멍이 있습니다.",
+   p:["구멍이 찢어졌거나 벌어졌으면 트위스트락이 헐겁게 물립니다.",
+      "컨테이너가 샤시 위 네 곳에 바르게 앉았는지 봅니다.",
+      "구멍 안 흙·녹을 털어 내고 핀을 넣습니다.",
+      "찢어진 코너캐스팅은 전문 정비 판단이 필요합니다."]},
+
+  {n:"판스프링(리프스프링)", en:"Leaf Spring", g:"struct",
+   k:"판스프링 리프스프링 판 스프링 셰클 부싱 중심볼트 서스펜션",
+   m:"여러 장의 강판을 겹쳐 만든 서스펜션 스프링입니다. 짐의 무게를 받치고 충격을 흡수합니다.",
+   p:["판이 깨졌거나 한 장이 빠졌는지, 판 사이 틈이 벌어졌는지 봅니다.",
+      "중심 볼트와 유볼트가 헐거우면 판이 밀려 축이 틀어집니다.",
+      "셰클·부싱 마모로 유격이 생기면 주행 중 쏠림과 소음이 납니다.",
+      "판 사이에 흙이 끼면 삐걱거립니다. 물청소 후 얇게 급지합니다."]},
+
+  /* ---- 에어 · 제동 ---- */
+  {n:"글래드핸드(에어 커플러)", en:"Gladhand", g:"air",
+   k:"글래드핸드 글래드 핸드 에어커플러 커플링 적색 황색 패킹 오링 누기 결합 순서",
+   m:"헤드와 샤시의 에어 호스를 잇는 연결구입니다. 적색은 비상(공급) 라인, 황색은 서비스(제동) 라인입니다.",
+   p:["결합은 황색 먼저 → 적색, 분리는 적색 먼저 → 황색입니다. 거꾸로 하면 남은 압으로 호스가 튑니다.",
+      "고무 패킹이 갈라지거나 늘어나면 그 자리에서 쉭 소리가 납니다. 패킹만 바꾸면 되는 일이 많습니다.",
+      "겨울에 패킹이 얼면 결합이 안 됩니다. 손으로 감싸 녹이고, 끓는 물·토치는 쓰지 않습니다.",
+      "먼지 캡을 닫아 두고, 커플링 입구에 흙이 들어가지 않게 합니다."]},
+
+  {n:"푸시로드 · 슬랙 어저스터", en:"Push Rod / Slack Adjuster", g:"air",
+   k:"푸시로드 푸시 로드 슬랙어저스터 슬랙 어저스터 브레이크 챔버 스트로크 리턴 스프링 편제동",
+   m:"브레이크 챔버가 밀어내는 힘을 브레이크 슈(디스크 패드)까지 전달하는 막대와, 그 행정을 조절하는 레버입니다.",
+   p:["브레이크를 밟았을 때 푸시로드가 나오는 길이(스트로크)가 규정 안인지 봅니다. 너무 길면 제동력이 떨어지고 편제동이 생깁니다.",
+      "브레이크를 놓았을 때 푸시로드가 바로 돌아오는지 확인합니다. 늦게 돌아오면 라이닝이 끌려 과열됩니다.",
+      "슬랙 어저스터 각도가 규정(대개 90도 근처)인지, 리턴 스프링이 끊어지지 않았는지 봅니다.",
+      "자동 슬랙도 고장이 납니다. 한쪽만 조정값이 다르면 그쪽부터 보십시오."],
+   w:"푸시로드가 안 돌아오는 상태로 달리면 <b>라이닝 과열·화재</b>로 이어질 수 있습니다."},
+
+  {n:"브레이크 챔버(에어 챔버)", en:"Brake Chamber", g:"air",
+   k:"브레이크 챔버 에어챔버 챔버 다이어프램 스프링브레이크 주차 제동",
+   m:"에어 압력으로 다이어프램을 밀어 제동력을 만드는 원통입니다. 뒤축은 주차용 스프링브레이크가 붙은 콤비네이션 챔버를 씁니다.",
+   p:["챔버 몸체 균열·부식과 에어 누기(비눗물)를 확인합니다.",
+      "주차 브레이크를 걸었는데 안 잡히면 스프링브레이크(주차실) 쪽과 공급압을 봅니다.",
+      "챔버는 분해하지 않습니다. 스프링 힘이 강해 잘못 열면 위험합니다 — 통째 교체입니다.",
+      "에어라인 피팅에서 새면 챔버가 아니라 배관 문제일 수 있습니다."],
+   w:"스프링브레이크는 압을 빼면 스프링 힘으로 잠깁니다. <b>분해 금지</b>."},
+
+  {n:"릴레이밸브", en:"Relay Valve", g:"air",
+   k:"릴레이밸브 릴레이 밸브 배기구 제동압 축별 나눔 시트",
+   m:"제동 신호를 받아 축별로 큰 공기량을 보내 주는 밸브입니다. 내부 시트가 상하면 배기구에서 공기가 계속 샙니다.",
+   p:["제동을 놓았는데 배기구에서 계속 쉭 소리가 나면 내부 시트 손상입니다.",
+      "배기구·조인트에 비눗물을 뿌려 거품이 부푸는 자리를 찾습니다.",
+      "겨울에는 결빙으로 시트가 안 닫힐 수 있습니다. 드레인으로 물을 빼고 따뜻한 물수건으로 녹입니다.",
+      "교체 후에는 축별 제동압을 다시 확인합니다."]},
+
+  {n:"에어드라이어", en:"Air Dryer", g:"air",
+   k:"에어드라이어 실리카겔 수분 물 배출 드레인 건조기 겨울 결빙",
+   m:"컴프레서에서 나온 공기의 물기를 빼 주는 장치입니다. 여기가 지치면 탱크에 물이 차고 겨울에 라인이 언습니다.",
+   p:["드레인을 뺐는데 물이 계속 많이 나오면 교환 시기입니다.",
+      "카트리지(실리카겔) 교환 주기는 차량 매뉴얼을 따릅니다.",
+      "배출되는 공기에 기름기가 섞이면 컴프레서 쪽도 함께 봅니다.",
+      "겨울 전에 한 번 점검하면 결빙 고장이 크게 줄어듭니다."]},
+
+  {n:"LSV(제동력 배분)", en:"Load Sensing Valve", g:"air",
+   k:"lsv 제동력 배분 공차 적차 잠김 플랫스팟 하중 제동압",
+   m:"실린 짐 무게에 맞춰 뒤축 제동압을 조절하는 기능(또는 밸브)입니다. 공차에 과하면 뒤가 잠기고, 만차에 모자라면 제동거리가 늘어납니다.",
+   p:["공차에서 뒤바퀴가 잠기거나 플랫스팟이 생기면 LSV 값을 의심합니다.",
+      "하이트센서 링크·커넥터와 에어밸로우 압력을 확인합니다.",
+      "공차·적차 제동압은 진단기 표시값과 게이지 실측값을 비교합니다.",
+      "파라미터 변경은 권한이 필요한 영역 — 임의로 바꾸지 않습니다."]},
+
+  /* ---- 전기 · 등화 ---- */
+  {n:"7핀 · 15핀 · ISO 7638 차이", en:"7-pin / 15-pin / ISO 7638", g:"elec",
+   k:"7핀 15핀 7638 24n 24s 12098 등화 제동 커넥터 차이 핀맵 캔 can 보조",
+   m:"트랙터와 샤시를 잇는 커넥터는 용도가 셋으로 나뉩니다. 등화용 7핀, 등화와 보조를 합친 15핀, 제동 전용 ISO 7638입니다.",
+   p:["<b>7핀(ISO 1185·24N)</b> — 미등·브레이크·깜빡이·후진·접지. 등이 약하면 1번 접지부터 봅니다.",
+      "<b>보조 7핀(ISO 3731·24S)</b> — 상시 전원·후진·안개등. 24N과 하우징 색이 달라 서로 끼워지지 않습니다.",
+      "<b>15핀(ISO 12098)</b> — 등화와 보조를 한 커넥터로 모은 규격. 핀 번호가 24N과 달라 어댑터를 쓸 때 대조가 필요합니다.",
+      "<b>ISO 7638</b> — EBS·ABS 전원(1·4번 밸브, 2·3번 전자)·경고등(5번)·CAN(6·7번). 제동 경고등 문제는 여기부터."],
+   w:"같은 기능이 커넥터마다 다른 번호에 있습니다. 어댑터를 만들었으면 기능을 하나씩 끝까지 시험합니다."},
+
+  {n:"수입 헤드 전자퓨즈 차단 → 키 오프 리셋", en:"Electronic Fuse / Output Lock", g:"elec",
+   k:"전자퓨즈 전자 퓨즈 모듈 출력 잠금 출력차단 키오프 키 오프 리셋 MAN 만 트럭 ZBR 릴레이 정상 한쪽 미등 등화",
+   m:"수입 헤드는 퓨즈 대신 차체 제어 모듈이 회로를 지키는 경우가 많습니다. 과부하·단락을 감지하면 그 출력만 잠그고, 시동을 완전히 끄면 풀립니다.",
+   p:["릴레이·배선·퓨즈가 정상인데 한쪽 등만 안 들어오면 이 차단을 의심합니다.",
+      "시동을 완전히 끄고(키를 빼고 잠시) 다시 켜서 그 등이 돌아오는지 봅니다. 돌아오면 배선은 살아 있습니다.",
+      "다시 잠기면 그 회로에 반단선·커넥터 수분·접지 불량이 남아 있다는 뜻입니다.",
+      "모듈 이름과 리셋 방법은 차종마다 다릅니다(예: MAN 차체 모듈). 차량 매뉴얼이 우선입니다.",
+      "배터리 마이너스를 자주 분리하면 다른 모듈이 초기화될 수 있어 반복하지 않습니다."],
+   w:"리셋으로 계속 버티면 원인(반단선·수분)이 남아 같은 고장이 되풀이됩니다."},
+
+  {n:"톤휠 · 휠스피드센서", en:"Tone Wheel / Wheel Speed Sensor", g:"elec",
+   k:"톤휠 톤 휠 휠스피드 휠센서 에어갭 간극 abs 센서 폴휠",
+   m:"바퀴 회전수를 ABS·EBS에 알려 주는 부품입니다. 톤휠(이빨 원판)과 센서 사이 간극이 벌어지면 속도를 못 읽습니다.",
+   p:["센서를 끝까지 밀어 넣고, 톤휠 이빨에 녹·깨짐·이물이 없는지 봅니다.",
+      "허브를 흔들어 유격이 있으면 베어링부터 — 간극이 계속 틀어집니다.",
+      "센서 배선이 드럼·서스펜션에 스쳐 갈라지지 않았는지 훑어봅니다.",
+      "같은 축 좌우 타이어 지름이 다르면 신호가 튀어 경고등이 뜨기도 합니다."]},
+
+  /* ---- 차량 · 운행 ---- */
+  {n:"리프팅축(가변축)", en:"Lift Axle", g:"car",
+   k:"리프팅축 리프팅 축 가변축 리프트 액슬 공차 적재 하중 분산 연비",
+   m:"짐이 없을 때 바퀴를 들어 올려 타이어 마모와 연비를 줄이고, 짐을 실으면 내려 하중을 나눠 주는 축입니다.",
+   p:["공차에는 올리고, 적재하면 내립니다. 규정 하중을 넘긴 상태에서 올리면 축하중 위반이 됩니다.",
+      "올린 상태로 고속 주행하면 EBS가 하중을 다시 계산하다 황색등을 올릴 수 있습니다.",
+      "올라가지 않거나 내려오지 않으면 밸브·공급압·높이센서·버튼 순서로 봅니다.",
+      "리프트 벨로우와 에어라인 누기를 비눗물로 확인합니다."]},
+
+  {n:"축하중(축중)", en:"Axle Load", g:"car",
+   k:"축하중 축중 하중 배분 적재 위치 무게중심 과적 20ft 40ft",
+   m:"한 축이 받는 무게입니다. 짐의 위치와 리프팅축 상태에 따라 축마다 달라지고, 규정을 넘으면 과적이 됩니다.",
+   p:["짐을 한쪽으로 몰지 말고 축 위에 고르게 나눕니다.",
+      "20ft를 40ft 샤시 앞쪽에 실으면 앞축에 무게가 몰립니다.",
+      "리프팅축을 올린 채 만재로 달리면 남은 축이 과적이 됩니다.",
+      "축별 무게는 축중기로 확인합니다."]},
+
+  /* ---- 현장 보충 : 에어 · 제동 ---- */
+  {n:"에어탱크 드레인 (물 빼기)", en:"Air Tank Drain", g:"air",
+   k:"에어탱크 에어 탱크 리저버 드레인 물빼기 물 빼기 응축수 슬러지 오일 밸브 동결 겨울 매일",
+   m:"에어탱크(리저버)는 컴프레서 공기를 모아 두는 통이고, 그 아래에 물과 기름 슬러지가 쌓입니다. 드레인 밸브로 하루 한 번 빼 주는 것이 기본입니다.",
+   p:["탱크 아래 드레인 밸브·드레인 링 위치를 차종별로 먼저 익혀 둡니다. 손잡이형은 당기거나 돌리고, 자동 드레인은 배출구가 막히지 않았는지 봅니다.",
+      "주유할 때, 또는 출고 전에 밸브를 당겨 물과 오일 슬러지를 배출합니다. 물이 계속 많이 나오면 에어드라이어 카트리지 수명을 의심합니다.",
+      "빼고 나서 밸브가 확실히 닫혔는지, 그 자리에서 공기가 새지 않는지 귀로 확인합니다.",
+      "겨울에는 배출구에 맺힌 물이 얼면 밸브가 열리지 않습니다. 얼기 전에 빼 두고, 얼었으면 따뜻한 물수건으로 감싸 녹입니다."],
+   w:"탱크에 물이 고인 채 겨울을 나면 라인·밸브가 얼어 제동이 늦거나 주차 브레이크가 풀리지 않습니다."},
+
+  {n:"에어 서스펜션(에어백) 찢어짐·높이 불균형", en:"Air Suspension / Air Bag", g:"air",
+   k:"에어서스펜션 에어 서스펜션 에어백 에어백 찢어짐 벨로우 주름 높이 좌우 기울어짐 레벨링 밸브 로드 이탈 누기",
+   m:"에어백(에어 스프링)이 짐의 무게를 받치고 차 높이를 맞춥니다. 주름이 갈라지거나 한쪽이 처지면 높이가 틀어져 축하중까지 달라집니다.",
+   p:["에어백 주름(벨로우) 사이가 갈라졌거나 눌린 자국이 있는지 봅니다. 흙·기름이 묻은 채로 오래 달리면 고무가 먼저 상합니다.",
+      "평지에 세우고 좌우·앞뒤 높이를 비교합니다. 한쪽만 처지면 그쪽 에어백이나 에어라인 누기입니다.",
+      "높이센서(레벨링 밸브) 로드가 빠지거나 꺾였는지 확인합니다. 로드가 빠지면 ECU가 높이를 못 읽어 계속 배출·주입을 반복합니다.",
+      "비눗물로 에어백·피팅·에어라인 이음부의 거품 자리를 찾습니다."],
+   w:"에어백이 터진 채 달리면 차체가 타이어·프레임에 닿아 2차 손상이 커집니다."},
+
+  {n:"동절기 에어라인 결빙 응급 대처", en:"Air Line Freezing", g:"air",
+   k:"결빙 얼음 동결 에어라인 얼음 토치 직화 금지 에어드라이어 카트리지 에탄올 알코올 부동액 겨울 응급",
+   m:"겨울철 에어라인·밸브 결빙은 제동 지연과 주차 브레이크 미해제로 이어집니다. 녹이는 방법을 틀리면 호스와 밸브를 더 망칩니다.",
+   p:["<b>토치 직화 금지</b> — 호스·고무 패킹·플라스틱 밸브가 타거나 변형됩니다. 따뜻한 물수건이나 온풍으로 감싸 녹입니다.",
+      "먼저 에어탱크 드레인으로 물을 빼고, 에어드라이어 카트리지 교환 주기를 확인합니다.",
+      "에탄올(알코올) 계열 부동액은 규정 제품을 규정량만 넣습니다. 과다 투입은 고무 부품을 상하게 합니다.",
+      "녹인 뒤 축별 제동압과 누기를 다시 확인하고 출고합니다."],
+   w:"결빙 상태로 억지 주행하면 다이어프램이 찢어지거나 브레이크가 늦게 풀려 라이닝이 탑니다."},
+
+  /* ---- 현장 보충 : 구조 · 결합 ---- */
+  {n:"이퀄라이저 · 스프링 샤클·부싱", en:"Equalizer / Shackle / Bushing", g:"struct",
+   k:"이퀄라이저 이퀄라이져 시소 샤클 셰클 부싱 스프링 판스프링 2축 3축 균형 구리스 마모 소음 편하중",
+   m:"2축·3축 샤시의 판스프링 사이에 놓여 앞뒤 축 하중을 나눠 주는 시소 모양 부품입니다. 여기가 굳으면 축마다 받는 무게가 달라집니다.",
+   p:["이퀄라이저 중심 핀과 샤클 볼트에 구리스 니플이 있는지, 주입이 됐는지 확인합니다. 마른 채로 돌면 부싱이 빨리 닳습니다.",
+      "부싱이 삐걱거리거나 유격이 크면 주행 중 쏠림과 편마모가 생깁니다.",
+      "샤클 플레이트 균열·볼트 풀림·너트 이탈을 눈으로 봅니다.",
+      "한쪽 축만 타이어가 닳으면 이퀄라이저와 유볼트를 함께 봅니다."],
+   w:"이퀄라이저가 굳으면 두 축이 서로 다른 무게를 받아 한 축만 과적·과열됩니다."},
+
+  {n:"20피트 · 40피트 · 구즈넥(콤비) 샤시", en:"20ft / 40ft / Gooseneck Chassis", g:"struct",
+   k:"20피트 40피트 20ft 40ft 구즈넥 콤비 샤시 핀 위치 잠금 위치 전환 텔레스코픽 연장",
+   m:"컨테이너 길이에 맞춰 잠금 핀 위치가 다른 샤시입니다. 20피트용은 핀 간격이 짧고, 40피트는 길며, 구즈넥(콤비)은 핀을 옮겨 두 규격을 모두 잡습니다.",
+   p:["20피트 전용 핀 위치가 있는 샤시는 그 자리에 걸고, 뒤쪽 40피트용 핀은 쓰지 않습니다. 40피트 샤시에 20피트를 걸 때 위치를 헷갈리기 쉽습니다.",
+      "구즈넥(콤비)은 전환 레버로 핀을 20·40 위치로 옮깁니다. 옮긴 뒤 네 곳 모두 핀이 구멍에 들어갔는지 손으로 확인합니다.",
+      "텔레스코픽(연장) 샤시는 연장 잠금핀이 완전히 걸렸는지, 잠금 볼트가 조여졌는지 봅니다.",
+      "샤시 제원표의 최대 적재·축수와 컨테이너 중량을 맞춰 봅니다."],
+   w:"핀 위치를 잘못 잡으면 무게가 한쪽으로 몰리고 핀이 헐거워 컨테이너가 흔들립니다."},
+
+  {n:"트위스트락 반잠금(하프록) 판별", en:"Half-locked Twist Lock", g:"struct",
+   k:"반잠금 하프록 트위스트락 손잡이 방향 스토퍼 걸림쇠 잠금 확인 출발 전 결속 흔들림 코너캐스팅",
+   m:"핀이 구멍에 들어갔는데 손잡이가 끝까지 돌지 않은 반잠금이 가장 위험합니다. 잠긴 것처럼 보이지만 컨테이너를 붙잡지 못합니다.",
+   p:["손잡이를 끝까지 돌렸을 때 스토퍼(걸림쇠)에 걸리는 소리와 감이 있어야 정상입니다. 중간에서 멈추면 반잠금입니다.",
+      "핀 머리(타원형) 방향이 코너캐스팅 구멍과 나란하면 아직 풀린 방향입니다. 잠근 뒤 모서리를 손으로 흔들어 유격을 봅니다.",
+      "핀이 뻑뻑하면 그리스를 더 넣기 전에 녹과 흙을 먼저 털어 냅니다. 급지는 얇게 합니다.",
+      "네 모서리를 순서대로 잠그고, 출발 전에 한 번 더 손으로 당겨 봅니다."],
+   w:"한 곳만 반잠금이어도 그 코너에 힘이 몰려 코너캐스팅이 찢어지고, 심하면 컨테이너가 이탈합니다."},
+
+  /* ---- 현장 보충 : 전기 · 등화 ---- */
+  {n:"ABS·EBS 경고등 — 황색과 적색, 달려도 되나", en:"ABS/EBS Warning Lamp", g:"elec",
+   k:"경고등 황색 적색 주행 가능 주행 여부 abs ebs 램프 점등 저속 제동 이상 정차 출고",
+   m:"경고등은 색으로 위험도를 먼저 나눕니다. 황색은 ABS·EBS 제어가 일부 빠진 상태, 적색은 제동 계통 자체의 이상입니다.",
+   p:["<b>황색</b> — 일반 공압 브레이크는 작동하지만 ABS·EBS 제어가 빠진 상태입니다. 저속으로 가까운 정비소까지 이동하고 젖은 노면·급제동은 피합니다.",
+      "<b>적색</b> — 제동 압력·배선 이상입니다. 출고하지 말고 그 자리에서 점검합니다(주차 브레이크 미해제, 제동력 저하).",
+      "점등 상태에서는 압력계와 공급압(6.5~8.5bar)을 먼저 보고, ISO 7638 커넥터 체결을 확인합니다.",
+      "시동을 껐다 켜도 계속 적색이면 다른 트랙터에 물려 트랙터 쪽인지 샤시 쪽인지 갈라 봅니다."],
+   w:"적색등을 켜고 달리면 제동거리가 크게 늘거나 한쪽만 잡혀 사고로 이어집니다."},
+
+  {n:"전조등 · 차폭등 · 번호판등 · 사이드마커", en:"Lamps Walk-around", g:"elec",
+   k:"전조등 차폭등 번호판등 사이드마커 등화 점등 단속 출고 전 야간 확인 깜빡이 후진등 비상등",
+   m:"출고 전 1분이면 등화 전체를 확인할 수 있습니다. 신항·고속도로는 야간 등화 단속이 잦고, 꺼진 등 하나가 사고 원인이 됩니다.",
+   p:["차에서 내려 한 바퀴 돌며 앞·뒤·옆 등이 모두 들어오는지 봅니다. 깜빡이·비상등·후진등까지 각각 켜 봅니다.",
+      "차폭등과 사이드마커는 한쪽만 꺼지기 쉽습니다. 좌우를 나란히 놓고 비교합니다.",
+      "번호판등이 꺼지면 번호판이 보이지 않아 단속 대상입니다. 전구·LED 모듈을 바로 바꿉니다.",
+      "등이 안 들어오면 7핀 1번 접지와 커넥터 체결부터 봅니다. 한쪽만 안 되면 그 회로 퓨즈와 전자퓨즈 차단을 의심합니다."],
+   w:"깜빡이·제동등 불량은 추돌 사고의 직접 원인입니다. 출고 전 확인을 생략하지 않습니다."},
+
+  /* ---- 현장 보충 : 바퀴 · 운행 ---- */
+  {n:"허브캡 · 휠베어링 구리스·발열 점검", en:"Hub Cap / Wheel Bearing", g:"car",
+   k:"허브캡 허브 캡 휠베어링 휠 베어링 구리스 발열 열 손등 소착 유격 누유 윤활",
+   m:"바퀴 중심의 허브에는 베어링이 들어 있고, 허브캡이 그 안의 구리스·오일을 잡아 둡니다. 주행 뒤의 열과 유격으로 상태를 읽습니다.",
+   p:["주행을 마치고 손등으로 허브를 살짝 댑니다. 다른 바퀴보다 확실히 뜨거우면 베어링·브레이크 과열을 의심합니다(손바닥은 대지 않습니다).",
+      "허브캡 주변에 기름때가 번지면 오일 실(씰) 누유입니다. 구리스가 빠지면 소착으로 이어집니다.",
+      "바퀴를 들어 흔들어 위아래 유격을 봅니다. 유격이 있으면 베어링 조정·교체 시기입니다.",
+      "구리스는 규정량을 넘기지 않습니다. 과주입은 씰을 밀어내 누유를 만듭니다."],
+   w:"베어링 소착은 주행 중 바퀴가 잠기거나 허브가 타는 사고로 이어집니다. 열이 나면 그 자리에서 세우고 확인합니다."},
+
+  {n:"휠너트 풀림 · 스페이서 점검", en:"Wheel Nut / Spacer", g:"car",
+   k:"휠너트 휠 너트 너트 풀림 녹물 갈색 가루 스페이서 복륜 이물질 돌 끼임 토크 재조임",
+   m:"휠을 붙잡는 너트가 풀리면 바퀴가 흔들리고 심하면 빠집니다. 너트 주변의 갈색 녹물 자국은 너트가 움직인 흔적입니다.",
+   p:["너트 주변에 갈색 가루나 줄기 모양 녹물이 보이면 풀렸다 조인 자국입니다. 토크 렌치로 규정 토크까지 다시 조입니다.",
+      "복륜(더블타이어) 사이에 돌·철편이 끼었는지 봅니다. 끼인 채 달리면 타이어 옆면이 상합니다.",
+      "스페이서·링을 낀 차는 너트 나사산 물림 길이가 충분한지 확인합니다. 물림이 짧으면 헛돌며 풀립니다.",
+      "타이어 교체·정비 후 50~100km에서 한 번 더 토크를 확인합니다."],
+   w:"너트가 풀린 채 고속으로 달리면 바퀴 이탈입니다. 이상한 진동·소리가 나면 즉시 세우고 확인합니다."},
+
+  {n:"타이어 편마모 · 공기압 점검", en:"Tire Wear / Pressure", g:"car",
+   k:"타이어 편마모 공기압 복륜 안쪽 겉면 액슬 정렬 부싱 유격 쏠림 파열",
+   m:"바깥에서 보이는 면만 보면 안쪽 복륜의 편마모를 놓칩니다. 편마모는 타이어 문제가 아니라 축 정렬·부싱 문제인 경우가 많습니다.",
+   p:["복륜 안쪽 타이어는 손전등을 비추거나 몸을 숙여 안쪽 면까지 봅니다.",
+      "한쪽 어깨만 닳으면 캠버·토(toe), 파도 모양으로 닳면 부싱·베어링 유격을 의심합니다.",
+      "공기압은 차가운 상태에서 규정값으로, 좌우를 같게 넣습니다. 좌우가 다르면 편마모와 쏠림이 생깁니다.",
+      "마모한계선(트레드 웨어 인디케이터)까지 닳았는지, 옆면 균열·상처가 있는지 봅니다."],
+   w:"공기압이 모자란 채 만재로 달리면 옆면이 과열되어 파열로 이어집니다."},
+
+  {n:"타이어 규격 · 제조연도(DOT) 읽기", en:"Tire Size / DOT", g:"car",
+   k:"타이어 규격 사이즈 하중지수 속도등급 dot 제조연도 주차 트레드 교체 시기",
+   m:"타이어 옆면에는 크기·하중·제조 시기가 적혀 있습니다. 교체·주문 전에 같은 규격인지, 너무 오래된 타이어인지 확인합니다.",
+   p:["규격은 '295/80R22.5 152/148'처럼 폭·편평비·구조·림 지름·하중지수 순서로 읽습니다.",
+      "DOT 뒤 네 자리는 제조 주차입니다(예: 2524 = 2024년 25주). 5~6년이 지난 타이어는 갈라짐을 자주 봅니다.",
+      "같은 축에는 같은 규격·비슷한 마모의 타이어를 답니다. 지름이 다르면 ABS가 헷갈립니다.",
+      "옆면 균열·못·상처와 휠 림 변형을 함께 봅니다."],
+   w:"규격이 다른 타이어를 섞으면 편마모·쏠림과 함께 ABS 경고등이 따라옵니다."},
+
+  {n:"차대번호(VIN) · 샤시 제원표 위치", en:"VIN / Chassis Plate", g:"car",
+   k:"차대번호 vin 제원표 명판 위치 사진 부품 주문 확인 프레임 우측 각인 차종 연식",
+   m:"부품을 주문하거나 정비를 맡길 때 차대번호와 제원표 사진이 있으면 차종·연식·축수를 바로 맞출 수 있습니다.",
+   p:["차대번호는 대개 프레임 오른쪽 앞부분에 각인돼 있습니다. 흙을 닦고 정면에서 찍습니다.",
+      "제원표(명판)는 프레임 앞쪽이나 차체 측면에 붙어 있습니다. 최대 적재·축수·타이어 규격이 적혀 있습니다.",
+      "모듈레이터·액슬 명판도 함께 찍으면 진단과 부품 호환을 빨리 확인합니다.",
+      "사진은 번호가 잘 보이게 전체와 근접 두 장을 흔들리지 않게 찍어 보냅니다."],
+   w:"차대번호 없이 주문하면 연식이 달라 부품이 맞지 않는 일이 생깁니다."},
+
+  {n:"출고 전 5분 워크어라운드", en:"Pre-trip Walk-around", g:"car",
+   k:"출고 전 점검 워크어라운드 5분 루틴 순서 결속 에어 등화 바퀴 계기",
+   m:"출고 전에 같은 순서로 한 바퀴 돌면 대부분의 사고 원인을 그 자리에서 잡습니다. 순서를 정해 두면 빠뜨리지 않습니다.",
+   p:["<b>결속</b> — 트위스트락 네 곳 손으로 당겨 확인, 랜딩기어 완전 상승.",
+      "<b>에어</b> — 글래드핸드 결합(황색 → 적색), 드레인으로 물 빼기, 누기 소리.",
+      "<b>바퀴</b> — 너트의 녹물 자국, 타이어 옆면과 복륜 사이 이물, 공기압.",
+      "<b>등화</b> — 전조등·차폭·번호판·사이드마커·깜빡이를 한 바퀴 돌며.",
+      "<b>계기</b> — 경고등 색 확인, 압력계 6.5~8.5bar."],
+   w:"건너뛴 점검은 대개 사고 뒤에 떠오릅니다. 5분을 아끼려다 하루를 잃지 않습니다."},
+
+  /* ---- 예방 정비 · 소모품 주기 (점검 주기 / 교체 기준 분리) ---- */
+  {n:"브레이크 라이닝 (슈·패드)", en:"Brake Lining", g:"maint",
+   k:"브레이크 라이닝 라이닝 슈 패드 브레이크슈 브레이크패드 리벳 잔량 편마모 드럼 내경 마모 한계 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"드럼 안에서 마찰해 차를 세우는 마모 부품입니다. 마모는 서서히 오지만 리벳이 드럼에 닿는 순간부터 드럼이 깎이고 제동이 밀리기 시작합니다.",
+   cv:"1개월마다(또는 5,000~10,000km) 점검창 육안 확인",
+   cr:"잔량 3~4mm 이하·리벳 닿기 전·편마모 시 즉시 교체",
+   p:["<b>어디를 보나</b> — 백플레이트 점검창으로 슈 두께를 봅니다. 창이 없으면 드럼을 들어냅니다.",
+      "같은 축 좌우를 함께 봅니다. 한쪽만 새로 갈면 제동이 한쪽으로 쏠립니다.",
+      "오일·그리스가 묻은 라이닝은 닦아도 제동력이 돌아오지 않습니다 — 교체 대상입니다.",
+      "교체할 때 드럼 내경도 재서 규정 한계를 넘었으면 드럼까지 갑니다."],
+   w:"리벳이 드럼을 긁으면 드럼 내경까지 상해 수리 범위가 커집니다. 3~4mm는 마지막 경고입니다."},
+
+  {n:"유압 쇼바 (쇼크업소버)", en:"Shock Absorber", g:"maint",
+   k:"유압쇼바 유압 쇼바 쇼크업소버 쇼크 업소버 댐퍼 오일 누유 부싱 컵핑 편마모 출렁 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"판스프링이 받은 충격을 잡아 주는 댐퍼입니다. 스프링만으로는 차가 계속 출렁여 바퀴가 노면을 놓칩니다.",
+   cv:"3개월마다(계절 바뀔 때) 오일 비침·부싱 확인",
+   cr:"누유·부싱 찢어짐·출렁임·타이어 컵핑 시 교체",
+   p:["로드(피스톤 막대)에 오일이 비치면 이미 새고 있는 것입니다. 먼지가 오일에 붙어 검게 되면 더 확실합니다.",
+      "고무 부싱 갈라짐은 크로우바로 흔들어 보면 금방 보입니다.",
+      "타이어 안쪽이 파도처럼 닳는 컵핑은 쇼바가 죽었다는 신호입니다.",
+      "차체를 눌렀다 놓았을 때 한두 번 안에 멈추면 살아 있는 것입니다."],
+   w:"죽은 쇼바는 제동 거리와 타이어 수명을 같이 줄입니다."},
+
+  {n:"에어백 (에어스프링·벨로우즈)", en:"Air Spring", g:"maint",
+   k:"에어백 에어스프링 에어 스프링 벨로우즈 고무 크랙 차고 높이 기울어짐 파열 리프팅축 에어서스펜션 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"공기 압으로 차고를 잡아 주는 고무 주머니다. 여기가 터지면 차가 주저앉아 운행 자체가 안 됩니다.",
+   cv:"출발 전·상하차 시 육안·청음, 6개월마다 크랙 확인",
+   cr:"크랙·부풀음·접합부 누기·차고 기울어짐 시 교체",
+   p:["출발 전에 한쪽씩 차고를 봅니다. 한쪽만 내려가 있으면 그쪽 에어백이나 높이 밸브입니다.",
+      "고무 주름(벨로우즈) 사이를 벌려 크랙을 봅니다. 피스톤·볼트와 스치는 자리에 마찰 자국이 생깁니다.",
+      "비눗물을 뿌려 접합부에서 거품이 서는지 봅니다.",
+      "주행 중 파열되면 그 자리에서 운행이 끝납니다. 장거리 차는 예비 1개를 싣는 기사님이 많습니다."],
+   w:"미세 누기는 차고가 서서히 내려가며 컴프레서와 반대쪽 에어백까지 지치게 합니다."},
+
+  {n:"허브 베어링 · 구리스", g:"maint",
+   k:"허브 베어링 허브베어링 구리스 그리스 휠베어링 허브캡 온도 유격 그리스 상태 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"바퀴를 돌리는 축을 받치는 베어링입니다. 마르거나 헐거워지면 톤휠이 흔들려 ABS 에어갭 고장까지 같이 뜹니다.",
+   cv:"6개월~1년, 물 웅덩이·장거리 주행 후 허브캡 온도·유격",
+   cr:"과열·상하 유격·그리스 유출 시 교체(그리스는 보충)",
+   p:["주행 후 허브캡을 손등으로 만져 봅니다. 손을 못 댈 만큼 뜨거우면 베어링·오일을 의심합니다.",
+      "바퀴를 들어 위아래로 흔들어 유격을 봅니다. 유격이 있으면 베어링부터입니다.",
+      "허브 오일(리데나 방식)은 규정량과 오일 색(검게 변했는지)을 봅니다.",
+      "구리스는 리튬 복합 계열, 규정 주기에 보충합니다."],
+   w:"허브 유격은 휠센서 에어갭 고장(SPN 1~6 · FMI 7)의 흔한 원인입니다."},
+
+  {n:"에어탱크 드레인", g:"maint",
+   k:"에어탱크 드레인 드레인밸브 수분 배출 물빼기 결빙 밸브 고착 에어탱크 물 교체주기 점검주기 정비주기 예방정비 소모품",
+   cv:"매일, 최소 2~3일마다 하단 밸브로 수분 배출",
+   cr:"밸브가 굳거나 물이 안 나오면 드레인 밸브 교체",
+   m:"에어탱크 아래 밸브로 압축공기에 섞여 들어온 물을 빼는 일입니다. 겨울철 결빙 고장의 절반이 여기서 시작됩니다.",
+   p:["배출할 때 물이 나오는 것이 정상입니다. 물이 한 방울도 안 나오면 밸브가 막혔거나 이미 얼은 것입니다.",
+      "빼고 나서 밸브를 끝까지 잠급니다. 덜 잠그면 압이 서서히 빠져 다음 출발에 압이 안 찹니다.",
+      "동절기에는 에어드라이어(건조기) 카트리지 교환 주기도 함께 봅니다.",
+      "드레인 물에 기름기가 돌면 컴프레서 쪽을 봐야 합니다."],
+   w:"물을 안 빼면 릴레이밸브·챔버에 얼어 붙어 제동이 늦거나 ABS 경고등이 뜹니다."},
+
+  {n:"휠너트 · 허브볼트", en:"Wheel Nut", g:"maint",
+   k:"휠너트 휠 너트 허브볼트 허브 볼트 너트 풀림 재조임 토크 녹물 백화 복륜 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"바퀴를 허브에 붙잡아 두는 너트입니다. 탈부착 뒤 재조임을 건너뛰면 주행 중 풀립니다.",
+   cv:"탈부착 후 50~100km 재조임, 매주 녹물·백화 육안",
+   cr:"풀림 흔적·너트 손상·볼트 나사산 뭉개짐 시 교체",
+   p:["너트 주변에 녹물이 세로로 흐르거나 하얀 가루(백화)가 앉으면 너트가 움직인 자국입니다.",
+      "재조임은 토크 렌치로 규정 토크까지. 임팩트로만 마무리하면 조임을 확인할 수 없습니다.",
+      "복륜(쌍바퀴) 안쪽 너트까지 손이 닿는지, 너트 캡이 빠지지 않았는지 봅니다.",
+      "풀었다 다시 조이는 너트는 신품을 쓰는 편이 안전합니다."],
+   w:"풀린 휠은 주행 중 바퀴가 빠지는 사고로 이어집니다. 50~100km 재조임은 선택이 아닙니다."},
+
+  {n:"트위스트락 · 랜딩기어 그리스", en:"Twist Lock / Landing Gear", g:"maint",
+   k:"트위스트락 트위스트 락 랜딩기어 지지대 그리스 급지 잠금핀 변형 크랭크 나사산 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"둘 다 제때 그리스를 넣어야 하는 결속·지지 부위입니다. 마르면 손으로 돌리기 어려워지고 핀이 닳습니다.",
+   cv:"월 1회 그리스 주유, 잠금 핀·변형 확인",
+   cr:"핀 변형·잠금 불량·나사산 손상 시 교체",
+   p:["트위스트락은 네 모서리 잠금 레버가 끝까지 걸리는지, 핀이 휘지 않았는지 봅니다.",
+      "랜딩기어는 크랭크 나사산과 기어에 얇게 급지합니다. 물청소 후에 특히.",
+      "그리스는 얇게 — 두껍게 바르면 먼지가 붙어 더 뻑뻑해집니다.",
+      "잠금이 반만 걸리면 컨테이너가 들썩이며 이탈할 수 있습니다."],
+   w:"잠금 핀 변형은 컨테이너 이탈로 이어집니다. 그리스보다 잠금 상태 확인이 먼저입니다."},
+
+  {n:"글래드핸드 고무 패킹", en:"Gladhand Seal", g:"maint",
+   k:"글래드핸드 글래드 핸드 패킹 고무패킹 씰링 오링 코킹 커플러 적색 황색 누기 경화 찢어짐 씰 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"적색·황색 에어 커플러 안쪽의 고무 씰입니다. 가장 자주 갈리는 소모품이고, 여기서 새면 압이 서서히 빠집니다.",
+   cv:"연결할 때마다, 최소 주 1회 손끝으로 확인",
+   cr:"경화·찢어짐·눌린 자국, 누기(거품) 시 즉시 교체",
+   p:["패킹이 말랑해야 합니다. 단단하게 굳었으면(경화) 이미 새고 있습니다.",
+      "연결부에 비눗물을 발라 거품이 서는지 봅니다 — 누기 찾는 가장 빠른 방법입니다.",
+      "패킹 홈이 벌어졌거나 패킹이 빠져 있으면 그 자리에서 교체합니다.",
+      "예비 패킹 몇 개를 차에 두면 현장에서 5분에 끝납니다."],
+   w:"패킹 하나 때문에 압이 빠지면 적색 경고등과 제동 지연으로 이어집니다. 가장 싸게 막는 고장입니다."},
+
+  {n:"브레이크 챔버 · 다이어프램", en:"Brake Chamber", g:"maint",
+   k:"브레이크 챔버 챔버 다이어프램 다이아프램 에어챔버 로드 스트로크 쉬익 소리 누기 스프링브레이크 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"공기 압으로 푸시로드를 밀어 브레이크를 잡는 원통입니다. 안쪽 고무 다이어프램이 오래되면 찢어집니다.",
+   cv:"3개월마다 누기(쉬익 소리)·로드 스트로크 확인",
+   cr:"다이어프램 파열·스트로크 과다 시 챔버 통째 교체",
+   p:["브레이크를 잡아 둔 상태에서 쉬익 소리가 나면 그 챔버입니다. 한 사람이 밟고 한 사람이 듣습니다.",
+      "푸시로드가 나온 길이(스트로크)를 규정과 비교합니다. 길어졌으면 간극 벌어짐이나 다이어프램 파열입니다.",
+      "챔버와 호스 연결부 이음쇠에서 새는 경우도 많습니다 — 챔버를 갈기 전에 이음쇠부터.",
+      "주차 브레이크(스프링 브레이크) 쪽 챔버는 분해하면 강한 스프링이 튀어나옵니다. 절대 열지 마십시오."],
+   w:"다이어프램 파열은 제동력 저하로 바로 이어집니다. 챔버는 분해하지 말고 통째 교체합니다."},
+
+  {n:"슬랙 어저스터 · S-캠 부싱", en:"Slack Adjuster", g:"maint",
+   k:"슬랙 어저스터 슬랙어저스터 슬랙 자동간극 S캠 에스캠 캠 부싱 그리스 유격 간극 조정 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"브레이크를 밟은 힘을 S-캠으로 넘겨 슈를 벌리는 링크입니다. 요즘은 자동 조정식이 대부분이고, 여기가 뻑뻑해지면 간극이 안 맞습니다.",
+   cv:"1~3개월 그리스 주유(니플)·S-캠 축 유격 확인",
+   cr:"자동 간극 조정 불량·부싱 헐거움 시 교체",
+   p:["니플에 그리스 건을 대고 넣어 봅니다. 그리스가 안 들어가면 니플이 막힌 것이고, 그다음은 내부 마모입니다.",
+      "S-캠 축을 흔들어 부싱 유격을 봅니다. 유격이 크면 제동할 때 슈가 한쪽만 닿습니다.",
+      "자동 조정식은 브레이크를 여러 번 깊게 밟아 간극이 잡히는지 확인합니다.",
+      "좌우를 함께 봅니다. 한쪽만 조정 불량이면 제동이 쏠립니다."],
+   w:"간극이 벌어지면 페달이 깊이 들어가고, 너무 좁으면 주행 중 열이 나 드럼이 변색됩니다."},
+
+  {n:"리데나 (허브 오일 씰)", en:"Oil Seal", g:"maint",
+   k:"리데나 리데나씰 허브오일씰 오일씰 오일 씰 허브 오일 누유 휠 안쪽 오일 비침 라이닝 오염 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"허브 안 오일이 브레이크 쪽으로 새지 않게 막는 씰입니다. 여기서 새면 오일이 라이닝까지 올라와 제동이 죽습니다.",
+   cv:"3~6개월 휠 안쪽·드럼 뒤 오일 비침 확인",
+   cr:"누유 시 씰 즉시 교체(오일 묻은 라이닝도 함께)",
+   p:["휠 안쪽과 드럼 뒤쪽에 기름때가 번진 자국이 있는지 봅니다. 타이어 안쪽부터 보면 빨리 찾습니다.",
+      "허브 오일이 줄었는지도 함께 봅니다 — 줄었으면 씰 누유를 먼저 의심합니다.",
+      "누유를 발견하면 씰만 갈고 끝내지 말고 오일이 묻은 라이닝을 확인합니다.",
+      "씰 교체는 허브를 분해하는 작업이라 장비가 있는 곳에서 합니다."],
+   w:"오일 한 방울이 라이닝을 망칩니다. 늦게 발견하면 씰 값에 라이닝·드럼 값이 더 붙습니다."},
+
+  {n:"토크로드 · 이퀄라이저 부싱", en:"Torque Rod Bushing", g:"maint",
+   k:"토크로드 토크 로드 이퀄라이저 부싱 고무부싱 철판 소리 유격 편마모 서스펜션 트레일링 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"액슬이 비틀리지 않게 잡아 주는 링크(토크로드)와, 좌우 하중을 나누는 이퀄라이저의 고무 부싱입니다.",
+   cv:"3~6개월 고무 갈라짐·철판 닿는 소리 확인",
+   cr:"유격·찢어짐 시 부싱 교체(타이어 편마모 예방)",
+   p:["과속방지턱·요철에서 철판 부딪는 소리가 나면 부싱이 닳아 금속이 닿는 것입니다.",
+      "크로우바로 토크로드와 이퀄라이저를 흔들어 유격을 봅니다.",
+      "고무 표면 갈라짐과 볼트 구멍 벌어짐을 봅니다.",
+      "부싱이 죽으면 액슬이 틀어져 타이어가 편마모됩니다."],
+   w:"부싱 하나 때문에 타이어 네 짝을 일찍 버리는 경우가 많습니다."},
+
+  {n:"7핀 · 15핀 코일 케이블", en:"Coiled Cable", g:"maint",
+   k:"7핀 15핀 코일 케이블 코일케이블 스파이럴 케이블 전기선 커넥터 단자 부식 깜빡거림 피복 손상 등화 전원 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"트랙터와 트레일러를 잇는 전기 케이블입니다. 접히고 늘어나는 곳이라 피복과 단자가 먼저 망가집니다.",
+   cv:"연결할 때마다 수시 확인",
+   cr:"피복 손상·단자 부식·주행 중 깜빡임 시 교체",
+   p:["피복이 갈라졌거나 단자가 초록·하얗게 부식됐으면 교체 시기입니다.",
+      "주행 중 등이 깜빡이거나 간헐적으로 꺼지면 케이블 접촉을 먼저 의심합니다.",
+      "늘어나 바닥에 끌리는 길이가 되면 코일이 이미 늘어난 것입니다.",
+      "꽂은 뒤 래치가 걸렸는지, 물이 고이지 않게 아래로 향했는지 봅니다."],
+   w:"케이블 하나로 등화·EBS 경고등이 동시에 뜨는 일이 흔합니다. 케이블부터 갈면 대부분 해결됩니다."}
+
+,
+
+  /* ---- 현장 보충 : 자가진단 5종 ---- */
+  {n:"자가진단: 차고 한쪽 기울어짐·주저앉음", en:"Self-Check: Uneven Ride Height", g:"air",
+   k:"자가진단 차고 기울어짐 주저앉음 한쪽 처짐 에어서스펜션 레벨링 밸브 에어백 찢어짐",
+   m:"트레일러가 한쪽으로 기울거나 주저앉았을 때 에어백·레벨링 밸브·라인 누기를 구분하는 자가진단입니다.",
+   p:["평지에 세운 뒤 좌우 에어백 주름(벨로우즈)에 찢어짐이나 바람 새는 소리가 있는지 먼저 듣습니다.",
+      "에어백이 멀쩡하면 높이조절(레벨링) 밸브 링크 로드가 빠졌거나 휘지 않았는지 봅니다.",
+      "차단 밸브(Dump/Stop) 위치가 반대로 잠겨 있지 않은지 확인합니다."],
+   w:"기운 상태로 만재 주행하면 타이어가 프레임·머드가드에 닿아 파열될 수 있습니다."},
+
+  {n:"자가진단: 연결 시 브레이크 안 풀림", en:"Self-Check: Brakes Locked After Coupling", g:"air",
+   k:"자가진단 브레이크 안풀림 고착 적색 글래드핸드 파킹 릴리즈 밸브 비상밸브",
+   m:"트랙터와 연결했는데 바퀴가 잠겨 움직이지 않을 때 비상(공급) 라인과 밸브를 확인하는 순서입니다.",
+   p:["적색(비상) 글래드핸드 패킹이 꺾여 공기가 안 넘어가는지 먼저 봅니다.",
+      "파킹 릴리즈(적색) 버튼이 안으로 완전히 눌려 있는지 확인합니다.",
+      "공급압 6.5bar 이상인데도 안 풀리면 릴레이 비상 밸브 배기구 누기나 동결을 의심합니다."],
+   w:"안 풀린 채 억지로 끌면 타이어 플랫스팟과 라이닝 과열·화재가 납니다."},
+
+  {n:"자가진단: 트위스트락 잠금·해제 불량", en:"Self-Check: Twistlock Jammed", g:"struct",
+   k:"자가진단 트위스트락 잠금 불량 해제 안됨 핀 휨 이물질 스토퍼",
+   m:"컨테이너 잠금 핀이 안 돌아가거나 끝까지 걸리지 않을 때 점검하는 방법입니다.",
+   p:["컨테이너 코너캐스팅 구멍과 샤시 핀 중심이 어긋나 눌려 있는지 봅니다.",
+      "녹·모래가 낀 경우 브러시로 털어내고 윤활제를 얇게 뿌린 뒤 돌립니다.",
+      "핀 자체가 휘었거나 스프링·스토퍼가 부러졌으면 즉시 교체합니다."],
+   w:"안 돌아간다고 해머로 무리하게 내리치면 핀 목이 부러지거나 크랙이 갑니다."},
+
+  {n:"자가진단: 커플링·주행 시 킹핀 '뚝뚝' 충격음", en:"Self-Check: Kingpin Knocking", g:"struct",
+   k:"자가진단 킹핀 충격음 뚝뚝 소음 오륜 커플러 조 유격 마모",
+   m:"출발·제동 시 킹핀 부위에서 '뚝뚝' 치는 소리가 날 때 킹핀과 커플러 중 원인을 가르는 방법입니다.",
+   p:["킹핀 외경을 마모 게이지로 재어 2인치 기준 49mm 미만이면 킹핀 마모입니다.",
+      "킹핀이 정상인데 유격이 크면 트랙터 5th 휠 커플러 조(Jaw) 마모·조정 불량입니다.",
+      "5th 휠 마운팅 볼트와 슬라이딩 잠금핀 풀림도 함께 확인합니다."],
+   w:"유격을 방치하면 급제동 시 킹핀과 커플러에 충격 하중이 누적되어 파손됩니다."},
+
+  {n:"자가진단: 스톱등·깜빡이·후진등만 불량", en:"Self-Check: Stop/Turn/Reverse Lamp Out", g:"elec",
+   k:"자가진단 스톱등 브레이크등 깜빡이 방향지시등 후진등 불량 7핀 퓨즈 전자퓨즈",
+   m:"미등은 켜지는데 특정 등(제동·깜빡이·후진)만 안 들어올 때 핀별로 10초 만에 가르는 법입니다.",
+   p:["7핀(24N) 기준 3번 좌깜빡이, 4번 브레이크등, 5번 우깜빡이, 6번 후진등 핀에 24V 테스트램프를 댑니다.",
+      "소켓에 불이 들어오면 트레일러 배선·등기구 문제, 안 들어오면 트랙터 퓨즈나 전자퓨즈 차단입니다.",
+      "수입 트랙터는 시동을 완전히 껐다 켜(키 오프 리셋) 출력 차단이 풀리는지 확인합니다."],
+   w:"제동등·깜빡이 불량은 추돌 사고로 직결되므로 출차 전 반드시 해결합니다."}
+
+  ];
+
+
+var BGROUPS = [
+  { id: "struct", h: "구조 · 결합" },
+  { id: "air", h: "에어 · 제동" },
+  { id: "elec", h: "전기 · 등화" },
+  { id: "car", h: "차량 · 운행" },
+  { id: "maint", h: "예방 정비 · 소모품 주기" }
+];
+var QT = ["유볼트","트위스트락","랜딩기어","킹핀","글래드핸드","푸시로드","전자퓨즈","7핀","리프팅축","에어탱크","휠너트","편마모","결빙","라이닝","쇼바","에어백","챔버","리데나"];
+
+/* ---------------- search ---------------- */
+var flistEl = document.getElementById("flist");
+var fqEl = document.getElementById("fq");
+var fclr = document.getElementById("fclr");
+var fgo = document.getElementById("fgo");
+var fcount = document.getElementById("fcount");
+var freset = document.getElementById("freset");
+var cchipsEl = document.getElementById("cchips");
+var bchipsEl = document.getElementById("bchips");
+var qtbox = document.getElementById("qtbox");
+var fstate = { q: "", type: "all", cat: "all", bg: "all" };
+
+var stCodes = document.getElementById("stCodes");
+var stBasics = document.getElementById("stBasics");
+if (stCodes) stCodes.textContent = CODES.length;
+if (stBasics) stBasics.textContent = BASICS.length;
+
+function escHtml(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+  });
+}
+function norm(s){
+  return String(s).toLowerCase()
+    .replace(/[\s\u00a0]+/g, "")
+    .replace(/[-_·.,:;'"“”‘’()\[\]{}\/\\|]/g, "");
+}
+function terms(s){
+  return s.toLowerCase().split(/[,\s\/]+/).filter(function(t){ return t.length > 0; });
+}
+function mark(text, toks){
+  var out = escHtml(text);
+  for (var i = 0; i < toks.length; i++){
+    var t = toks[i];
+    if (t.length < 2) continue;
+    var idx = out.toLowerCase().indexOf(t);
+    if (idx > -1){
+      return out.slice(0, idx) + "<mark>" + out.slice(idx, idx + t.length) + "</mark>" + out.slice(idx + t.length);
+    }
+  }
+  return out;
+}
+function hayOf(e, isBasic){
+  return isBasic
+    ? [e.n, e.en || "", e.k || "", e.m, e.cv || "", e.cr || "", (e.p || []).join(" "), e.w || ""].join(" ")
+    : [e.c, e.a || "", e.t, e.k, e.m, e.w || "", (e.s || []).join(" "), e.src].join(" ");
+}
+function matchItem(e, isBasic, toks){
+  if (isBasic){
+    if (fstate.bg !== "all" && e.g !== fstate.bg) return false;
+  } else {
+    if (fstate.cat !== "all" && e.g !== fstate.cat) return false;
+  }
+  if (!toks.length) return true;
+  var hay = norm(hayOf(e, isBasic));
+  return toks.every(function(t){ var n = norm(t); return n.length ? hay.indexOf(n) > -1 : true; });
+}
+function scoreOf(e, isBasic, qn){
+  var names = isBasic ? [e.n, e.en || ""].concat((e.k || "").split(" ")) : [e.c, e.a || ""];
+  var i;
+  for (i = 0; i < names.length; i++) if (norm(names[i]) === qn) return 0;
+  for (i = 0; i < names.length; i++) if (norm(names[i]).indexOf(qn) === 0) return 1;
+  if (norm(isBasic ? e.n : e.t).indexOf(qn) > -1) return 2;
+  return 3;
+}
+function pick(target, sel){
+  while (target && target !== document){
+    if (target.matches && target.matches(sel)) return target;
+    target = target.parentNode;
+  }
+  return null;
+}
+
+function cardHtml(e, toks){
+  var steps = (e.s || []).map(function(x){ return "<li>" + escHtml(x) + "</li>"; }).join("");
+  var tbl = "";
+  if (e.tbl){
+    tbl = '<table class="ftbl"><thead><tr>' +
+      e.tbl.h.map(function(x){ return "<th>" + escHtml(x) + "</th>"; }).join("") +
+      "</tr></thead><tbody>" +
+      e.tbl.r.map(function(r){
+        return "<tr>" + r.map(function(x){ return "<td>" + escHtml(x) + "</td>"; }).join("") + "</tr>";
+      }).join("") +
+      "</tbody></table>";
+  }
+  return '<article class="fcard">' +
+    '<div class="top"><span class="fcode">' + mark(e.c, toks) + "</span>" +
+    (e.a ? '<span class="falt">' + mark(e.a, toks) + "</span>" : "") +
+    '<span class="fsrc">' + escHtml(e.src) + "</span></div>" +
+    "<h4>" + mark(e.t, toks) + "</h4>" +
+    '<p class="frow"><span class="lb2">의미</span>' + escHtml(e.m) + "</p>" +
+    tbl +
+    (e.w ? '<p class="frow"><span class="lb2">흔한 원인</span>' + escHtml(e.w) + "</p>" : "") +
+    (steps ? '<p class="frow"><span class="lb2">3분 점검</span></p><ol class="fsteps">' + steps + "</ol>" : "") +
+    "</article>";
+}
+
+function bcardHtml(e, toks){
+  var gname = "기초";
+  for (var i = 0; i < BGROUPS.length; i++) if (BGROUPS[i].id === e.g) gname = BGROUPS[i].h;
+  var pts = (e.p || []).map(function(x){ return "<li>" + x + "</li>"; }).join("");
+  var cyc = "";
+  if (e.cv || e.cr){
+    cyc = '<div class="cyc">' +
+      (e.cv ? '<div class="r cv"><span class="l">점검 주기</span><span class="v">' + escHtml(e.cv) + "</span></div>" : "") +
+      (e.cr ? '<div class="r cr"><span class="l">교체 기준</span><span class="v">' + escHtml(e.cr) + "</span></div>" : "") +
+      "</div>";
+  }
+  return '<article class="bcard">' +
+    '<div class="btop"><span class="bpill">' + (e.g === "maint" ? "정비 주기" : "기초 · " + escHtml(gname)) + "</span>" +
+    (e.en ? '<span class="ben">' + escHtml(e.en) + "</span>" : "") + "</div>" +
+    "<h4>" + mark(e.n, toks) + "</h4>" +
+    cyc +
+    '<p class="frow">' + escHtml(e.m) + "</p>" +
+    (pts ? '<ul class="blist">' + pts + "</ul>" : "") +
+    (e.w ? '<p class="bwarn"><b>주의</b> ' + e.w + "</p>" : "") +
+    "</article>";
+}
+
+function emptyHtml(){
+  return '<div class="fempty"><b>일치하는 항목이 없습니다</b>' +
+    "<p>‘유볼트’, ‘전자퓨즈’, ‘SPN 7’처럼 짧게 넣어 보십시오. 코드 일부만 보이거나 표에 없으면 경고등 색과 차축 위치부터 확인하십시오.</p>" +
+    '<button class="btn" type="button" data-empty-basic="1">기초 팁 ' + BASICS.length + '개 보기</button></div>';
+}
+
+function qtHtml(){
+  var h = '<div class="qt-h"><span aria-hidden="true">📖</span> 입문자가 자주 찾는 기초 용어</div><div class="qtgrid">';
+  QT.forEach(function(name){
+    h += '<button class="qt" type="button" data-qt="' + escHtml(name) + '">' + escHtml(name) + "</button>";
+  });
+  h += "</div>";
+  h += '<button class="qtmore" type="button" data-type-jump="1">기초 팁 ' + BASICS.length + '개 전체 보기 →</button>';
+  return h;
+}
+
+function renderSearch(){
+  var toks = terms(fstate.q);
+  var qn = norm(fstate.q);
+  var codes = fstate.type === "basic" ? [] : CODES.filter(function(e){ return matchItem(e, false, toks); });
+  var basics = fstate.type === "code" ? [] : BASICS.filter(function(e){ return matchItem(e, true, toks); });
+  var html = "";
+
+  cchipsEl.hidden = fstate.type === "basic";
+  bchipsEl.hidden = fstate.type !== "basic";
+
+  var showQt = !qn && fstate.type === "all";
+  if (showQt){ qtbox.innerHTML = qtHtml(); qtbox.hidden = false; }
+  else { qtbox.innerHTML = ""; qtbox.hidden = true; }
+
+  if (fstate.type === "basic"){
+    if (!basics.length){
+      html = emptyHtml();
+    } else if (qn || fstate.bg !== "all"){
+      html = basics.map(function(e){ return bcardHtml(e, toks); }).join("");
+    } else {
+      BGROUPS.forEach(function(g){
+        var list = basics.filter(function(e){ return e.g === g.id; });
+        if (!list.length) return;
+        html += '<div class="bgrp">' + escHtml(g.h) + "</div>" +
+          list.map(function(e){ return bcardHtml(e, toks); }).join("");
+      });
+    }
+  } else if (qn){
+    var items = codes.map(function(e){ return { k: "code", e: e, s: scoreOf(e, false, qn) }; })
+      .concat(basics.map(function(e){ return { k: "basic", e: e, s: scoreOf(e, true, qn) }; }));
+    items.sort(function(a, b){
+      if (a.s !== b.s) return a.s - b.s;
+      if (a.k === b.k) return 0;
+      return a.k === "basic" ? -1 : 1;
+    });
+    html = items.length
+      ? items.map(function(it){ return it.k === "basic" ? bcardHtml(it.e, toks) : cardHtml(it.e, toks); }).join("")
+      : emptyHtml();
+  } else {
+    html = codes.length ? codes.map(function(e){ return cardHtml(e, toks); }).join("") : emptyHtml();
+  }
+
+  flistEl.innerHTML = html;
+
+  var nC = codes.length, nB = basics.length;
+  var suffix = fstate.q ? " · “" + escHtml(fstate.q) + "”" : "";
+  if (fstate.type === "code"){
+    fcount.innerHTML = "<b>" + nC + "</b>개 고장코드" + suffix;
+  } else if (fstate.type === "basic"){
+    fcount.innerHTML = "<b>" + nB + "</b>개 기초 팁" + suffix;
+  } else if (qn){
+    fcount.innerHTML = "<b>" + (nC + nB) + "</b>개 항목 · 고장코드 " + nC + " · 기초 팁 " + nB;
+  } else {
+    fcount.innerHTML = "<b>" + nC + "</b>개 고장코드 · <b>" + nB + "</b>개 기초 팁";
+  }
+  fclr.setAttribute("data-on", fstate.q ? "true" : "false");
+}
+
+function setType(t){
+  fstate.type = t;
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-type") === t ? "true" : "false");
+  });
+  /* 범위를 바꾸면 반대쪽 분류 필터가 결과를 가리는 일이 없도록 둘 다 초기화합니다. */
+  fstate.cat = "all";
+  fstate.bg = "all";
+  Array.prototype.forEach.call(document.querySelectorAll("#cchips .fchip"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-cat") === "all" ? "true" : "false");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#bchips .fchip"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-bg") === "all" ? "true" : "false");
+  });
+  renderSearch();
+}
+
+function scrollToResults(){
+  var t = document.querySelector("#p-5 .fmeta");
+  if (!t) return;
+  var off = (tabbar ? tabbar.getBoundingClientRect().height : 0) + 10;
+  var y = window.pageYOffset + t.getBoundingClientRect().top - off;
+  window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+}
+
+fqEl.addEventListener("input", function(){
+  fstate.q = fqEl.value;
+  renderSearch();
+});
+fqEl.addEventListener("keydown", function(e){
+  if (e.key === "Enter"){ e.preventDefault(); renderSearch(); scrollToResults(); }
+});
+fgo.addEventListener("click", function(){ renderSearch(); scrollToResults(); });
+fclr.addEventListener("click", function(){ fqEl.value = ""; fstate.q = ""; renderSearch(); fqEl.focus(); });
+freset.addEventListener("click", function(){
+  fqEl.value = "";
+  fstate = { q: "", type: "all", cat: "all", bg: "all" };
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-type") === "all" ? "true" : "false");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#cchips .fchip"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-cat") === "all" ? "true" : "false");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#bchips .fchip"), function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-bg") === "all" ? "true" : "false");
+  });
+  renderSearch();
+});
+cchipsEl.addEventListener("click", function(e){
+  var b = pick(e.target, ".fchip");
+  if (!b) return;
+  fstate.cat = b.getAttribute("data-cat");
+  Array.prototype.forEach.call(cchipsEl.querySelectorAll(".fchip"), function(x){
+    x.setAttribute("aria-pressed", x === b ? "true" : "false");
+  });
+  renderSearch();
+});
+bchipsEl.addEventListener("click", function(e){
+  var b = pick(e.target, ".fchip");
+  if (!b) return;
+  fstate.bg = b.getAttribute("data-bg");
+  Array.prototype.forEach.call(bchipsEl.querySelectorAll(".fchip"), function(x){
+    x.setAttribute("aria-pressed", x === b ? "true" : "false");
+  });
+  renderSearch();
+});
+Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){
+  b.addEventListener("click", function(){ setType(b.getAttribute("data-type")); });
+});
+qtbox.addEventListener("click", function(e){
+  var q = pick(e.target, "[data-qt]");
+  if (q){
+    fqEl.value = q.getAttribute("data-qt");
+    fstate.q = fqEl.value;
+    renderSearch();
+    scrollToResults();
+    return;
+  }
+  if (pick(e.target, "[data-type-jump]")) setType("basic");
+});
+flistEl.addEventListener("click", function(e){
+  if (pick(e.target, "[data-empty-basic]")) setType("basic");
+});
+
+renderSearch();
+
+/* ---------------- restore tab / deep link ---------------- */
+var params = null;
+try{ params = new URLSearchParams(location.search); }catch(e){}
+var dq = params ? params.get("q") : null;
+if (dq){
+  var t5 = document.getElementById("tab-5");
+  if (t5){
+    selectTab(t5, false, true);
+    fqEl.value = dq;
+    fstate.q = dq;
+    renderSearch();
+  }
+} else {
+  try{
+    var savedTab = sessionStorage.getItem("sasshi.tab");
+    if (savedTab){
+      var el = document.getElementById(savedTab);
+      if (el && el.getAttribute("role") === "tab") selectTab(el, false, true);
+    }
+  }catch(e){}
+}
+
+/* ---------------- install ---------------- */
+(function(){
+  var wrap = document.getElementById("installwrap");
+  var go = document.getElementById("installgo");
+  var note = document.getElementById("installnote");
+  var ios = document.getElementById("iossteps");
+  var deferred = null;
+  var standalone = false;
+  try{
+    standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  }catch(e){}
+  var iosDevice = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  if (!standalone) wrap.hidden = false;
+
+  if (iosDevice && !standalone){
+    note.textContent = "사파리 공유 → 홈 화면에 추가로 설치합니다.";
+    go.textContent = "방법 보기";
+  }
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferred = e;
+    go.textContent = "설치";
+  });
+  go.addEventListener("click", function(){
+    if (deferred){
+      deferred.prompt();
+      deferred.userChoice.then(function(res){
+        if (res && res.outcome === "accepted") wrap.hidden = true;
+        deferred = null;
+      }).catch(function(){ deferred = null; });
+      return;
+    }
+    if (iosDevice){
+      ios.hidden = !ios.hidden;
+      if (!ios.hidden) ios.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      return;
+    }
+    note.textContent = "브라우저 메뉴(⋮)에서 ‘앱 설치’ 또는 ‘홈 화면에 추가’를 고르십시오.";
+  });
+  window.addEventListener("appinstalled", function(){ wrap.hidden = true; });
+  if ("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function(){});
+    });
+  }
+})();
+
+})();
+</script>
+</body>
+</html>
