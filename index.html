@@ -766,6 +766,10 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 .calc input:focus{outline:0;border-bottom-color:var(--amber)}
 .calc input::placeholder{font-size:13px;font-weight:600;letter-spacing:0;color:var(--muted)}
 .calc i{position:absolute;right:11px;bottom:13px;font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--muted)}
+.calc label.seg{grid-column:1/-1}
+.calc select{display:block;width:100%;margin-top:6px;padding:6px 8px;border:1px solid var(--line2);background:var(--sheet);color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.02em;border-radius:0;cursor:pointer}
+.calc select:hover{border-color:var(--steel)}
+.calc select:focus{outline:0;border-color:var(--amber)}
 
 .calc-out{padding:12px 13px 13px;border-top:1px solid var(--line);background:var(--sheet2)}
 .co-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -1608,7 +1612,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 <section class="panel ins-kit" id="p-8" role="tabpanel" aria-labelledby="tab-8" hidden>
 
   <h2 class="sec-h"><span class="secnum">sec.08 · field inspection</span>현장 점검 · 자동판정</h2>
-  <p class="sec-sub">측정값과 항목 상태를 넣으면 <b>편차와 종합판정</b>을 그 자리에서 계산합니다. 항목 순서는 이 페이지의 점검 절차를 그대로 따르고, <b>허용오차는 현장 기준 ±0.5mm가 기본</b>으로 들어 있습니다(매뉴얼 값이 다르면 수정). 입력은 이 브라우저에만 저장됩니다.</p>
+  <p class="sec-sub">측정값과 항목 상태를 넣으면 <b>편차와 종합판정</b>을 그 자리에서 계산합니다. 항목 순서는 이 페이지의 점검 절차를 그대로 따르고, <b>허용오차는 제조사 공식 기준(킹핀 ±2.0mm · 축간 ±1.0mm)이 기본</b>으로 들어 있습니다(매뉴얼 값이 다르면 수정). 입력은 이 브라우저에만 저장됩니다.</p>
 
   <div class="iv-status" id="insVerdict" data-v="idle" aria-live="polite">
     <div>
@@ -1634,7 +1638,15 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <div class="calc">
       <label><span>좌측 측정값</span><input id="insL" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 1243"><i>mm</i></label>
       <label><span>우측 측정값</span><input id="insR" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 1246"><i>mm</i></label>
-      <label><span>허용오차 · 현장 기준</span><input id="insT" type="text" inputmode="decimal" autocomplete="off" placeholder="0.5"><i>±mm</i></label>
+      <label><span>허용오차 · 적용값</span><input id="insT" type="text" inputmode="decimal" autocomplete="off" placeholder="2.0"><i>±mm</i></label>
+      <label class="seg"><span>측정 구간 · 제조사 기준</span>
+        <select id="insSeg">
+          <option value="kingpin" data-t="2.0">킹핀 ↔ 기준축 (대각 A·B) — 제조사 ±2.0mm</option>
+          <option value="axle" data-t="1.0">축간 거리 (1↔2·3축, C·D) — 제조사 ±1.0mm</option>
+          <option value="precision" data-t="0.5">정밀 현장 목표 — ±0.5mm</option>
+          <option value="custom" data-t="">직접 입력 (매뉴얼 값)</option>
+        </select>
+      </label>
     </div>
     <div class="calc-out" id="insOut" data-v="idle" aria-live="polite">
       <div class="co-top">
@@ -1647,7 +1659,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     </div>
   </section>
 
-  <p class="ins-note"><b>현장 기준 — 목표 0mm · ±0.5mm 이내 PASS.</b> 허용오차 칸 기본값이 0.5입니다(경계 0.4mm 초과 WARNING · 0.5mm 초과 FAIL). 매뉴얼이 다른 값을 주면 그 값으로 바꿉니다 — 참고 예: SAF-HOLLAND 듀라라이트 A=B ±3mm, C=D ±1mm, E 1/4in(약 6mm).</p>
+  <p class="ins-note"><b>제조사 공식 기준 — 킹핀↔기준축(A·B) ±2.0mm · 축간(1↔2·3축, C·D) ±1.0mm.</b> 구간을 고르면 그 값이 허용오차로 들어갑니다(킹핀은 BPW ±2·SAF-HOLLAND ±3~4mm의 보수값 2.0, SAF는 3.0 / 축간은 BPW ±1·SAF ±1~1.6mm의 공통값 1.0). 정밀 목표 0mm·±0.5mm. 숫자를 고치면 ‘직접 입력’이 되고, 매뉴얼 값이 우선입니다.</p>
 
   <section class="ins-card" aria-labelledby="insSysH">
     <div class="ins-ch"><h3 id="insSysH">계통별 현장 점검</h3><span class="icn">8 systems · 32 checks</span></div>
@@ -3175,7 +3187,16 @@ var WREGIONS = [
   var state = {};      /* "sys.item" -> "P" | "W" | "F" */
   var hdr = {};
   var calc = {l:"", r:"", t:""};
-  var DEF_T = "0.5";   /* 현장 기준: 목표 0mm · ±0.5mm */
+  var DEF_T = "2.0";   /* 제조사 공식 기준: 킹핀 ↔ 기준축 ±2.0mm */
+  var DEF_SEG = "kingpin";
+  /* 측정 구간별 제조사 공식 허용오차(mm). SAF-HOLLAND 킹핀은 매뉴얼값 3.0을 쓴다. */
+  var SEG_T = { kingpin: "2.0", axle: "1.0", precision: "0.5" };
+  var SEG_LABEL = {
+    kingpin: "킹핀 ↔ 기준축 · 대각 A·B",
+    axle: "축간 거리 · 1↔2·3축 C·D",
+    precision: "정밀 현장 목표",
+    custom: "직접 입력"
+  };
 
   function num(v){
     if (v === null || v === undefined) return NaN;
@@ -3298,11 +3319,16 @@ var WREGIONS = [
   var elL = document.getElementById("insL");
   var elR = document.getElementById("insR");
   var elT = document.getElementById("insT");
+  var elSeg = document.getElementById("insSeg");
   var outEl = document.getElementById("insOut");
   var devEl = document.getElementById("insDev");
   var cvEl = document.getElementById("insCalcVerdict");
   var noteEl = document.getElementById("insCalcNote");
   var barEl = document.getElementById("insBar");
+
+  var seg = DEF_SEG;
+  var savedSeg = load("calc.seg");
+  if (savedSeg && SEG_LABEL[savedSeg]) seg = savedSeg;
 
   ["l","r","t"].forEach(function(k){
     var el = k === "l" ? elL : (k === "r" ? elR : elT);
@@ -3312,9 +3338,44 @@ var WREGIONS = [
     el.addEventListener("input", function(){
       calc[k] = el.value;
       save("calc." + k, el.value);
+      if (k === "t") syncSeg();
       render();
     });
   });
+
+  /* 구간 저장값이 없던 시절(±0.5 기본)의 값을 새 기본값으로 옮긴다. 직접 넣은 값은 그대로 둔다. */
+  if (!savedSeg){
+    var storedT = load("calc.t");
+    if (storedT && storedT !== "0.5") seg = "custom";
+    else if (storedT === "0.5") { calc.t = DEF_T; elT.value = DEF_T; save("calc.t", DEF_T); }
+    save("calc.seg", seg);
+  }
+  elSeg.value = seg;
+
+  elSeg.addEventListener("change", function(){
+    seg = elSeg.value;
+    save("calc.seg", seg);
+    if (SEG_T[seg]) { calc.t = SEG_T[seg]; elT.value = calc.t; save("calc.t", calc.t); }
+    render();
+  });
+
+  /* 허용오차를 손으로 고치면 구간 표시도 '직접 입력'으로 맞춘다. */
+  function syncSeg(){
+    var n = num(elT.value);
+    var hit = "";
+    if (isFinite(n)){
+      for (var k2 in SEG_T){ if (Math.abs(n - num(SEG_T[k2])) < 1e-9){ hit = k2; break; } }
+    }
+    if (!hit) hit = "custom";
+    if (hit !== seg){ seg = hit; elSeg.value = hit; save("calc.seg", hit); }
+  }
+
+  /* 기준값은 소수 한 자리 그대로(2.0·1.0·0.5) 보여 준다. */
+  function tolText(){
+    if (SEG_T[seg]) return SEG_T[seg];
+    var n = num(calc.t);
+    return isFinite(n) ? fmt(n) : "—";
+  }
 
   function calcResult(){
     var L = num(calc.l), R = num(calc.r), T = num(calc.t);
@@ -3333,14 +3394,14 @@ var WREGIONS = [
 
   function renderCalc(c){
     devEl.textContent = c.hasLR ? fmt(c.dev) : "—";
-    var v = "idle", label = "대기", note = "좌·우 측정값을 넣으면 편차를 계산합니다. 현장 기준은 목표 0mm · ±" + DEF_T + "mm 이내 PASS입니다.";
+    var v = "idle", label = "대기", note = "좌·우 측정값을 넣으면 편차를 계산합니다. 지금 기준은 " + SEG_LABEL[seg] + " · 허용 ±" + tolText() + "mm(목표 0mm)입니다.";
     if (c.hasLR && !c.hasT){
       label = "오차 입력";
       note = "편차 " + fmt(c.dev) + " mm. 허용오차(mm)를 넣으면 PASS·WARNING·FAIL이 나옵니다 — 값은 차종 매뉴얼에서 확인합니다.";
     } else if (c.hasLR && c.hasT){
       v = c.st === "P" ? "ok" : (c.st === "W" ? "warn" : "bad");
       label = c.st === "P" ? "PASS" : (c.st === "W" ? "WARNING" : "FAIL");
-      note = "편차 " + fmt(c.dev) + " mm / 허용 " + fmt(c.T) + " mm — 기준의 " + Math.round(c.ratio * 100) + "%. " +
+      note = "편차 " + fmt(c.dev) + " mm / 허용 ±" + tolText() + " mm (" + SEG_LABEL[seg] + ") — 기준의 " + Math.round(c.ratio * 100) + "%. " +
         (c.st === "P" ? "허용 범위 안입니다(경계 80% 미만)." : (c.st === "W" ? "허용 범위지만 경계 80%를 넘었습니다. 조정 시기를 잡으십시오." : "허용오차를 넘었습니다. 조정 전에 부싱·행거·스프링 시트 유격을 먼저 봅니다."));
     } else if (!c.hasLR && c.hasT){
       label = "측정값 필요";
@@ -3472,6 +3533,7 @@ var WREGIONS = [
     }catch(e){}
     Array.prototype.forEach.call(hdrEl.querySelectorAll("input"), function(inp){ inp.value = ""; });
     elL.value = ""; elR.value = ""; elT.value = DEF_T;
+    seg = DEF_SEG; elSeg.value = seg;
     paintItems();
     confirmEl.hidden = true;
     render();
@@ -3501,7 +3563,7 @@ var WREGIONS = [
     h += '<table class="ps-info"><tr><th>점검일</th><td>' + dash(hdr.date) + '</td><th>제조사</th><td>' + dash(hdr.maker) + '</td><th>모델</th><td>' + dash(hdr.model) + '</td></tr>';
     h += '<tr><th>차량번호</th><td>' + dash(hdr.plate) + '</td><th>축수</th><td>' + dash(hdr.axle) + '</td><th>정비사</th><td>' + dash(hdr.worker) + '</td></tr></table>';
 
-    h += '<p class="ps-sec">ALIGNMENT DEVIATION — 측정값 <span style="letter-spacing:0;color:#475569">(목표 0mm · ±' + DEF_T + 'mm 기준)</span></p>';
+    h += '<p class="ps-sec">ALIGNMENT DEVIATION — 측정값 <span style="letter-spacing:0;color:#475569">(' + SEG_LABEL[seg] + ' · 허용 ±' + tolText() + 'mm · 목표 0mm)</span></p>';
     h += '<table class="ps-calc"><tr><th>좌측(mm)</th><th>우측(mm)</th><th>편차(mm)</th><th>허용오차(mm)</th><th>판정</th></tr><tr>';
     h += '<td>' + (c.hasLR ? fmt(c.L) : "—") + '</td><td>' + (c.hasLR ? fmt(c.R) : "—") + '</td><td><b>' + (c.hasLR ? fmt(c.dev) : "—") + '</b></td><td>' + (c.hasT ? "±" + fmt(c.T) : "매뉴얼") + '</td>';
     h += '<td><b>' + (c.st === "P" ? "PASS" : c.st === "W" ? "WARNING" : c.st === "F" ? "FAIL" : "—") + '</b></td></tr></table>';
