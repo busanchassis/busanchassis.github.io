@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>샤시랩 — 트레일러·컨테이너 샤시 정비 필드 노트</title>
-<meta name="description" content="트레일러·컨테이너 샤시 정비를 공부하며 정리한 기술 노트. WABCO TEBS-E·Knorr 고장코드·프레임·랜딩기어 사례 124건 검색, 예방정비 주기표 13종, 증상별 자가진단 8종, 전국 샤시·특장·상용차 정비소 210곳, EBS·ABS 경고등·등화류 7핀·에어 누기 점검 순서, 고장코드별 예상 수리비·작업시간·안전 주의, 8계통 현장 점검표·얼라이먼트 편차 자동판정. 학습·기록용 비영리 아카이브.">
+<meta name="description" content="트레일러·컨테이너 샤시 정비를 공부하며 정리한 기술 노트. WABCO TEBS-E·Knorr 고장코드·프레임·랜딩기어 사례 124건 검색, 예방정비 주기표 18종, 증상별 자가진단 8종, 전국 샤시·특장·상용차 정비소 210곳, EBS·ABS 경고등·등화류 7핀·에어 누기 점검 순서, 고장코드별 예상 수리비·작업시간·안전 주의, 8계통 현장 점검표·얼라이먼트 편차 자동판정. 학습·기록용 비영리 아카이브.">
 <meta name="theme-color" content="#0F172A">
 <meta name="application-name" content="샤시랩">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:title" content="샤시랩 — 샤시 정비 필드 노트">
-<meta property="og:description" content="트레일러·컨테이너 샤시 정비 기술 노트. 고장코드·사례 124건, 예방정비 주기표 13종, 증상별 자가진단 8종, 전국 정비소 210곳.">
+<meta property="og:description" content="트레일러·컨테이너 샤시 정비 기술 노트. 고장코드·사례 124건, 예방정비 주기표 18종, 증상별 자가진단 8종, 전국 정비소 210곳.">
 <meta property="og:site_name" content="샤시랩">
 <meta property="og:image" content="https://busanchassis.github.io/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -1325,7 +1325,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     </div>
   </div>
 
-  <h2 class="sec-h" id="maint-h"><span class="secnum">sec.04-b · interval table</span>예방 정비 주기표 <span class="sub13">13종</span></h2>
+  <h2 class="sec-h" id="maint-h"><span class="secnum">sec.04-b · interval table</span>예방 정비 주기표 <span class="sub13">18종</span></h2>
   <p class="sec-sub">현장에서 가장 많이 갈리는 소모품입니다. <b>점검 주기</b>(이때 봅니다)와 <b>교체 기준</b>(이러면 갈아야 합니다)을 섞지 않고 따로 적었습니다.</p>
 
   <h3 class="mgrp">매일 · 매주 <span class="cnt">4종</span></h3>
@@ -1354,7 +1354,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">피복 손상·단자 부식·주행 중 깜빡임 시 교체</span></div>
   </article>
 
-  <h3 class="mgrp">1개월 <span class="cnt">3종</span></h3>
+  <h3 class="mgrp">1개월 <span class="cnt">4종</span></h3>
 
   <article class="mcard">
     <h4>브레이크 라이닝 (슈 · 패드)</h4>
@@ -1374,7 +1374,13 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">자동 간극 조정 불량·부싱 헐거움 시 교체</span></div>
   </article>
 
-  <h3 class="mgrp">3개월 <span class="cnt">3종</span></h3>
+  <article class="mcard">
+    <h4>7핀·15핀 소켓 접지 볼트 · 방수 캡</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">1개월마다 프레임 접지 볼트 녹·수분 유입 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">단자 청록색 부식·핀 벌어짐·캡 파손 시 즉시 교체</span></div>
+  </article>
+
+  <h3 class="mgrp">3개월 <span class="cnt">5종</span></h3>
 
   <article class="mcard">
     <h4>유압 쇼바 (쇼크업소버)</h4>
@@ -1394,7 +1400,19 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">누유 시 씰 즉시 교체(오일 묻은 라이닝도 함께)</span></div>
   </article>
 
-  <h3 class="mgrp">6개월 <span class="cnt">3종</span></h3>
+  <article class="mcard">
+    <h4>에어서스펜션 레벨링 밸브 · 로드</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">3개월마다 링크 로드 휨·유격 및 높이 제어 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">로드 이탈·밸브 누기·좌우 차고 불균형 시 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>릴레이 비상 밸브 · 파킹 릴리즈 밸브</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">3개월마다 제동 해제 응답·배기구 누기 확인</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">연결 후 브레이크 미해제·배기구 지속 누기 시 교체</span></div>
+  </article>
+
+  <h3 class="mgrp">6개월 <span class="cnt">5종</span></h3>
 
   <article class="mcard">
     <h4>에어백 (에어스프링 · 벨로우즈)</h4>
@@ -1412,6 +1430,18 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <h4>토크로드 · 이퀄라이저 부싱</h4>
     <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">3~6개월 고무 갈라짐·철판 닿는 소리 확인</span></div>
     <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">유격·찢어짐 시 부싱 교체(타이어 편마모 예방)</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>킹핀(Kingpin) 마모 한계 · 마운팅 플레이트</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">6개월마다 마모 게이지 측정 및 플레이트 크랙 육안</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">2인치 기준 외경 49mm 미만·볼트·용접부 균열 시 교체</span></div>
+  </article>
+
+  <article class="mcard">
+    <h4>프레임 크로스멤버 · 용접부 크랙</h4>
+    <div class="mrow cv"><span class="mlb">점검 주기</span><span class="mv">6개월마다 메인 빔·서스펜션 행거 용접부 점검</span></div>
+    <div class="mrow cr"><span class="mlb">교체 기준</span><span class="mv">균열·리벳/볼트 풀림 발견 시 즉시 보강 용접·교체</span></div>
   </article>
 
   <div class="chkbox" style="margin-top:16px">
@@ -2379,7 +2409,62 @@ var BASICS = [
       "주행 중 등이 깜빡이거나 간헐적으로 꺼지면 케이블 접촉을 먼저 의심합니다.",
       "늘어나 바닥에 끌리는 길이가 되면 코일이 이미 늘어난 것입니다.",
       "꽂은 뒤 래치가 걸렸는지, 물이 고이지 않게 아래로 향했는지 봅니다."],
-   w:"케이블 하나로 등화·EBS 경고등이 동시에 뜨는 일이 흔합니다. 케이블부터 갈면 대부분 해결됩니다."}
+   w:"케이블 하나로 등화·EBS 경고등이 동시에 뜨는 일이 흔합니다. 케이블부터 갈면 대부분 해결됩니다."},
+
+  {n:"7핀·15핀 소켓 접지 볼트 · 방수 캡", g:"maint",
+   k:"7핀 소켓 15핀 소켓 접지 볼트 방수캡 방수 캡 단자 부식 청록 녹 수분 유입 핀 벌어짐 캡 파손 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"트랙터-샤시 등화 소켓의 접지 볼트와 방수 캡입니다. 접지가 녹슬면 등화 전체가 약해지고, 캡이 없으면 물이 들어와 핀이 부식됩니다.",
+   cv:"1개월마다 프레임 접지 볼트 녹·수분 유입 확인",
+   cr:"단자 청록색 부식·핀 벌어짐·캡 파손 시 즉시 교체",
+   p:["접지 볼트를 풀어 프레임 접촉면의 녹·도장을 제거하고 스타 와셔로 재조립합니다.",
+      "소켓 핀은 암핀 벌어짐을 확인하고, 청록색 부식이 있으면 접점 부활제로 정리합니다.",
+      "방수 캡이 찢어지거나 빠져 있으면 물이 고여 핀부터 삭습니다 — 캡은 값싼 예방입니다.",
+      "접지 볼트를 풀기 전에 시동 OFF, 배터리 메인 차단을 확인합니다."],
+   w:"등화가 전체적으로 어둡거나 깜빡이면 배선보다 소켓 접지 볼트부터 봅니다."},
+
+  {n:"에어서스펜션 레벨링 밸브 · 로드", g:"maint",
+   k:"에어서스펜션 레벨링밸브 레벨링 밸브 높이조절 로드 링크 높이센서 차고 좌우 기울기 누기 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"차고를 일정하게 잡아 주는 높이 제어 밸브와 그 링크 로드입니다. 로드가 휘거나 빠지면 차고가 틀어지고 한쪽 에어백만 지칩니다.",
+   cv:"3개월마다 링크 로드 휨·유격 및 높이 제어 확인",
+   cr:"로드 이탈·밸브 누기·좌우 차고 불균형 시 교체",
+   p:["로드 양끝 볼 조인트의 유격과 휨을 봅니다. 링크가 빠지면 밸브가 제멋대로 움직입니다.",
+      "좌우 차고를 재어 1cm 이상 차이가 나면 밸브·로드·에어백 순서로 확인합니다.",
+      "밸브 배기구에 비눗물을 발라 누기를 봅니다.",
+      "로드를 임의로 구부려 차고를 맞추지 않습니다 — 밸브 기준점이 틀어집니다."],
+   w:"차고가 틀어진 채 달리면 타이어 편마모와 에어백 과부하로 이어집니다."},
+
+  {n:"릴레이 비상 밸브 · 파킹 릴리즈 밸브", g:"maint",
+   k:"릴레이 비상밸브 비상 밸브 파킹 릴리즈 밸브 주차해제 션트밸브 제동 해제 배기구 누기 견인 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"에어가 빠졌거나 고장 났을 때 제동을 풀어 차를 옮길 수 있게 하는 비상 해제 계통입니다. 평소에는 쓰지 않지만 막히면 출고 자체가 안 됩니다.",
+   cv:"3개월마다 제동 해제 응답·배기구 누기 확인",
+   cr:"연결 후 브레이크 미해제·배기구 지속 누기 시 교체",
+   p:["비상 해제 밸브를 조작해 주차 브레이크가 실제로 풀리는지 확인합니다.",
+      "배기구에 비눗물을 발라 계속 새는지 봅니다.",
+      "조작 후 원위치로 확실히 돌려 두었는지 확인합니다 — 반쯤 열려 있으면 압이 샙니다.",
+      "녹이 심해 손으로 돌아가지 않으면 교체 대상입니다."],
+   w:"비상 밸브가 굳어 있으면 고장으로 차를 옮겨야 할 때 출고가 막힙니다. 평소에 한 번씩 움직여 둡니다."},
+
+  {n:"킹핀(Kingpin) 마모 한계 · 마운팅 플레이트", g:"maint",
+   k:"킹핀 킹 핀 마모 한계 마모게이지 마운팅 플레이트 볼트 용접 균열 조향 유격 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"트레일러 앞축 조향의 중심이 되는 킹핀과, 그것을 프레임에 붙이는 마운팅 플레이트입니다. 마모가 한계를 넘으면 바퀴가 흔들리고 조향이 불안해집니다.",
+   cv:"6개월마다 마모 게이지 측정 및 플레이트 크랙 육안",
+   cr:"2인치 기준 외경 49mm 미만·볼트·용접부 균열 시 교체",
+   p:["킹핀 마모 게이지를 끼워 외경을 잽니다. 2인치 킹핀은 49mm 미만이면 한계입니다.",
+      "마운팅 플레이트 볼트에 풀림 흔적·녹물이 있는지, 용접부에 실금이 있는지 봅니다.",
+      "조향을 좌우로 돌려보며 유격과 뻑뻑함을 확인합니다.",
+      "교체는 축을 들어내는 작업이라 장비가 있는 곳에서 합니다."],
+   w:"킹핀 마모는 타이어 편마모와 조향 유격으로 나타납니다. 한계 이하로 달리면 축까지 상합니다."},
+
+  {n:"프레임 크로스멤버 · 용접부 크랙", g:"maint",
+   k:"프레임 크로스멤버 크로스 멤버 용접부 크랙 균열 메인빔 행거 리벳 볼트 풀림 보강용접 교체주기 점검주기 정비주기 예방정비 소모품",
+   m:"샤시 프레임의 가로대(크로스멤버)와 서스펜션 행거 용접부입니다. 여기에 균열이 가면 하중이 몰려 균열이 빠르게 번집니다.",
+   cv:"6개월마다 메인 빔·서스펜션 행거 용접부 점검",
+   cr:"균열·리벳/볼트 풀림 발견 시 즉시 보강 용접·교체",
+   p:["메인 빔과 크로스멤버가 만나는 용접부를 따라 실금·녹물 자국을 봅니다.",
+      "서스펜션 행거·에어백 브래킷 용접부도 같은 방법으로 봅니다.",
+      "리벳·볼트에 풀림 흔적(녹물·백화·움직인 자국)이 있는지 확인합니다.",
+      "균열을 발견하면 적재를 멈추고 보강 용접이 가능한 곳으로 보냅니다."],
+   w:"프레임 균열은 적재 상태에서 급격히 번집니다. 발견 즉시 운행을 멈추는 것이 원칙입니다."}
 
   ];
 
