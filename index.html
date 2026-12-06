@@ -443,7 +443,7 @@ mark{background:var(--amber-bg);color:inherit;padding:0 1px;box-shadow:inset 0 -
 .vbadge em{font-style:normal;color:var(--muted);font-weight:600}
 .vnote{font-family:var(--mono);font-size:10px;letter-spacing:.02em;color:var(--muted)}
 .sec-h .sub13{margin-left:8px}
-.betabtn{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid var(--amber);background:var(--amber-bg);color:var(--amber-ink);font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.04em;cursor:pointer}
+.betabtn{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid var(--amber);background:var(--amber-bg);color:var(--amber-ink);font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.04em;cursor:pointer;text-decoration:none}
 .betabtn:hover,.betabtn:focus-visible{background:var(--amber);color:#1A1206;outline:0}
 .betabtn .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(242,178,74,.18);flex:none}
 .betabtn:hover .dot,.betabtn:focus-visible .dot{background:#1A1206;box-shadow:none}
@@ -497,6 +497,14 @@ body.modal-open{overflow:hidden}
 .bdone dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);margin-top:6px}
 .bdone dd{margin:1px 0 0}
 .bagain{margin-top:12px;border:0;border-bottom:1px solid var(--steel);background:none;padding:2px 0;color:var(--steel);font-size:12px;font-weight:700;cursor:pointer}
+a.bsubmit{text-align:center;text-decoration:none}
+.bask{list-style:none;margin:0 0 14px;padding:0}
+.bask li{position:relative;margin:0 0 8px;padding-left:15px;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.bask li:before{content:"·";position:absolute;left:3px;top:0;color:var(--amber);font-weight:800}
+.bask b{color:var(--ink)}
+.frep{margin:0 0 16px;font-size:12.5px;line-height:1.7}
+.frep a{color:var(--amber);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(242,178,74,.5)}
+.frep a:hover{color:#F7C878;border-bottom-color:#F7C878}
 @media(min-width:640px){
   .modal{place-items:center}
   .modal-card{border-bottom:1px solid var(--line2);max-height:86vh}
@@ -1747,7 +1755,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <div class="bbtx">
       <p class="bbk">beta testers wanted</p>
       <b>컨테이너 섀시 고장 진단을 3분 안에</b>
-      <p>현장에서 쓰면서 불편한 점을 알려 주실 기사님을 찾습니다. 이메일·차종·주요 불편사항을 남겨 주세요.</p>
+      <p>현장에서 쓰면서 불편한 점을 알려 주실 기사님을 찾습니다. 베타 신청, 고장코드·수치 오류, 자료 건의를 한 창구에서 받습니다.</p>
     </div>
     <button class="betabtn" type="button" id="betaOpen2" aria-haspopup="dialog"><span class="dot" aria-hidden="true"></span>베타테스터 모집중</button>
   </div>
@@ -1764,6 +1772,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
       </div>
     </div>
     <p class="fn">개인 학습과 업무 효율을 위해 정리한 비영리 기술 아카이브입니다. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다. 제동 계통의 분해·교체는 장비와 규정이 갖춰진 곳에서 하십시오.</p>
+    <p class="frep"><a href="https://docs.google.com/forms/d/e/1FAIpQLScFIQ01MENrpjKMVsi1s_IQI7Vy4_E4YS-WjJu2g08nc-HJDA/viewform" target="_blank" rel="noopener">베타 신청 · 고장코드/수치 오류 제보 →</a></p>
     <p class="mono">© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
   </div>
 </footer>
@@ -1772,37 +1781,19 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   <button class="modal-bg" type="button" data-beta-close="1" aria-label="닫기" tabindex="-1"></button>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="betaTitle" aria-describedby="betaDesc">
     <button class="modal-x" type="button" data-beta-close="1" aria-label="닫기">✕</button>
-    <p class="modal-kicker">베타테스터 모집중</p>
-    <h2 id="betaTitle">샤시랩 사전등록</h2>
-    <p class="modal-desc" id="betaDesc">이메일·차종·주요 불편사항을 남겨 주세요. <b>지금은 서버가 없는 정적 페이지라</b> 입력한 내용이 이 기기의 브라우저에만 저장됩니다.</p>
+    <p class="modal-kicker">베타테스터 모집중 · field report</p>
+    <h2 id="betaTitle">샤시랩 베타 신청 · 오류 제보</h2>
+    <p class="modal-desc" id="betaDesc">신청과 제보는 아래 <b>구글 폼</b>에서 받습니다. 폼에 적으신 내용은 운영자에게 바로 전달되고, 이 브라우저에는 따로 저장되지 않습니다.</p>
 
-    <form class="bform" id="betaForm" novalidate>
-      <label for="bEmail">이메일
-        <input id="bEmail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="name@example.com" required>
-      </label>
-      <label for="bModel">차종·샤시
-        <input id="bModel" name="model" type="text" autocomplete="off" placeholder="예: 3축 컨테이너 샤시 / 볼보 FH" required>
-      </label>
-      <label for="bNeed">주요 불편사항
-        <textarea id="bNeed" name="need" rows="3" placeholder="예: 경고등이 떴을 때 어느 코드부터 봐야 할지 모르겠다"></textarea>
-      </label>
-      <p class="berr" id="betaErr" hidden></p>
-      <button class="bsubmit" type="submit">사전등록 저장</button>
-      <p class="bnote">저장된 내용은 이 기기 브라우저에만 남고 외부로 전송되지 않습니다. 브라우저 저장소를 지우면 함께 지워집니다. 정식 오픈과 정식 신청 폼은 이 페이지 공지로 안내드립니다.</p>
-      <p class="bcount" id="betaCount"></p>
-      <button class="bclear" type="button" id="betaClear">이 기기에 저장된 신청 지우기</button>
-    </form>
+    <ul class="bask">
+      <li><b>참여 유형</b> — 베타 테스터 사전 신청 / 고장코드·수치 오류 제보 / 기능·자료 추가 건의</li>
+      <li><b>현장 내용</b> — 코드번호, 증상, 제보 내용을 자유롭게</li>
+      <li><b>회신 연락처</b> — 베타 안내·제보 확인 답장이 필요할 때만 (선택)</li>
+      <li><b>개인정보 동의</b> — 연락처는 안내 회신 목적으로만 사용. 미동의 시 연락처 없이 제보만 제출</li>
+    </ul>
 
-    <div class="bdone" id="betaDone" hidden>
-      <b>이 기기에 저장했습니다</b>
-      <p>서버로 보내지는 않았습니다. 정식 신청 폼이 열리면 이 페이지 공지에서 안내드립니다.</p>
-      <dl>
-        <dt>이메일</dt><dd id="bdEmail"></dd>
-        <dt>차종·샤시</dt><dd id="bdModel"></dd>
-        <dt>주요 불편사항</dt><dd id="bdNeed"></dd>
-      </dl>
-      <button class="bagain" type="button" id="betaAgain">내용 고쳐 다시 저장</button>
-    </div>
+    <a class="bsubmit" href="https://docs.google.com/forms/d/e/1FAIpQLScFIQ01MENrpjKMVsi1s_IQI7Vy4_E4YS-WjJu2g08nc-HJDA/viewform" target="_blank" rel="noopener">구글 폼에서 신청 · 제보하기 →</a>
+    <p class="bnote">새 창에서 폼이 열립니다. 제보만 하실 때는 연락처를 비워 두셔도 됩니다. 고장코드·제원 오류는 차종·연식과 함께 적어 주시면 확인이 빠릅니다.</p>
   </div>
 </div>
 
@@ -3931,53 +3922,23 @@ if (dq){
   });
 })();
 
-/* ---------------- beta tester (로컬 저장 전용) ---------------- */
+/* ---------------- beta tester (구글 폼 안내 모달) ---------------- */
 (function(){
   var modal = document.getElementById("betaModal");
   if (!modal) return;
-  var form = document.getElementById("betaForm");
-  var done = document.getElementById("betaDone");
-  var email = document.getElementById("bEmail");
-  var model = document.getElementById("bModel");
-  var need = document.getElementById("bNeed");
-  var err = document.getElementById("betaErr");
-  var countEl = document.getElementById("betaCount");
-  var bdEmail = document.getElementById("bdEmail");
-  var bdModel = document.getElementById("bdModel");
-  var bdNeed = document.getElementById("bdNeed");
-  var KEY = "chassis.beta.";
   var lastFocus = null;
 
-  function keys(){
-    var out = [];
-    try{
-      for (var i = 0; i < localStorage.length; i++){
-        var k = localStorage.key(i);
-        if (k && k.indexOf(KEY) === 0) out.push(k);
-      }
-    }catch(e){}
-    return out;
-  }
-  function count(){
-    var n = keys().length;
-    if (countEl) countEl.textContent = n ? ("이 기기에 저장된 사전등록 " + n + "건") : "이 기기에 저장된 사전등록이 아직 없습니다.";
-  }
   function open(){
     lastFocus = document.activeElement;
     modal.hidden = false;
     document.body.classList.add("modal-open");
-    count();
-    setTimeout(function(){ try{ email.focus(); }catch(e){} }, 40);
+    var go = modal.querySelector("a.bsubmit");
+    setTimeout(function(){ try{ (go || modal).focus(); }catch(e){} }, 40);
   }
   function close(){
     modal.hidden = true;
     document.body.classList.remove("modal-open");
     if (lastFocus && lastFocus.focus){ try{ lastFocus.focus(); }catch(e){} }
-  }
-  function say(msg){
-    if (!err) return;
-    if (msg){ err.textContent = msg; err.hidden = false; }
-    else { err.textContent = ""; err.hidden = true; }
   }
 
   ["betaOpen", "betaOpen2"].forEach(function(id){
@@ -3990,44 +3951,6 @@ if (dq){
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape" && !modal.hidden) close();
   });
-
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    var em = (email.value || "").trim();
-    var md = (model.value || "").trim();
-    var nd = (need.value || "").trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ say("이메일 주소를 확인해 주세요."); email.focus(); return; }
-    if (md.length < 2){ say("차종이나 샤시 종류를 적어 주세요."); model.focus(); return; }
-    say("");
-    var rec = { email: em, model: md, need: nd, at: new Date().toISOString() };
-    var ok = false;
-    try{
-      localStorage.setItem(KEY + Date.now() + "-" + Math.random().toString(36).slice(2, 7), JSON.stringify(rec));
-      ok = true;
-    }catch(ex){ ok = false; }
-    if (!ok){ say("이 브라우저에서는 저장이 막혀 있습니다. 시크릿 모드인지 확인해 주세요."); return; }
-    bdEmail.textContent = em;
-    bdModel.textContent = md;
-    bdNeed.textContent = nd || "(적지 않음)";
-    form.hidden = true;
-    done.hidden = false;
-    count();
-  });
-
-  document.getElementById("betaAgain").addEventListener("click", function(){
-    done.hidden = true;
-    form.hidden = false;
-    email.focus();
-  });
-
-  var clearBtn = document.getElementById("betaClear");
-  if (clearBtn) clearBtn.addEventListener("click", function(){
-    var ks = keys();
-    for (var i = 0; i < ks.length; i++){ try{ localStorage.removeItem(ks[i]); }catch(e){} }
-    count();
-  });
-
-  count();
 })();
 
 })();
