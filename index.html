@@ -1057,6 +1057,12 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   .sf-box{padding:12px}
   #sfq{font-size:15.5px}
   #sfgo{padding:0 13px;font-size:11px}
+  .sf-r{padding:12px 12px}
+  .sf-r .ftbl{font-size:11.5px}
+  .sf-r .ftbl th,.sf-r .ftbl td{padding:5px 5px}
+  .sf-r .ftbl th:first-child,.sf-r .ftbl td:first-child{white-space:nowrap;padding-right:4px}
+  .sf-cp{font-size:11px}
+  .sf-cp em{font-size:10.5px}
 }
 
 </style>
@@ -4712,7 +4718,7 @@ function sfPartsFor(txt, extra){
       (e.e ? '<div class="fem"><b>응급 조치 · 안전선</b>' + escHtml(e.e) + "</div>" : "") +
       '<div class="sf-act">' +
         '<button class="sf-btn" type="button" data-sf-code="' + escHtml(e.t) + '">sec.05에서 크게 보기</button>' +
-        (tree ? '<button class="sf-btn pri" type="button" data-sf-dt="' + escHtml(tree.id) + '">질문으로 더 좁히기 · ' + escHtml(tree.title) + "</button>" : "") +
+        (tree && rank === 1 ? '<button class="sf-btn pri" type="button" data-sf-dt="' + escHtml(tree.id) + '">질문으로 더 좁히기 · ' + escHtml(tree.title) + "</button>" : "") +
       "</div>" +
       partsHtml([e.c, e.t, e.k, e.m, e.w || "", (e.s || []).join(" ")].join(" "), e.pt) +
       "</article>";
