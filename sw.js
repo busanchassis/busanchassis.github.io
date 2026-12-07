@@ -1,6 +1,6 @@
 /* 샤시랩 — 오프라인 캐시 서비스 워커
    신호가 약한 곳에서도 페이지와 아이콘이 열리도록 합니다. */
-const VERSION = 'v2.17.0';
+const VERSION = 'v2.18.0';
 const CACHE = 'chassisnotes-' + VERSION;
 
 const CORE = [
@@ -9,7 +9,17 @@ const CORE = [
   '/manifest.json',
   '/assets/icon-192.png',
   '/assets/icon-512.png',
-  '/assets/apple-touch-icon.png'
+  '/assets/apple-touch-icon.png',
+  '/assets/parts/tebs-e-modulator.webp',
+  '/assets/parts/air-spring-bag.webp',
+  '/assets/parts/height-sensor.webp',
+  '/assets/parts/gladhand.webp',
+  '/assets/parts/iso7638-cable.webp',
+  '/assets/parts/led-marker.webp',
+  '/assets/parts/wheel-speed-sensor.webp',
+  '/assets/parts/lacv-valve.webp',
+  '/assets/parts/brake-chamber.webp',
+  '/assets/parts/kingpin-landing.webp'
 ];
 
 self.addEventListener('install', (event) => {
