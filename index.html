@@ -2265,7 +2265,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   </div>
 
   <div class="chkcopybox" id="insCopyBox" hidden>
-    <p class="ckb-h" id="insCopyHint">복사를 막는 화면입니다. 아래 내용이 전체 선택되어 있으니 길게 눌러 복사하십시오.</p>
+    <p class="ckb-h" id="insCopyHint">아래 내용이 전체 선택되어 있습니다. 복사가 막힌 화면이면 길게 눌러 복사하십시오.</p>
     <textarea id="insCopyText" readonly rows="12" spellcheck="false" aria-labelledby="insCopyHint"></textarea>
   </div>
 
@@ -4653,14 +4653,16 @@ var WREGIONS = [
     if (shareBox.scrollIntoView) shareBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     return true;
   }
-  /* 복사 API가 막힌 화면(앱 안 미니앱 등)에서는 상자를 펼쳐 길게 눌러 복사하게 한다. */
+  /* 복사 API가 막히는 화면(앱 안 미니앱 등)이 있어 상자를 함께 펴 둔다.
+     상자 글자는 전체 선택된 상태라 길게 눌러 복사할 수 있고, 클립보드가 되면 그 위에 ‘복사됨’을 알린다. */
   if (shareBtn){
     shareBtn.addEventListener("click", function(){
       var text = shareText();
-      var fb = function(){ if (shareShow(text)) shareSay("아래 상자에서 길게 눌러 복사"); };
+      var fail = function(){ shareSay("아래 상자에서 길게 눌러 복사"); };
+      shareShow(text);
       if (navigator.clipboard && navigator.clipboard.writeText){
         try{
-          navigator.clipboard.writeText(text).then(function(){ shareSay("복사됨 ✓ 카톡에 붙여넣기"); }, fb);
+          navigator.clipboard.writeText(text).then(function(){ shareSay("복사됨 ✓ 카톡에 붙여넣기"); }, fail);
           return;
         }catch(e){}
       }
@@ -4676,7 +4678,7 @@ var WREGIONS = [
         document.body.removeChild(ta);
         if (ok){ shareSay("복사됨 ✓ 카톡에 붙여넣기"); return; }
       }catch(e){}
-      fb();
+      fail();
     });
   }
 
