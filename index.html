@@ -291,6 +291,23 @@ table.pin{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;backg
 .pin td:first-child{font-family:var(--mono);font-weight:700;color:var(--steel);width:38px}
 .pin td:nth-child(2){white-space:nowrap}
 
+/* ---------- 진단 메뉴 표 (sec.01 9번) ---------- */
+table.dmenu{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;background:var(--sheet);table-layout:fixed}
+.dmenu th{
+  background:var(--navy);color:#DCE6F3;font-family:var(--mono);font-size:9.5px;font-weight:700;
+  letter-spacing:.12em;text-align:left;padding:7px 9px;
+}
+.dmenu td{padding:7px 9px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.dmenu tr:last-child td{border-bottom:0}
+.dmenu td:first-child{font-weight:700;color:var(--steel);width:35%}
+.dmenu td:last-child{width:58px;text-align:right;white-space:nowrap}
+@media (max-width:400px){
+  table.dmenu{font-size:12px}
+  .dmenu th,.dmenu td{padding:6px 7px}
+  .dmenu td:first-child{width:37%}
+  .dmenu td:last-child{width:46px}
+}
+
 /* ---------- lifting axle set (Tab 5) ---------- */
 .lx{display:grid;gap:8px;margin:14px 0}
 .lx-i{border:1px solid var(--line);background:var(--sheet2);padding:10px 12px 11px}
@@ -1515,7 +1532,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
       <span class="tagline">파라미터 밖의 메뉴까지 — 물리고, 읽고, 움직여 보고, 남긴다</span>
       <p>진단기는 파라미터를 고치는 도구만이 아닙니다. <b>고장코드 이력</b>을 읽고, <b>실시간 값</b>으로 배선과 기계를 가르고, <b>강제 구동</b>으로 혼자서도 밸브를 시험하고, <b>초기 셋업</b>으로 램프를 끄고, <b>ODR·Notebook</b>으로 근거를 남기는 데까지가 한 벌입니다.</p>
 
-      <table class="pin">
+      <table class="dmenu">
         <tr><th>메뉴</th><th>하는 일</th><th>PIN</th></tr>
         <tr><td><b>Messages</b><br>Diagnostic memory</td><td>현재(빨강)·과거(파랑) 고장코드, 발생 횟수와 주행거리</td><td>없이</td></tr>
         <tr><td><b>Measured values</b></td><td>공급압·제동압, 축 하중·에어백 압력, 휠스피드, 하이트 TT</td><td>없이</td></tr>
@@ -4795,7 +4812,25 @@ var SF_SYN = [
    k:["여러 등","공통접지","등화 전부","전부 나가"]},
   {id:"buzz", pk:"부저", w:2.2, lab:"부저·경고음",
    q:["부저","경고음","삐","삑","울리","소리나"],
-   k:["부저","경고음","삐"]}
+   k:["부저","경고음","삐"]},
+  {id:"diag", pk:"진단기", w:2.2, lab:"진단기·진단 소프트웨어",
+   q:["진단기","진단소프트웨어","진단 소프트웨어","진단프로그램","진단 프로그램","diagnostic","diagnosis","tebs-e진단"],
+   k:["진단기","진단 소프트웨어","diagnostic","진단 메뉴"]},
+  {id:"meas", pk:"측정값", w:2.0, lab:"측정값·실시간 값",
+   q:["측정값","실시간","라이브데이터","measured","measuredvalues","measured values","livedata"],
+   k:["측정값","실시간","measured values","하이트 tt"]},
+  {id:"actu", pk:"강제구동", w:2.2, lab:"강제 구동·Actuation",
+   q:["강제구동","강제 구동","강제작동","강제 작동","액추에이션","actuation","actuator","강제로"],
+   k:["강제 구동","강제구동","actuation","강제 작동"]},
+  {id:"odr", pk:"ODR", w:2.2, lab:"운행 기록·ODR",
+   q:["odr","운행기록","운행 기록","주행기록","주행 기록","트립"],
+   k:["odr","운행 기록","주행 누적","트립"]},
+  {id:"nbook", pk:"노트북", w:2.2, lab:"정비 메모·Notebook",
+   q:["노트북","notebook","정비이력","정비 이력","정비메모","정비 메모"],
+   k:["notebook","정비 이력","정비 메모"]},
+  {id:"dmem", pk:"고장코드이력", w:2.4, lab:"고장코드 이력·진단 메모리",
+   q:["고장코드이력","고장코드 이력","고장이력","고장 이력","진단메모리","진단 메모리","diagnosticmemory","diagnostic memory","faultmemory"],
+   k:["고장코드 이력","진단 메모리","diagnostic memory","발생 횟수"]}
 ];
 
 var SF_HEAD = ["밸브","센서","커넥터","호스","벨로우","챔버","모듈","링크","로드","베어링","등기구","퓨즈","피팅","부시","스위치","휠","축","밴드"];
