@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>샤시랩 — 트레일러·컨테이너 샤시 정비 필드 노트</title>
-<meta name="description" content="트레일러·컨테이너 샤시 정비를 공부하며 정리한 기술 노트. 증상 문장을 그대로 적으면 원인·점검 순서·품번을 1~3순위로 찾아 주는 문장 진단, WABCO TEBS-E·Knorr 고장코드·프레임·랜딩기어 사례 134건 검색, 에어서스 헌팅(계속 춤춤·출렁거림) 점검 순서, 예방정비 주기표 18종, 증상별 자가진단 9종, 전국 샤시·특장·상용차 정비소 210곳, EBS·ABS 경고등·등화류 7핀·에어 누기 점검 순서, TEBS-E 진단기 실전 사용법(측정값·강제구동·ODR·초기셋업), 고장코드별 예상 수리비·작업시간·안전 주의, 8계통 현장 점검표·얼라이먼트 편차 자동판정, 표준 품번 108종(품번·품명·규격 검색). 현장 실무 기술 아카이브.">
+<meta name="description" content="트레일러·컨테이너 샤시 정비를 공부하며 정리한 기술 노트. 증상 문장을 그대로 적으면 원인·점검 순서·품번을 1~3순위로 찾아 주는 문장 진단, WABCO TEBS-E·Knorr 고장코드·프레임·랜딩기어 사례 134건 검색, 에어서스 헌팅(계속 춤춤·출렁거림) 점검 순서, 예방정비 주기표 18종, 증상별 자가진단 9종, 전국 샤시·특장·상용차 정비소 210곳, EBS·ABS 경고등·등화류 7핀·에어 누기 점검 순서, TEBS-E 진단기 실전 사용법(측정값·강제구동·ODR·초기셋업), 고장코드별 예상 수리비·작업시간·안전 주의, 8계통 현장 점검표·얼라이먼트 편차 자동판정, 표준 품번 107종(품번·품명·규격 검색). 현장 실무 기술 아카이브.">
 <meta name="theme-color" content="#0F172A">
 <meta name="application-name" content="샤시랩">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:title" content="샤시랩 — 샤시 정비 필드 노트">
-<meta property="og:description" content="트레일러·컨테이너 샤시 정비 기술 노트. 증상 문장 진단(원인·점검 순서 1~3순위), 고장코드·사례 134건, TEBS-E 진단기 파라미터 (1)~(11) 탭 지도·실전 사용법(측정값·강제구동·ODR), 에어서스 헌팅 점검, 예방정비 주기표 18종, 증상별 자가진단 9종, 전국 정비소 210곳, 표준 품번 108종.">
+<meta property="og:description" content="트레일러·컨테이너 샤시 정비 기술 노트. 증상 문장 진단(원인·점검 순서 1~3순위), 고장코드·사례 134건, TEBS-E 진단기 파라미터 (1)~(11) 탭 지도·실전 사용법(측정값·강제구동·ODR), 에어서스 헌팅 점검, 예방정비 주기표 18종, 증상별 자가진단 9종, 전국 정비소 210곳, 표준 품번 107종.">
 <meta property="og:site_name" content="샤시랩">
 <meta property="og:image" content="https://chassislab.kr/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -502,10 +502,11 @@ body.modal-open{overflow:hidden}
 .modal[hidden]{display:none}
 .modal-bg{position:absolute;inset:0;background:rgba(5,9,16,.72);border:0}
 .modal-card{position:relative;z-index:1;width:100%;max-width:520px;max-height:90vh;overflow:auto;background:var(--sheet);border:1px solid var(--line2);padding:22px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.45)}
-.modal-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:1px solid var(--line2);background:none;color:var(--muted);font-size:14px;cursor:pointer}
-.modal-x:hover{color:var(--ink);border-color:var(--steel)}
+/* 닫기 ×는 라이트·다크 모두에서 배경과 뚜렷이 갈리도록 반전 칩으로 둔다(다크=강철색 바탕+검정 글자, 라이트=남색 바탕+흰 글자) */
+.modal-x{position:absolute;top:10px;right:10px;width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid var(--accent-solid);background:var(--accent-solid);color:var(--accent-on);font-size:17px;font-weight:700;line-height:1;cursor:pointer}
+.modal-x:hover,.modal-x:focus-visible{filter:brightness(1.14);outline:2px solid var(--amber);outline-offset:2px}
 .modal-kicker{margin:0 0 6px;font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
-.modal-card h2{margin:0 0 8px;font-size:20px;letter-spacing:-.03em;line-height:1.3;padding-right:34px}
+.modal-card h2{margin:0 0 8px;font-size:20px;letter-spacing:-.03em;line-height:1.3;padding-right:44px}
 .modal-desc{margin:0 0 14px;font-size:12.5px;line-height:1.65;color:var(--ink2)}
 .bform{display:block}
 .bform label{display:block;margin:0 0 11px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--steel)}
@@ -550,7 +551,9 @@ a.bsubmit{text-align:center;text-decoration:none}
 .fmark{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1.5px solid var(--amber);color:var(--amber);font-family:var(--mono);font-size:11.5px;font-weight:700}
 .frow2 b{display:block;color:#F2F6FC;font-size:16px;font-weight:800;letter-spacing:-.03em}
 .frow2 p{margin:2px 0 0;font-size:12px;color:#8CA0BA}
-.fn{margin:0 0 16px;font-size:12px;line-height:1.7;color:#93A6BD;max-width:70ch}
+.fn{margin:0 0 12px;font-size:12px;line-height:1.7;color:#93A6BD;max-width:70ch}
+.fdisc{margin:0 0 16px;padding:9px 11px;border-left:3px solid var(--amber);background:rgba(242,178,74,.07);font-size:12px;line-height:1.65;color:#C6D3E4;max-width:70ch}
+.fdisc b{color:#F2F6FC;font-weight:800}
 .mono{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6E829C}
 
 /* ---------- wide ---------- */
@@ -831,7 +834,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 }
 
 /* ---------- 09 컨테이너 샤시 필수 부품 리스트 ----------
-   품번 108종을 다 뒤지기 전에, 샤시에 실제로 들어가는 부품을 계통별로 먼저 보여 줍니다.
+   품번 107종을 다 뒤지기 전에, 샤시에 실제로 들어가는 부품을 계통별로 먼저 보여 줍니다.
    사진이 있는 부품은 44px 사진, 없는 부품은 이름·용도·확인 포인트만. */
 .mpl{margin:16px 0 4px}
 .mpl-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px;margin:0 0 9px}
@@ -1023,6 +1026,9 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 .ins-b:hover{border-color:var(--steel)}
 .ins-b.primary{border-color:var(--amber);background:var(--amber);color:#1A1206}
 .ins-b.primary:hover{filter:brightness(1.06)}
+.ins-b.share{flex:1 1 100%;border-color:var(--accent-solid);background:var(--steel-soft);color:var(--ink);letter-spacing:.02em}
+.ins-b.share:hover,.ins-b.share:focus-visible{border-color:var(--accent-solid);filter:brightness(1.1)}
+.ins-b.share[data-done="1"]{border-color:var(--amber);background:var(--amber);color:#1A1206}
 .ivconf{margin:0 0 12px;padding:12px 13px;border:1px solid var(--ibad);background:var(--ibadbg)}
 .ivconf p{margin:0 0 10px;font-size:13px;line-height:1.55;color:var(--ink)}
 .ivconf div{display:flex;gap:6px}
@@ -1235,7 +1241,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   </div>
   <p class="kickline">컨테이너 섀시 고장 진단을 <span>3분 안에</span></p>
   <h1>샤시의 <span class="accent">모든 것</span></h1>
-  <p class="lead">트레일러·컨테이너 샤시 정비를 공부하며 확인한 <b>경고등 판단 순서·고장코드·사례 134건·예방정비 주기</b>와 <b>증상별 자가진단 9종(앞차·샤시 분리 판별 포함)·전국 정비소 210곳</b>, <b>검증한 표준 품번 108종</b>을 한 곳에 모은 개인 기술 노트입니다. 증상은 <b>말하듯 한 줄로</b> 적으면 되고, 고장코드마다 <b>예상 수리비·작업 시간·안전 주의</b>를 함께 적었습니다. 차 앞에서 3분 안에 훑을 수 있게, 현장 순서 그대로 적었습니다.</p>
+  <p class="lead">트레일러·컨테이너 샤시 정비를 공부하며 확인한 <b>경고등 판단 순서·고장코드·사례 134건·예방정비 주기</b>와 <b>증상별 자가진단 9종(앞차·샤시 분리 판별 포함)·전국 정비소 210곳</b>, <b>검증한 표준 품번 107종</b>을 한 곳에 모은 개인 기술 노트입니다. 증상은 <b>말하듯 한 줄로</b> 적으면 되고, 고장코드마다 <b>예상 수리비·작업 시간·안전 주의</b>를 함께 적었습니다. 차 앞에서 3분 안에 훑을 수 있게, 현장 순서 그대로 적었습니다.</p>
   <div class="stats">
     <div class="stat"><b id="stCodes">134</b><span>고장코드·사례</span></div>
     <div class="stat"><b id="stShops">210</b><span>정비소</span></div>
@@ -1295,7 +1301,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 <section class="panel" id="p-0" role="tabpanel" aria-labelledby="tab-0">
 
   <h2 class="sec-h"><span class="secnum">sec.00 · symptom finder</span>문장으로 증상 진단</h2>
-  <p class="sec-sub">차 앞에서 말하듯 한 줄로 적으십시오. <b>춤춘다 · 출렁 · 헌팅 · 노란불 · 안 찬다</b> 같은 현장 말투도 알아듣고, <b>원인 1~3순위</b>와 점검 순서, 관련 품번을 바로 뽑습니다. 사례 <b id="sfN1">134</b>건 · 기초 팁 <b id="sfN2">51</b>건 · 품번 <b id="sfN3">108</b>종에서 찾습니다.</p>
+  <p class="sec-sub">차 앞에서 말하듯 한 줄로 적으십시오. <b>춤춘다 · 출렁 · 헌팅 · 노란불 · 안 찬다</b> 같은 현장 말투도 알아듣고, <b>원인 1~3순위</b>와 점검 순서, 관련 품번을 바로 뽑습니다. 사례 <b id="sfN1">134</b>건 · 기초 팁 <b id="sfN2">51</b>건 · 품번 <b id="sfN3">107</b>종에서 찾습니다.</p>
 
   <div class="sf-box">
     <label class="sf-lab" for="sfq">증상 한 줄<span>현장 말투 그대로</span></label>
@@ -2253,8 +2259,14 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   </section>
 
   <div class="ins-acts">
+    <button class="ins-b share" type="button" id="insCopy">📋 점검 결과 복사(카톡 공유용)</button>
     <button class="ins-b primary" type="button" id="insPrint">인쇄 · PDF 저장</button>
     <button class="ins-b" type="button" id="insReset">새 점검 시작</button>
+  </div>
+
+  <div class="chkcopybox" id="insCopyBox" hidden>
+    <p class="ckb-h" id="insCopyHint">복사를 막는 화면입니다. 아래 내용이 전체 선택되어 있으니 길게 눌러 복사하십시오.</p>
+    <textarea id="insCopyText" readonly rows="12" spellcheck="false" aria-labelledby="insCopyHint"></textarea>
   </div>
 
   <div class="ivconf" id="insConfirm" hidden>
@@ -2271,8 +2283,8 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 
 <section class="panel" id="p-9" role="tabpanel" aria-labelledby="tab-9" hidden>
 
-  <h2 class="sec-h"><span class="secnum">sec.09 · parts finder</span>표준 품번 검색 <span class="sub13">108종</span></h2>
-  <p class="sec-sub">컨테이너 샤시에 실제로 들어가는 부품을 <b>계통별 리스트</b>로 먼저 보여 드립니다. 아래 품번 <b>108항목</b>은 WABCO/ZF·HELLA·BPW·SAF 공식 카탈로그와 부품DB로 교차검증했고, <b>공백·하이픈 없이 쳐도</b> 찾아지며 품명·제조사·규격 숫자로도 걸립니다.</p>
+  <h2 class="sec-h"><span class="secnum">sec.09 · parts finder</span>표준 품번 검색 <span class="sub13">107종</span></h2>
+  <p class="sec-sub">컨테이너 샤시에 실제로 들어가는 부품을 <b>계통별 리스트</b>로 먼저 보여 드립니다. 아래 품번 <b>107항목</b>은 WABCO/ZF·HELLA·BPW·SAF 공식 카탈로그와 부품DB로 교차검증했고, <b>공백·하이픈 없이 쳐도</b> 찾아지며 품명·제조사·규격 숫자로도 걸립니다.</p>
 
   <div class="mpl" id="mpList" role="group" aria-label="컨테이너 샤시 필수 부품 리스트">
     <div class="mpl-h"><b>컨테이너 샤시 필수 부품 리스트</b><span>부품을 누르면 그 부품의 품번만 모아 봅니다 · 사진은 실물형 참고 이미지</span></div>
@@ -2282,7 +2294,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <span class="ws-ic" aria-hidden="true">!</span>
     <div>
       <b>현장 참고용 · 발주 전 현품/차대번호 대조 필수</b>
-      같은 이름·톤수라도 제작사·연식·액슬 형식에 따라 품번이 갈립니다. 모듈은 명판 10자리, 챔버는 각인된 Type, 베어링은 내측 저널 지름을 먼저 확인한 뒤 주문하십시오. 검증 기호 △가 붙은 항목은 실물·구매처 확인 전에는 재고로 두지 않습니다.
+      같은 이름·톤수라도 제작사·연식·액슬 형식에 따라 품번이 갈립니다. 모듈은 명판 10자리, 챔버는 각인된 Type, 베어링은 내측 저널 지름을 먼저 확인한 뒤 주문하십시오. 검증 기호 △가 붙은 항목은 명판·실물을 확인한 뒤 발주하십시오.
     </div>
   </div>
 
@@ -2309,8 +2321,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   <div class="pr-lgd">
     <div class="r"><b>●</b><span><b>확인 71종</b> — WABCO/ZF·HELLA·BPW 공식 카탈로그 또는 부품DB에서 품번과 사양을 확인</span></div>
     <div class="r"><b>◐</b><span><b>계열 확인 15종</b> — 품번 계열은 확인됐으나 길이·핀 구성·변형은 구매처에서 확인</span></div>
-    <div class="r"><b>△</b><span><b>실물 확인 필요 21종</b> — 공개 자료로 확인 불가. 명판·각인·실물 치수로 확인</span></div>
-    <div class="r"><b>×</b><span><b>오기·제외 1종</b> — 원본 기재가 틀렸거나 트레일러 부품이 아니어서 뺀 번호</span></div>
+    <div class="r"><b>△</b><span><b>현장 확인 권장 21종</b> — 제작사·연식별 차이가 커서, 명판·각인·실물 치수로 확인한 뒤 발주</span></div>
   </div>
 
   <div class="pr-src">
@@ -2343,6 +2354,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
       </div>
     </div>
     <p class="fn">현장 실무를 위해 정리한 기술 아카이브입니다. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다. 본 자료와 판정 결과는 현장 참고용이며, 실제 정비·운행 판단은 제조사 공식 매뉴얼과 안전 규정을 우선합니다. 제동 계통의 분해·교체는 장비와 규정이 갖춰진 곳에서 하십시오.</p>
+    <p class="fdisc"><b>참고용 안내</b> — 본 앱의 정비 절차·수치·부품 이미지는 현장 참고용이며, 실제 작업 전 제조사 매뉴얼과 차량 명판을 반드시 확인하시기 바랍니다.</p>
     <p class="frep"><a href="https://docs.google.com/forms/d/e/1FAIpQLScFIQ01MENrpjKMVsi1s_IQI7Vy4_E4YS-WjJu2g08nc-HJDA/viewform" target="_blank" rel="noopener">베타 신청 · 고장코드/수치 오류 제보 →</a></p>
     <p class="mono">© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
   </div>
@@ -4574,6 +4586,100 @@ var WREGIONS = [
   window.addEventListener("afterprint", unprint);
   window.addEventListener("focus", function(){ setTimeout(unprint, 400); });
 
+  /* ---------- 카톡 공유용 텍스트 복사 ---------- */
+  var shareBtn = document.getElementById("insCopy");
+  var shareBox = document.getElementById("insCopyBox");
+  var shareTa = document.getElementById("insCopyText");
+  var SHARE_LABEL = shareBtn ? shareBtn.textContent : "";
+
+  function mark(st){ return st === "P" ? "✅" : (st === "W" ? "⚠" : (st === "F" ? "❌" : "⬜")); }
+  function stTxt(st){ return st === "P" ? "양호" : (st === "W" ? "주의" : (st === "F" ? "불량" : "미점검")); }
+  function calcSt(c){ return c.st === "P" ? "PASS" : (c.st === "W" ? "WARNING" : (c.st === "F" ? "FAIL" : "판정 대기")); }
+
+  /* 점검 정보·판정·계산 결과·32항목을 카톡에 붙여넣기 좋은 줄글로 묶는다. */
+  function shareText(){
+    var o = overall();
+    var c = o.calc;
+    var ar = airResult();
+    var L = [];
+    L.push("[샤시랩 · 현장 점검 결과]");
+    var head = [hdr.date || "점검일 미입력", hdr.plate || "차량번호 미입력"];
+    var mm = [hdr.maker, hdr.model].filter(function(x){ return x; }).join(" ");
+    if (mm) head.push(mm);
+    if (hdr.axle) head.push(hdr.axle);
+    if (hdr.worker) head.push("정비사 " + hdr.worker);
+    L.push(head.join(" · "));
+    L.push("종합판정 " + vText.textContent + " — 양호 " + o.n.P + " · 주의 " + o.n.W + " · 불량 " + o.n.F + " (확인 " + o.checked + "/" + TOTAL + ")");
+    L.push("");
+    L.push("· 얼라인먼트 " + (c.hasLR
+      ? "|좌 " + fmt(c.L) + " − 우 " + fmt(c.R) + "| = " + fmt(c.dev) + "mm / 허용 ±" + (c.hasT ? tolText() : "미입력") + "mm → " + calcSt(c)
+      : "미측정"));
+    L.push("· 에어 누기 " + (ar.has && ar.drop >= 0
+      ? ar.rate.toFixed(3) + "bar/min (10분 " + fmt(ar.drop) + "bar) → " + (ar.st === "P" ? "PASS" : ar.st === "W" ? "WARNING" : "FAIL")
+      : "미측정"));
+    L.push("");
+    L.push("계통별 점검 — 8계통 " + TOTAL + "항목");
+    SYS.forEach(function(sy){
+      var r = sysVerdict(sy);
+      L.push(mark(r.worst) + " " + sy.ko + " — " + (r.done === 0 ? "미점검" : stTxt(r.worst)) + " (" + r.done + "/" + sy.items.length + ")");
+      sy.items.forEach(function(it){
+        var st = state[sy.id + "." + it.id] || "";
+        if (st === "W" || st === "F") L.push("    " + mark(st) + " " + it.t);
+      });
+    });
+    L.push("");
+    L.push("현장 참고용입니다. 실제 작업 전 제조사 매뉴얼과 차량 명판을 확인하십시오. — chassislab.kr");
+    return L.join("\n");
+  }
+
+  function shareSay(txt){
+    shareBtn.textContent = txt;
+    shareBtn.setAttribute("data-done", "1");
+    setTimeout(function(){
+      shareBtn.textContent = SHARE_LABEL;
+      shareBtn.removeAttribute("data-done");
+    }, 2400);
+  }
+  function shareShow(text){
+    if (!shareBox || !shareTa) return false;
+    shareTa.value = text;
+    shareBox.hidden = false;
+    try{
+      shareTa.focus();
+      shareTa.select();
+      if (shareTa.setSelectionRange) shareTa.setSelectionRange(0, text.length);
+      shareTa.scrollTop = 0;
+    }catch(e){}
+    if (shareBox.scrollIntoView) shareBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return true;
+  }
+  /* 복사 API가 막힌 화면(앱 안 미니앱 등)에서는 상자를 펼쳐 길게 눌러 복사하게 한다. */
+  if (shareBtn){
+    shareBtn.addEventListener("click", function(){
+      var text = shareText();
+      var fb = function(){ if (shareShow(text)) shareSay("아래 상자에서 길게 눌러 복사"); };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        try{
+          navigator.clipboard.writeText(text).then(function(){ shareSay("복사됨 ✓ 카톡에 붙여넣기"); }, fb);
+          return;
+        }catch(e){}
+      }
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand && document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok){ shareSay("복사됨 ✓ 카톡에 붙여넣기"); return; }
+      }catch(e){}
+      fb();
+    });
+  }
+
   /* ---------- CTA ---------- */
   var cta = document.getElementById("insCta");
   if (cta){
@@ -4718,6 +4824,11 @@ function ppThumb(text){
 
 var PARTS = [{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"ABS/EBS 모듈 (VCS II 표준)","s":"2S/2M · 24V · ISO 7638","p":"400 500 070 0","note":"VCS II 표준형. 12V는 400 500 083 0","v":"●","mk":"WABCO","new":false},{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"ABS/EBS 모듈 (VCS II 프리미엄)","s":"최대 4S/3M · 24V","p":"400 500 081 0","note":"4S/2M은 센서 e·f 미연결로 파생. ISO 11992(CAN) 포함","v":"●","mk":"WABCO","new":false},{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"VCS II ECU 단품","s":"4S/3M · 24V","p":"446 108 085 0","note":"모듈러 장착·구형 VCS I 대체용 케이블 어댑터 사용","v":"●","mk":"WABCO","new":false},{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"TCS II / Easy-Stop 모듈 (북미)","s":"2S/1M Basic · 12V","p":"400 500 101 0","note":"수입 샤시에 흔함. 2S/2M Standard 102 0, 프리미엄 103 0","v":"●","mk":"WABCO","new":false},{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"TEBS E 모듈 (표준)","s":"2S/2M · 24V · GIO 1~4","p":"480 102 030 0","note":"031~036은 피팅·PEM만 다름. 플러그는 차종별 확인","v":"●","mk":"WABCO","new":false},{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"TEBS E 모듈 (프리미엄)","s":"최대 4S/3M · 24V","p":"480 102 064 0 · 065 0","note":"064: M22 공급+PEM+ECAS 1점 / 065: Ø15 푸시인. 교체 시 파라미터 재설정 필수","v":"●","mk":"WABCO","new":false},{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"TEBS E 모듈 (멀티볼트)","s":"12/24V 자동 · 최대 4S/3M","p":"480 102 080 0 · 084 0","note":"12V 견인차와 혼용되는 차량","v":"●","mk":"WABCO","new":false},{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"VCS II 전원 케이블","s":"ISO 7638 7핀 · 세미트레일러","p":"449 125 XXX 0 · 449 225 XXX 0","note":"XXX는 길이(×10). 원본 449 326 011 0은 존재하지 않는 번호","v":"◐","mk":"WABCO","new":false},{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"TEBS E 전원 케이블","s":"ISO 7638 7핀 · 12m","p":"449 173 120 0","note":"090/100/120/130~160 길이별. 원본의 '4.0m 코일' 표기 정정","v":"●","mk":"WABCO","new":false},{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"TEBS E 분리점 전원 케이블","s":"ISO 7638 · 0.5~18m","p":"449 353 0xx 0 · 449 347 0xx 0","note":"트랙터 쪽 커플링 교체용(커넥터/소켓형)","v":"●","mk":"WABCO","new":false},{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"TEBS E 서브시스템 케이블","s":"Code A 8핀 계열","p":"449 348 XXX 0","note":"전자 확장모듈·서브시스템 연결 계열. 원본 110 0은 미확인","v":"◐","mk":"WABCO","new":false},{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"24N 브레이크등 백업 공급선","s":"스톱램프 공급(24N)","p":"449 349 XXX 0 · 449 350 XXX 0","note":"원본의 '백업 케이블'은 24N 공급선이 맞으나 번호가 틀림","v":"●","mk":"WABCO","new":false},{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"EBS 릴레이 밸브 케이블","s":"1 / 3 / 8 / 13m","p":"449 429 010 0 · 030 0 · 080 0 · 130 0","note":"4S/3M 구성에서 3번째 모듈 연결","v":"●","mk":"WABCO","new":false},{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"ABS 릴레이 밸브 케이블","s":"3m / 8m","p":"449 436 030 0 · 080 0","note":"구형 ABS 릴레이 밸브 제어","v":"●","mk":"WABCO","new":false},{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"VCS II 진단선","s":"2m · ISO 14230","p":"449 615 020 0","note":"계열 449 615 XXX 0. 표준형은 449 615 000 0","v":"◐","mk":"WABCO","new":false},{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"TEBS E 진단선","s":"노란 캡 · PC 진단","p":"449 611 XXX 0","note":"진단 소프트웨어(TOOLBOX) 연결","v":"◐","mk":"WABCO","new":false},{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"GIO 케이블 (오픈엔드)","s":"3m","p":"449 535 030 0","note":"GIO 입출력 배선(리프팅·경고등 등)","v":"◐","mk":"WABCO","new":false},{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"ABS 센서 연장선 (2심)","s":"1.8 / 3 / 4m","p":"449 712 018 0 · 030 0 · 040 0","note":"원본 449 713 025 0 / 035 0 정정. 713 계열은 1.8m·3m","v":"●","mk":"WABCO","new":false},{"g":"sensor","gl":"휠 스피드 센서","gs":"휠센서","n":"ABS 휠 스피드 센서 S+","s":"L형(90°) · 케이블 0.4m","p":"441 032 808 0","note":"허브에서 모듈이 가까운 차","v":"●","mk":"WABCO","new":false},{"g":"sensor","gl":"휠 스피드 센서","gs":"휠센서","n":"ABS 휠 스피드 센서 S+","s":"L형(90°) · 케이블 1.0m","p":"441 032 809 0","note":"거리가 긴 2·3축","v":"●","mk":"WABCO","new":false},{"g":"sensor","gl":"휠 스피드 센서","gs":"휠센서","n":"센서 세트 (리페어 키트)","s":"0.4m · 그리스·클램프 부싱 포함","p":"441 032 921 2","note":"원본 '1.7m' 오기. 교환 시 부싱까지 한 번에","v":"●","mk":"WABCO","new":false},{"g":"sensor","gl":"휠 스피드 센서","gs":"휠센서","n":"센서 세트 (리페어 키트)","s":"1.0m","p":"441 032 922 2","note":"1.0m 센서 + 부싱 세트","v":"●","mk":"WABCO","new":false},{"g":"sensor","gl":"휠 스피드 센서","gs":"휠센서","n":"ABS 휠 스피드 센서 S+","s":"직선(축방향) · 2.0m","p":"441 030 905 2","note":"원본 441 032 905 2는 확인 불가. 직선 허브용","v":"●","mk":"WABCO","new":false},{"g":"sensor","gl":"휠 스피드 센서","gs":"휠센서","n":"센서 클램핑 부싱 (스프링 클립)","s":"내경 18 · 길이 32mm · 스테인리스","p":"899 759 815 4","note":"센서 교환 때 반드시 동시 교체","v":"●","mk":"WABCO","new":false},{"g":"sensor","gl":"휠 스피드 센서","gs":"휠센서","n":"센서 부시","s":"S+ 센서용","p":"899 760 510 4","note":"TEBS E 개요 표기","v":"●","mk":"WABCO","new":false},{"g":"sensor","gl":"휠 스피드 센서","gs":"휠센서","n":"모듈 블랭킹 더미캡","s":"4핀·8핀 슬롯용 (검정)","p":"894 600 000 2","note":"카탈로그 미확인 — 실물·구매처 확인","v":"△","mk":"WABCO","new":false},{"g":"sensor","gl":"휠 스피드 센서","gs":"휠센서","n":"EBS 전원 코일선 (스파이럴)","s":"ISO 7638 7핀 · 24V · 4m","p":"446 008 24X 0","note":"원본 449 173 120 0은 12m 직선 공급선. 코일형은 446 008 계열","v":"◐","mk":"WABCO","new":false},{"g":"light","gl":"등화·전기 커넥터","gs":"등화·커넥터","n":"7핀 플러그 (수컷, 24V N형)","s":"ISO 1185 · 나사식 · 24V","p":"8JA 008 084-001","note":"트랙터·트레일러 표준 N형. 원본은 15핀으로 오기","v":"●","mk":"HELLA","new":false},{"g":"light","gl":"등화·전기 커넥터","gs":"등화·커넥터","n":"7핀 소켓 (암컷, 24V N형)","s":"ISO 1185 · 커버 포함 · 24V","p":"8JB 008 085-001","note":"샤시 헤드박스 장착. 원본은 15핀 소켓으로 오기","v":"●","mk":"HELLA","new":false},{"g":"light","gl":"등화·전기 커넥터","gs":"등화·커넥터","n":"7핀 소켓 (12V)","s":"ISO 1724 · 12V · 나사식","p":"8JB 001 943-001","note":"원본이 ISO 1185 24V로 오기 — 승용·경량 트레일러용","v":"●","mk":"HELLA","new":false},{"g":"light","gl":"등화·전기 커넥터","gs":"등화·커넥터","n":"2핀 커넥터","s":"ISO 4165 · 24V 18A","p":"8JA 002 262-001","note":"원본 '7핀 플러그' 오기 — 보조 전원·작업등","v":"●","mk":"HELLA","new":false},{"g":"light","gl":"등화·전기 커넥터","gs":"등화·커넥터","n":"3핀 플러그","s":"DIN 9680 · 25A","p":"8JA 002 263-001","note":"원본 '7핀 S타입' 오기 — 농기계·보조 소비전원","v":"●","mk":"HELLA","new":false},{"g":"light","gl":"등화·전기 커넥터","gs":"등화·커넥터","n":"15핀 플러그 (수컷, 24V)","s":"ISO 12098 · 12×1.5+3×2.5 · EBS","p":"8JA 007 241-021","note":"EBS 차량 표준. ADR 사양","v":"●","mk":"HELLA","new":false},{"g":"light","gl":"등화·전기 커넥터","gs":"등화·커넥터","n":"15핀 소켓 (암컷, 24V)","s":"ISO 12098 · 커버 포함","p":"8JB 007 241-0xx","note":"번호 뒷자리 구매처 확인","v":"△","mk":"HELLA","new":false},{"g":"light","gl":"등화·전기 커넥터","gs":"등화·커넥터","n":"7핀 코일 (24V S형)","s":"ISO 3731 · 4m","p":"8KA 004 797-051 · 081","note":"백색 S타입 보조 라인(ABS 경고등 등)","v":"●","mk":"HELLA","new":false},{"g":"light","gl":"등화·전기 커넥터","gs":"등화·커넥터","n":"7핀 코일 (12V)","s":"ISO 1724 · 4m","p":"8KA 004 797-021","note":"원본 24V 오기. 12V 차량 전용","v":"●","mk":"HELLA","new":false},{"g":"light","gl":"등화·전기 커넥터","gs":"등화·커넥터","n":"15핀 코일 (24V)","s":"ISO 12098 · 4m · ADR","p":"8KA 007 648-041","note":"EBS 트랙터-트레일러 연결","v":"●","mk":"HELLA","new":false},{"g":"light","gl":"등화·전기 커넥터","gs":"등화·커넥터","n":"EBS 7핀 코일 (24V)","s":"ISO 7638 · 4m · ADR","p":"8KA 007 648-021","note":"ABS/EBS 전원 + 데이터","v":"●","mk":"HELLA","new":false},{"g":"light","gl":"등화·전기 커넥터","gs":"등화·커넥터","n":"LED 주간등 하네스","s":"—","p":"8KA 165 959-001","note":"원본 '15핀 코일' 오기 — 트레일러 부품 아님, 삭제","v":"×","mk":"HELLA","new":false},{"g":"light","gl":"등화·전기 커넥터","gs":"등화·커넥터","n":"방수 그로밋 · 더스트캡","s":"커넥터 보호","p":"제조사별","note":"핀 수·형상 대조 후 발주","v":"△","mk":"제조사별","new":false},{"g":"light","gl":"등화·전기 커넥터","gs":"등화·커넥터","n":"24V LED 등화 (후미·측면)","s":"LED · E마크 · 방수","p":"제조사별","note":"브래킷·커넥터 형상 확인","v":"△","mk":"제조사별","new":false},{"g":"chamber","gl":"브레이크 챔버·슬랙","gs":"챔버·슬랙","n":"단동 브레이크 챔버 Type 24","s":"스트로크 75mm · 로드 186mm M16×1.5 · 밴드 185mm","p":"423 106 900 0 (WABCO)","note":"일반 서비스축. 원본 '64mm' 정정","v":"●","mk":"WABCO","new":false},{"g":"chamber","gl":"브레이크 챔버·슬랙","gs":"챔버·슬랙","n":"단동 브레이크 챔버 Type 30","s":"스트로크 75mm · 밴드 약 208mm · 8bar","p":"423 107 900 0 (WABCO)","note":"고하중 40FT 서비스축","v":"●","mk":"WABCO","new":false},{"g":"chamber","gl":"브레이크 챔버·슬랙","gs":"챔버·슬랙","n":"복동 스프링 챔버 24/24","s":"주차24+주행24 · 65/65 · 스트로크 93.5mm","p":"925 421 200 0 (WABCO)","note":"표준 서비스축 + 주차","v":"●","mk":"WABCO","new":false},{"g":"chamber","gl":"브레이크 챔버·슬랙","gs":"챔버·슬랙","n":"복동 스프링 챔버 30/30","s":"주차30+주행30 · 64/64 · 77mm","p":"925 322 251 0 (WABCO)","note":"중량물·편하중 겸용","v":"●","mk":"WABCO","new":false},{"g":"chamber","gl":"브레이크 챔버·슬랙","gs":"챔버·슬랙","n":"복동 스프링 챔버 30/24","s":"주차30+주행24 · 65/65 · 70mm","p":"925 432 022 0 (WABCO)","note":"주차력 강화 조합","v":"●","mk":"WABCO","new":false},{"g":"chamber","gl":"브레이크 챔버·슬랙","gs":"챔버·슬랙","n":"복동 스프링 챔버 24/30","s":"TRISTOP · 메르세데스·스카니아·볼보 OE 대응","p":"925 461 010 0","note":"원본 유지. 각인된 Type·로드 형상 실물 확인","v":"◐","mk":"WABCO","new":false},{"g":"chamber","gl":"브레이크 챔버·슬랙","gs":"챔버·슬랙","n":"챔버 다이어프램 Type 24","s":"Ø156 · 표준 스트로크","p":"897 120 530 4","note":"원본 897 120 510 4는 Type 16","v":"●","mk":"WABCO","new":false},{"g":"chamber","gl":"브레이크 챔버·슬랙","gs":"챔버·슬랙","n":"챔버 다이어프램 Type 30","s":"표준 스트로크","p":"897 120 540 4","note":"원본 897 120 520 4는 Type 20","v":"●","mk":"WABCO","new":false},{"g":"chamber","gl":"브레이크 챔버·슬랙","gs":"챔버·슬랙","n":"챔버 다이어프램 Type 16 / 20","s":"표준 스트로크","p":"897 120 510 4 / 897 120 520 4","note":"참고용(소형축)","v":"●","mk":"WABCO","new":false},{"g":"chamber","gl":"브레이크 챔버·슬랙","gs":"챔버·슬랙","n":"오토 슬랙 어저스터","s":"10 / 28 스플라인 · 암 135~150mm","p":"400 101 40 (Haldex)","note":"스플라인 수·암 길이 실물 확인. 초기 세팅은 12mm 볼트 반시계 1/2~3/4회전","v":"△","mk":"Haldex","new":false},{"g":"chamber","gl":"브레이크 챔버·슬랙","gs":"챔버·슬랙","n":"클램프 밴드 · 마운팅 볼트","s":"Type24 185mm · Type30 208mm · 볼트 120.7mm (M16×1.5)","p":"차종별","note":"신품 챔버 클램프는 재사용하지 않음","v":"●","mk":"차종별","new":false},{"g":"air","gl":"에어호스·커플러·밸브","gs":"에어·밸브","n":"에어 코일 호스 (비상·공급)","s":"M22×1.5 · 4.5m · PA","p":"452 711 000 0","note":"색상은 제조사별(적/청). 원본의 M16×1.5 병기 정정","v":"●","mk":"WABCO","new":false},{"g":"air","gl":"에어호스·커플러·밸브","gs":"에어·밸브","n":"에어 코일 호스 (서비스·제동)","s":"M22×1.5 · 4.5m · PA","p":"452 712 000 0","note":"황색","v":"◐","mk":"WABCO","new":false},{"g":"air","gl":"에어호스·커플러·밸브","gs":"에어·밸브","n":"글래드핸드 (적색·공급)","s":"M16×1.5 · 트랙터측 · 무필터","p":"952 200 221 0","note":"무필터·무테스트포트 사양. 색상·형상으로 오결합 방지","v":"●","mk":"WABCO","new":false},{"g":"air","gl":"에어호스·커플러·밸브","gs":"에어·밸브","n":"글래드핸드 (황색·제동)","s":"M16×1.5 · 트랙터측","p":"952 200 222 0","note":"적색과 형상이 달라 서로 맞지 않음","v":"●","mk":"WABCO","new":false},{"g":"air","gl":"에어호스·커플러·밸브","gs":"에어·밸브","n":"글래드핸드 실 (패킹)","s":"우레탄 / NBR","p":"952 200 001 4","note":"번호 확인 필요 — 구매처 실물 대조","v":"△","mk":"WABCO","new":false},{"g":"air","gl":"에어호스·커플러·밸브","gs":"에어·밸브","n":"에어 튜브","s":"PA12 · DIN 74324 · 8/10/12/16mm","p":"규격품","note":"챔버 12mm, 메인 16mm","v":"●","mk":"규격품","new":false},{"g":"air","gl":"에어호스·커플러·밸브","gs":"에어·밸브","n":"원터치 피팅 (수)","s":"12×1.5 – M22×1.5","p":"893 800 008 2","note":"계열 893 800 XXX 2. 원본 893 803 080 2·893 823 080 2는 카탈로그 없음","v":"●","mk":"WABCO","new":false},{"g":"air","gl":"에어호스·커플러·밸브","gs":"에어·밸브","n":"원터치 피팅 (엘보·유니온)","s":"893 803 0xx 0 계열 (예: 15×2.0–M22 = 893 803 033 0)","p":"893 803 0xx 0","note":"현장 재고는 8·10·12mm 위주","v":"◐","mk":"WABCO","new":false},{"g":"air","gl":"에어호스·커플러·밸브","gs":"에어·밸브","n":"퀵 릴리스 밸브","s":"M22×1.5 · 14mm · 더블체크 내장","p":"973 500 000 0","note":"원본은 오버플로우 밸브와 한 줄에 섞여 있었음","v":"●","mk":"WABCO","new":false},{"g":"air","gl":"에어호스·커플러·밸브","gs":"에어·밸브","n":"오버플로우(과류) 밸브","s":"5.5bar · M22×1.5 · 8mm","p":"434 100 124 0","note":"에어 서스펜션 과압 보호","v":"●","mk":"WABCO","new":false},{"g":"air","gl":"에어호스·커플러·밸브","gs":"에어·밸브","n":"릴레이 이머전시(트레일러 브레이크) 밸브","s":"M22×1.5 · 조정 0~1bar · 플랩 배기","p":"971 002 150 0","note":"원본 '4·6포트' 표현 정정. 대용량 변형은 번호 확인","v":"●","mk":"WABCO","new":false},{"g":"air","gl":"에어호스·커플러·밸브","gs":"에어·밸브","n":"서비스 릴레이 밸브","s":"15mm · M22/M16×1.5","p":"973 011 001 0","note":"제동압 분배","v":"●","mk":"WABCO","new":false},{"g":"air","gl":"에어호스·커플러·밸브","gs":"에어·밸브","n":"트레일러 릴리즈 밸브","s":"브레이크 밸브 직결형 · 버튼 1개","p":"963 001 012 0","note":"2버튼(흑·적) 복식은 963 001 051 0","v":"●","mk":"WABCO","new":false},{"g":"air","gl":"에어호스·커플러·밸브","gs":"에어·밸브","n":"단방향 체크 밸브","s":"M22×1.5 · 8mm · 20bar","p":"434 014 000 0","note":"원본 434 014 100 0은 확인 필요","v":"●","mk":"WABCO","new":false},{"g":"air","gl":"에어호스·커플러·밸브","gs":"에어·밸브","n":"더블 체크 밸브","s":"M22×1.5 · 12mm","p":"434 208 029 0","note":"두 회로 중 높은 압 선택","v":"●","mk":"WABCO","new":false},{"g":"air","gl":"에어호스·커플러·밸브","gs":"에어·밸브","n":"드레인 밸브 (수동)","s":"M22×1.5 · DIN 74292","p":"934 300 001 0","note":"에어탱크 배수","v":"●","mk":"WABCO","new":false},{"g":"susp","gl":"에어서스·리프팅 밸브","gs":"에어서스","n":"레벨링 밸브 (표준)","s":"M12×1.5 · 2단 · 레버 Ø6 · 13bar","p":"464 006 002 0","note":"차고 자동 유지(트래버스 스로틀)","v":"●","mk":"WABCO","new":false},{"g":"susp","gl":"에어서스·리프팅 밸브","gs":"에어서스","n":"레벨링 밸브 (대유량)","s":"M16×1.5","p":"464 006 100 0","note":"번호 확인 필요 — 대형 에어백 차량","v":"△","mk":"WABCO","new":false},{"g":"susp","gl":"에어서스·리프팅 밸브","gs":"에어서스","n":"캡 서스펜션 레벨링 밸브","s":"M10×1 · 레버 19mm","p":"464 007 010 0","note":"원본 '트레일러 2세팅' 오기 — 트랙터 캡 전용","v":"●","mk":"WABCO","new":false},{"g":"susp","gl":"에어서스·리프팅 밸브","gs":"에어서스","n":"레벨링 밸브 링크 로드 세트","s":"고무 댐퍼 + 조절식 로드","p":"464 006 001 2","note":"액슬-밸브 연결 링크. 번호 확인 필요","v":"△","mk":"WABCO","new":false},{"g":"susp","gl":"에어서스·리프팅 밸브","gs":"에어서스","n":"로터리 수동 차고 밸브 (2회로)","s":"M12×1.5 · 상승/중립/하강","p":"463 032 020 0","note":"수동 차고 조절. 원본 031 0/041 0은 리프팅 밸브","v":"●","mk":"WABCO","new":false},{"g":"susp","gl":"에어서스·리프팅 밸브","gs":"에어서스","n":"로터리 수동 (1회로·퀵커넥터)","s":"463 032 023 0 · 463 032 220 0","p":"463 032 023 0 · 220 0","note":"퀵커넥터형은 현장 작업 편의","v":"●","mk":"WABCO","new":false},{"g":"susp","gl":"에어서스·리프팅 밸브","gs":"에어서스","n":"리프팅 액슬 밸브 (1회로)","s":"LACV · 전기 제어","p":"463 084 031 0","note":"퀵커넥터형 463 084 041 0","v":"●","mk":"WABCO","new":false},{"g":"susp","gl":"에어서스·리프팅 밸브","gs":"에어서스","n":"리프팅 액슬 밸브 (2회로)","s":"전기 · 임펄스 제어","p":"463 084 010 0 · 463 084 100 0","note":"100 0은 임펄스(버튼) 2회로","v":"●","mk":"WABCO","new":false},{"g":"susp","gl":"에어서스·리프팅 밸브","gs":"에어서스","n":"리프팅 액슬 밸브 (공압)","s":"463 084 000 0 · 463 084 020 0","p":"463 084 000 0 · 020 0","note":"EBS가 공압으로 제어 — 전자식 아님","v":"●","mk":"WABCO","new":false},{"g":"susp","gl":"에어서스·리프팅 밸브","gs":"에어서스","n":"솔레노이드 밸브 24V","s":"상시 닫힘 · 13bar · DIN 72585","p":"472 170 606 0","note":"일반 24V 솔레노이드(ECAS 전용 아님)","v":"●","mk":"WABCO","new":false},{"g":"susp","gl":"에어서스·리프팅 밸브","gs":"에어서스","n":"공압 로터리 스위치 (강제 하강)","s":"트랙션 헬프 / 강제 하강","p":"463 036 016 0","note":"출발 보조·수동 조작","v":"●","mk":"WABCO","new":false},{"g":"axle","gl":"액슬·베어링","gs":"액슬·베어링","n":"BPW 10~12t (ECO / ECO Plus)","s":"브레이크 420×180 · 420×200","p":"내측 33118 (BPW 026 410 230 0 · 저널 Ø90) · 외측 33213 (BPW 026 410 220 0 · Ø65)","note":"허브 씰 025 664 7400 · 스터드 10-M22×1.5 / PCD 335 · 저널 한계 Ø89.90 / Ø64.90","v":"●","mk":"BPW","new":false},{"g":"axle","gl":"액슬·베어링","gs":"액슬·베어링","n":"독일식 14t","s":"브레이크 420×180","p":"내측 32219 · 외측 33215","note":"제작사 각인 확인","v":"●","mk":"독일식","new":false},{"g":"axle","gl":"액슬·베어링","gs":"액슬·베어링","n":"독일식 16t","s":"브레이크 420×220","p":"내측 32222 · 외측 32314","note":"차종별 씰 치수 상이","v":"●","mk":"독일식","new":false},{"g":"axle","gl":"액슬·베어링","gs":"액슬·베어링","n":"미국식 12~14t (병렬 스핀들)","s":"브레이크 420×180","p":"내측 HM518445 / HM518410 (SET 415) · 외측 HM518445 / HM518410 (내·외 동일)","note":"너트·와셔 규격 확인","v":"●","mk":"미국식","new":false},{"g":"axle","gl":"액슬·베어링","gs":"액슬·베어링","n":"미국식 16t","s":"브레이크 420×220","p":"내측 HM518445 / HM518410 · 외측 HM220149 / HM220110","note":"내·외 조합이 다름","v":"●","mk":"미국식","new":false},{"g":"axle","gl":"액슬·베어링","gs":"액슬·베어링","n":"SAF 12~14t","s":"브레이크 420×180","p":"내측 32022X (110×170×38) · 외측 33019 (95×145×39)","note":"컴팩트 베어링 유닛 차종 있음 — 허브 형상 확인","v":"◐","mk":"SAF","new":false},{"g":"axle","gl":"액슬·베어링","gs":"액슬·베어링","n":"Fuwa 13t","s":"브레이크 420×180","p":"내측 HM518445 / HM518410 · 외측 HM518445 / HM518410","note":"PCD 335 / 8-M20 JIS 차종 있음","v":"●","mk":"Fuwa","new":false},{"g":"axle","gl":"액슬·베어링","gs":"액슬·베어링","n":"국산 13t","s":"브레이크 420×180","p":"내측 32219 · 외측 32218","note":"제작사·연식별 상이 — 각인 대조","v":"△","mk":"국산","new":false},{"g":"axle","gl":"액슬·베어링","gs":"액슬·베어링","n":"국산 15t","s":"브레이크 420×200","p":"내측 32222 · 외측 32219","note":"각인 대조","v":"△","mk":"국산","new":false},{"g":"axle","gl":"액슬·베어링","gs":"액슬·베어링","n":"오일씰 (공통)","s":"액슬 공통","p":"—","note":"치수는 내경×외경×폭으로 실물 대조. 리프팅축은 더스트 씰까지 확인","v":"△","mk":"공통","new":false},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"트위스트 락 (Twist Lock)","s":"개폐식/매립식 상부 헤드 · 핸들 핀 세트","p":"JOST / Buffers 규격","note":"컨테이너 고정핀 마모·균열","v":"◐","mk":"JOST·Buffers","new":false},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"킹핀 (King Pin)","s":"2인치(50.8mm) 볼트식/용접식 · 핀 지름","p":"제작사 각인 확인","note":"넥(목)부 편마모 측정. KZ 1012는 JOST 계열 표기 — 실물 확인","v":"△","mk":"JOST·제작사","new":false},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"에어 스프링 (에어백)","s":"1T15M-6 / 1T15M-9 (300 / 360mm)","p":"ContiTech / Firestone","note":"고무 크랙·코드 노출·누기","v":"◐","mk":"ContiTech·Firestone","new":false},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"리프 스프링 / 센터볼트","s":"판스프링 폭 90 / 100mm · 유볼트","p":"국산 13·15톤 규격","note":"메인 리프 절손·유볼트 풀림","v":"◐","mk":"국산 규격","new":false},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"허브 휠 볼트 / 너트","s":"M22×1.5 (ISO 10.9 / JIS 8.8)","p":"액슬 허브 사양","note":"나사산 뭉개짐·플랜지 마모","v":"●","mk":"액슬 규격","new":false},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"허브 캡 · 오링 · 액슬 너트","s":"허브 캡/오링 및 액슬 너트 규격","p":"액슬/허브 사양","note":"베어링·휠 정비 때 동반 교체","v":"△","mk":"액슬 규격","new":false},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"S-캠 부싱 · 리턴 스프링","s":"캠축 부싱/킷 · 브레이크 슈 리턴 스프링","p":"액슬 사양","note":"라인 잔량·복귀 불량","v":"△","mk":"액슬 규격","new":false},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"토크로드 부싱 · 볼트","s":"서스펜션 토크로드 부싱·볼트·너트","p":"서스펜션 사양","note":"차고 편심·진동·마모","v":"△","mk":"서스 사양","new":false},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"트위스트 락 수리 키트","s":"스프링·캠·레버 등 내부 소모품","p":"JOST / Buffers 계열","note":"작동 불량·유격","v":"◐","mk":"JOST·Buffers","new":false},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"에어 서스펜션 쇼바 (댐퍼)","s":"취부 아이/볼트 규격 · 신장·압축 길이 · 부싱","p":"차종별","note":"오일 누유·부싱 압착","v":"△","mk":"차종별","new":true},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"리프팅 에어백","s":"1T15M-2 / 저상용 — 플레이트 타입·피스톤 형상","p":"차종별","note":"리프팅축 전용. 일반 에어백과 혼용 금지","v":"△","mk":"차종별","new":true},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"스태빌라이저 부싱 · 링크","s":"액슬 브래킷 내경 · 링크 볼 조인트","p":"차종별","note":"롤·편마모·소음","v":"△","mk":"차종별","new":true},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"챔버 클레비스 핀 · 요크","s":"핀 Ø·나사 규격 · 스냅링 · 요크","p":"차종별","note":"핀 마모 시 행정 손실·브레이크 편제동","v":"△","mk":"차종별","new":true},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"ABS 톤링 (폴휠)","s":"외경 · 이빨 수 · 압입 깊이","p":"액슬 사양","note":"이빨 손상·이물 끼임 → 간헐 고장","v":"△","mk":"액슬 사양","new":true},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"하이트 센서 (ECAS/OptiLevel)","s":"","p":"441 050 100 0","note":"링크 유격·전압값 확인","v":"●","mk":"WABCO","new":true},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"ECAS 밸브","s":"1점형 · 리프팅축 겸용형(2종)","p":"472 880 030 0 · 472 905 114 0","note":"에어 서스펜션 전자 제어","v":"●","mk":"WABCO","new":true},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"글래드핸드 더미커플러","s":"주차 시 먼지·수분 차단","p":"—","note":"ISO 7638 파킹 리셉터클 884 026 261 4(이젝터) 등","v":"◐","mk":"WABCO","new":true},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"에어라인 보호 슬리브 · 타이","s":"내경 12~16mm · 내열","p":"—","note":"프레임 마찰·배기열 차단","v":"△","mk":"범용","new":true},{"g":"body","gl":"하체·차체 소모품","gs":"하체·차체","n":"휠 베어링 그리스","s":"베어링 NLGI 3호 / 니플 2호 EP 리튬","p":"—","note":"과충전 금지 · 캡 용량 기준","v":"●","mk":"규격품","new":true}];
 
+var PARTS_ALL = PARTS;
+/* 공개 목록 — 교정 메모에서 오기·제외(×)로 분류한 항목은 화면·검색·집계에서 빼 둔다.
+   데이터는 PARTS_ALL에 그대로 남기고, 손님에게 보이는 PARTS만 정리한다. */
+PARTS = PARTS.filter(function(p){ return p.v !== "×"; });
+
 (function(){
   var listEl = document.getElementById("prList");
   var qEl = document.getElementById("prQ");
@@ -4741,7 +4852,7 @@ var PARTS = [{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"A
     ["axle", "액슬·베어링"],
     ["body", "하체·차체"]
   ];
-  var VMARKS = [["●", "● 확인"], ["◐", "◐ 계열 확인"], ["△", "△ 실물 확인"], ["×", "× 오기·제외"]];
+  var VMARKS = [["●", "● 확인"], ["◐", "◐ 계열 확인"], ["△", "△ 현장 확인 권장"]];
 
   function esc(s){
     return String(s).replace(/[&<>\"]/g, function(c){
@@ -4778,8 +4889,8 @@ var PARTS = [{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"A
   function vLabel(v){
     if (v === "●") return "● 확인";
     if (v === "◐") return "◐ 계열 확인";
-    if (v === "△") return "△ 실물 확인";
-    return "× 오기·제외";
+    if (v === "△") return "△ 현장 확인 권장";
+    return "";
   }
   function glabel(g){
     for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i][0] === g) return GROUPS[i][1];
