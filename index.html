@@ -843,12 +843,12 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 .mpl-gt{font-size:13px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
 .mpl-gd{font-size:10.5px;font-weight:600;letter-spacing:-.02em;color:var(--muted)}
 .mpl-gs{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap}
-.mpl-r{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;gap:10px;width:100%;margin:0;padding:9px 12px;border:0;border-top:1px dashed var(--line);background:none;font:inherit;text-align:left;color:inherit;cursor:pointer}
+.mpl-r{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start;gap:10px;width:100%;margin:0;padding:9px 12px;border:0;border-top:1px dashed var(--line);background:none;font:inherit;text-align:left;color:inherit;cursor:pointer}
 .mpl-r:first-of-type{border-top:0}
 .mpl-r:hover,.mpl-r:focus-visible{background:var(--amber-bg);outline:0}
 .mpl-r[data-on="1"]{background:var(--amber-bg)}
 .mpl-r.noimg{grid-template-columns:minmax(0,1fr);padding-left:14px}
-.mpl-th{display:block;width:44px;height:44px;padding:2px;border:1px solid var(--line);border-radius:9px;background:#fff;overflow:hidden}
+.mpl-th{display:block;width:48px;height:48px;padding:2px;border:1px solid var(--line);border-radius:9px;background:#fff;overflow:hidden}
 .mpl-th picture{display:block;width:100%;height:100%}
 .mpl-th img{display:block;width:100%;height:100%;object-fit:contain}
 .mpl-tx{min-width:0}
@@ -862,6 +862,11 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   .mpl-r.noimg{padding-left:12px}
   .mpl-nm{font-size:12.4px}
   .mpl-gd{display:none}
+}
+@media (min-width:900px){
+  #mpList{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:start}
+  #mpList .mpl-h,#mpList .mpl-ft{grid-column:1 / -1}
+  #mpList .mpl-g{margin:8px 0 0}
 }
 
 /* 탭이 9개 — 좁은 화면에서는 번호를 빼고 이름만 */
@@ -4670,7 +4675,7 @@ var MPL = [
 function mpTile(f){
   return '<span class="mpl-th"><picture>' +
     '<source type="image/webp" srcset="' + PP_IMG + f + '.webp">' +
-    '<img src="' + PP_IMG + f + '.png" alt="" width="44" height="44" loading="lazy" decoding="async">' +
+    '<img src="' + PP_IMG + f + '.png" alt="" width="48" height="48" loading="lazy" decoding="async">' +
     '</picture></span>';
 }
 function ppTile(it){
@@ -4795,7 +4800,7 @@ var PARTS = [{"g":"ebs","gl":"ABS·EBS 모듈·하네스","gs":"ABS·EBS","n":"A
         MPK[key] = it;
         h += '<button class="mpl-r' + (it.img ? "" : " noimg") + '" type="button" data-mp="' + key + '">' +
              (it.img ? mpTile(it.img) : "") +
-             '<span class="mpl-tx"><span class="mpl-nm">' + esc(it.n) + (it.img ? "·사진" : "") + "</span>" +
+             '<span class="mpl-tx"><span class="mpl-nm">' + esc(it.n) + (it.img ? "<em>사진</em>" : "") + "</span>" +
              '<span class="mpl-u">' + esc(it.u) + "</span>" +
              '<span class="mpl-s">' + esc(it.s) + "</span></span></button>";
       });
