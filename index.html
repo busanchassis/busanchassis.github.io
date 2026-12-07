@@ -297,15 +297,21 @@ table.dmenu{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;bac
   background:var(--navy);color:#DCE6F3;font-family:var(--mono);font-size:9.5px;font-weight:700;
   letter-spacing:.12em;text-align:left;padding:7px 9px;
 }
-.dmenu td{padding:7px 9px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.dmenu td{padding:7px 9px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;word-break:keep-all;overflow-wrap:break-word}
 .dmenu tr:last-child td{border-bottom:0}
-.dmenu td:first-child{font-weight:700;color:var(--steel);width:35%}
-.dmenu td:last-child{width:58px;text-align:right;white-space:nowrap}
-@media (max-width:400px){
-  table.dmenu{font-size:12px}
-  .dmenu th,.dmenu td{padding:6px 7px}
-  .dmenu td:first-child{width:37%}
-  .dmenu td:last-child{width:46px}
+.dmenu td:first-child{font-weight:700;color:var(--steel);width:31%}
+.dmenu td:last-child{width:52px;text-align:right;white-space:nowrap}
+@media (max-width:520px){
+  /* 좁은 화면: 메뉴 이름 · PIN을 한 줄, 설명은 아래 전체 폭 */
+  table.dmenu{display:block;border-collapse:separate;table-layout:auto;background:transparent}
+  table.dmenu thead{display:none}
+  table.dmenu tbody{display:block}
+  table.dmenu tr{display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding:9px 10px;border-bottom:1px solid var(--line);background:var(--sheet)}
+  table.dmenu tr:last-child{border-bottom:0}
+  .dmenu td{display:block;padding:0;border:0}
+  .dmenu td:first-child{grid-column:1;width:auto;font-size:13px;line-height:1.35}
+  .dmenu td:last-child{grid-column:2;grid-row:1;width:auto;white-space:nowrap;text-align:right;font-size:11px;color:var(--muted);padding-top:2px}
+  .dmenu td:nth-child(2){grid-column:1 / -1;font-size:12.5px;line-height:1.55}
 }
 
 /* ---------- lifting axle set (Tab 5) ---------- */
@@ -1533,15 +1539,17 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
       <p>진단기는 파라미터를 고치는 도구만이 아닙니다. <b>고장코드 이력</b>을 읽고, <b>실시간 값</b>으로 배선과 기계를 가르고, <b>강제 구동</b>으로 혼자서도 밸브를 시험하고, <b>초기 셋업</b>으로 램프를 끄고, <b>ODR·Notebook</b>으로 근거를 남기는 데까지가 한 벌입니다.</p>
 
       <table class="dmenu">
-        <tr><th>메뉴</th><th>하는 일</th><th>PIN</th></tr>
-        <tr><td><b>Messages</b><br>Diagnostic memory</td><td>현재(빨강)·과거(파랑) 고장코드, 발생 횟수와 주행거리</td><td>없이</td></tr>
-        <tr><td><b>Measured values</b></td><td>공급압·제동압, 축 하중·에어백 압력, 휠스피드, 하이트 TT</td><td>없이</td></tr>
-        <tr><td><b>Actuation</b></td><td>모듈레이터·LACV·ECAS 솔레노이드·경고등 강제 작동</td><td>없이<br>(정차)</td></tr>
-        <tr><td><b>Start-up</b></td><td>파라미터·압력·리던던시·휠센서 할당·경고등 5단계</td><td>쓰기만</td></tr>
+        <thead><tr><th>메뉴</th><th>하는 일</th><th>PIN</th></tr></thead>
+        <tbody>
+        <tr><td><b>Messages</b><br>Diagnostic memory</td><td>현재(빨강) · 과거(파랑) 코드, 발생 횟수 · 주행거리</td><td>없이</td></tr>
+        <tr><td><b>Measured values</b></td><td>공급압 · 제동압, 축 하중 · 에어백, 휠스피드, 하이트 TT</td><td>없이</td></tr>
+        <tr><td><b>Actuation</b></td><td>모듈레이터 · LACV · ECAS 솔레노이드 · 경고등 강제 작동</td><td>없이<br>(정차)</td></tr>
+        <tr><td><b>Start-up</b></td><td>파라미터 · 압력 · 리던던시 · 휠센서 할당 · 경고등 5단계</td><td>쓰기만</td></tr>
         <tr><td><b>System → Parameter</b></td><td>(1)~(11) 탭 설정, Write to ECU / Write to file</td><td>필요</td></tr>
-        <tr><td><b>System → Calibrate<br>the height sensors</b></td><td>3점 차고 — Normal·Upper·Lower 저장</td><td>PIN 2</td></tr>
-        <tr><td><b>ODR</b></td><td>통계·주행 누적·히스토그램·이벤트(진단 메시지 포함)</td><td>없이</td></tr>
-        <tr><td><b>Tools → Notebook</b></td><td>정비 이력 메모 읽기·쓰기</td><td>없이</td></tr>
+        <tr><td><b>System → Calibrate<br>height sensors</b></td><td>3점 차고 — Normal · Upper · Lower</td><td>PIN 2</td></tr>
+        <tr><td><b>ODR</b></td><td>통계 · 주행 누적 · 히스토그램 · 이벤트</td><td>없이</td></tr>
+        <tr><td><b>Tools → Notebook</b></td><td>정비 이력 메모 읽기 · 쓰기</td><td>없이</td></tr>
+        </tbody>
       </table>
 
       <span class="tagline n">현장 순서 — 이 여섯 걸음이면 끝난다</span>
