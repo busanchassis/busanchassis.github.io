@@ -1,0 +1,268 @@
+{
+  "schema": "chassislab.recalls_pending/1",
+  "generated_at": "2026-12-09T06:48:25+09:00",
+  "generated_by": "scripts/fetch_recalls.py",
+  "sources": [
+    {
+      "key": "recall",
+      "label": "리콜현황",
+      "url": "https://www.car.go.kr/ri/stat/list.do",
+      "status": "ok",
+      "detail": "",
+      "total": 4579,
+      "scanned": 63,
+      "matched": 18
+    },
+    {
+      "key": "free_repair",
+      "label": "무상점검·수리",
+      "url": "https://www.car.go.kr/ri/grts/list.do",
+      "status": "ok",
+      "detail": "",
+      "total": 4209,
+      "scanned": 110,
+      "matched": 4
+    }
+  ],
+  "item_count": 12,
+  "new_count": 0,
+  "items": [
+    {
+      "id": "free_repair:4906",
+      "board": "free_repair",
+      "board_label": "무상점검·수리",
+      "kind": "무상수리",
+      "ctype": "O",
+      "title": "[KGM커머셜] E-화이버드 등 4차종 - 조향력 보조 구동모터 제어 소프트웨어 관련 무상수리",
+      "source": "국토교통부",
+      "date": "2026-12-03",
+      "url": "https://www.car.go.kr/ri/grts/list.do",
+      "raw_gid": "4906",
+      "maker": "KGM커머셜",
+      "product": "E-화이버드 등 4차종",
+      "defect": "조향력 보조 구동모터 제어 소프트웨어 관련 무상수리",
+      "matched": [
+        "KGM커머셜"
+      ],
+      "first_seen": "2026-12-09T06:44:04+09:00"
+    },
+    {
+      "id": "free_repair:4901",
+      "board": "free_repair",
+      "board_label": "무상점검·수리",
+      "kind": "무상수리",
+      "ctype": "O",
+      "title": "[현대] 엑시언트 - 리타더 레버 관련 무상수리",
+      "source": "국토교통부",
+      "date": "2026-12-01",
+      "url": "https://www.car.go.kr/ri/grts/list.do",
+      "raw_gid": "4901",
+      "maker": "현대",
+      "product": "엑시언트",
+      "defect": "리타더 레버 관련 무상수리",
+      "matched": [
+        "엑시언트"
+      ],
+      "first_seen": "2026-12-09T06:44:04+09:00"
+    },
+    {
+      "id": "free_repair:4879",
+      "board": "free_repair",
+      "board_label": "무상점검·수리",
+      "kind": "무상수리",
+      "ctype": "O",
+      "title": "[볼보트럭] FH 트랙터 등 3차종 - 엔진 제어 유닛 소프트웨어 관련 무상수리",
+      "source": "국토교통부",
+      "date": "2026-11-13",
+      "url": "https://www.car.go.kr/ri/grts/list.do",
+      "raw_gid": "4879",
+      "maker": "볼보트럭",
+      "product": "FH 트랙터 등 3차종",
+      "defect": "엔진 제어 유닛 소프트웨어 관련 무상수리",
+      "matched": [
+        "볼보트럭",
+        "트랙터"
+      ],
+      "first_seen": "2026-12-09T06:44:04+09:00"
+    },
+    {
+      "id": "free_repair:4878",
+      "board": "free_repair",
+      "board_label": "무상점검·수리",
+      "kind": "무상수리",
+      "ctype": "O",
+      "title": "[볼보트럭[ FH 트랙터 등 3차종 - 전자식 제동 시스템(EBS) 소프트웨어 관련 무상수리",
+      "source": "국토교통부",
+      "date": "2026-11-13",
+      "url": "https://www.car.go.kr/ri/grts/list.do",
+      "raw_gid": "4878",
+      "maker": "",
+      "product": "[볼보트럭[ FH 트랙터 등 3차종",
+      "defect": "전자식 제동 시스템(EBS) 소프트웨어 관련 무상수리",
+      "matched": [
+        "볼보트럭",
+        "트랙터"
+      ],
+      "first_seen": "2026-12-09T06:44:04+09:00"
+    },
+    {
+      "id": "recall:6273",
+      "board": "recall",
+      "board_label": "리콜현황",
+      "kind": "리콜",
+      "ctype": "O",
+      "title": "[차봇모터스] 닷지램1500 - 트레일러 연결 모듈 관련 리콜",
+      "source": "국토교통부",
+      "date": "2026-11-02",
+      "url": "https://www.car.go.kr/ri/stat/list.do",
+      "raw_gid": "6273",
+      "maker": "차봇모터스",
+      "product": "닷지램1500",
+      "defect": "트레일러 연결 모듈 관련 리콜",
+      "matched": [
+        "트레일러"
+      ],
+      "first_seen": "2026-12-09T06:44:04+09:00"
+    },
+    {
+      "id": "recall:6384",
+      "board": "recall",
+      "board_label": "리콜현황",
+      "kind": "리콜",
+      "ctype": "O",
+      "title": "[현대] 일렉시티 이층전기버스 - 중문 상단부 및 다른 차체(프레임) 관련 리콜",
+      "source": "국토교통부",
+      "date": "2026-09-30",
+      "url": "https://www.car.go.kr/ri/stat/list.do",
+      "raw_gid": "6384",
+      "maker": "현대",
+      "product": "일렉시티 이층전기버스",
+      "defect": "중문 상단부 및 다른 차체(프레임) 관련 리콜",
+      "matched": [
+        "버스",
+        "일렉시티"
+      ],
+      "first_seen": "2026-12-09T06:44:04+09:00"
+    },
+    {
+      "id": "recall:6266",
+      "board": "recall",
+      "board_label": "리콜현황",
+      "kind": "리콜",
+      "ctype": "O",
+      "title": "[현대] 일렉시티 등 2차종 - 배터리관리시스템(BMS) 관련 리콜 중대리콜(화재위험)",
+      "source": "국토교통부",
+      "date": "2026-06-09",
+      "url": "https://www.car.go.kr/ri/stat/list.do",
+      "raw_gid": "6266",
+      "maker": "현대",
+      "product": "일렉시티 등 2차종",
+      "defect": "배터리관리시스템(BMS) 관련 리콜 중대리콜(화재위험)",
+      "matched": [
+        "일렉시티"
+      ],
+      "first_seen": "2026-12-09T06:44:04+09:00"
+    },
+    {
+      "id": "recall:6129",
+      "board": "recall",
+      "board_label": "리콜현황",
+      "kind": "리콜",
+      "ctype": "O",
+      "title": "[현대] 일렉시티 이층전기버스 - 중문 상단부 차체 관련 리콜",
+      "source": "국토교통부",
+      "date": "2026-04-20",
+      "url": "https://www.car.go.kr/ri/stat/list.do",
+      "raw_gid": "6129",
+      "maker": "현대",
+      "product": "일렉시티 이층전기버스",
+      "defect": "중문 상단부 차체 관련 리콜",
+      "matched": [
+        "버스",
+        "일렉시티"
+      ],
+      "first_seen": "2026-12-09T06:44:04+09:00"
+    },
+    {
+      "id": "recall:6092",
+      "board": "recall",
+      "board_label": "리콜현황",
+      "kind": "리콜",
+      "ctype": "O",
+      "title": "[스카니아] 스카니아 카고 등 2차종 - 스파이럴 핀 관련 리콜",
+      "source": "국토교통부",
+      "date": "2026-03-27",
+      "url": "https://www.car.go.kr/ri/stat/list.do",
+      "raw_gid": "6092",
+      "maker": "스카니아",
+      "product": "스카니아 카고 등 2차종",
+      "defect": "스파이럴 핀 관련 리콜",
+      "matched": [
+        "스카니아",
+        "카고"
+      ],
+      "first_seen": "2026-12-09T06:44:04+09:00"
+    },
+    {
+      "id": "recall:6075",
+      "board": "recall",
+      "board_label": "리콜현황",
+      "kind": "리콜",
+      "ctype": "O",
+      "title": "[볼보트럭] FH 전기카고 - 절연저항 모니터링 장치 관련 리콜 중대리콜(화재위험)",
+      "source": "국토교통부",
+      "date": "2026-03-12",
+      "url": "https://www.car.go.kr/ri/stat/list.do",
+      "raw_gid": "6075",
+      "maker": "볼보트럭",
+      "product": "FH 전기카고",
+      "defect": "절연저항 모니터링 장치 관련 리콜 중대리콜(화재위험)",
+      "matched": [
+        "볼보트럭",
+        "카고"
+      ],
+      "first_seen": "2026-12-09T06:44:04+09:00"
+    },
+    {
+      "id": "recall:6074",
+      "board": "recall",
+      "board_label": "리콜현황",
+      "kind": "리콜",
+      "ctype": "O",
+      "title": "[스카니아] 스카니아 카고 -접이식 발판 관련 리콜",
+      "source": "국토교통부",
+      "date": "2026-03-11",
+      "url": "https://www.car.go.kr/ri/stat/list.do",
+      "raw_gid": "6074",
+      "maker": "스카니아",
+      "product": "스카니아 카고 -접이식 발판 관련 리콜",
+      "defect": "",
+      "matched": [
+        "스카니아",
+        "카고"
+      ],
+      "first_seen": "2026-12-09T06:44:04+09:00"
+    },
+    {
+      "id": "recall:6000",
+      "board": "recall",
+      "board_label": "리콜현황",
+      "kind": "리콜",
+      "ctype": "O",
+      "title": "[볼보] FH 카고 - 앞차축 고정볼트 관련 리콜",
+      "source": "국토교통부",
+      "date": "2026-01-16",
+      "url": "https://www.car.go.kr/ri/stat/list.do",
+      "raw_gid": "6000",
+      "maker": "볼보",
+      "product": "FH 카고",
+      "defect": "앞차축 고정볼트 관련 리콜",
+      "matched": [
+        "차축",
+        "카고"
+      ],
+      "first_seen": "2026-12-09T06:44:04+09:00"
+    }
+  ],
+  "note": "두부(비서) 검수용 파일입니다. index.html 반영 후 해당 항목을 이 파일에서 지우면 다음 실행부터 다시 올라오지 않습니다(recalls_seen.json 기준)."
+}

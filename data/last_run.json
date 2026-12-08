@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-09T06:48:25+09:00",
+  "new_count": 0,
+  "item_count": 12,
+  "sources": [
+    {
+      "key": "recall",
+      "label": "리콜현황",
+      "url": "https://www.car.go.kr/ri/stat/list.do",
+      "status": "ok",
+      "detail": "",
+      "total": 4579,
+      "scanned": 63,
+      "matched": 18
+    },
+    {
+      "key": "free_repair",
+      "label": "무상점검·수리",
+      "url": "https://www.car.go.kr/ri/grts/list.do",
+      "status": "ok",
+      "detail": "",
+      "total": 4209,
+      "scanned": 110,
+      "matched": 4
+    }
+  ],
+  "exit": "ok"
+}
