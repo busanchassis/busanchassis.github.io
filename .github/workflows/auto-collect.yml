@@ -1,4 +1,4 @@
-Name: 샤시랩 자동 수집
+name: 샤시랩 자동 수집
 
 on:
   schedule:
