@@ -1,0 +1,126 @@
+Name: 샤시랩 자동 수집
+
+on:
+  schedule:
+    - cron: "0 23 * * 0" # 월 08:00 KST
+    - cron: "0 23 * * 3" # 목 08:00 KST
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "게시판별로 훑을 페이지 수(1페이지=5건)"
+        required: false
+        default: "8"
+      news_only:
+        description: "car.go.kr 없이 구글뉴스 RSS만 사용(사이트 차단 점검용)"
+        type: boolean
+        required: false
+        default: false
+      dry_run:
+        description: "파일 커밋 없이 수집만 확인"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: auto-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 체크아웃
+        uses: actions/checkout@v4
+
+      - name: 파이썬 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 리콜·무상수리 수집
+        env:
+          PAGES: ${{ inputs.pages || '8' }}
+          NEWS_ONLY: ${{ inputs.news_only }}
+        run: |
+          set -o pipefail
+          ARGS="--pages ${PAGES}"
+          if [ "${NEWS_ONLY}" = "true" ]; then ARGS="$ARGS --news-only"; fi
+          python3 scripts/fetch_recalls.py $ARGS | tee fetch.log
+
+      - name: 정비소·품번 점검
+        run: python3 scripts/check_workshops.py | tee review.log
+
+      - name: 결과 요약
+        if: always()
+        run: |
+          {
+            echo "## 수집 로그"
+            echo '```'
+            cat fetch.log 2>/dev/null || echo "(로그 없음)"
+            echo '```'
+            echo "## 정비소·품번 점검 로그"
+            echo '```'
+            cat review.log 2>/dev/null || echo "(로그 없음)"
+            echo '```'
+            echo
+            cat data/collect_summary.md 2>/dev/null || true
+            echo
+            cat data/workshops_summary.md 2>/dev/null || true
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: data/ 커밋
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "chassislab-bot"
+          git config user.email "chassislab-bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          git commit -m "chore(data): 자동 수집 $(TZ=Asia/Seoul date +%Y-%m-%d) 리콜 후보·정비소 점검"
+          for i in 1 2 3; do
+            if git push; then break; fi
+            echo "푸시 재시도 $i — git pull --rebase"
+            git pull --rebase --autostash origin main
+          done
+
+      - name: 검수 Issue 남기기
+        if: ${{ inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          NEW=$(python3 -c "import json;print(json.load(open('data/last_run.json'))['new_count'])" 2>/dev/null || echo 0)
+          echo "새 후보: ${NEW}건"
+          if [ "${NEW}" -le 0 ]; then
+            echo "새 후보가 없어 Issue 를 만들지 않습니다."
+            exit 0
+          fi
+          gh label create auto-collect --color FFD966 \
+            --description "샤시랩 자동 수집 검수 대기" >/dev/null 2>&1 || true
+          BODY_FILE="$RUNNER_TEMP/issue.md"
+          {
+            echo "자동 수집이 새 후보 **${NEW}건**을 찾았습니다. (\`data/recalls_pending.json\`)"
+            echo
+            cat data/collect_summary.md 2>/dev/null || true
+            echo
+            cat data/workshops_summary.md 2>/dev/null || true
+            echo
+            echo "---"
+            echo "실행: [#$GITHUB_RUN_NUMBER]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) · 커밋: \`$GITHUB_SHA\`"
+          } > "$BODY_FILE"
+          EXIST=$(gh issue list --label auto-collect --state open --limit 1 --json number --jq '.[0].number')
+          if [ -n "${EXIST}" ]; then
+            gh issue comment "${EXIST}" --body-file "$BODY_FILE"
+            echo "기존 검수 Issue #${EXIST} 에 코멘트했습니다."
+          else
+            gh issue create \
+              --title "샤시랩 자동 수집 검수 대기 (${NEW}건)" \
+              --body-file "$BODY_FILE" \
+              --label auto-collect
+          fi
