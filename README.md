@@ -40,4 +40,4 @@
 
 GitHub Pages, `main` 브랜치 루트(`/`).
 
-> `CNAME`(`chassislab.kr`) 커밋 이후 **https://chassislab.kr** 로 서비스합니다. `sw.js` 캐시는 v2.21.0입니다.
+> `CNAME`(`chassislab.kr`) 커밋 이후 **https://chassislab.kr** 로 서비스합니다. `sw.js` 캐시는 v2.23.0입니다.

@@ -762,6 +762,30 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 .ws-stype{margin-left:5px;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--muted)}
 .ws-src p{margin:11px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;line-height:1.6;color:var(--muted)}
 
+/* ---------- sec.07 : 증상 요약 복사 ---------- */
+.ws-memo{margin:0 0 16px;padding:14px 14px 15px;border:1.5px solid var(--ink);background:var(--sheet2)}
+.ws-memo-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 7px}
+.ws-memo-h h3{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+.ws-memo-k{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.03em;color:var(--steel)}
+.ws-memo-k[data-stale="1"]{color:var(--muted)}
+.ws-memo-p{margin:0 0 11px;font-size:14px;line-height:1.6;color:var(--ink2);word-break:keep-all}
+.ws-memo-p b{display:inline-block;margin-right:5px;font-family:var(--mono);font-size:10.5px;font-weight:700;
+  letter-spacing:.04em;color:var(--steel);vertical-align:1px}
+.ws-memo-p span.ws-memo-r{display:block;margin-top:3px;color:var(--ink)}
+.ws-memo-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:58px;padding:14px 16px;
+  border:2px solid var(--amber);background:var(--amber);color:#141008;font-family:inherit;font-size:17px;font-weight:800;
+  letter-spacing:-.01em;line-height:1.3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ws-memo-btn:hover{filter:brightness(1.05)}
+.ws-memo-btn:active{transform:translateY(1px)}
+.ws-memo-btn:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+.ws-memo-btn[data-done="1"]{border-color:var(--amber);background:var(--amber-bg);color:var(--amber-ink)}
+.ws-memo-btn .wm-i{font-size:19px;line-height:1}
+.ws-memo-tip{margin:9px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+@media (max-width:430px){
+  .ws-memo{padding:13px 12px 14px}
+  .ws-memo-btn{font-size:16px;min-height:56px}
+}
+
 @media (min-width:760px){
   .dt-question{font-size:22px}
   .dt-block p,ol.dt-acts li{font-size:16.5px}
@@ -2394,6 +2418,22 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     </div>
   </div>
 
+  <section class="ws-memo" id="wsMemo" aria-labelledby="wsMemoH">
+    <div class="ws-memo-h">
+      <h3 id="wsMemoH">📋 증상 요약 복사</h3>
+      <span class="ws-memo-k" id="wsMemoFrom">기본 문구</span>
+    </div>
+    <p class="ws-memo-p" id="wsMemoPrev">최근에 본 진단이 없어 <b>기본 문구</b>로 만듭니다.</p>
+    <button class="ws-memo-btn" type="button" id="wsMemoCopy">
+      <span class="wm-i" aria-hidden="true">📋</span><span class="wm-t">증상 요약 복사</span>
+    </button>
+    <p class="ws-memo-tip">전화·문자로 보내기 전에 누르십시오. 클립보드에 복사되면 문자·카톡 입력창에 붙여넣으면 됩니다. 개인 번호·회사명·지역은 넣지 않습니다.</p>
+    <div class="chkcopybox" id="wsMemoBox" hidden>
+      <p class="ckb-h" id="wsMemoHint">복사가 막힌 화면입니다. 아래 내용을 길게 눌러 전체 선택한 뒤 복사하십시오.</p>
+      <textarea id="wsMemoText" readonly rows="5" spellcheck="false" aria-labelledby="wsMemoHint"></textarea>
+    </div>
+  </section>
+
   <div class="ws-field">
     <input id="wsQ" type="search" inputmode="search" autocomplete="off" spellcheck="false"
            placeholder="지역·정비소 이름 (예: 김해, 3축, 특장)" aria-label="정비소 검색">
@@ -2658,6 +2698,36 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
    ============================================================ */
 (function(){
 "use strict";
+
+/* ---------------- 최근 본 증상 메모 — sec.07 '증상 요약 복사'가 읽는다 ----------------
+   문장 진단(sec.00)·고장코드 검색(sec.05)·자가진단(sec.06)에서 본 마지막 결과를 저장한다.
+   이 브라우저에만 남고, 정비소에 보낼 문구를 만들 때만 쓰인다. */
+var CLMemo = (function(){
+  var KEY = "chassislab.memo.v1";
+  var MAX_S = 120, MAX_R = 80;
+  function cut(s, max){
+    s = String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+    if (s.length > max) s = s.slice(0, max - 1).replace(/[\s,·]+$/, "") + "…";
+    return s;
+  }
+  function get(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.t || !o.symptom) return null;
+      return o;
+    }catch(e){ return null; }
+  }
+  function set(kind, symptom, result){
+    var sy = cut(symptom, MAX_S);
+    if (!sy) return;
+    try{
+      localStorage.setItem(KEY, JSON.stringify({ v: 1, t: Date.now(), kind: kind || "", symptom: sy, result: cut(result, MAX_R) }));
+    }catch(e){}
+  }
+  return { get: get, set: set };
+})();
 
 /* ---------------- theme ---------------- */
 var root = document.documentElement;
@@ -3817,6 +3887,20 @@ function setType(t){
 }
 
 function scrollToResults(){
+  /* 방금 본 고장코드를 '최근 본 증상'으로 남긴다(정비소 탭 증상 요약 복사용).
+     화면에서 실제로 1번째로 보이는 카드의 코드·제목을 그대로 쓴다. */
+  try{
+    if (fstate.q && fstate.type !== "basic"){
+      var decEl = document.getElementById("xdec");
+      var host = (decEl && !decEl.hidden && decEl.querySelector(".fcard")) ? decEl : flistEl;
+      var h4 = host ? host.querySelector(".fcard h4, .bcard h4") : null;
+      if (h4){
+        var cardEl = h4.closest ? h4.closest(".fcard, .bcard") : null;
+        var codeLbl = cardEl ? cardEl.querySelector(".fcode, .bpill") : null;
+        CLMemo.set("code", fstate.q, (codeLbl ? codeLbl.textContent + " " : "") + h4.textContent);
+      }
+    }
+  }catch(e){}
   var t = document.querySelector("#p-5 .fmeta");
   if (!t) return;
   var off = (tabbar ? tabbar.getBoundingClientRect().height : 0) + 10;
@@ -4038,7 +4122,7 @@ var DT = {"version":"1.2","updated":"2026-12-07","trees":[{"id":"lights","icon":
     dtStepEl.textContent = isResult ? "결과" : "질문 " + (done + 1);
     dtBackEl.disabled = done === 0;
 
-    if (isResult){ dtBodyEl.innerHTML = dtResultHtml(node); return; }
+    if (isResult){ dtBodyEl.innerHTML = dtResultHtml(node); CLMemo.set("dt", dtTree.title, node.title); return; }
 
     var h = '<div class="dt-q">' +
       '<p class="dt-qn">Q' + (done + 1) + " · " + escHtml(dtTree.title) + "</p>" +
@@ -4297,6 +4381,150 @@ var WREGIONS = [
 
   chips();
   render();
+})();
+
+/* ---------------- sec.07 : 증상 요약 복사 (정비소에 전화·문자 전) ---------------- */
+(function(){
+  var panel = document.getElementById("p-7");
+  var btn = document.getElementById("wsMemoCopy");
+  var fromEl = document.getElementById("wsMemoFrom");
+  var prevEl = document.getElementById("wsMemoPrev");
+  var boxEl = document.getElementById("wsMemoBox");
+  var taEl = document.getElementById("wsMemoText");
+  if (!panel || !btn) return;
+
+  var BTN_HTML = btn.innerHTML;
+  var DEFAULT_SYMPTOM = "현장 점검 필요 — 등화류/에어/경고등";
+  var KIND_TXT = { sf: "문장 진단", dt: "자가진단", code: "고장코드" };
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  /* 개인 전화번호·회사명·부산신항·출장 문구는 문구에 넣지 않는다. */
+  function clean(t){
+    var s = String(t == null ? "" : t);
+    s = s.replace(/01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}/g, " ")
+         .replace(/0\d{1,2}[-.\s]\d{3,4}[-.\s]\d{4}/g, " ")
+         .replace(/\d{7,}/g, " ")
+         .replace(/부산\s*신항/g, " ")
+         .replace(/신항/g, " ")
+         .replace(/출장/g, " ")
+         .replace(/부산\s*샤시/g, " ")
+         .replace(/특장차\s*부산\s*A\/?S/gi, " ");
+    return s.replace(/\s+/g, " ").replace(/^[-·,\s]+|[-·,\s]+$/g, "").trim();
+  }
+
+  function two(n){ return (n < 10 ? "0" : "") + n; }
+  function when(t){
+    var d = new Date(t);
+    if (!t || isNaN(d.getTime())) return "";
+    var now = new Date();
+    var y = new Date(now.getTime() - 86400000);
+    var hm = two(d.getHours()) + ":" + two(d.getMinutes());
+    if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate()) return "오늘 " + hm;
+    if (d.getFullYear() === y.getFullYear() && d.getMonth() === y.getMonth() && d.getDate() === y.getDate()) return "어제 " + hm;
+    return (d.getMonth() + 1) + "/" + d.getDate() + " " + hm;
+  }
+
+  /* 붙여넣을 짧은 글로 묶는다. 회사명·지역·전화번호는 들어가지 않는다. */
+  function build(){
+    var m = CLMemo.get();
+    var sym = m ? clean(m.symptom) : "";
+    var res = m ? clean(m.result) : "";
+    if (res === sym) res = "";
+    var lines = ["[샤시랩 자가진단 메모]", "- 확인 증상: " + (sym || DEFAULT_SYMPTOM)];
+    if (res) lines.push("- 점검 결과: " + res);
+    lines.push("- 요청 사항: 지금 방문 시 점검 가능 여부 확인 부탁드립니다.");
+    return { text: lines.join("\n"), sym: sym || DEFAULT_SYMPTOM, res: res, has: !!sym, kind: m ? m.kind : "", t: m ? m.t : 0 };
+  }
+
+  function paint(){
+    var b = build();
+    if (fromEl){
+      if (b.has){
+        var old = b.t && (Date.now() - b.t) > 86400000;
+        fromEl.textContent = (KIND_TXT[b.kind] || "진단") + " · " + when(b.t) + (old ? " · 오래된 기록" : "");
+        if (old) fromEl.setAttribute("data-stale", "1"); else fromEl.removeAttribute("data-stale");
+      } else {
+        fromEl.textContent = "최근 진단 기록 없음";
+        fromEl.removeAttribute("data-stale");
+      }
+    }
+    if (prevEl){
+      prevEl.innerHTML = b.has
+        ? '<b>확인 증상</b>' + esc(b.sym) +
+          (b.res ? '<span class="ws-memo-r"><b>점검 결과</b>' + esc(b.res) + "</span>" : "")
+        : '최근에 본 진단이 없어 <b>기본 문구</b>로 만듭니다.';
+    }
+    if (taEl) taEl.value = b.text;
+    return b;
+  }
+
+  var timer = null;
+  function flash(msg, done){
+    clearTimeout(timer);
+    if (done) btn.setAttribute("data-done", "1"); else btn.removeAttribute("data-done");
+    btn.innerHTML = '<span class="wm-i" aria-hidden="true">' + (done ? "✓" : "↓") +
+      '</span><span class="wm-t">' + msg + "</span>";
+    timer = setTimeout(function(){
+      btn.removeAttribute("data-done");
+      btn.innerHTML = BTN_HTML;
+    }, 2000);
+  }
+
+  function showBox(text){
+    if (!boxEl || !taEl) return false;
+    taEl.value = text;
+    boxEl.hidden = false;
+    try{
+      taEl.focus();
+      taEl.select();
+      if (taEl.setSelectionRange) taEl.setSelectionRange(0, text.length);
+      taEl.scrollTop = 0;
+    }catch(e){}
+    if (boxEl.scrollIntoView) boxEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return true;
+  }
+  function hideBox(){ if (boxEl) boxEl.hidden = true; }
+
+  /* 복사 API가 막히는 화면(앱 안 미니앱 등)에서는 상자를 펼쳐 길게 눌러 복사하게 한다. */
+  btn.addEventListener("click", function(){
+    var b = paint();
+    var fail = function(){ showBox(b.text); flash("아래 상자에서 길게 눌러 복사", false); };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      try{
+        navigator.clipboard.writeText(b.text).then(function(){ hideBox(); flash("복사됨 ✓", true); }, fail);
+        return;
+      }catch(e){}
+    }
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = b.text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand && document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (ok){ hideBox(); flash("복사됨 ✓", true); return; }
+    }catch(e){}
+    fail();
+  });
+
+  paint();
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) paint(); });
+  window.addEventListener("focus", paint);
+  window.addEventListener("storage", function(e){ if (e.key === "chassislab.memo.v1") paint(); });
+  if (window.MutationObserver){
+    try{
+      new MutationObserver(function(){ if (!panel.hidden) paint(); })
+        .observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+    }catch(e){}
+  }
 })();
 
 /* ---------------- sec.08 : 현장 점검 · 자동판정 ---------------- */
@@ -5953,6 +6181,10 @@ function sfPartsFor(txt, extra){
         "</div></div>";
       outEl.innerHTML = h;
       return;
+    }
+    if (shown.length){
+      var topRef = shown[0].it.ref || {};
+      CLMemo.set("sf", q, topRef.t || topRef.n || "");
     }
     h += '<div class="sf-read">‘<b>' + escHtml(q) + "’ → <span class=\"sf-words\">" +
       res.cons.map(function(c){ return '<span class="sf-w">' + escHtml(c.lab) + "</span>"; }).join("") +
