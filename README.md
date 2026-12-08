@@ -32,6 +32,13 @@
 - `sw.js` — 페이지·아이콘을 캐시해 신호가 약한 곳에서도 열림(`sw.js`의 `VERSION` 문자열을 올리면 캐시 갱신)
 - 설치 안내 배너: 안드로이드 `beforeinstallprompt`, iOS는 사파리 공유 → 홈 화면에 추가 안내
 
+## 분석(GA4)
+
+- 페이지 상단에 GA4 측정 태그(`G-BP99NBV4GL`)가 있습니다. 개인 미니앱 사본에는 넣지 않습니다.
+- `00 증상 진단`에서 진단이 실제로 실행될 때(진단 버튼·Enter·예시 칩) `symptom_search` 이벤트를 한 번 보냅니다. 타이핑 중에는 보내지 않습니다.
+  - `search_term` 입력 문장(전화번호는 `[번호]`로 가리고 앞 80자), `matched_count` 매칭 건수, `is_matched` 일치 여부, `input_mode` `manual`(직접 입력) / `chip`(예시 칩)
+- 매칭 0건이면 결과 영역에 `찾는 증상이 없나요? 증상 제보하기` 버튼이 떠 베타·제보 구글 폼 모달을 엽니다.
+
 ## 수정 방법
 
 `index.html`만 고쳐서 `main` 브랜치에 커밋하면 1분 안에 반영됩니다(방문자 브라우저에는 최대 10분 캐시). 탭·아코디언·체크리스트·통합검색·현장 점검표는 파일 맨 아래 인라인 스크립트로 동작합니다. 고장코드는 `CODES` 배열에 `{g, c, a, t, k, m, w, s, tbl, p, h, sf}` 형식으로, 기초 용어는 `BASICS` 배열에 `{n, en, g, k, m, p, w, cv, cr}` 형식으로 넣고, 필요하면 필터 칩(`data-cat` / `data-bg`)을 함께 추가합니다. sec.00 문장 진단의 은어·동의어는 `SF_SYN` 배열(`id·pk·w·lab·q·k`)에 넣고, 순위는 `sfMatch()`가 개념 가중치·제목 일치·낱말 일치·종류(사례/기초 팁/품번) 보정으로 계산합니다. 자가진단 트리는 `DT.trees`에 `{id, icon, title, subtitle, keywords, start, nodes}` 형식으로 추가합니다.
@@ -40,4 +47,4 @@
 
 GitHub Pages, `main` 브랜치 루트(`/`).
 
-> `CNAME`(`chassislab.kr`) 커밋 이후 **https://chassislab.kr** 로 서비스합니다. `sw.js` 캐시는 v2.23.0입니다.
+> `CNAME`(`chassislab.kr`) 커밋 이후 **https://chassislab.kr** 로 서비스합니다. `sw.js` 캐시는 v2.24.0입니다.

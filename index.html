@@ -1213,6 +1213,12 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 .sf-none b{display:block;margin:0 0 6px;font-size:15px;line-height:1.45}
 .sf-none p{margin:0 0 10px;font-size:13.5px;line-height:1.62;color:var(--ink2)}
 .sf-none p:last-child{margin-bottom:0}
+.sf-repbox{margin:0 0 10px}
+.sf-rep{width:100%;padding:10px 12px;font-size:13px;font-weight:800;border-color:var(--amber);color:var(--ink);background:var(--amber-bg)}
+.sf-rep:hover,.sf-rep:focus-visible{border-color:var(--amber);filter:brightness(1.06)}
+.sf-repnote{margin:7px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.sf-more-rep{margin:10px 0 0}
+.sf-more-rep .sf-btn{border-color:var(--amber);font-weight:800;color:var(--ink)}
 .sf-cpbox{margin:0 0 12px;padding:11px 12px;border:1px dashed var(--amber);background:var(--amber-bg)}
 .sf-cpbox p{margin:0 0 7px;font-size:12.5px;line-height:1.55;color:var(--ink)}
 .sf-cpbox textarea{width:100%;border:1px solid var(--line2);background:var(--sheet);color:var(--ink);font-family:var(--mono);font-size:14px;padding:8px;resize:none}
@@ -6174,13 +6180,16 @@ function sfPartsFor(txt, extra){
       h = '<div class="sf-none">' +
         "<b>맞는 사례를 찾지 못했습니다</b>" +
         "<p>‘" + escHtml(q) + "’에서 알아본 낱말이 자료와 이어지지 않았습니다. <b>증상이 언제·어떤 조건에서 나는지</b>를 한 마디 더 붙여 다시 넣어 보십시오. 예: ‘4축 리프팅축이 올라가다 멈춰요’, ‘비 온 뒤에만 ABS 램프가 켜져요’.</p>" +
+        '<div class="sf-repbox">' +
+          '<button class="sf-btn sf-rep" type="button" data-sf-report="1">찾는 증상이 없나요? 증상 제보하기</button>' +
+          '<p class="sf-repnote">이 증상을 <b>제보 폼</b>으로 보내 주시면 다음 업데이트에 원인·점검 순서로 정리해 넣습니다. 차종·연식과 함께 적어 주시면 빠릅니다.</p>' +
+        "</div>" +
         '<div class="sf-act">' +
           '<button class="sf-btn pri" type="button" data-sf-tab="6">질문으로 진단하기 (' + ((DT && DT.trees) ? DT.trees.length : 0) + "종)</button>" +
           '<button class="sf-btn" type="button" data-sf-tab="5">전체 사례 검색</button>' +
-          '<a class="sf-btn" href="' + FEEDBACK + '" target="_blank" rel="noopener">증상 제보</a>' +
         "</div></div>";
       outEl.innerHTML = h;
-      return;
+      return 0;
     }
     if (shown.length){
       var topRef = shown[0].it.ref || {};
@@ -6200,16 +6209,50 @@ function sfPartsFor(txt, extra){
     }
     h += '<p class="sf-more">목록에 맞는 게 없으면 <a href="' + FEEDBACK + '" target="_blank" rel="noopener">제보 폼</a>으로 보내 주십시오. ' +
          "sec.06 질문 진단과 sec.05 전체 검색도 함께 쓰십시오.</p>";
+    if (shown.length < 3){
+      h += '<div class="sf-more-rep"><button class="sf-btn" type="button" data-sf-report="1">찾는 증상이 없나요? 증상 제보하기</button></div>';
+    }
     outEl.innerHTML = h;
+    return shown.length;
   }
 
-  function run(scroll){
+  /* 제보·베타 구글 폼 모달을 결과 영역에서 바로 연다(모달 JS가 없으면 폼 링크로). */
+  function openReport(){
+    if (typeof window.__openBetaModal === "function"){
+      window.__openBetaModal();
+      return;
+    }
+    try{ window.open(FEEDBACK, "_blank", "noopener"); }catch(e){}
+  }
+
+  /* GA4 symptom_search — 진단이 실제로 실행된 때만 한 번 보낸다. 타이핑 중에는 보내지 않는다. */
+  function maskPhone(t){
+    return String(t)
+      .replace(/\+?82[-\s.]?0?1[0-9][-\s.]?\d{3,4}[-\s.]?\d{4}/g, "[번호]")
+      .replace(/0\d{1,2}[-\s.]?\d{3,4}[-\s.]?\d{4}/g, "[번호]")
+      .replace(/\d{2,4}[-\s.]\d{3,4}[-\s.]\d{4}/g, "[번호]");
+  }
+  function trackSearch(q, count, mode){
+    try{
+      if (typeof gtag !== "function") return;
+      var term = maskPhone(q).replace(/\s+/g, " ").trim().slice(0, 80);
+      gtag("event", "symptom_search", {
+        search_term: term,
+        matched_count: count,
+        is_matched: count > 0,
+        input_mode: mode === "chip" ? "chip" : "manual"
+      });
+    }catch(e){}
+  }
+
+  function run(scroll, mode){
     var q = qEl.value.replace(/\s+/g, " ").trim();
     if (!q){
       qEl.focus();
       return;
     }
-    render(q);
+    var count = render(q);
+    trackSearch(q, count === undefined ? 0 : count, mode);
     if (scroll && outEl){
       var off = (document.querySelector(".tabbar") ? document.querySelector(".tabbar").getBoundingClientRect().height : 0) + 10;
       var y = window.pageYOffset + outEl.getBoundingClientRect().top - off;
@@ -6217,11 +6260,11 @@ function sfPartsFor(txt, extra){
     }
   }
 
-  goEl.addEventListener("click", function(){ run(true); });
+  goEl.addEventListener("click", function(){ run(true, "manual"); });
   qEl.addEventListener("keydown", function(e){
     if (e.key === "Enter" && !e.shiftKey){
       e.preventDefault();
-      run(true);
+      run(true, "manual");
     }
   });
   if (exEl){
@@ -6229,10 +6272,12 @@ function sfPartsFor(txt, extra){
       var b = pick(e.target, "[data-sf-ex]");
       if (!b) return;
       qEl.value = b.getAttribute("data-sf-ex");
-      run(true);
+      run(true, "chip");
     });
   }
   outEl.addEventListener("click", function(e){
+    var rep = pick(e.target, "[data-sf-report]");
+    if (rep){ openReport(); return; }
     var cp = pick(e.target, "[data-sf-cp]");
     if (cp){ copyOut(cp, cp.getAttribute("data-sf-cp")); return; }
     var dtb = pick(e.target, "[data-sf-dt]");
@@ -6368,6 +6413,8 @@ if (dq){
     document.body.classList.remove("modal-open");
     if (lastFocus && lastFocus.focus){ try{ lastFocus.focus(); }catch(e){} }
   }
+
+  window.__openBetaModal = open;
 
   ["betaOpen", "betaOpen2"].forEach(function(id){
     var b = document.getElementById(id);
