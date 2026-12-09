@@ -156,10 +156,19 @@ button{font-family:inherit}
 
 /* ---------- tabs ---------- */
 .tabbar{position:sticky;top:0;z-index:40;background:var(--navy);border-bottom:1px solid rgba(232,238,247,.12);box-shadow:0 1px 0 rgba(15,23,42,.35)}
+.tabbar-in{position:relative;max-width:1080px;margin:0 auto}
 .tabs{
-  max-width:1080px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;
+  display:flex;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;
   padding:0 3px;gap:0;
 }
+.tab-arrow{
+  display:none;position:absolute;top:0;bottom:0;z-index:3;width:30px;border:0;padding:0;cursor:pointer;
+  color:#E8EEF7;font-size:15px;font-weight:800;align-items:center;justify-content:center;
+}
+.tab-arrow.prev{left:0;background:linear-gradient(90deg,var(--navy) 62%,rgba(15,23,42,0))}
+.tab-arrow.next{right:0;background:linear-gradient(270deg,var(--navy) 62%,rgba(15,23,42,0))}
+.tabbar-in.can-left .tab-arrow.prev{display:flex}
+.tabbar-in.can-right .tab-arrow.next{display:flex}
 .tabs::-webkit-scrollbar{display:none}
 .tab{
   flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;cursor:pointer;
@@ -606,7 +615,7 @@ a.bsubmit{text-align:center;text-decoration:none}
   .hero h1{font-size:48px}
 }
 @media (min-width:1000px){
-  .mast-in,.tabs{max-width:820px}
+  .mast-in,.tabbar-in{max-width:820px}
   .bookbar .btx{max-width:820px}
   .hero{max-width:820px;margin-left:auto;margin-right:auto}
   .installwrap{max-width:820px;margin:20px auto 0}
@@ -1361,7 +1370,9 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 </a>
 
 <nav class="tabbar" aria-label="목차">
-  <div class="tabs" role="tablist" aria-label="점검 항목 선택">
+  <div class="tabbar-in" id="tabbarIn">
+    <button type="button" class="tab-arrow prev" id="tabPrev" aria-label="이전 탭 보기">‹</button>
+    <div class="tabs" role="tablist" aria-label="점검 항목 선택">
     <button class="tab" role="tab" id="tab-0" aria-controls="p-0" aria-selected="true">
       <span class="tn">00</span><span class="tlong">증상 진단</span><span class="tshort">증상</span>
     </button>
@@ -1395,6 +1406,8 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <button class="tab" role="tab" id="tab-10" aria-controls="p-10" aria-selected="false" tabindex="-1">
       <span class="tn">10</span><span class="tlong">리콜·무상수리</span><span class="tshort">리콜</span>
     </button>
+    </div>
+    <button type="button" class="tab-arrow next" id="tabNext" aria-label="다음 탭 보기">›</button>
   </div>
 </nav>
 
@@ -1406,7 +1419,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <span class="vbadge"><span class="vk">✓</span> 현장 실무 정리 <em>(2026.12)</em></span>
     <button class="betabtn" type="button" id="betaOpen" aria-haspopup="dialog"><span class="dot" aria-hidden="true"></span>베타테스터 모집중</button>
   </div>
-  <p class="kickline">컨테이너 섀시 고장 진단을 <span>3분 안에</span></p>
+  <p class="kickline">컨테이너 샤시 고장 진단을 <span>3분 안에</span></p>
   <h1>샤시의 <span class="accent">모든 것</span></h1>
   <p class="lead">트레일러·컨테이너 샤시 정비를 공부하며 확인한 <b>경고등 판단 순서·고장코드·사례 141건·정기검사 기준·예방정비 주기</b>와 <b>증상별 자가진단 9종(앞차·샤시 분리 판별 포함)·전국 정비소 210곳</b>, <b>검증한 표준 품번 107종</b>, 국토부 <b>리콜·무상수리 공고 12건(시정기간·조치방법)</b>을 한 곳에 모은 개인 기술 노트입니다. 증상은 <b>말하듯 한 줄로</b> 적으면 되고, 고장코드마다 <b>예상 수리비·작업 시간·안전 주의</b>를 함께 적었습니다. 차 앞에서 3분 안에 훑을 수 있게, 현장 순서 그대로 적었습니다.</p>
   <div class="stats">
@@ -2880,7 +2893,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   <div class="betaband">
     <div class="bbtx">
       <p class="bbk">beta testers wanted</p>
-      <b>컨테이너 섀시 고장 진단을 3분 안에</b>
+      <b>컨테이너 샤시 고장 진단을 3분 안에</b>
       <p>현장에서 쓰면서 불편한 점을 알려 주실 기사님을 찾습니다. 베타 신청, 고장코드·수치 오류, 자료 건의를 한 창구에서 받습니다.</p>
     </div>
     <button class="betabtn" type="button" id="betaOpen2" aria-haspopup="dialog"><span class="dot" aria-hidden="true"></span>베타테스터 모집중</button>
@@ -3009,6 +3022,24 @@ if (themebtn){
 /* ---------------- tabs ---------------- */
 var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
 var tabbar = document.querySelector(".tabbar");
+var tabbarIn = document.getElementById("tabbarIn");
+var tablistEl = document.querySelector(".tabs");
+var tabPrev = document.getElementById("tabPrev");
+var tabNext = document.getElementById("tabNext");
+
+function syncTabArrows(){
+  if (!tabbarIn || !tablistEl) return;
+  var max = tablistEl.scrollWidth - tablistEl.clientWidth;
+  tabbarIn.classList.toggle("can-left", tablistEl.scrollLeft > 6);
+  tabbarIn.classList.toggle("can-right", max > 6 && tablistEl.scrollLeft < max - 6);
+}
+if (tablistEl){
+  tablistEl.addEventListener("scroll", syncTabArrows, {passive:true});
+  window.addEventListener("resize", syncTabArrows);
+  if (tabPrev) tabPrev.addEventListener("click", function(){ tablistEl.scrollBy({left:-180, behavior:"smooth"}); });
+  if (tabNext) tabNext.addEventListener("click", function(){ tablistEl.scrollBy({left:180, behavior:"smooth"}); });
+  setTimeout(syncTabArrows, 0);
+}
 
 function selectTab(tab, focus, noScroll){
   tabs.forEach(function(t){
@@ -3025,7 +3056,7 @@ function selectTab(tab, focus, noScroll){
     var panel = document.getElementById(tab.getAttribute("aria-controls"));
     var h = tabbar.getBoundingClientRect().height;
     var y = tabbar.getBoundingClientRect().top + window.pageYOffset;
-    if (panel) y = panel.getBoundingClientRect().top + window.pageYOffset - h + 10;
+    if (panel) y = panel.getBoundingClientRect().top + window.pageYOffset - h - 12;
     y = Math.max(0, y);
     if (Math.abs(window.pageYOffset - y) > 8) window.scrollTo({top: y, behavior: "smooth"});
   }
@@ -3134,7 +3165,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".chk"), function(btn){
 
 /* ---------------- data ---------------- */
   var CODES = [
-{"g": "lamp", "c": "황색등", "t": "주행해도 황색 경고등이 안 꺼진다", "k": "황색 노랑 yellow 경고등 점등 소등 안됨 abs ebs lamp 계속 부저 경고음 삐 소리 색깔", "src": "WABCO 공통", "m": "시동 후 2초 자기진단에서 이상이 없으면 꺼집니다. 주행해도 남아 있으면 지금 잡힌 고장이거나 지난 주행에서 저장된 고장입니다. 황색은 ABS·EBS 제어가 멈춘 상태이고 기본 제동은 남아 있습니다. 황색이 깜빡이면 간헐 접촉을, 부저(경고음)가 같이 울리면 제동 계통 중대 고장을 먼저 봅니다.", "w": "휠스피드 센서 신호 이상이 가장 많고, 다음이 7핀 커넥터 접촉과 전원 부족입니다.", "s": ["10km/h를 넘겨 100m 주행 — 저장 고장 램프 소등은 WABCO v&gt;7km/h·Knorr 10km/h 초과 등 설정에 따라 7~10km/h로 다릅니다.", "7핀 커넥터를 빼서 핀 7개와 물기를 보고 래치까지 다시 결합.", "트레일러 ABS·EBS 퓨즈를 뽑아 확인.", "휠센서 배선이 드럼·타이어에 스쳤는지 훑어보기."], "e": "제동은 살아 있으니 서행으로 목적지까지 간다. 빗길·눈길이면 운행을 미루고, 만재로 고속도로에 오르지 않는다.", "p": "진단 3~5만 원 · 센서 교체 시 부품 3~6만 + 공임 2~3만", "h": "진단 30분 · 교체 1시간 안팎", "sf": "바퀴 주변 작업 전 고임목과 주차브레이크를 확인한다. 7638 커넥터를 뽑았다 다시 끼운 뒤에는 램프가 꺼져도 제동이 정상인지 한 번 더 밟아 본다."},
+{"g": "lamp", "c": "황색등", "t": "주행해도 황색 경고등이 안 꺼진다", "k": "황색 노랑 yellow 경고등 점등 소등 안됨 abs ebs lamp 계속 부저 경고음 삐 소리 색깔", "src": "WABCO 공통", "m": "시동 후 2초 자기진단에서 이상이 없으면 꺼집니다. 주행해도 남아 있으면 지금 잡힌 고장이거나 지난 주행에서 저장된 고장입니다. 황색은 ABS·EBS 제어가 멈춘 상태이고 기본 제동은 남아 있습니다. 황색이 깜빡이면 간헐 접촉을, 부저(경고음)가 같이 울리면 제동 계통 중대 고장을 먼저 봅니다.", "w": "휠스피드 센서 신호 이상이 가장 많고, 다음이 7핀 커넥터 접촉과 전원 부족입니다.", "s": ["10km/h를 넘겨 100m 주행 — 저장 고장 램프 소등은 WABCO v>7km/h·Knorr 10km/h 초과 등 설정에 따라 7~10km/h로 다릅니다.", "7핀 커넥터를 빼서 핀 7개와 물기를 보고 래치까지 다시 결합.", "트레일러 ABS·EBS 퓨즈를 뽑아 확인.", "휠센서 배선이 드럼·타이어에 스쳤는지 훑어보기."], "e": "제동은 살아 있으니 서행으로 목적지까지 간다. 빗길·눈길이면 운행을 미루고, 만재로 고속도로에 오르지 않는다.", "p": "진단 3~5만 원 · 센서 교체 시 부품 3~6만 + 공임 2~3만", "h": "진단 30분 · 교체 1시간 안팎", "sf": "바퀴 주변 작업 전 고임목과 주차브레이크를 확인한다. 7638 커넥터를 뽑았다 다시 끼운 뒤에는 램프가 꺼져도 제동이 정상인지 한 번 더 밟아 본다."},
 {"g": "lamp", "c": "적색등", "t": "적색 경고등이 켜졌다 — 그 자리에서 멈춤", "k": "적색 빨강 red 경고등 제동 제동압 운행중지 부저 경고음 삐 소리 색깔", "src": "WABCO TEBS-E", "m": "TEBS-E에서 적색은 제동 계통의 중대 고장(Class 2)입니다. 황색처럼 ABS만 꺼진 것이 아니라 제동력 배분·압력에 문제가 있을 수 있어 운행을 멈추고 확인해야 합니다.", "w": "공급 압력 부족, 릴레이밸브·압력센서 고장, 같은 고장이 반복돼 전자 제동이 잠긴(래치) 경우입니다.", "s": ["게이지 압력이 8bar 근처까지 차는지 확인.", "커플링(적색·황색) 결합과 패킹 확인 — 황색 먼저, 적색 나중.", "시동을 끄고 30초 뒤 다시 켜서 잔류 고장인지 확인.", "주행하지 말고 차종·축수·등 색을 적어 두고, 진단기로 코드를 읽습니다."], "e": "안전한 곳에 즉시 정차·주차하고 견인이나 진단을 부른다. 적색이 켜진 채로는 한 블록도 달리지 않는다.", "p": "원인별 10~150만 원 (릴레이밸브 45~90만 · 배선 2~6만)", "h": "진단 1시간 · 밸브 교체 3~5시간", "sf": "적색이 켜진 채로는 한 블록도 이동하지 않는다. 에어라인을 풀기 전에 드레인으로 잔압을 완전히 빼지 않으면 호스가 채찍처럼 튄다."},
 {"g": "lamp", "c": "간헐 점등", "t": "경고등이 가끔 켜졌다 꺼진다 (진동·비 올 때)", "k": "간헐 깜빡 점멸 진동 비 세차 물기 접촉불량 부저 경고음 색깔", "src": "WABCO 공통", "m": "순간적으로 끊겼다 붙는 고장입니다. 지속 고장이 아니면 코드가 저장만 되고 램프는 꺼져 있을 수 있습니다.", "w": "커넥터 핀 텐션 저하, 하네스 마찰, 센서 케이블 눌림, 물 유입입니다.", "s": ["비 온 뒤·세차 뒤·과속방지턱에서 재현되는지 기사에게 확인.", "7핀과 휠센서 커넥터를 흔들어 램프가 흔들리는지 보기.", "하네스에 프레임 마찰 자국·피복 벗겨짐이 있는지 확인.", "커넥터 안쪽 청록 녹과 물기를 닦고 방수 캡 씌우기."], "e": "그날은 서행하고, 비·세차 직후에는 7핀을 다시 결합한다. 반복되면 커넥터 방수 전까지 장거리를 미룬다.", "p": "커넥터·배선 정비 2~6만 원", "h": "30분~1시간", "sf": "비 오는 날 하부 작업은 미끄럼과 24V 감전을 함께 본다. 하네스를 흔들어 볼 때는 시동을 끄고 기어를 중립에 둔다."},
 {"g": "lamp", "c": "무점등", "t": "시동을 걸어도 경고등이 아예 안 들어온다", "k": "경고등 안들어옴 램프 계기판 점등 없음 핀5 경고장치", "src": "ECE R13 · ISO 7638", "m": "시동 시 경고등이 한 번도 안 들어오면 램프 자체나 경고등 회로(ISO 7638 5번)가 끊긴 것입니다. 고장이 없어서가 아니라 알려 줄 길이 없는 상태일 수 있습니다.", "w": "계기판 램프, 7핀 5번 선, 트랙터 소켓 핀 벌어짐, 트레일러 쪽 경고등 배선 단선입니다.", "s": ["정상 차량에 물려 램프가 들어오는지 확인 — 5분이면 구분됩니다.", "5번 핀과 4번(밸브 −) 사이 전압이 5V 이상인지.", "계기판 퓨즈와 램프 확인.", "트레일러 헤드보드 램프가 있으면 그것부터 보기."], "e": "램프가 죽었는지 회로가 죽었는지 모르는 상태다. 계기판 램프와 퓨즈를 먼저 보고, 확인 전에는 ‘고장 없음’으로 믿지 않는다.", "p": "램프·퓨즈 0.5~3만 원", "h": "20~40분", "sf": "계기판을 뜯기 전에 배터리 음극을 분리한다. 5번 핀에 24V가 실린 상태에서 접지를 잡으면 스파크가 난다."},
@@ -3242,7 +3273,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".chk"), function(btn){
 {"g": "power", "c": "LED 등기구", "t": "LED 등기구가 깜빡이거나 일부만 들어온다 (24V)", "k": "led 등기구 깜빡임 일부 미점등 24v 극성 공통접지 미등 미등만", "src": "ISO 1185 · 현장", "m": "LED는 필라멘트가 없어 전압 강하와 접지 불량에 민감합니다. 깜빡임·일부 미점등은 등기구 고장보다 접지·전압 문제인 경우가 많습니다.", "w": "공통접지 부식, 전압 강하, 커넥터 물기, 등기구 내부 습기입니다.", "s": ["등기구 금속부에 임시 접지선을 대 보아 증상이 바뀌는지 본다.", "24N 1번(접지)과 프레임 접지 볼트의 녹을 제거한다.", "점화 ON에서 등기구 전압이 24V 근처인지 잰다.", "물이 찬 등기구는 배수구를 뚫고 방수 처리한다."], "e": "제동등이 일부만 들어오면 뒤차가 제동을 늦게 안다. 주행 전 네 등(미등·제동·좌우 방향)을 확인한다.", "p": "등기구 2~8만 · 배선 1~5만", "h": "30분~2시간", "sf": "등화 회로 합선은 불꽃이 튄다. 퓨즈를 키우지 말고 배터리 음극을 분리한 뒤 만진다."},
 {"g": "power", "c": "공통접지", "t": "여러 등이 동시에 약해진다 — 24N 1번 접지 부식", "k": "공통접지 접지 불량 여러 등 약함 24n 1번 흰색 부식 미등 미등만 다 나갔어 나갔어 전부 안들어와 다 꺼졌", "src": "ISO 1185", "m": "등화 7핀의 1번은 공통 접지입니다. 여기가 부식되면 여러 등이 한꺼번에 어두워지고, 방향등과 제동등이 같이 깜빡이는 이상한 증상이 나옵니다.", "w": "접지 볼트 녹, 소켓 1번 핀 부식, 접지선 단선입니다.", "s": ["1번 흰색 선과 프레임 접지 볼트의 녹을 제거하고 다시 조인다.", "소켓 안쪽 1번 핀과 물기를 확인한다.", "접지 저항을 재서 1Ω 이하인지 본다.", "임시 접지선으로 증상이 사라지는지 확인한다."], "e": "접지 불량은 등화 오작동과 전압 강하를 만든다. 야간 주행 전에 반드시 정리한다.", "p": "접지 정비 1~3만 원", "h": "30분~1시간", "sf": "접지 볼트를 풀기 전에 배터리 음극을 분리한다(스파크 방지)."},
 {"g": "power", "c": "7638 코일케이블", "t": "ISO 7638 코일 케이블(스파이럴) 단선", "k": "7638 코일 케이블 스파이럴 단선 늘어남 꼬임 전원", "src": "ISO 7638-1", "m": "트랙터와 트레일러를 잇는 코일 케이블은 반복 굽힘으로 심선이 끊깁니다. 겉은 멀쩡한데 전원·CAN이 간헐적으로 끊겨 코드가 왔다 갔다 합니다.", "w": "굽힘부 심선 단선, 커넥터 핀 벌어짐, 코일 늘어남·꼬임입니다.", "s": ["케이블을 구부려 가며 전압과 도통이 끊기는지 본다.", "양 끝 커넥터의 핀을 정면에서 확인한다.", "다른 케이블로 바꿔 증상이 사라지는지 확인한다.", "케이블은 규격품으로 교체하고 늘어난 것은 쓰지 않는다."], "e": "전원이 간헐적으로 끊기면 EBS가 24N 비상전원으로 넘어간다. 장거리 전에 교체한다.", "p": "코일 케이블 5~15만 원", "h": "30분~1시간", "sf": "케이블을 뽑을 때 래치를 눌러 빼지 않고 당기면 핀과 소켓이 함께 상한다."},
-{"g": "power", "c": "방수 마감", "t": "24V 배선 방수 커넥터·열수축 마감 기준", "k": "방수 커넥터 열수축 마감 24v 배선 수리 기준 하네스", "src": "현장 기준", "m": "하부 배선 수리는 물과 진동을 견뎌야 합니다. 절연 테이프만 감은 수리는 몇 달 안에 다시 접촉 불량이 됩니다.", "w": "테이프만 감은 수리, 열수축 미사용, 방수 캡 누락입니다.", "s": ["심선을 압착 슬리브로 잇고 열수축으로 감싼다.", "커넥터에는 방수 캡과 그리스로 물 유입을 막는다.", "수리부를 프레임에서 띄워 타이밴드로 고정한다.", "물이 고일 수 있는 위치를 피해 배선을 돌린다."], "e": "수리 불량은 같은 자리에서 다시 고장 난다. 출고 전에 다시 한 번 잡아당겨 확인한다.", "p": "재료 0.5~2만 · 공임 2~6만", "h": "1~2시간", "sf": "섀시 하부 작업은 고임목과 잭 스탠드를 먼저 확인하고, 시동 OFF 상태에서 한다."},
+{"g": "power", "c": "방수 마감", "t": "24V 배선 방수 커넥터·열수축 마감 기준", "k": "방수 커넥터 열수축 마감 24v 배선 수리 기준 하네스", "src": "현장 기준", "m": "하부 배선 수리는 물과 진동을 견뎌야 합니다. 절연 테이프만 감은 수리는 몇 달 안에 다시 접촉 불량이 됩니다.", "w": "테이프만 감은 수리, 열수축 미사용, 방수 캡 누락입니다.", "s": ["심선을 압착 슬리브로 잇고 열수축으로 감싼다.", "커넥터에는 방수 캡과 그리스로 물 유입을 막는다.", "수리부를 프레임에서 띄워 타이밴드로 고정한다.", "물이 고일 수 있는 위치를 피해 배선을 돌린다."], "e": "수리 불량은 같은 자리에서 다시 고장 난다. 출고 전에 다시 한 번 잡아당겨 확인한다.", "p": "재료 0.5~2만 · 공임 2~6만", "h": "1~2시간", "sf": "샤시 하부 작업은 고임목과 잭 스탠드를 먼저 확인하고, 시동 OFF 상태에서 한다."},
 {"g": "power", "c": "퓨즈박스 부식", "t": "트레일러 퓨즈박스·소켓 부식으로 전원이 들쭉날쭉", "k": "퓨즈박스 부식 소켓 부식 전원 들쭉날쭉 24v 물 유입", "src": "현장 기준", "m": "퓨즈박스와 소켓에 물이 들어가면 퓨즈는 멀쩡한데 접촉 저항이 커져 전원이 들쭉날쭉합니다. EBS 코드가 원인 없이 반복되는 전형적인 배경입니다.", "w": "물 유입, 녹, 퓨즈 홀더 텐션 저하입니다.", "s": ["퓨즈를 모두 뽑고 홀더와 소켓 내부 녹을 확인한다.", "부하를 걸었을 때 전압이 1~2V 이상 떨어지는지 본다.", "퓨즈박스 배수와 방수 커버를 정비한다.", "부식이 심하면 퓨즈박스를 교체한다."], "e": "접촉 저항은 발열과 화재로 이어진다. 부식이 심한 박스는 교체한다.", "p": "청소 1~3만 · 박스 5~15만", "h": "1~3시간", "sf": "퓨즈박스를 만지기 전에 배터리 음극을 분리한다. 24V 상시 전원이 남아 있다."},
 {"g": "align", "c": "기간트 · 행거식", "a": "1축·행거식", "t": "한쪽으로 쏠리고 앞 타이어 안쪽만 닳는다 — 행거식 얼라이먼트", "k": "기간트 gigant 행거 hanger 얼라이먼트 얼라인먼트 정렬 쏠림 편마모 킹핀 절단 용접 이동", "src": "현장 사례 · 기간트(GIGANT) 액슬", "m": "액슬을 프레임에 매단 행거 위치가 좌우로 어긋나면 샤시가 트랙터 뒤에서 비스듬히 끌려갑니다. 핸들을 잡아도 한쪽으로 쏠리고, 1축 안쪽 리브가 고르지 않게 닳습니다. 행거식은 볼트로 미는 조정 구간이 없어, 행거를 잘라 위치를 옮겨 다시 용접하는 방식으로 맞추는 차가 있습니다.", "w": "킹핀 플레이트 충격 변형, 행거 용접부 균열·변형, 스프링 시트 마모, 사고 후 프레임 휨입니다. 타이어 공기압 차이만으로도 비슷하게 보이므로 공기압과 허브 유격을 먼저 봅니다.", "s": ["평탄한 바닥에 공차로 세우고 앞뒤로 2~3m 밀었다 당겨 서스펜션 바인딩을 풉니다.", "킹핀에 연장봉(수준기)을 세우고 1축 스핀들 끝까지 줄자를 걸어 좌우 A·B를 같은 장력으로 잽니다.", "1축과 2축 스핀들 끝 사이 C·D도 재고, 차체 중심선과 액슬 중심의 좌우 차 E를 기록합니다.", "절단 전에 행거·스프링 시트·부싱 유격과 프레임 균열을 먼저 확인합니다.", "조정은 행거를 절단해 필요한 방향으로 옮기고 가용접 → 치수 재확인 → 본용접 순서로 합니다.", "용접 후 A·B·C·D를 다시 재고 시험 주행에서 쏠림과 타이어 온도를 봅니다."], "e": "쏠림이 심하면 만재·장거리 운행을 미루고, 조정 전에는 타이어 위치를 바꿔 마모를 분산합니다. 행거 절단·용접은 구조를 바꾸는 작업이라 제조사 도면과 검사 기준을 확인한 뒤 진행하고, 현장에서 임의로 각도를 주는 개조는 하지 않습니다.", "p": "측정 5~10만 · 행거 조정(절단·용접) 30~80만 · 타이어 1본 15~35만", "h": "측정 1~2시간 · 조정 1~2일", "sf": "리프트에 올리기 전 고임목과 잭 스탠드를 확인하고, 용접 전에 배터리 음극과 연료 계통을 분리합니다. 차체 아래에서 용접할 때는 화재 감시자를 두고, 잭을 내리기 전에 받침 상태를 다시 봅니다."},
 {"g": "align", "c": "얼라이먼트 측정", "a": "킹핀·1축·축간", "t": "킹핀–1축 좌우 A·B, 축간 C·D, 차체 중심 E — 측정 기준", "k": "얼라이먼트 얼라인먼트 측정 킹핀 연장봉 1축 축간 대각선 A B C D 중심선 트래킹 스러스트", "src": "제조사 매뉴얼 참고 · SAF-HOLLAND·Dexter", "m": "얼라이먼트는 감으로 맞추는 것이 아니라 같은 기준점에서 잰 숫자로 맞춥니다. 기준은 킹핀 중심에서 1축 스핀들 끝까지의 좌우 거리(A·B), 1축과 다음 축 스핀들 끝 사이(C·D), 차체 중심선과 액슬 중심의 어긋남(E)입니다. 뒤 축은 킹핀이 아니라 바로 앞 축을 기준으로 맞춥니다.", "w": "타이어·림·브레이크 드럼에 줄자를 대면 값이 틀어집니다. 스핀들 끝 센터 홈이나 전용 연장봉을 쓰고, 바퀴를 띄운 채로 재지 않습니다.", "s": ["공차·평탄지에서 앞뒤로 밀어 바인딩을 풀고 좌우 차고와 공기압을 먼저 맞춥니다.", "킹핀 연장봉에 수준기를 걸어 수직을 세우고 1축 스핀들 끝까지 A·B를 같은 장력으로 잽니다.", "A·B, C·D, E를 표에 적고 좌우 차이를 계산합니다. 예로 SAF-HOLLAND 듀라라이트 매뉴얼은 A=B ±3mm, C=D ±1mm, E 1/4인치(약 6mm) 이내를 제시합니다 — 차종·서스펜션마다 다르므로 해당 차 매뉴얼을 우선합니다.", "뒤 축은 앞 축과 평행하게 맞추고, 마지막에 전 축을 다시 잽니다.", "조정 후 규정 토크로 조이고 1,000km 주행 뒤 재확인합니다."], "e": "숫자가 매뉴얼 범위를 넘으면 조정 전에 부싱·행거·스프링 시트 유격을 먼저 봅니다. 부품이 상한 상태에서 얼라이먼트만 맞추면 다시 틀어집니다.", "p": "측정 5~10만 (장비 있는 곳 10~20만)", "h": "1~2시간", "sf": "줄자를 걸 때 바퀴 아래에 손을 넣지 않고, 바퀴를 띄워야 하면 고임목과 잭 스탠드를 먼저 받칩니다. 회전부에 줄자가 감기지 않게 합니다."},
