@@ -1467,6 +1467,32 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   .rcl-sum span{font-size:8.5px;letter-spacing:.04em}
 }
 
+/* 즐겨찾기 · 동료 공유 · 커넥터 핀 배열 확대 */
+.fav-btn,.share-btn{appearance:none;border:1px solid var(--bd);background:var(--bg2);color:var(--mut);border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700;cursor:pointer;line-height:1.3;transition:all .15s}
+.fav-btn:hover,.share-btn:hover{border-color:var(--accent);color:var(--fg)}
+.fav-btn[data-on="1"]{background:#FEF3C7;border-color:#F59E0B;color:#B45309}
+[data-theme="dark"] .fav-btn[data-on="1"]{background:#451A03;border-color:#D97706;color:#FBBF24}
+.fcard .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fcard .top .f-acts{margin-left:auto;display:inline-flex;gap:5px;align-items:center}
+.pr-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pr-top .pr-acts{margin-left:auto;display:inline-flex;gap:5px;align-items:center}
+.fav-sec-h{margin:14px 0 8px;font-size:13.5px;font-weight:800;color:#B45309;display:flex;align-items:center;gap:6px}
+[data-theme="dark"] .fav-sec-h{color:#FBBF24}
+.pin-diag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 14px}
+@media(max-width:600px){.pin-diag-grid{grid-template-columns:1fr}}
+.pin-diag-card{appearance:none;text-align:left;background:var(--bg2);border:1.5px solid var(--bd);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;align-items:center;gap:12px;color:var(--fg);transition:border-color .15s}
+.pin-diag-card:hover{border-color:var(--accent)}
+.pin-diag-card svg{width:58px;height:58px;flex:0 0 58px}
+.pin-diag-card .pdc-t{font-size:13.5px;font-weight:800;display:block;margin-bottom:2px}
+.pin-diag-card .pdc-s{font-size:12px;color:var(--mut);display:block}
+.pin-diag-card .pdc-z{font-size:11.5px;color:var(--accent);font-weight:700;display:inline-block;margin-top:4px}
+.pin-zoom-box{max-width:520px;width:94vw;padding:18px}
+.pin-zoom-svg{display:flex;justify-content:center;background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:10px 0 14px}
+.pin-zoom-svg svg{width:100%;max-width:290px;height:auto}
+.pin-zoom-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.pin-zoom-tbl th,.pin-zoom-tbl td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left}
+.pin-zoom-tbl th{color:var(--mut);font-weight:700;font-size:12px}
+
 </style>
 </head>
 
@@ -1993,6 +2019,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   </div>
 
   <div class="chkbox">
+    <p style="margin:0 0 10px"><button class="sf-btn" type="button" data-pin-zoom="abs7">🔍 ABS/EBS 7핀 커넥터 핀 배열 크게 보기</button></p>
     <h3><span class="dot"></span>출차 전 30초 점검 <span class="chkcount" data-count-for="ebs">0/5</span></h3>
     <p class="hint">눌러서 체크하세요. 이 기기에 기억됩니다.</p>
     <button class="chk" data-g="ebs" data-k="1" aria-pressed="false"><span class="box"></span><span>7핀 커넥터 잠금쇠가 끝까지 잠겼다</span></button>
@@ -2048,6 +2075,40 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <div class="acc-b" id="a2-2" hidden>
       <span class="tagline n">준비물: 24V 테스트램프</span>
       <p>트레일러 7핀 소켓에서 <b>접지(프레임)와 핀 하나</b>에 램프 두 선을 대면 그 회로가 살았는지 바로 나옵니다. 운전석에서 등 스위치를 조작해 주는 사람이 한 명 필요합니다.</p>
+      <div class="pin-diag-grid">
+        <button class="pin-diag-card" type="button" data-pin-zoom="7pin">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="4"/>
+            <rect x="44" y="2" width="12" height="8" rx="2" fill="currentColor"/>
+            <circle cx="50" cy="24" r="6" fill="#3B82F6"/><circle cx="72" cy="36" r="6" fill="#22C55E"/>
+            <circle cx="72" cy="64" r="6" fill="#EF4444"/><circle cx="50" cy="76" r="6" fill="#94A3B8"/>
+            <circle cx="28" cy="64" r="6" fill="#EAB308"/><circle cx="28" cy="36" r="6" fill="#1E293B"/>
+            <circle cx="50" cy="50" r="7" fill="#A16207"/>
+          </svg>
+          <span><span class="pdc-t">7핀 소켓 (ISO 1185)</span><span class="pdc-s">가장 흔한 등화류 커넥터</span><span class="pdc-z">🔍 터치해서 크게 보기</span></span>
+        </button>
+        <button class="pin-diag-card" type="button" data-pin-zoom="15pin">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="4"/>
+            <rect x="44" y="2" width="12" height="8" rx="2" fill="currentColor"/>
+            <circle cx="35" cy="25" r="4.5" fill="#EAB308"/><circle cx="50" cy="22" r="4.5" fill="#22C55E"/><circle cx="65" cy="25" r="4.5" fill="#3B82F6"/>
+            <circle cx="24" cy="40" r="4.5" fill="#94A3B8"/><circle cx="38" cy="40" r="4.5" fill="#1E293B"/><circle cx="50" cy="40" r="4.5" fill="#A16207"/><circle cx="62" cy="40" r="4.5" fill="#EF4444"/><circle cx="76" cy="40" r="4.5" fill="#EC4899"/>
+            <circle cx="24" cy="58" r="4.5" fill="#F97316"/><circle cx="38" cy="58" r="4.5" fill="#64748B"/><circle cx="50" cy="58" r="4.5" fill="#8B5CF6"/><circle cx="62" cy="58" r="4.5" fill="#06B6D4"/><circle cx="76" cy="58" r="4.5" fill="#94A3B8"/>
+            <circle cx="38" cy="75" r="5" fill="#1E293B"/><circle cx="62" cy="75" r="5" fill="#EF4444"/>
+          </svg>
+          <span><span class="pdc-t">15핀 소켓 (ISO 12098)</span><span class="pdc-s">볼보·벤츠·스카니아 신형</span><span class="pdc-z">🔍 터치해서 크게 보기</span></span>
+        </button>
+        <button class="pin-diag-card" type="button" data-pin-zoom="abs7">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="4"/>
+            <rect x="43" y="2" width="14" height="8" rx="2" fill="currentColor"/>
+            <circle cx="50" cy="24" r="7.5" fill="#EF4444"/><circle cx="73" cy="38" r="6" fill="#1E293B"/>
+            <circle cx="67" cy="67" r="6" fill="#EAB308"/><circle cx="33" cy="67" r="7.5" fill="#A16207"/>
+            <circle cx="27" cy="38" r="6" fill="#94A3B8"/><circle cx="42" cy="50" r="5" fill="#3B82F6"/><circle cx="58" cy="50" r="5" fill="#22C55E"/>
+          </svg>
+          <span><span class="pdc-t">ABS/EBS 7핀 (ISO 7638)</span><span class="pdc-s">굵은 전원 1·4번 &amp; CAN 6·7번</span><span class="pdc-z">🔍 터치해서 크게 보기</span></span>
+        </button>
+      </div>
       <table class="pin">
         <tr><th>핀</th><th>색</th><th>기능</th></tr>
         <tr><td>1</td><td>흰색</td><td>접지 (기준)</td></tr>
@@ -2632,6 +2693,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 
   <div class="fchips" id="cchips" role="group" aria-label="증상별 필터">
     <button class="fchip" type="button" data-cat="all" aria-pressed="true">증상 전체</button>
+    <button class="fchip" type="button" data-cat="fav" aria-pressed="false">★ 즐겨찾기</button>
     <button class="fchip" type="button" data-cat="lamp" aria-pressed="false">경고등</button>
     <button class="fchip" type="button" data-cat="sensor" aria-pressed="false">휠스피드</button>
     <button class="fchip" type="button" data-cat="valve" aria-pressed="false">밸브</button>
@@ -3166,6 +3228,19 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   </div>
 </div>
 
+<div class="modal" id="pinZoomModal" hidden>
+  <div class="modal-bg" data-pin-close></div>
+  <div class="modal-box pin-zoom-box" role="dialog" aria-modal="true" aria-labelledby="pinZoomTitle">
+    <div class="modal-hd">
+      <h2 id="pinZoomTitle">커넥터 핀 배열</h2>
+      <button class="modal-x" type="button" data-pin-close aria-label="닫기">✕</button>
+    </div>
+    <p class="bnote" id="pinZoomSub" style="margin:0 0 8px"></p>
+    <div class="pin-zoom-svg" id="pinZoomSvg"></div>
+    <table class="pin-zoom-tbl" id="pinZoomTbl"></table>
+  </div>
+</div>
+
 <button class="helpfab" id="helpFab" type="button" aria-label="샤시랩 사용법 열기">?</button>
 
 <div class="ins-sheet" id="insSheet" aria-hidden="true"></div>
@@ -3176,6 +3251,135 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
    ============================================================ */
 (function(){
 "use strict";
+
+/* ---------------- 즐겨찾기 · 동료 공유 · 커넥터 확대 모달 ---------------- */
+window.__clFav = (function(){
+  var K = "chassislab.fav.v1";
+  var data = { code: [], part: [] };
+  try{
+    var raw = localStorage.getItem(K);
+    if (raw){
+      var p = JSON.parse(raw);
+      if (p && Array.isArray(p.code)) data.code = p.code;
+      if (p && Array.isArray(p.part)) data.part = p.part;
+    }
+  }catch(e){}
+  function save(){ try{ localStorage.setItem(K, JSON.stringify(data)); }catch(e){} }
+  return {
+    has: function(type, key){ return (data[type] || []).indexOf(key) > -1; },
+    count: function(type){ return (data[type] || []).length; },
+    toggle: function(type, key){
+      var arr = data[type] || (data[type] = []);
+      var idx = arr.indexOf(key);
+      if (idx > -1) arr.splice(idx, 1); else arr.unshift(key);
+      save();
+      return idx === -1;
+    }
+  };
+})();
+
+window.__clShare = function(btn, text){
+  function flashOk(label){
+    if (!btn) return;
+    var orig = btn.textContent;
+    btn.textContent = label || "복사됨 ✓";
+    setTimeout(function(){ btn.textContent = orig; }, 1800);
+  }
+  if (navigator.share){
+    try{
+      navigator.share({ title: "샤시랩 현장 진단", text: text }).then(function(){ flashOk("공유됨 ✓"); }, function(){});
+      return;
+    }catch(e){}
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    try{
+      navigator.clipboard.writeText(text).then(function(){ flashOk("복사됨 ✓"); }, function(){});
+      return;
+    }catch(e){}
+  }
+  try{
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px";
+    document.body.appendChild(ta); ta.select();
+    if (document.execCommand && document.execCommand("copy")) flashOk("복사됨 ✓");
+    document.body.removeChild(ta);
+  }catch(e){}
+};
+
+(function(){
+  var PIN_DATA = {
+    "7pin": {
+      title: "7핀 소켓 (ISO 1185 · 24N)",
+      sub: "트레일러 소켓 정면 기준 · 1번 흰색(접지)을 가장 먼저 확인하세요.",
+      svg: '<svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="102" fill="none" stroke="currentColor" stroke-width="5"/><rect x="106" y="8" width="28" height="16" rx="4" fill="currentColor"/>' +
+           '<g font-size="14" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#fff">' +
+           '<circle cx="120" cy="54" r="17" fill="#3B82F6"/><text x="120" y="54">1</text>' +
+           '<circle cx="176" cy="86" r="17" fill="#1E293B"/><text x="176" y="86">2</text>' +
+           '<circle cx="176" cy="154" r="17" fill="#EAB308"/><text x="176" y="154" fill="#111">3</text>' +
+           '<circle cx="120" cy="186" r="17" fill="#EF4444"/><text x="120" y="186">4</text>' +
+           '<circle cx="64" cy="154" r="17" fill="#22C55E"/><text x="64" y="154">5</text>' +
+           '<circle cx="64" cy="86" r="17" fill="#A16207"/><text x="64" y="86">6</text>' +
+           '<circle cx="120" cy="120" r="18" fill="#64748B"/><text x="120" y="120">7</text></g></svg>',
+      rows: [["1","흰색","접지 (GND)"],["2","흑색","미등 · 좌측 차폭등"],["3","황색","좌측 깜빡이"],["4","적색","브레이크등"],["5","녹색","우측 깜빡이"],["6","갈색","후진등 / 우측 미등"],["7","청색","예비 · 안개등"]]
+    },
+    "15pin": {
+      title: "15핀 소켓 (ISO 12098)",
+      sub: "볼보·벤츠·스카니아 신형 트랙터 일체형 소켓 기준입니다.",
+      svg: '<svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="102" fill="none" stroke="currentColor" stroke-width="5"/><rect x="106" y="8" width="28" height="16" rx="4" fill="currentColor"/>' +
+           '<g font-size="11" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#fff">' +
+           '<circle cx="82" cy="58" r="13" fill="#EAB308"/><text x="82" y="58" fill="#111">1</text>' +
+           '<circle cx="120" cy="50" r="13" fill="#22C55E"/><text x="120" y="50">2</text>' +
+           '<circle cx="158" cy="58" r="13" fill="#3B82F6"/><text x="158" y="58">3</text>' +
+           '<circle cx="56" cy="96" r="13" fill="#94A3B8"/><text x="56" y="96" fill="#111">4</text>' +
+           '<circle cx="88" cy="96" r="13" fill="#1E293B"/><text x="88" y="96">5</text>' +
+           '<circle cx="120" cy="96" r="13" fill="#A16207"/><text x="120" y="96">6</text>' +
+           '<circle cx="152" cy="96" r="13" fill="#EF4444"/><text x="152" y="96">7</text>' +
+           '<circle cx="184" cy="96" r="13" fill="#EC4899"/><text x="184" y="96">8</text>' +
+           '<circle cx="56" cy="138" r="13" fill="#F97316"/><text x="56" y="138">9</text>' +
+           '<circle cx="88" cy="138" r="13" fill="#64748B"/><text x="88" y="138">10</text>' +
+           '<circle cx="120" cy="138" r="13" fill="#8B5CF6"/><text x="120" y="138">11</text>' +
+           '<circle cx="152" cy="138" r="13" fill="#06B6D4"/><text x="152" y="138">12</text>' +
+           '<circle cx="184" cy="138" r="13" fill="#475569"/><text x="184" y="138">13</text>' +
+           '<circle cx="90" cy="180" r="14" fill="#1E293B"/><text x="90" y="180">14</text>' +
+           '<circle cx="150" cy="180" r="14" fill="#EF4444"/><text x="150" y="180">15</text></g></svg>',
+      rows: [["1~3","황·녹·청","좌 깜빡이 · 우 깜빡이 · 안개등"],["4","흰색","접지 (1~3·5~12번 공용)"],["5~7","흑·갈·적","좌 미등 · 우 미등 · 브레이크등"],["8","분홍","후진등"],["9","주황","상시전원 +24V (리프팅축 등)"],["10~12","회·자·청","마모센서 · 리프팅 · 예비"],["13~15","—","보조 접지 · CAN-H · CAN-L"]]
+    },
+    "abs7": {
+      title: "ABS / EBS 7핀 커넥터 (ISO 7638)",
+      sub: "굵은 핀(1~4번)은 전원·접지, 가는 핀(5~7번)은 경고등·CAN 통신입니다.",
+      svg: '<svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="102" fill="none" stroke="currentColor" stroke-width="5"/><rect x="104" y="8" width="32" height="16" rx="4" fill="currentColor"/>' +
+           '<g font-size="14" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#fff">' +
+           '<circle cx="120" cy="54" r="19" fill="#EF4444"/><text x="120" y="54">1</text>' +
+           '<circle cx="178" cy="88" r="16" fill="#1E293B"/><text x="178" y="88">2</text>' +
+           '<circle cx="164" cy="158" r="16" fill="#EAB308"/><text x="164" y="158" fill="#111">3</text>' +
+           '<circle cx="76" cy="158" r="19" fill="#A16207"/><text x="76" y="158">4</text>' +
+           '<circle cx="62" cy="88" r="15" fill="#64748B"/><text x="62" y="88">5</text>' +
+           '<circle cx="96" cy="120" r="13" fill="#3B82F6"/><text x="96" y="120">6</text>' +
+           '<circle cx="144" cy="120" r="13" fill="#22C55E"/><text x="144" y="120">7</text></g></svg>',
+      rows: [["1 (굵음)","적색","밸브 상시 전원 +24V (30)"],["2 (보통)","흑색","ECU 키온 전원 +24V (15)"],["3 (보통)","황색","ECU 접지 (31)"],["4 (굵음)","갈색","밸브 메인 접지 (31)"],["5 (가늘음)","흰·녹","경고등 신호선"],["6 (가늘음)","청·백","CAN High (TEBS 통신)"],["7 (가늘음)","녹·갈","CAN Low (TEBS 통신)"]]
+    }
+  };
+  document.addEventListener("click", function(e){
+    var btn = e.target && e.target.closest ? e.target.closest("[data-pin-zoom]") : null;
+    if (btn){
+      var k = btn.getAttribute("data-pin-zoom"), d = PIN_DATA[k];
+      var m = document.getElementById("pinZoomModal");
+      if (!d || !m) return;
+      document.getElementById("pinZoomTitle").textContent = d.title;
+      document.getElementById("pinZoomSub").textContent = d.sub;
+      document.getElementById("pinZoomSvg").innerHTML = d.svg;
+      document.getElementById("pinZoomTbl").innerHTML = "<thead><tr><th>핀</th><th>색상</th><th>기능</th></tr></thead><tbody>" +
+        d.rows.map(function(r){ return "<tr><td><b>" + r[0] + "</b></td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; }).join("") + "</tbody>";
+      m.hidden = false;
+      return;
+    }
+    if (e.target && e.target.closest && e.target.closest("[data-pin-close]")){
+      var m2 = document.getElementById("pinZoomModal");
+      if (m2) m2.hidden = true;
+    }
+  });
+})();
 
 /* ---------------- 최근 본 증상 메모 — sec.07 '증상 요약 복사'가 읽는다 ----------------
    문장 진단(sec.00)·고장코드 검색(sec.05)·자가진단(sec.06)에서 본 마지막 결과를 저장한다.
@@ -4156,10 +4360,13 @@ function cardHtml(e, toks){
       "</div>";
   }
   var safe = e.sf ? '<div class="csafe"><b>안전 주의</b>' + escHtml(e.sf) + "</div>" : "";
+  var favOn = window.__clFav && window.__clFav.has("code", e.c);
   return '<article class="fcard">' +
     '<div class="top"><span class="fcode">' + mark(e.c, toks) + "</span>" +
     (e.a ? '<span class="falt">' + mark(e.a, toks) + "</span>" : "") +
-    '<span class="fsrc">' + escHtml(e.src) + "</span></div>" +
+    '<span class="fsrc">' + escHtml(e.src) + "</span>" +
+    '<span class="f-acts"><button class="fav-btn" type="button" data-fav-code="' + escHtml(e.c) + '" data-on="' + (favOn ? "1" : "0") + '" title="즐겨찾기">' + (favOn ? "★" : "☆") + "</button>" +
+    '<button class="share-btn" type="button" data-share-code="' + escHtml(e.c) + '">공유</button></span></div>' +
     "<h4>" + mark(e.t, toks) + "</h4>" +
     spec +
     '<p class="frow"><span class="lb2">의미</span>' + escHtml(e.m) + "</p>" +
@@ -4306,7 +4513,11 @@ function decodeHtml(d){
 function renderSearch(){
   var toks = terms(fstate.q);
   var qn = norm(fstate.q);
-  var codes = fstate.type === "basic" ? [] : CODES.filter(function(e){ return matchItem(e, false, toks); });
+  var favOnly = fstate.type !== "basic" && fstate.cat === "fav";
+  var codes = fstate.type === "basic" ? [] : CODES.filter(function(e){
+    if (favOnly) return window.__clFav && window.__clFav.has("code", e.c) && (!toks.length || matchItem({ c: e.c, a: e.a, t: e.t, m: e.m, w: e.w, s: e.s, k: e.k, cat: "all" }, false, toks));
+    return matchItem(e, false, toks);
+  });
   var basics = fstate.type === "code" ? [] : BASICS.filter(function(e){ return matchItem(e, true, toks); });
   var html = "";
 
@@ -4342,7 +4553,15 @@ function renderSearch(){
       ? items.map(function(it){ return it.k === "basic" ? bcardHtml(it.e, toks) : cardHtml(it.e, toks); }).join("")
       : emptyHtml();
   } else {
-    html = codes.length ? codes.map(function(e){ return cardHtml(e, toks); }).join("") : emptyHtml();
+    if (codes.length && fstate.cat === "all" && window.__clFav){
+      var favCodes = codes.filter(function(e){ return window.__clFav.has("code", e.c); });
+      if (favCodes.length){
+        html += '<div class="fav-sec-h">★ 즐겨찾기한 고장코드 (' + favCodes.length + '건)</div>' +
+          favCodes.map(function(e){ return cardHtml(e, toks); }).join("") +
+          '<div class="bgrp" style="margin-top:14px">전체 목록</div>';
+      }
+    }
+    html += codes.length ? codes.map(function(e){ return cardHtml(e, toks); }).join("") : emptyHtml();
   }
 
   var dec = fstate.type === "basic" ? "" : decodeHtml(decodeQuery(fstate.q));
@@ -4461,7 +4680,26 @@ qtbox.addEventListener("click", function(e){
   if (pick(e.target, "[data-type-jump]")) setType("basic");
 });
 flistEl.addEventListener("click", function(e){
-  if (pick(e.target, "[data-empty-basic]")) setType("basic");
+  if (pick(e.target, "[data-empty-basic]")){ setType("basic"); return; }
+  var fb = pick(e.target, "[data-fav-code]");
+  if (fb && window.__clFav){
+    window.__clFav.toggle("code", fb.getAttribute("data-fav-code"));
+    renderSearch();
+    return;
+  }
+  var sb = pick(e.target, "[data-share-code]");
+  if (sb && window.__clShare){
+    var code = sb.getAttribute("data-share-code");
+    var item = null;
+    for (var i = 0; i < CODES.length; i++) if (CODES[i].c === code){ item = CODES[i]; break; }
+    if (item){
+      var txt = "[샤시랩 고장코드] " + item.c + " — " + item.t + "\n뜻: " + item.m +
+        (item.w ? "\n원인: " + item.w : "") +
+        (item.s && item.s.length ? "\n점검: " + item.s.slice(0, 3).join(" / ") : "") +
+        "\nhttps://chassislab.kr/";
+      window.__clShare(sb, txt);
+    }
+  }
 });
 
 renderSearch();
@@ -5906,6 +6144,10 @@ PARTS = PARTS.filter(function(p){ return p.v !== "×"; });
       var n = g[0] === "all" ? PARTS.length : countBy(function(p){ return p.g === g[0]; });
       h += '<button class="fchip" type="button" data-prg="' + g[0] + '" aria-pressed="' + (i === 0 ? "true" : "false") + '">' +
            g[1] + '<span class="n">' + n + "</span></button>";
+      if (i === 0){
+        var fn = window.__clFav ? window.__clFav.count("part") : 0;
+        h += '<button class="fchip" type="button" data-prg="fav" aria-pressed="false">★ 즐겨찾기<span class="n" id="prFavCnt">' + fn + "</span></button>";
+      }
     });
     gEl.innerHTML = h;
     var v = '<button class="fchip" type="button" data-prv="all" aria-pressed="true">검증 전체<span class="n">' + PARTS.length + "</span></button>";
@@ -5966,13 +6208,16 @@ PARTS = PARTS.filter(function(p){ return p.v !== "×"; });
   }
   function card(p, flat){
     var copyable = p.p !== "—" && /\d/.test(p.p);
+    var key = p.p !== "—" ? p.p : p.n;
+    var favOn = window.__clFav && window.__clFav.has("part", key);
     var h = '<article class="pr-card" data-v="' + p.v + '">' +
       '<div class="pr-top">' +
         '<span class="pr-mk">' + esc(p.mk) + "</span>" +
         '<span class="pr-v" data-v="' + p.v + '">' + vLabel(p.v) + "</span>" +
         (p.new ? '<span class="pr-new">보충</span>' : "") +
         (flat ? '<span class="pr-gt">' + esc(p.gl) + "</span>" : "") +
-        (copyable ? '<button class="pr-cp" type="button" data-cp="' + esc(p.p) + '">복사</button>' : "") +
+        '<span class="pr-acts"><button class="fav-btn" type="button" data-fav-part="' + esc(key) + '" data-on="' + (favOn ? "1" : "0") + '" title="즐겨찾기">' + (favOn ? "★" : "☆") + "</button>" +
+        (copyable ? '<button class="pr-cp" type="button" data-cp="' + esc(p.p) + '">복사</button>' : "") + "</span>" +
       "</div>" +
       "<h4>" + esc(p.n) + "</h4>" +
       (copyable ? '<p class="pr-pn">' + esc(p.p) + "</p>"
@@ -5998,7 +6243,14 @@ PARTS = PARTS.filter(function(p){ return p.v !== "×"; });
   }
 
   function render(){
-    var shown = PARTS.filter(match);
+    var shown = st.g === "fav"
+      ? PARTS.filter(function(p){
+          var key = p.p !== "—" ? p.p : p.n;
+          return window.__clFav && window.__clFav.has("part", key) && (st.v === "all" || p.v === st.v) && (!st.q || pnz(p.p + p.n + p.s + p.mk).indexOf(pnz(st.q)) > -1);
+        })
+      : PARTS.filter(match);
+    var fc = document.getElementById("prFavCnt");
+    if (fc && window.__clFav) fc.textContent = window.__clFav.count("part");
     var flat = st.g !== "all" || st.v !== "all" || !!st.q;
     var html = "";
     if (!shown.length){
@@ -6007,6 +6259,13 @@ PARTS = PARTS.filter(function(p){ return p.v !== "×"; });
     } else if (flat){
       html = shown.map(function(p){ return card(p, true); }).join("");
     } else {
+      if (window.__clFav){
+        var favParts = shown.filter(function(p){ return window.__clFav.has("part", p.p !== "—" ? p.p : p.n); });
+        if (favParts.length){
+          html += '<h3 class="pr-grp" style="color:#B45309">★ 자주 찾는 품번 <span class="cnt">' + favParts.length + "종</span></h3>" +
+            favParts.map(function(p){ return card(p, true); }).join("");
+        }
+      }
       GROUPS.slice(1).forEach(function(g){
         var list = shown.filter(function(p){ return p.g === g[0]; });
         if (!list.length) return;
@@ -6100,6 +6359,12 @@ PARTS = PARTS.filter(function(p){ return p.v !== "×"; });
     if (qEl) qEl.focus();
   });
   listEl.addEventListener("click", function(e){
+    var fb = pick(e.target, "[data-fav-part]");
+    if (fb && window.__clFav){
+      window.__clFav.toggle("part", fb.getAttribute("data-fav-part"));
+      render();
+      return;
+    }
     var b = pick(e.target, "[data-cp]");
     if (!b) return;
     copyOut(b, b.getAttribute("data-cp"));
@@ -6735,6 +7000,7 @@ function cpBlockHtml(q){
       (e.e ? '<div class="fem"><b>응급 조치 · 안전선</b>' + escHtml(e.e) + "</div>" : "") +
       '<div class="sf-act">' +
         '<button class="sf-btn" type="button" data-sf-code="' + escHtml(e.t) + '">sec.05에서 크게 보기</button>' +
+        '<button class="sf-btn" type="button" data-sf-share="' + escHtml(e.t) + '">📤 동료에게 공유</button>' +
         (tree && rank === 1 ? '<button class="sf-btn pri" type="button" data-sf-dt="' + escHtml(tree.id) + '">질문으로 더 좁히기 · ' + escHtml(tree.title) + "</button>" : "") +
       "</div>" +
       partsHtml(blob, e.pt) + ppBlock(blob, 2) +
@@ -6903,6 +7169,14 @@ function cpBlockHtml(q){
     if (rep){ openReport(); return; }
     var cp = pick(e.target, "[data-sf-cp]");
     if (cp){ copyOut(cp, cp.getAttribute("data-sf-cp")); return; }
+    var sh = pick(e.target, "[data-sf-share]");
+    if (sh && window.__clShare){
+      var cardEl2 = pick(sh, ".sf-r");
+      var tit = sh.getAttribute("data-sf-share") || "진단 결과";
+      var body = cardEl2 ? cardEl2.innerText.replace(/\n{2,}/g, "\n").slice(0, 420) : tit;
+      window.__clShare(sh, "[샤시랩 증상 진단] " + tit + "\n" + body + "\nhttps://chassislab.kr/");
+      return;
+    }
     var dtb = pick(e.target, "[data-sf-dt]");
     if (dtb){
       var id = dtb.getAttribute("data-sf-dt");
