@@ -1,6 +1,6 @@
 {
   "schema": "chassislab.recalls_pending/1",
-  "generated_at": "2026-12-09T06:48:25+09:00",
+  "generated_at": "2026-12-10T08:55:23+09:00",
   "generated_by": "scripts/fetch_recalls.py",
   "sources": [
     {
@@ -9,9 +9,9 @@
       "url": "https://www.car.go.kr/ri/stat/list.do",
       "status": "ok",
       "detail": "",
-      "total": 4579,
+      "total": 4583,
       "scanned": 63,
-      "matched": 18
+      "matched": 17
     },
     {
       "key": "free_repair",
@@ -19,7 +19,7 @@
       "url": "https://www.car.go.kr/ri/grts/list.do",
       "status": "ok",
       "detail": "",
-      "total": 4209,
+      "total": 4211,
       "scanned": 110,
       "matched": 4
     }
