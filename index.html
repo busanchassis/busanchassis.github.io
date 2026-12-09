@@ -925,6 +925,28 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   #mpList .mpl-g{margin:8px 0 0}
 }
 
+/* ---------- 쿠팡 파트너스 : 현장 공구·소모품 카드 ----------
+   00 증상 진단 결과 아래(맥락형 2종)와 09 품번 검색 아래(전체 6종).
+   모바일 1열 · 560px 이상 2열. 카드 전체가 링크다. */
+.cp{margin:18px 0 0;border:1px solid var(--line2);border-left:3px solid var(--amber);background:var(--sheet)}
+.cp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px;padding:11px 13px 10px;border-bottom:1px solid var(--line)}
+.cp-h b{font-size:13.5px;font-weight:800;letter-spacing:-.03em;line-height:1.35;color:var(--ink);word-break:keep-all}
+.cp-h span{font-size:11px;line-height:1.4;color:var(--muted)}
+.cp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;background:var(--line)}
+.cp-card{display:block;min-width:0;padding:11px 12px 12px;background:var(--sheet);text-decoration:none;color:inherit}
+.cp-card:hover,.cp-card:focus-visible{background:var(--amber-bg);outline:0}
+.cp-k{display:inline-block;margin:0 0 6px;padding:1px 5px;border:1px solid var(--line2);
+  font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--steel)}
+.cp-n{display:block;font-size:13.5px;font-weight:800;line-height:1.35;letter-spacing:-.03em;color:var(--ink);word-break:keep-all}
+.cp-u{display:block;margin:3px 0 0;font-size:11.5px;line-height:1.45;color:var(--ink2);word-break:keep-all}
+.cp-f{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;margin:8px 0 0}
+.cp-p{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.cp-go{font-size:11px;font-weight:700;color:var(--amber-ink);white-space:nowrap}
+.cp-dsc{margin:0;padding:9px 13px 10px;border-top:1px dashed var(--line);font-size:10.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
+@media (min-width:560px){
+  .cp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 /* 탭이 9개 — 좁은 화면에서는 번호를 빼고 이름만 */
 @media (max-width:619px){
   .tab{padding:11px 1px 8px;font-size:11.5px;letter-spacing:-.05em}
@@ -2707,6 +2729,52 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <div class="r"><b>●</b><span><b>확인 71종</b> — WABCO/ZF·HELLA·BPW 공식 카탈로그 또는 부품DB에서 품번과 사양을 확인</span></div>
     <div class="r"><b>◐</b><span><b>계열 확인 15종</b> — 품번 계열은 확인됐으나 길이·핀 구성·변형은 구매처에서 확인</span></div>
     <div class="r"><b>△</b><span><b>현장 확인 권장 21종</b> — 제작사·연식별 차이가 커서, 명판·각인·실물 치수로 확인한 뒤 발주</span></div>
+  </div>
+
+  <div class="cp" id="cpParts">
+    <div class="cp-h">
+      <b>🔧 현장 필수 공구·소모품 바로구매 (쿠팡)</b>
+      <span>샤시 현장에서 자주 모자라는 6종 · 2026.12 가격 기준</span>
+    </div>
+    <div class="cp-grid">
+      <a class="cp-card" href="https://link.coupang.com/a/jkB6iLZwXs" target="_blank" rel="noopener noreferrer sponsored">
+        <span class="cp-k">전기 · 계측</span>
+        <b class="cp-n">ZOYI 디지털 멀티테스터기 ZT102</b>
+        <span class="cp-u">7핀·15핀 전압·도통, ABS 휠센서 저항 측정</span>
+        <span class="cp-f"><span class="cp-p">약 22,770원</span><span class="cp-go">쿠팡에서 보기 ↗</span></span>
+      </a>
+      <a class="cp-card" href="https://link.coupang.com/a/jkCfVKIM1c" target="_blank" rel="noopener noreferrer sponsored">
+        <span class="cp-k">전기 · 세척</span>
+        <b class="cp-n">벡스 전기 접점부활제 (BW-100급)</b>
+        <span class="cp-u">7핀 소켓·EBS 커넥터 부식·접촉불량 세척</span>
+        <span class="cp-f"><span class="cp-p">약 13,840원</span><span class="cp-go">쿠팡에서 보기 ↗</span></span>
+      </a>
+      <a class="cp-card" href="https://link.coupang.com/a/jkChkMLlHE" target="_blank" rel="noopener noreferrer sponsored">
+        <span class="cp-k">전기 · 배선</span>
+        <b class="cp-n">ABS/EBS 7P 24V 돼지꼬리 배선 (ISO 1185)</b>
+        <span class="cp-u">트랙터-트레일러 7핀·ABS 케이블 단선 교체</span>
+        <span class="cp-f"><span class="cp-p">약 68,550원</span><span class="cp-go">쿠팡에서 보기 ↗</span></span>
+      </a>
+      <a class="cp-card" href="https://link.coupang.com/a/jkCmyoagTI" target="_blank" rel="noopener noreferrer sponsored">
+        <span class="cp-k">전기 · 퓨즈</span>
+        <b class="cp-n">어반카 자동차 퓨즈 120p 세트</b>
+        <span class="cp-u">미등·차폭등·ABS 전원 예비 퓨즈</span>
+        <span class="cp-f"><span class="cp-p">약 6,800원</span><span class="cp-go">쿠팡에서 보기 ↗</span></span>
+      </a>
+      <a class="cp-card" href="https://link.coupang.com/a/jkCiyh11wq" target="_blank" rel="noopener noreferrer sponsored">
+        <span class="cp-k">에어 · 호스</span>
+        <b class="cp-n">추레라 에어호스 (1개)</b>
+        <span class="cp-u">트랙터-트레일러 에어라인·코일호스 교체</span>
+        <span class="cp-f"><span class="cp-p">약 44,500원</span><span class="cp-go">쿠팡에서 보기 ↗</span></span>
+      </a>
+      <a class="cp-card" href="https://link.coupang.com/a/jkCk5ELO68" target="_blank" rel="noopener noreferrer sponsored">
+        <span class="cp-k">안전 · 고임목</span>
+        <b class="cp-n">신도산업 대형 차량버팀목(고임목) 3kg</b>
+        <span class="cp-u">경사로 주차·정비 시 차량 밀림 방지</span>
+        <span class="cp-f"><span class="cp-p">약 12,350원</span><span class="cp-go">쿠팡에서 보기 ↗</span></span>
+      </a>
+    </div>
+    <p class="cp-dsc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡 상품 페이지 기준입니다.</p>
   </div>
 
   <div class="pr-src">
@@ -6146,6 +6214,72 @@ function sfPartsFor(txt, extra){
 }
 /* ==== SF ENGINE END ==== */
 
+/* ==== 쿠팡 파트너스 추천 (현장 점검·조치 공구·소모품) ====
+   증상 문장의 낱말로 계통을 가릅니다.
+   전기·등화 계열이면 그중 2종, 에어·제동·차고 계열이면 에어호스+고임목,
+   그 밖에는 대표 2종. URL은 발급받은 쿠팡 파트너스 단축 주소 그대로 둡니다. */
+var CP_ITEMS = [
+  {id:"mul", cat:"전기 · 계측", n:"ZOYI 디지털 멀티테스터기 ZT102", u:"7핀·15핀 전압·도통, ABS 휠센서 저항 측정", price:"약 22,770원", url:"https://link.coupang.com/a/jkB6iLZwXs",
+   k:["전압","도통","저항","측정","멀티","테스터","7핀","15핀","abs","ebs","휠센서","단선","통전","누전"]},
+  {id:"cln", cat:"전기 · 세척", n:"벡스 전기 접점부활제 (BW-100급)", u:"7핀 소켓·EBS 커넥터 부식·접촉불량 세척", price:"약 13,840원", url:"https://link.coupang.com/a/jkCfVKIM1c",
+   k:["접점","부활제","부식","녹","커넥터","접촉","소켓","세척","물기","습기","청록","7핀"]},
+  {id:"har", cat:"전기 · 배선", n:"ABS/EBS 7P 24V 돼지꼬리 배선 (ISO 1185)", u:"트랙터-트레일러 7핀·ABS 케이블 단선 교체", price:"약 68,550원", url:"https://link.coupang.com/a/jkChkMLlHE",
+   k:["배선","케이블","하네스","7핀","돼지꼬리","단선","코일","iso1185"]},
+  {id:"fus", cat:"전기 · 퓨즈", n:"어반카 자동차 퓨즈 120p 세트", u:"미등·차폭등·ABS 전원 예비 퓨즈", price:"약 6,800원", url:"https://link.coupang.com/a/jkCmyoagTI",
+   k:["퓨즈","휴즈","미등","차폭","등화","등기구","전원","예비","합선","나갔"]},
+  {id:"air", cat:"에어 · 호스", n:"추레라 에어호스 (1개)", u:"트랙터-트레일러 에어라인·코일호스 교체", price:"약 44,500원", url:"https://link.coupang.com/a/jkCiyh11wq",
+   k:["에어","호스","누기","브레이크"]},
+  {id:"chk", cat:"안전 · 고임목", n:"신도산업 대형 차량버팀목(고임목) 3kg", u:"경사로 주차·정비 시 차량 밀림 방지", price:"약 12,350원", url:"https://link.coupang.com/a/jkCk5ELO68",
+   k:["고임목","버팀목","밀림","밀리","경사","안전"]}
+];
+var CP_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+var CP_ELEC = ["mul","cln","har","fus"];
+var CP_RE = {
+  elec: /미등|등화|등기구|차폭|번호판등|브레이크등|방향등|7핀|15핀|배선|하네스|전압|경고등|노란|황색|적색|빨간|abs|ebs|이비에스|에이비에스|퓨즈|휴즈|접점|부활제|부식|커넥터|소켓|깜박|깜빡|점멸|휠센서|톤휠|단선|도통|약하|어둡|희미|나갔|죽었/,
+  air: /에어|누기|새는|샌다|새서|호스|브레이크|제동|페달|리프팅|리프트|보조축|서스|춤|헌팅|출렁|오르내|차고|높이|레벨|처지|처져|주저앉|결빙|얼어|얼음|고임목|버팀목|밀리|밀림/
+};
+function cpItemById(id){
+  for (var i = 0; i < CP_ITEMS.length; i++){ if (CP_ITEMS[i].id === id) return CP_ITEMS[i]; }
+  return CP_ITEMS[0];
+}
+function cpPick(q){
+  var s = String(q || "").toLowerCase().replace(/\s+/g, "");
+  if (CP_RE.elec.test(s)){
+    var rank = CP_ELEC.map(function(id, i){
+      var it = cpItemById(id), sc = 0;
+      for (var j = 0; j < it.k.length; j++){
+        if (s.indexOf(it.k[j]) > -1) sc += Math.min(it.k[j].length, 4);
+      }
+      return { id: id, i: i, sc: sc };
+    }).sort(function(a, b){ return b.sc - a.sc || a.i - b.i; });
+    var out = rank.filter(function(x){ return x.sc > 0; }).slice(0, 2).map(function(x){ return x.id; });
+    for (var k = 0; out.length < 2 && k < CP_ELEC.length; k++){
+      if (out.indexOf(CP_ELEC[k]) < 0) out.push(CP_ELEC[k]);
+    }
+    return out;
+  }
+  if (CP_RE.air.test(s)) return ["air", "chk"];
+  return ["mul", "cln"];
+}
+function cpCardHtml(it){
+  return '<a class="cp-card" href="' + it.url + '" target="_blank" rel="noopener noreferrer sponsored">' +
+    '<span class="cp-k">' + escHtml(it.cat) + '</span>' +
+    '<b class="cp-n">' + escHtml(it.n) + '</b>' +
+    '<span class="cp-u">' + escHtml(it.u) + '</span>' +
+    '<span class="cp-f"><span class="cp-p">' + escHtml(it.price) + '</span>' +
+      '<span class="cp-go">쿠팡에서 보기 ↗</span></span>' +
+    '</a>';
+}
+function cpBlockHtml(q){
+  var list = cpPick(q).map(cpItemById);
+  return '<div class="cp" id="cpSymptom">' +
+    '<div class="cp-h"><b>🔧 현장 점검·조치 추천 공구·소모품</b>' +
+      '<span>이 진단과 함께 쓰는 ' + list.length + '종 · 쿠팡</span></div>' +
+    '<div class="cp-grid">' + list.map(cpCardHtml).join("") + '</div>' +
+    '<p class="cp-dsc">' + CP_DISCLOSURE + '</p>' +
+    '</div>';
+}
+
 (function(){
   var qEl = document.getElementById("sfq");
   var goEl = document.getElementById("sfgo");
@@ -6341,6 +6475,7 @@ function sfPartsFor(txt, extra){
     if (shown.length < 3){
       h += '<div class="sf-more-rep"><button class="sf-btn" type="button" data-sf-report="1">찾는 증상이 없나요? 증상 제보하기</button></div>';
     }
+    h += cpBlockHtml(q);
     outEl.innerHTML = h;
     return shown.length;
   }
