@@ -147,12 +147,37 @@ button{font-family:inherit}
 .brand{min-width:0}
 .brand b{display:block;font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1.25;color:#F2F6FC}
 .brand span{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#8CA0BA;margin-top:3px}
+.helpbtn{
+  margin-left:auto;height:38px;padding:0 11px;flex:0 0 auto;background:transparent;
+  border:1px solid rgba(232,238,247,.28);color:#DCE6F3;cursor:pointer;font-size:12px;font-weight:700;line-height:1;
+  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+}
+.helpbtn:hover,.helpbtn:focus-visible{border-color:var(--amber);color:var(--amber);outline:none}
 .themebtn{
-  margin-left:auto;width:38px;height:38px;flex:0 0 38px;background:transparent;
+  margin-left:8px;width:38px;height:38px;flex:0 0 38px;background:transparent;
   border:1px solid rgba(232,238,247,.28);color:#DCE6F3;cursor:pointer;font-size:15px;line-height:1;
   display:grid;place-items:center;
 }
 .themebtn:hover{border-color:var(--amber);color:var(--amber)}
+
+.help-sec{margin:14px 0 0}
+.help-sec h3{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.help-steps{margin:0;padding-left:18px;font-size:12.5px;line-height:1.65;color:var(--ink2)}
+.help-steps li{margin:4px 0}
+.help-steps b{color:var(--ink)}
+.help-tabs{display:grid;grid-template-columns:1fr;gap:6px}
+@media(min-width:460px){.help-tabs{grid-template-columns:1fr 1fr}}
+.help-tab-btn{
+  text-align:left;padding:8px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  cursor:pointer;font-size:12px;line-height:1.4;display:flex;align-items:flex-start;gap:7px;
+}
+.help-tab-btn:hover,.help-tab-btn:focus-visible{border-color:var(--amber);background:var(--sheet);outline:none}
+.help-tab-btn b{font-family:var(--mono);font-size:11px;color:var(--amber);flex:0 0 auto;margin-top:1px}
+.help-tab-btn span{display:block;font-weight:700;color:var(--ink)}
+.help-tab-btn small{display:block;font-size:11px;color:var(--ink3);margin-top:1px}
+.help-ex{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:12px;line-height:1.55;color:var(--ink2)}
+.help-ex li{padding:8px 10px;border:1px solid var(--line);background:var(--bg)}
+.help-ex b{color:var(--ink);display:block;margin-bottom:2px}
 
 /* ---------- tabs ---------- */
 .tabbar{position:sticky;top:0;z-index:40;background:var(--navy);border-bottom:1px solid rgba(232,238,247,.12);box-shadow:0 1px 0 rgba(15,23,42,.35)}
@@ -627,7 +652,7 @@ a.bsubmit{text-align:center;text-decoration:none}
   *{animation:none!important;transition:none!important}
 }
 @media print{
-  .tabbar,.themebtn,.installwrap,.bookbar,.bookcta,.chkbox h3 .chkcount,.chkcopy,.chkcopybox{display:none}
+  .tabbar,.helpbtn,.themebtn,.installwrap,.bookbar,.bookcta,.chkbox h3 .chkcount,.chkcopy,.chkcopybox{display:none}
   body{background:#fff}
   .panel[hidden]{display:block!important}
   .acc-b[hidden]{display:block!important}
@@ -1367,6 +1392,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
       <b>샤시랩</b>
       <span>Chassis field manual · vol.01</span>
     </div>
+    <button class="helpbtn" id="helpOpen" type="button" aria-label="샤시랩 처음 사용법 보기">? 사용법</button>
     <button class="themebtn" id="themebtn" type="button" aria-label="라이트·다크 테마 바꾸기">◐</button>
   </div>
 </header>
@@ -2959,6 +2985,57 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 
     <a class="bsubmit" href="https://docs.google.com/forms/d/e/1FAIpQLScFIQ01MENrpjKMVsi1s_IQI7Vy4_E4YS-WjJu2g08nc-HJDA/viewform" target="_blank" rel="noopener">구글 폼에서 신청 · 제보하기 →</a>
     <p class="bnote">새 창에서 폼이 열립니다. 제보만 하실 때는 연락처를 비워 두셔도 됩니다. 고장코드·제원 오류는 차종·연식과 함께 적어 주시면 확인이 빠릅니다.</p>
+  </div>
+</div>
+
+<div class="modal" id="helpModal" hidden>
+  <button class="modal-bg" type="button" data-help-close="1" aria-label="닫기" tabindex="-1"></button>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle" aria-describedby="helpDesc">
+    <button class="modal-x" type="button" data-help-close="1" aria-label="닫기">✕</button>
+    <p class="modal-kicker">first-time guide · 처음 쓰는 법</p>
+    <h2 id="helpTitle">샤시랩 1분 사용법</h2>
+    <p class="modal-desc" id="helpDesc">메뉴가 많아 보이지만 차 앞에서 쓰는 순서는 딱 3단계입니다. 아래 메뉴 이름을 누르면 그 화면으로 바로 이동합니다.</p>
+
+    <div class="help-sec">
+      <h3>1. 처음 쓰는 3단계 순서</h3>
+      <ol class="help-steps">
+        <li><b>증상 한 줄 적기</b> — 00 증상 진단에 “에어 샌다”, “ABS 노란불”처럼 적으면 원인 1~3순위가 나옵니다.</li>
+        <li><b>코드·배선·에어 좁히기</b> — 경고등 숫자는 05 에러코드, 배선은 01·02번, 누기·결빙은 03번을 봅니다.</li>
+        <li><b>부품·정비소 바로 연결</b> — 09번에서 품번을 복사하고, 급할 땐 07번에서 지도·전화를 엽니다.</li>
+      </ol>
+    </div>
+
+    <div class="help-sec">
+      <h3>2. 11개 메뉴 안내 (누르면 이동)</h3>
+      <div class="help-tabs">
+        <button type="button" class="help-tab-btn" data-help-tab="tab-0"><b>00</b><div><span>증상 진단</span><small>차 앞 증상 한 줄 검색</small></div></button>
+        <button type="button" class="help-tab-btn" data-help-tab="tab-1"><b>01</b><div><span>EBS·ABS</span><small>경고등·WABCO 진단기 순서</small></div></button>
+        <button type="button" class="help-tab-btn" data-help-tab="tab-2"><b>02</b><div><span>등화류 7핀</span><small>7핀 배선·미등·접지</small></div></button>
+        <button type="button" class="help-tab-btn" data-help-tab="tab-3"><b>03</b><div><span>에어·결빙</span><small>에어 누기·동결·리프팅축</small></div></button>
+        <button type="button" class="help-tab-btn" data-help-tab="tab-4"><b>04</b><div><span>예방정비</span><small>교체 주기표 18종</small></div></button>
+        <button type="button" class="help-tab-btn" data-help-tab="tab-5"><b>05</b><div><span>에러코드</span><small>고장코드 141건·기초 팁</small></div></button>
+        <button type="button" class="help-tab-btn" data-help-tab="tab-6"><b>06</b><div><span>자가진단</span><small>예/아니오 9종 단계별 판별</small></div></button>
+        <button type="button" class="help-tab-btn" data-help-tab="tab-7"><b>07</b><div><span>정비소 찾기</span><small>전국 210곳 전화·지도</small></div></button>
+        <button type="button" class="help-tab-btn" data-help-tab="tab-8"><b>08</b><div><span>현장 점검</span><small>점검표·얼라이먼트 자동판정</small></div></button>
+        <button type="button" class="help-tab-btn" data-help-tab="tab-9"><b>09</b><div><span>품번 검색</span><small>표준 품번 107종·공구 추천</small></div></button>
+        <button type="button" class="help-tab-btn" data-help-tab="tab-10"><b>10</b><div><span>리콜·무상수리</span><small>국토부 리콜·무상수리 공고</small></div></button>
+      </div>
+    </div>
+
+    <div class="help-sec">
+      <h3>3. 상황별 실전 예시</h3>
+      <ul class="help-ex">
+        <li><b>황색 경고등이 떴을 때</b>00번에 “ABS 노란불” 입력 → 진단기에 숫자가 뜨면 05번에서 코드 검색</li>
+        <li><b>에어가 계속 샐 때</b>03번에서 자가진단 버튼 누르기 → 소리·비눗물 순서대로 부위 좁히기</li>
+        <li><b>부품 사러 가야 할 때</b>09번에서 “에어백”·“센서” 검색 → 복사 버튼 눌러 거래처 카톡 전송</li>
+        <li><b>길 위에서 급하게 고쳐야 할 때</b>07번에서 시·도 선택 → 전화·네이버지도·카카오맵 바로 열기</li>
+      </ul>
+    </div>
+
+    <div class="help-sec">
+      <h3>4. 홈 화면에 앱처럼 추가하기</h3>
+      <p class="bnote" style="margin-top:0">안드로이드(크롬)는 우측 상단 <b>⋮ → 홈 화면에 추가</b>, 아이폰(사파리)은 하단 <b>공유 → 홈 화면에 추가</b>를 누르면 됩니다. 한 번 열어 두면 전파가 약한 부두·야적장에서도 열립니다.</p>
+    </div>
   </div>
 </div>
 
@@ -7017,6 +7094,43 @@ if (dq){
   });
   Array.prototype.forEach.call(modal.querySelectorAll("[data-beta-close]"), function(b){
     b.addEventListener("click", close);
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !modal.hidden) close();
+  });
+})();
+
+/* ---------------- help modal (처음 사용법 안내) ---------------- */
+(function(){
+  var modal = document.getElementById("helpModal");
+  var openBtn = document.getElementById("helpOpen");
+  if (!modal || !openBtn) return;
+  var lastFocus = null;
+
+  function open(){
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    var x = modal.querySelector(".modal-x");
+    setTimeout(function(){ try{ (x || modal).focus(); }catch(e){} }, 40);
+  }
+  function close(){
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (lastFocus && lastFocus.focus){ try{ lastFocus.focus(); }catch(e){} }
+  }
+
+  openBtn.addEventListener("click", open);
+  Array.prototype.forEach.call(modal.querySelectorAll("[data-help-close]"), function(b){
+    b.addEventListener("click", close);
+  });
+  Array.prototype.forEach.call(modal.querySelectorAll("[data-help-tab]"), function(b){
+    b.addEventListener("click", function(){
+      var tid = b.getAttribute("data-help-tab");
+      close();
+      var tab = document.getElementById(tid);
+      if (tab) selectTab(tab, true);
+    });
   });
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape" && !modal.hidden) close();
