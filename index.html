@@ -926,7 +926,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 }
 
 /* ---------- 쿠팡 파트너스 : 현장 공구·소모품 카드 ----------
-   00 증상 진단 결과 아래(맥락형 2종)와 09 품번 검색 아래(전체 6종).
+   00 증상 진단 결과 아래(맥락형 2종)와 09 품번 검색 아래(전체 9종).
    모바일 1열 · 560px 이상 2열. 카드 전체가 링크다. */
 .cp{margin:18px 0 0;border:1px solid var(--line2);border-left:3px solid var(--amber);background:var(--sheet)}
 .cp-h{display:block;padding:11px 13px 10px;border-bottom:1px solid var(--line)}
@@ -943,6 +943,8 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 .cp-p{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .cp-go{font-size:11px;font-weight:700;color:var(--amber-ink);white-space:nowrap}
 .cp-dsc{margin:0;padding:9px 13px 10px;border-top:1px dashed var(--line);font-size:10.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
+.cp-grp{grid-column:1 / -1;padding:8px 12px 7px;background:var(--sheet2);border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--steel)}
 @media (min-width:560px){
   .cp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -1935,6 +1937,34 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <button class="chk" data-g="lamp" data-k="3" aria-pressed="false"><span class="box"></span><span>미등·브레이크·좌우 깜빡이 4개 다 정상</span></button>
     <button class="chk" data-g="lamp" data-k="4" aria-pressed="false"><span class="box"></span><span>등기구 배선이 프레임에 안 갈렸다</span></button>
   </div>
+
+  <div class="cp" id="cpLights">
+    <div class="cp-h">
+      <b>💡 현장에서 검증된 가성비 24V 등화류 (미등·뿔등·작업등)</b>
+      <span>등기구·차폭등·작업등 교체용 3종 · 2026.12 가격 기준</span>
+    </div>
+    <div class="cp-grid">
+      <a class="cp-card" href="https://link.coupang.com/a/jkDaR5PXSS" target="_blank" rel="noopener noreferrer sponsored">
+        <span class="cp-k">등화 · 후미등</span>
+        <b class="cp-n">지노기업 12V/24V LED 원형 데루등 (2개)</b>
+        <span class="cp-u">미등·후미등·브레이크등 등기구 교체</span>
+        <span class="cp-f"><span class="cp-p">약 14,830원</span><span class="cp-go">쿠팡에서 보기 ↗</span></span>
+      </a>
+      <a class="cp-card" href="https://link.coupang.com/a/jkDdugKOse" target="_blank" rel="noopener noreferrer sponsored">
+        <span class="cp-k">등화 · 뿔등</span>
+        <b class="cp-n">소리 화물차 토끼등(뿔등) 24V SL10 검사통과</b>
+        <span class="cp-u">국산 LED 차폭등·코너등, 검사 규격 통과</span>
+        <span class="cp-f"><span class="cp-p">약 14,800원</span><span class="cp-go">쿠팡에서 보기 ↗</span></span>
+      </a>
+      <a class="cp-card" href="https://link.coupang.com/a/jkDfvRolRk" target="_blank" rel="noopener noreferrer sponsored">
+        <span class="cp-k">등화 · 작업등</span>
+        <b class="cp-n">제이엠 CREE 사각 확산형 차량용 서치라이트 (1개)</b>
+        <span class="cp-u">12V/24V 방수 작업등·야간 정비 조명</span>
+        <span class="cp-f"><span class="cp-p">약 15,400원</span><span class="cp-go">쿠팡에서 보기 ↗</span></span>
+      </a>
+    </div>
+    <p class="cp-dsc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡 상품 페이지 기준입니다.</p>
+  </div>
 </section>
 
 <!-- ================= 3 ================= -->
@@ -2734,7 +2764,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   <div class="cp" id="cpParts">
     <div class="cp-h">
       <b>🔧 현장 필수 공구·소모품 바로구매 (쿠팡)</b>
-      <span>샤시 현장에서 자주 모자라는 6종 · 2026.12 가격 기준</span>
+      <span>샤시 현장에서 자주 모자라는 6종 + 등화류 3종 · 2026.12 가격 기준</span>
     </div>
     <div class="cp-grid">
       <a class="cp-card" href="https://link.coupang.com/a/jkB6iLZwXs" target="_blank" rel="noopener noreferrer sponsored">
@@ -2772,6 +2802,25 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
         <b class="cp-n">신도산업 대형 차량버팀목(고임목) 3kg</b>
         <span class="cp-u">경사로 주차·정비 시 차량 밀림 방지</span>
         <span class="cp-f"><span class="cp-p">약 12,350원</span><span class="cp-go">쿠팡에서 보기 ↗</span></span>
+      </a>
+      <div class="cp-grp">등화류 · 24V 미등 · 뿔등 · 작업등</div>
+      <a class="cp-card" href="https://link.coupang.com/a/jkDaR5PXSS" target="_blank" rel="noopener noreferrer sponsored">
+        <span class="cp-k">등화 · 후미등</span>
+        <b class="cp-n">지노기업 12V/24V LED 원형 데루등 (2개)</b>
+        <span class="cp-u">미등·후미등·브레이크등 등기구 교체</span>
+        <span class="cp-f"><span class="cp-p">약 14,830원</span><span class="cp-go">쿠팡에서 보기 ↗</span></span>
+      </a>
+      <a class="cp-card" href="https://link.coupang.com/a/jkDdugKOse" target="_blank" rel="noopener noreferrer sponsored">
+        <span class="cp-k">등화 · 뿔등</span>
+        <b class="cp-n">소리 화물차 토끼등(뿔등) 24V SL10 검사통과</b>
+        <span class="cp-u">국산 LED 차폭등·코너등, 검사 규격 통과</span>
+        <span class="cp-f"><span class="cp-p">약 14,800원</span><span class="cp-go">쿠팡에서 보기 ↗</span></span>
+      </a>
+      <a class="cp-card" href="https://link.coupang.com/a/jkDfvRolRk" target="_blank" rel="noopener noreferrer sponsored">
+        <span class="cp-k">등화 · 작업등</span>
+        <b class="cp-n">제이엠 CREE 사각 확산형 차량용 서치라이트 (1개)</b>
+        <span class="cp-u">12V/24V 방수 작업등·야간 정비 조명</span>
+        <span class="cp-f"><span class="cp-p">약 15,400원</span><span class="cp-go">쿠팡에서 보기 ↗</span></span>
       </a>
     </div>
     <p class="cp-dsc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡 상품 페이지 기준입니다.</p>
@@ -6216,7 +6265,8 @@ function sfPartsFor(txt, extra){
 
 /* ==== 쿠팡 파트너스 추천 (현장 점검·조치 공구·소모품) ====
    증상 문장의 낱말로 계통을 가릅니다.
-   전기·등화 계열이면 그중 2종, 에어·제동·차고 계열이면 에어호스+고임목,
+   등화 계열 낱말(미등·뿔등·작업등…)이면 해당 등화류 1종 + 퓨즈(또는 테스터기),
+   전기 계열이면 그중 2종, 에어·제동·차고 계열이면 에어호스+고임목,
    그 밖에는 대표 2종. URL은 발급받은 쿠팡 파트너스 단축 주소 그대로 둡니다. */
 var CP_ITEMS = [
   {id:"mul", cat:"전기 · 계측", n:"ZOYI 디지털 멀티테스터기 ZT102", u:"7핀·15핀 전압·도통, ABS 휠센서 저항 측정", price:"약 22,770원", url:"https://link.coupang.com/a/jkB6iLZwXs",
@@ -6230,10 +6280,22 @@ var CP_ITEMS = [
   {id:"air", cat:"에어 · 호스", n:"추레라 에어호스 (1개)", u:"트랙터-트레일러 에어라인·코일호스 교체", price:"약 44,500원", url:"https://link.coupang.com/a/jkCiyh11wq",
    k:["에어","호스","누기","브레이크"]},
   {id:"chk", cat:"안전 · 고임목", n:"신도산업 대형 차량버팀목(고임목) 3kg", u:"경사로 주차·정비 시 차량 밀림 방지", price:"약 12,350원", url:"https://link.coupang.com/a/jkCk5ELO68",
-   k:["고임목","버팀목","밀림","밀리","경사","안전"]}
+   k:["고임목","버팀목","밀림","밀리","경사","안전"]},
+  {id:"tail", cat:"등화 · 후미등", n:"지노기업 12V/24V LED 원형 데루등 (2개)", u:"미등·후미등·브레이크등 등기구 교체", price:"약 14,830원", url:"https://link.coupang.com/a/jkDaR5PXSS",
+   k:["미등","후미등","브레이크등","데루","꼬리등","테일","등기구","콤비","램프","전구"]},
+  {id:"horn", cat:"등화 · 뿔등", n:"소리 화물차 토끼등(뿔등) 24V SL10 검사통과", u:"국산 LED 차폭등·코너등, 검사 규격 통과", price:"약 14,800원", url:"https://link.coupang.com/a/jkDdugKOse",
+   k:["뿔등","토끼등","차폭","폭등","코너등","마커","검사"]},
+  {id:"work", cat:"등화 · 작업등", n:"제이엠 CREE 사각 확산형 차량용 서치라이트 (1개)", u:"12V/24V 방수 작업등·야간 정비 조명", price:"약 15,400원", url:"https://link.coupang.com/a/jkDfvRolRk",
+   k:["작업등","서치","라이트","방수","확산","야간","조명","후진등"]}
 ];
 var CP_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
 var CP_ELEC = ["mul","cln","har","fus"];
+/* 등화 계열 낱말 → 바꿔 달 등화류. 앞에서부터 먼저 걸리는 것을 씁니다. */
+var CP_LAMP = [
+  {id:"horn", re:/뿔등|토끼등|차폭|폭등|코너등/},
+  {id:"work", re:/작업등|서치|확산|야간조명|후진등/},
+  {id:"tail", re:/미등|후미등|브레이크등|데루|꼬리등|테일|콤비|등기구|등화|램프|전구/}
+];
 var CP_RE = {
   elec: /미등|등화|등기구|차폭|번호판등|브레이크등|방향등|7핀|15핀|배선|하네스|전압|경고등|노란|황색|적색|빨간|abs|ebs|이비에스|에이비에스|퓨즈|휴즈|접점|부활제|부식|커넥터|소켓|깜박|깜빡|점멸|휠센서|톤휠|단선|도통|약하|어둡|희미|나갔|죽었/,
   air: /에어|누기|새는|샌다|새서|호스|브레이크|제동|페달|리프팅|리프트|보조축|서스|춤|헌팅|출렁|오르내|차고|높이|레벨|처지|처져|주저앉|결빙|얼어|얼음|고임목|버팀목|밀리|밀림/
@@ -6245,6 +6307,12 @@ function cpItemById(id){
 function cpPick(q){
   var s = String(q || "").toLowerCase().replace(/\s+/g, "");
   if (CP_RE.elec.test(s)){
+    for (var L = 0; L < CP_LAMP.length; L++){
+      if (CP_LAMP[L].re.test(s)){
+        var mate = /테스터|멀티|전압|도통|측정|저항/.test(s) ? "mul" : "fus";
+        return [CP_LAMP[L].id, mate];
+      }
+    }
     var rank = CP_ELEC.map(function(id, i){
       var it = cpItemById(id), sc = 0;
       for (var j = 0; j < it.k.length; j++){
