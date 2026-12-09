@@ -55,8 +55,12 @@ async function networkFirstHtml(request) {
   try {
     const res = await fetch(request);
     if (res && res.ok) {
-      const copy = res.clone();
-      cache.put('/index.html', copy);
+      const url = new URL(request.url);
+      /* 방문한 주소 그대로 캐시한다. 가이드·소개 페이지가 앱 첫 화면(/index.html)을 덮어쓰지 않게. */
+      cache.put(request, res.clone());
+      if (url.origin === self.location.origin && (url.pathname === '/' || url.pathname === '/index.html')) {
+        cache.put('/index.html', res.clone());
+      }
     }
     return res;
   } catch (e) {
