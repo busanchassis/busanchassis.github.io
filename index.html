@@ -2465,7 +2465,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   <div class="sfield">
     <span class="mag" aria-hidden="true">⌕</span>
     <input id="fq" type="search" inputmode="search" autocomplete="off" spellcheck="false"
-           placeholder="예: SPN 7 FMI 3 · 4-3 · 에어갭 · 라이닝" aria-label="고장코드·기초 팁 검색">
+           placeholder="예: SPN 7 FMI 3 · 4-3 · 에어갭" aria-label="고장코드·기초 팁 검색">
     <button class="clr" id="fclr" type="button" aria-label="검색어 지우기">✕</button>
     <button id="fgo" type="button" aria-label="입력한 검색어로 검색">검색</button>
   </div>
@@ -6235,8 +6235,33 @@ function sfMatch(q, limit, debug){
   });
   /* 여러 개념이 걸린 질문에서는 75% 이상 맞거나, 가장 무거운 개념이 제목에 있어야 남긴다. */
   var keep = rows.filter(function(r){ return r.ratio >= 0.75 || r.topT; });
+  var maxN = limit || 3;
+  var picked = keep.slice(0, maxN);
+  /* 복합 증상(개념 2개 이상)일 때, 뽑힌 카드에 빠진 개념이 있으면 해당 개념의 대표 카드 1건을 함께 보여 준다. */
+  if (cons.length >= 2 && rows.length){
+    var covered = {};
+    picked.forEach(function(r){
+      (r.hits || []).forEach(function(h){ covered[h.split(":")[0]] = true; });
+    });
+    for (var ci2 = 0; ci2 < cons.length; ci2++){
+      var mc = cons[ci2];
+      if (covered[mc.id]) continue;
+      var alt = null;
+      for (var ri = 0; ri < rows.length; ri++){
+        if (picked.indexOf(rows[ri]) === -1 && (rows[ri].hits || []).indexOf(mc.id + ":T") > -1){
+          alt = rows[ri];
+          break;
+        }
+      }
+      if (alt){
+        if (picked.length < maxN) picked.push(alt);
+        else if (picked.length >= 2) picked[picked.length - 1] = alt;
+        break;
+      }
+    }
+  }
   res.dbg = rows;
-  res.items = keep.slice(0, limit || 3);
+  res.items = picked;
   res.ok = res.items.length > 0;
   return res;
 }
