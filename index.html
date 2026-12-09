@@ -176,8 +176,42 @@ button{font-family:inherit}
 .help-tab-btn span{display:block;font-weight:700;color:var(--ink)}
 .help-tab-btn small{display:block;font-size:11px;color:var(--ink3);margin-top:1px}
 .help-ex{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:12px;line-height:1.55;color:var(--ink2)}
-.help-ex li{padding:8px 10px;border:1px solid var(--line);background:var(--bg)}
-.help-ex b{color:var(--ink);display:block;margin-bottom:2px}
+.help-ex li{padding:0}
+.help-ex-btn{
+  width:100%;text-align:left;padding:9px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);
+  cursor:pointer;font-size:12px;line-height:1.5;display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.help-ex-btn:hover,.help-ex-btn:focus-visible{border-color:var(--amber);background:var(--sheet);outline:none}
+.help-ex-btn b{color:var(--ink);display:block;margin-bottom:2px}
+.help-ex-go{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--amber);flex:0 0 auto;white-space:nowrap}
+.guidebar{
+  background:rgba(12,20,34,.96);border-top:1px solid rgba(232,238,247,.1);
+  color:#DCE6F3;font-size:11.5px;line-height:1.4;
+}
+.guidebar[hidden]{display:none}
+.guidebar-in{
+  max-width:1080px;margin:0 auto;padding:6px 12px;
+  display:flex;align-items:center;gap:8px;
+}
+.guidebar-tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.guidebar-tx b{color:var(--amber);margin-right:4px}
+.guidebar-more{
+  flex:0 0 auto;padding:3px 8px;border:1px solid rgba(242,178,74,.45);background:transparent;
+  color:var(--amber);font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.guidebar-more:hover{background:rgba(242,178,74,.14)}
+.guidebar-x{
+  flex:0 0 auto;width:24px;height:24px;border:0;background:transparent;color:#8CA0BA;
+  cursor:pointer;font-size:13px;line-height:1;display:grid;place-items:center;padding:0;
+}
+.guidebar-x:hover{color:#fff}
+.helpfab{
+  position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;
+  width:42px;height:42px;border-radius:999px;border:1px solid var(--amber);
+  background:var(--navy);color:var(--amber);font-size:16px;font-weight:800;
+  box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;display:grid;place-items:center;
+}
+.helpfab:hover,.helpfab:focus-visible{filter:brightness(1.15);outline:none}
 
 /* ---------- tabs ---------- */
 .tabbar{position:sticky;top:0;z-index:40;background:var(--navy);border-bottom:1px solid rgba(232,238,247,.12);box-shadow:0 1px 0 rgba(15,23,42,.35)}
@@ -652,7 +686,7 @@ a.bsubmit{text-align:center;text-decoration:none}
   *{animation:none!important;transition:none!important}
 }
 @media print{
-  .tabbar,.helpbtn,.themebtn,.installwrap,.bookbar,.bookcta,.chkbox h3 .chkcount,.chkcopy,.chkcopybox{display:none}
+  .tabbar,.helpbtn,.themebtn,.installwrap,.bookbar,.bookcta,.chkbox h3 .chkcount,.chkcopy,.chkcopybox,.guidebar,.helpfab{display:none}
   body{background:#fff}
   .panel[hidden]{display:block!important}
   .acc-b[hidden]{display:block!important}
@@ -1440,6 +1474,13 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     </button>
     </div>
     <button type="button" class="tab-arrow next" id="tabNext" aria-label="다음 탭 보기">›</button>
+  </div>
+  <div class="guidebar" id="guideBar">
+    <div class="guidebar-in">
+      <div class="guidebar-tx" id="guideText"><b>사용법</b>증상 한 줄을 적고 [진단]을 누르세요. 아래 칩을 눌러도 바로 진단합니다.</div>
+      <button type="button" class="guidebar-more" id="guideMore">전체 사용법</button>
+      <button type="button" class="guidebar-x" id="guideHide" aria-label="한 줄 사용법 접기">✕</button>
+    </div>
   </div>
 </nav>
 
@@ -3023,12 +3064,12 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     </div>
 
     <div class="help-sec">
-      <h3>3. 상황별 실전 예시</h3>
+      <h3>3. 상황별 실전 예시 (누르면 바로 실행)</h3>
       <ul class="help-ex">
-        <li><b>황색 경고등이 떴을 때</b>00번에 “ABS 노란불” 입력 → 진단기에 숫자가 뜨면 05번에서 코드 검색</li>
-        <li><b>에어가 계속 샐 때</b>03번에서 자가진단 버튼 누르기 → 소리·비눗물 순서대로 부위 좁히기</li>
-        <li><b>부품 사러 가야 할 때</b>09번에서 “에어백”·“센서” 검색 → 복사 버튼 눌러 거래처 카톡 전송</li>
-        <li><b>길 위에서 급하게 고쳐야 할 때</b>07번에서 시·도 선택 → 전화·네이버지도·카카오맵 바로 열기</li>
+        <li><button type="button" class="help-ex-btn" data-help-ex="sf:ABS 노란불"><div><b>황색 경고등이 떴을 때</b>“ABS 노란불” 자동 입력 후 바로 진단</div><span class="help-ex-go">실행 →</span></button></li>
+        <li><button type="button" class="help-ex-btn" data-help-ex="tab:tab-3"><div><b>에어가 계속 샐 때</b>03 에어·결빙 점검 순서로 바로 이동</div><span class="help-ex-go">이동 →</span></button></li>
+        <li><button type="button" class="help-ex-btn" data-help-ex="pr:에어백"><div><b>부품 사러 가야 할 때</b>09 품번 검색에서 “에어백” 바로 찾기</div><span class="help-ex-go">검색 →</span></button></li>
+        <li><button type="button" class="help-ex-btn" data-help-ex="tab:tab-7"><div><b>길 위에서 급하게 고쳐야 할 때</b>07 전국 정비소 전화·지도 바로 열기</div><span class="help-ex-go">이동 →</span></button></li>
       </ul>
     </div>
 
@@ -3038,6 +3079,8 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     </div>
   </div>
 </div>
+
+<button class="helpfab" id="helpFab" type="button" aria-label="샤시랩 사용법 열기">?</button>
 
 <div class="ins-sheet" id="insSheet" aria-hidden="true"></div>
 
@@ -3134,6 +3177,7 @@ function selectTab(tab, focus, noScroll){
   });
   if (focus) tab.focus();
   tab.scrollIntoView({block:"nearest", inline:"nearest"});
+  if (typeof window.__updateGuideBar === "function") window.__updateGuideBar(tab.id);
   try{ sessionStorage.setItem("sasshi.tab", tab.id); }catch(e){}
   if (!noScroll && tabbar){
     var panel = document.getElementById(tab.getAttribute("aria-controls"));
@@ -7104,11 +7148,42 @@ if (dq){
 (function(){
   var modal = document.getElementById("helpModal");
   var openBtn = document.getElementById("helpOpen");
+  var fabBtn = document.getElementById("helpFab");
+  var guideBar = document.getElementById("guideBar");
+  var guideText = document.getElementById("guideText");
+  var guideMore = document.getElementById("guideMore");
+  var guideHide = document.getElementById("guideHide");
   if (!modal || !openBtn) return;
   var lastFocus = null;
 
+  var GUIDE_MAP = {
+    "tab-0": "증상 한 줄을 적고 [진단]을 누르세요. 아래 칩을 눌러도 바로 진단합니다.",
+    "tab-1": "경고등·WABCO 진단기 순서와 7핀 핀 배열을 순서대로 확인하세요.",
+    "tab-2": "7핀 배선·미등·접지 점검 순서와 추천 24V 등화류 링크가 있습니다.",
+    "tab-3": "에어 누기·겨울철 동결·리프팅축 작동 이상 점검 순서를 확인하세요.",
+    "tab-4": "샤시 부품별 교체·점검 주기 18종을 한눈에 보는 표입니다.",
+    "tab-5": "SPN/FMI·깜빡임 코드 숫자나 기초 용어를 입력해 바로 찾으세요.",
+    "tab-6": "질문에 예/아니오를 누르면 고장 부위를 단계별로 좁혀 줍니다.",
+    "tab-7": "시·도를 고르고 전화·네이버지도·카카오맵 버튼을 바로 누르세요.",
+    "tab-8": "차량번호·점검 항목을 체크하고 [카톡/문자 복사]로 보낼 수 있습니다.",
+    "tab-9": "품번·품명(하이픈 없이도 가능)을 검색하고 복사 버튼으로 전달하세요.",
+    "tab-10": "국토부 샤시·트레일러 리콜·무상수리 공고와 시정 방법을 확인하세요."
+  };
+
+  window.__updateGuideBar = function(tabId){
+    if (!guideText) return;
+    var msg = GUIDE_MAP[tabId] || GUIDE_MAP["tab-0"];
+    guideText.innerHTML = "<b>사용법</b>" + msg;
+  };
+
+  try{
+    if (guideBar && sessionStorage.getItem("chassislab.guide.hidden") === "1") guideBar.hidden = true;
+  }catch(e){}
+
   function open(){
     lastFocus = document.activeElement;
+    if (guideBar) guideBar.hidden = false;
+    try{ sessionStorage.removeItem("chassislab.guide.hidden"); }catch(e){}
     modal.hidden = false;
     document.body.classList.add("modal-open");
     var x = modal.querySelector(".modal-x");
@@ -7121,6 +7196,14 @@ if (dq){
   }
 
   openBtn.addEventListener("click", open);
+  if (fabBtn) fabBtn.addEventListener("click", open);
+  if (guideMore) guideMore.addEventListener("click", open);
+  if (guideHide && guideBar){
+    guideHide.addEventListener("click", function(){
+      guideBar.hidden = true;
+      try{ sessionStorage.setItem("chassislab.guide.hidden", "1"); }catch(e){}
+    });
+  }
   Array.prototype.forEach.call(modal.querySelectorAll("[data-help-close]"), function(b){
     b.addEventListener("click", close);
   });
@@ -7130,6 +7213,34 @@ if (dq){
       close();
       var tab = document.getElementById(tid);
       if (tab) selectTab(tab, true);
+    });
+  });
+  Array.prototype.forEach.call(modal.querySelectorAll("[data-help-ex]"), function(b){
+    b.addEventListener("click", function(){
+      var spec = b.getAttribute("data-help-ex") || "";
+      var idx = spec.indexOf(":");
+      var kind = idx > -1 ? spec.slice(0, idx) : spec;
+      var val = idx > -1 ? spec.slice(idx + 1) : "";
+      close();
+      if (kind === "sf"){
+        var t0 = document.getElementById("tab-0");
+        if (t0) selectTab(t0, false);
+        var sfqEl = document.getElementById("sfq");
+        var sfgoEl = document.getElementById("sfgo");
+        if (sfqEl){ sfqEl.value = val; }
+        if (sfgoEl){ sfgoEl.click(); }
+      }else if (kind === "pr"){
+        var t9 = document.getElementById("tab-9");
+        if (t9) selectTab(t9, false);
+        var prQEl = document.getElementById("prQ");
+        if (prQEl){
+          prQEl.value = val;
+          try{ prQEl.dispatchEvent(new Event("input", {bubbles:true})); }catch(e){}
+        }
+      }else if (kind === "tab"){
+        var t = document.getElementById(val);
+        if (t) selectTab(t, true);
+      }
     });
   });
   document.addEventListener("keydown", function(e){
