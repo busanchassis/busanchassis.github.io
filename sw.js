@@ -1,12 +1,13 @@
 /* 샤시랩 — 오프라인 캐시 서비스 워커
    신호가 약한 곳에서도 페이지와 아이콘이 열리도록 합니다. */
-const VERSION = 'v2.24.0';
+const VERSION = 'v2.25.0';
 const CACHE = 'chassisnotes-' + VERSION;
 
 const CORE = [
   '/',
   '/index.html',
   '/manifest.json',
+  '/data/recalls.json',
   '/assets/icon-192.png',
   '/assets/icon-512.png',
   '/assets/apple-touch-icon.png',
@@ -74,6 +75,19 @@ async function cacheFirst(request) {
   return res;
 }
 
+async function networkFirstJson(request) {
+  const cache = await caches.open(CACHE);
+  try {
+    const res = await fetch(new Request(request, { cache: 'no-cache' }));
+    if (res && res.ok) cache.put(request, res.clone());
+    return res;
+  } catch (e) {
+    const cached = await cache.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+    throw e;
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -82,6 +96,12 @@ self.addEventListener('fetch', (event) => {
 
   if (req.mode === 'navigate') {
     event.respondWith(networkFirstHtml(req));
+    return;
+  }
+
+  /* 리콜 데이터는 수집이 갱신하므로 네트워크를 먼저 보고, 끊겼을 때만 캐시를 쓴다. */
+  if (url.origin === self.location.origin && url.pathname.indexOf('/data/') === 0) {
+    event.respondWith(networkFirstJson(req).catch(() => cacheFirst(req)));
     return;
   }
 

@@ -6,9 +6,11 @@ GitHub Actions 가 **매주 월·목 08:00(KST)** 에 아래 두 스크립트를
 | 파일 | 역할 |
 | --- | --- |
 | `scripts/fetch_recalls.py` | 국토교통부 자동차리콜센터에서 화물차·트레일러·특장차 리콜/무상수리 공고를 모아 `data/recalls_pending.json` 에 쌓음 |
+| `scripts/publish_recalls.py` | 검수한 후보를 상세 공고(시정기간·조치방법·대상대수)로 보강해 `data/recalls.json` 을 쓰고 `index.html` sec.10 리콜·무상수리 블록을 교체 |
 | `scripts/check_workshops.py` | `index.html` 의 정비소 210곳·부품 품번 108건을 점검해 `data/workshops_review.json` 으로 리포트 |
 | `.github/workflows/auto-collect.yml` | 주간 스케줄 + 수동 실행, 커밋, 검수 Issue |
-| `data/recalls_pending.json` | **검수 대기 중인 리콜 후보** (두부가 index.html 반영 후 항목 삭제) |
+| `data/recalls_pending.json` | **검수 대기 중인 리콜 후보** (publish_recalls.py 가 반영 후 비움) |
+| `data/recalls.json` | **사이트에 실린 리콜·무상수리 데이터** (sec.10 탭이 읽는 원본) |
 | `data/recalls_seen.json` | 이미 보고한 공고 ID (같은 공고가 다시 올라오지 않게) |
 | `data/workshops_review.json` | 정비소·품번 확인 후보 리포트 |
 | `data/last_run.json` | 마지막 실행 요약(워크플로가 Issue 생성 여부 판단에 사용) |
@@ -47,9 +49,14 @@ GitHub Actions 가 **매주 월·목 08:00(KST)** 에 아래 두 스크립트를
 ## 반영 절차 (두부)
 
 1. Issue 또는 `data/recalls_pending.json` 을 연다.
-2. 차명·결함·시행일을 확인하고 `index.html` 리콜 데이터에 넣는다.
-3. 반영한 항목을 `data/recalls_pending.json` 에서 지운다. (`recalls_seen.json` 에 ID 가 남아 다시 올라오지 않음)
-4. `data/workshops_review.json` 의 확인 후보는 전화 확인 후 정비소 데이터에 반영한다.
+2. 차명·결함·시행기간을 확인한다.
+3. `python3 scripts/publish_recalls.py` 를 돌린다.
+   - 대상별 상세 공고를 받아 `data/recalls.json` 을 쓰고, `index.html` 의 `RECALL_DATA:BEGIN/END` 블록을 같은 데이터로 교체한다.
+   - 반영한 항목은 `data/recalls_pending.json` 에서 빠진다(`recalls_seen.json` 에 ID 가 남아 다시 올라오지 않음).
+   - `--dry-run` 으로 먼저 확인하고, `--keep-pending` 이면 대기 파일을 그대로 둔다.
+4. `sw.js` 의 `VERSION` 을 올려 push 한다(리콜 탭은 페이지에 데이터를 내장하므로, 재배포해야 새 공고가 보인다).
+5. 띄우지 않을 공고는 `data/recalls.json` 과 index.html 블록에서 빼고 push 한다.
+6. `data/workshops_review.json` 의 확인 후보는 전화 확인 후 정비소 데이터에 반영한다.
 
 ## 직접 실행
 
@@ -57,6 +64,8 @@ GitHub Actions 가 **매주 월·목 08:00(KST)** 에 아래 두 스크립트를
 python3 scripts/fetch_recalls.py                 # 수집 (기본 8페이지 + 차명 검색)
 python3 scripts/fetch_recalls.py --dry-run       # 파일 없이 결과만
 python3 scripts/fetch_recalls.py --news-only     # 대체 경로만
+python3 scripts/publish_recalls.py               # 검수분을 사이트 데이터·index.html 에 반영
+python3 scripts/publish_recalls.py --dry-run     # 반영 결과만 확인
 python3 scripts/check_workshops.py               # 정비소·품번 점검
 python3 scripts/check_workshops.py --standard-csv 전국자동차정비업체표준데이터.csv
 ```
@@ -67,7 +76,7 @@ CSV 가 없으면 이 단계만 건너뜁니다.
 
 ## 알아둘 것
 
-- `index.html`·`sw.js` 는 이 파이프라인이 **건드리지 않습니다.** 반영은 사람(두부)이 검수 후 합니다.
+- `index.html`·`sw.js` 는 자동 수집이 **건드리지 않습니다.** 리콜 반영은 `scripts/publish_recalls.py` 로 사람이 검수한 뒤 합니다.
 - 자동차리콜센터 게시판 구조가 바뀌면 수집이 0건이 되므로, 스크립트는 "전체 N건 중 0건 확인"을
   로그에 남기고, 모든 경로가 실패하면 워크플로가 실패로 표시됩니다.
 - 표준 라이브러리만 씁니다(설치 단계 없음).
