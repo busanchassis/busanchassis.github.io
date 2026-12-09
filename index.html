@@ -753,6 +753,9 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 .ws-tel{display:flex;align-items:center;gap:9px;min-height:44px;margin:11px 0 0;padding:11px 12px;
   background:var(--accent-solid);color:var(--accent-on);text-decoration:none;font-weight:700}
 .ws-tel:active{opacity:.86}
+.ws-maps{display:flex;gap:6px;margin:7px 0 0}
+.ws-map{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 8px;border:1px solid var(--line2);background:var(--sheet2);color:var(--ink2);font-size:12px;font-weight:700;text-decoration:none}
+.ws-map:hover,.ws-map:focus-visible{border-color:var(--steel);color:var(--ink)}
 .ws-tel-n{font-family:var(--mono);font-size:15.5px;letter-spacing:.01em}
 .ws-tel-go{margin-left:auto;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.14em;
   border:1px solid currentColor;padding:2px 6px;opacity:.85}
@@ -1247,6 +1250,9 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 .sf-none b{display:block;margin:0 0 6px;font-size:15px;line-height:1.45}
 .sf-none p{margin:0 0 10px;font-size:13.5px;line-height:1.62;color:var(--ink2)}
 .sf-none p:last-child{margin-bottom:0}
+.sf-sug{margin:0 0 12px;padding:10px 11px;border:1px solid var(--line);background:var(--sheet2)}
+.sf-sug-h{display:block;margin:0 0 7px;font-size:12px;font-weight:700;color:var(--steel)}
+.sf-sug-list{display:flex;flex-wrap:wrap;gap:6px}
 .sf-repbox{margin:0 0 10px}
 .sf-rep{display:block;width:100%;max-width:420px;padding:10px 12px;font-size:13px;font-weight:800;border-color:var(--amber);color:var(--ink);background:var(--amber-bg)}
 .sf-rep:hover,.sf-rep:focus-visible{border-color:var(--amber);filter:brightness(1.06)}
@@ -4591,6 +4597,10 @@ var WREGIONS = [
       (tags ? '<div class="ws-tags">' + tags + "</div>" : "") +
       (s.note ? '<p class="ws-note">' + esc(s.note) + "</p>" : "") +
       tel +
+      '<div class="ws-maps">' +
+        '<a class="ws-map" href="https://map.naver.com/p/search/' + encodeURIComponent(s.n + " " + (s.addr || s.loc || "")) + '" target="_blank" rel="noopener">네이버지도</a>' +
+        '<a class="ws-map" href="https://map.kakao.com/?q=' + encodeURIComponent(s.n + " " + (s.addr || s.loc || "")) + '" target="_blank" rel="noopener">카카오맵</a>' +
+      "</div>" +
       '<div class="ws-foot"><span>' + esc(s.src) + "</span><span>확인 2026-12-05</span></div>" +
       "</article>";
   }
@@ -6565,9 +6575,20 @@ function cpBlockHtml(q){
     var tree = (res.cons.length ? sfTreeFor(res.cons, res.cons.reduce(function(a, c){ return a + c.w; }, 0)) : null);
     var h = "";
     if (!res.ok){
+      var sugs = [];
+      (res.dbg || []).forEach(function(r){
+        var t = (r.it && r.it.title) ? r.it.title : "";
+        if (t && sugs.indexOf(t) === -1 && sugs.length < 3) sugs.push(t);
+      });
+      if (!sugs.length){
+        sugs = ["주행해도 황색 경고등이 안 꺼진다", "에어가 계속 새서 차가 내려앉는다", "미등·브레이크등이 안 들어온다"];
+      }
       h = '<div class="sf-none">' +
         "<b>맞는 사례를 찾지 못했습니다</b>" +
-        "<p>‘" + escHtml(q) + "’에서 알아본 낱말이 자료와 이어지지 않았습니다. <b>증상이 언제·어떤 조건에서 나는지</b>를 한 마디 더 붙여 다시 넣어 보십시오. 예: ‘4축 리프팅축이 올라가다 멈춰요’, ‘비 온 뒤에만 ABS 램프가 켜져요’.</p>" +
+        "<p>‘" + escHtml(q) + "’에서 알아본 낱말이 자료와 이어지지 않았습니다. <b>증상이 언제·어떤 조건에서 나는지</b>를 한 마디 더 붙여 다시 넣어 보십시오.</p>" +
+        '<div class="sf-sug"><span class="sf-sug-h">혹시 이런 증상인가요? 눌러서 바로 보기</span><div class="sf-sug-list">' +
+        sugs.map(function(t){ return '<button class="sf-btn" type="button" data-sf-try="' + escHtml(t) + '">' + escHtml(t) + "</button>"; }).join("") +
+        "</div></div>" +
         '<div class="sf-repbox">' +
           '<button class="sf-btn sf-rep" type="button" data-sf-report="1">찾는 증상이 없나요? 증상 제보하기</button>' +
           '<p class="sf-repnote">이 증상을 <b>제보 폼</b>으로 보내 주시면 다음 업데이트에 원인·점검 순서로 정리해 넣습니다. 차종·연식과 함께 적어 주시면 빠릅니다.</p>' +
@@ -6665,6 +6686,12 @@ function cpBlockHtml(q){
     });
   }
   outEl.addEventListener("click", function(e){
+    var tryQ = pick(e.target, "[data-sf-try]");
+    if (tryQ){
+      qEl.value = tryQ.getAttribute("data-sf-try") || "";
+      run(true, "chip");
+      return;
+    }
     var rep = pick(e.target, "[data-sf-report]");
     if (rep){ openReport(); return; }
     var cp = pick(e.target, "[data-sf-cp]");
