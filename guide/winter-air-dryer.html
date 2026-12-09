@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>동절기 에어드라이어 카트리지와 에어탱크 물빼기 — 샤시랩 기술 가이드</title>
+<meta name="description" content="동절기 에어 계통 결빙을 막는 에어드라이어 카트리지 교환 주기와 퍼지밸브 점검, 에어탱크 드레인 주기와 물이 안 나올 때의 의미. 알코올 주입이 왜 안 되는지, 얼었을 때 녹이는 순서와 하면 안 되는 조치.">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://chassislab.kr/guide/winter-air-dryer.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="샤시랩">
+<meta property="og:title" content="동절기 에어드라이어 카트리지와 에어탱크 물빼기 — 샤시랩 기술 가이드">
+<meta property="og:description" content="동절기 에어 계통 결빙을 막는 에어드라이어 카트리지 교환 주기와 퍼지밸브 점검, 에어탱크 드레인 주기와 물이 안 나올 때의 의미. 알코올 주입이 왜 안 되는지, 얼었을 때 녹이는 순서와 하면 안 되는 조치.">
+<meta property="og:url" content="https://chassislab.kr/guide/winter-air-dryer.html">
+<meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9231361252632491" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BP99NBV4GL');
+</script>
+<style>
+:root{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2; --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+    --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+    --code:#0E1727; --line:#1D2942; --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+html[data-theme="light"]{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2;
+}
+html[data-theme="dark"]{
+  --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+  --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+  --code:#0E1727; --line:#1D2942;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.78;font-size:16px;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:var(--steel)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:880px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.2px}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(145deg,#25344E,#111A2B);border:1px solid rgba(127,178,229,.45);color:#7FB2E5;font-size:12px;font-weight:800}
+.brand .bt{font-size:16px}
+.nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:#B9C7DB;text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 9px;border-radius:7px;white-space:nowrap}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav a[aria-current="page"]{color:#0F172A;background:#7FB2E5}
+.tbtn{flex:0 0 auto;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:transparent;color:#DCE7F5;font-size:15px;line-height:1;cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:22px 18px 56px}
+.crumb{font-size:12.5px;color:var(--mut);margin:0 0 14px}
+.crumb a{color:var(--mut);text-decoration:none}
+.crumb a:hover{color:var(--steel)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:26px 24px 28px;box-shadow:var(--shadow)}
+.kicker{margin:0 0 6px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);font-weight:800}
+h1{margin:0 0 10px;font-size:25px;line-height:1.42;letter-spacing:-.4px}
+.lead{margin:0 0 12px;font-size:15.5px;color:var(--mut)}
+.meta{margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+h2{margin:34px 0 10px;font-size:18px;letter-spacing:-.3px;line-height:1.45;
+  padding-left:11px;border-left:4px solid var(--steel)}
+h3{margin:22px 0 6px;font-size:15.5px;color:var(--fg)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+li>b, p>b{color:var(--fg)}
+.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px;display:block;overflow-x:auto}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+.tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
+.tb tr:nth-child(even) td{background:var(--code)}
+.tb code{white-space:nowrap}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.8px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note,.warn{border-radius:10px;padding:13px 15px;margin:16px 0;font-size:14.3px}
+.note{background:var(--steelbg);border:1px solid var(--bd)}
+.warn{background:var(--amberbg);border:1px solid rgba(169,106,17,.35)}
+html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .warn{border-color:rgba(242,178,74,.35)}}
+.note b,.warn b{display:block;margin-bottom:3px;font-size:12.5px;letter-spacing:.04em}
+.warn b{color:var(--amber)}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:34px;margin:11px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:23px;height:23px;border-radius:50%;
+  background:var(--steelbg);border:1px solid var(--bd);color:var(--steel);font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.chk{list-style:none;padding-left:0}
+.chk>li{position:relative;padding-left:26px}
+.chk>li::before{content:"□";position:absolute;left:2px;top:0;color:var(--steel);font-weight:800}
+.rel{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.rel h2{margin-top:0;border-left:0;padding-left:0;font-size:15.5px}
+.rel ul{list-style:none;padding-left:0}
+.rel li{margin:8px 0}
+.rel a{display:block;text-decoration:none;color:var(--fg);font-weight:600;font-size:14.3px;
+  background:var(--code);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.rel a:hover{border-color:var(--steel)}
+.rel a span{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:2px}
+.disclaimer{margin:26px 0 0;padding:12px 14px;border:1px dashed var(--bd);border-radius:9px;
+  font-size:12.5px;color:var(--mut);line-height:1.65}
+.cta{text-align:center;margin:22px 0 0}
+.cta a{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;
+  padding:13px 22px;border-radius:10px;border:1px solid var(--navy)}
+.cta a b{color:#7FB2E5}
+.foot{border-top:1px solid var(--bd);background:var(--card)}
+.foot-in{max-width:880px;margin:0 auto;padding:22px 18px 34px;font-size:12.5px;color:var(--mut)}
+.fnav{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;padding:0;list-style:none}
+.fnav a{color:var(--mut);text-decoration:none;font-weight:600}
+.fnav a:hover{color:var(--steel)}
+.foot p{margin:6px 0}
+/* guide index */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+@media (max-width:660px){.grid{grid-template-columns:1fr}}
+.grid a{display:block;height:100%;text-decoration:none;color:var(--fg);background:var(--card);
+  border:1px solid var(--bd);border-radius:11px;padding:14px 15px}
+.grid a:hover{border-color:var(--steel)}
+.grid .no{font-size:11px;font-weight:800;color:var(--steel);letter-spacing:.1em}
+.grid b{display:block;margin:4px 0 4px;font-size:14.6px;line-height:1.45}
+.grid span{display:block;font-size:12.6px;color:var(--mut);line-height:1.6}
+/* about */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0;padding:0;list-style:none}
+@media (min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats li{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.stats b{display:block;font-size:17px;color:var(--steel);line-height:1.3}
+.stats span{font-size:12px;color:var(--mut)}
+.chan{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chan a{display:inline-block;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--fg);
+  border:1px solid var(--bd);background:var(--code);border-radius:9px;padding:9px 13px}
+.chan a:hover{border-color:var(--steel)}
+.mail{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "동절기 에어드라이어 카트리지·퍼지밸브 결빙 예방과 에어탱크 물빼기 기준",
+  "description": "동절기 에어 계통 결빙을 막는 에어드라이어 카트리지 교환 주기와 퍼지밸브 점검, 에어탱크 드레인 주기와 물이 안 나올 때의 의미. 알코올 주입이 왜 안 되는지, 얼었을 때 녹이는 순서와 하면 안 되는 조치.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "url": "https://chassislab.kr/guide/winter-air-dryer.html",
+  "author": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "샤시랩 기술 가이드"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="mark">샤시</span><span class="bt">샤시랩</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/guide/" aria-current="page">기술 가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+    </nav>
+    <button class="tbtn" type="button" id="themeBtn" aria-label="라이트·다크 전환" title="라이트·다크 전환">◐</button>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/guide/">기술 가이드</a> › <span>동절기 에어드라이어</span></nav>
+  <article class="card">
+    <p class="kicker">GUIDE 05 · 에어 계통</p>
+    <h1>동절기 에어드라이어 카트리지·퍼지밸브 결빙 예방과 에어탱크 물빼기 기준</h1>
+    <p class="lead">겨울철 제동 고장의 절반은 물에서 시작됩니다. 드라이어 카트리지와 퍼지밸브, 탱크 드레인 주기를 맞추고, 얼었을 때 녹이는 순서를 정리했습니다.</p>
+    <p class="meta">현장 실무 정리 (2026.12 기준) · 읽는 시간 약 7분 · 샤시랩 기술 아카이브</p>
+    <h2>1. 겨울철 제동 고장은 물에서 시작된다</h2>
+    <p>기온이 영하로 내려가면 같은 차가 갑자기 브레이크가 안 풀리거나, 압력이 안 차거나, ABS 경고등이 뜹니다. 대부분은 고무·전기 문제가 아니라 <b>계통에 들어온 수분</b>입니다. 압축공기에는 항상 물이 섞여 들어오고, 이를 걸러 내는 것이 에어드라이어입니다. 드라이어가 수명을 넘기면 물이 계통 전체로 퍼지고, 그 물이 밸브와 라인에서 얼어붙습니다.</p>
+    <p>그래서 동절기 점검의 순서는 <b>드라이어 → 탱크 드레인 → 밸브 배기구</b>입니다. 이 세 가지가 맞으면 결빙 응급 상황의 대부분이 미리 막힙니다.</p>
+
+    <h2>2. 에어드라이어 카트리지 교환 주기</h2>
+    <p>카트리지 안의 건조제(실리카겔)가 수분을 머금는 양에는 한계가 있습니다. 흔히 쓰는 기준은 <b>2년 또는 주행거리 기준</b>이고, 차종·사용 환경에 따라 다릅니다. 습기가 많은 지역, 물청소가 잦은 차, 단거리 반복 운행 차는 더 짧게 봅니다.</p>
+    <ul>
+      <li><b>수명 신호</b> — 탱크 드레인을 열었을 때 물이 많이 나오고, 물에 기름기가 돌거나 뿌옇습니다.</li>
+      <li><b>과로 신호</b> — 컴프레서가 평소보다 자주, 오래 돕니다. 공기가 새는 곳이 없는데도 그렇다면 드라이어 막힘을 의심합니다.</li>
+      <li><b>교체 후 확인</b> — 전 탱크 드레인을 열어 물을 빼고, 며칠 뒤 다시 열어 물 양이 줄었는지 봅니다. 줄지 않으면 다른 원인(리턴 라인, 컴프레서)을 봅니다.</li>
+    </ul>
+    <p>퍼지밸브(배출 밸브)는 컴프레서가 압력을 채운 뒤 남은 물을 배출하는 부분입니다. 여기가 막히거나 얼면 물이 드라이어로 되돌아가 성능이 급격히 떨어집니다. 배출 소리가 평소와 다르거나 물이 새어 나오면 밸브부터 봅니다.</p>
+
+    <h2>3. 에어탱크 물빼기 — 주기와 판정</h2>
+    <table class="tb">
+      <thead><tr><th>계절</th><th>주기</th><th>요령</th></tr></thead>
+      <tbody>
+        <tr><td>동절기</td><td>매일(최소 2~3일마다)</td><td>하단 드레인 밸브로 배출. 물이 나오는 것이 정상입니다.</td></tr>
+        <tr><td>그 외</td><td>주 1회 이상</td><td>장거리 출발 전후로 한 번 더</td></tr>
+        <tr><td>물청소·비 직후</td><td>당일</td><td>습기가 들어가기 쉬운 시기</td></tr>
+      </tbody>
+    </table>
+    <p>주의할 점은 <b>물이 한 방울도 안 나오는 상태</b>입니다. 배출했는데 아무것도 안 나오면 밸브가 막혔거나 이미 얼어 있다는 뜻입니다. "물이 없어서 깨끗하다"가 아닙니다. 빼고 나서는 밸브를 끝까지 잠급니다. 덜 잠그면 압이 서서히 빠져 다음 출발 때 압이 안 찹니다.</p>
+    <p>드레인 물에 기름기가 돌면 컴프레서 쪽을 봐야 합니다. 오일이 계통으로 올라오면 고무 부품이 삭고 밸브 시트가 상합니다.</p>
+
+    <h2>4. 얼었을 때 — 녹이는 순서</h2>
+    <ol class="steps">
+      <li><b>안전한 곳에 정차하고 고임목을 확보합니다.</b> 브레이크가 붙은 상태로 억지 출발하면 라이닝이 뜯깁니다.</li>
+      <li><b>어디가 얼었는지 좁힙니다.</b> 커플링 패킹 → 릴레이밸브 배기구 → 라인 → 드럼 순으로 봅니다. 배기 소리가 아예 없으면 배기구 쪽, 드럼에서만 붙으면 라이닝 동결입니다.</li>
+      <li><b>따뜻한 물수건으로 감쌉니다.</b> 커플링·밸브 몸체·라인 접합부를 따뜻한 물에 적신 수건으로 감싸 녹입니다.</li>
+      <li><b>패킹은 빼서 물기를 털고 건조합니다.</b> 재결합 후 압력을 채워 유지되는지 봅니다.</li>
+      <li><b>녹인 뒤에는 원인을 남깁니다.</b> 같은 날 다시 얼면 드라이어·탱크 수분이 원인입니다. 응급 처치로 끝내지 않습니다.</li>
+    </ol>
+    <div class="warn"><b>절대 하지 말 것</b>
+    토치나 끓는 물을 직접 붓지 않습니다. 고무 패킹이 상하고 화재 위험이 있습니다. 알코올·부동액을 에어 계통에 넣는 방법도 권하지 않습니다. 수분을 없애는 것이 아니라 계통 안에서 고무와 밸브를 상하게 하고, 다음 차에도 같은 문제를 남깁니다. 라인을 불로 직접 가열하는 것도 금지입니다.</div>
+
+    <h2>5. 압력이 안 차오를 때</h2>
+    <p>드라이어가 정상인데 압이 느리게 차면 누기나 거버너 문제입니다. 공급 압력 기준은 6.5~8.5bar이고, 컴프레서 컷아웃 이후 압력이 유지되는지 봅니다. 누기 위치를 찾는 순서는 <a href="/guide/air-leak-check.html">에어 누기 5분 구역 진단</a>과 같습니다. 리프팅축이 같이 안 움직이면 같은 수분 문제가 밸브까지 번진 경우이므로 <a href="/guide/lifting-axle-malfunction.html">리프팅축 점검</a>도 함께 보십시오.</p>
+
+    <h2>6. 동절기 준비 체크</h2>
+    <ul class="chk">
+      <li>에어드라이어 카트리지 교환 이력 확인(2년/주행거리)</li>
+      <li>퍼지밸브 배출음·물 배출 상태 확인</li>
+      <li>전 에어탱크 드레인 배출 후 끝까지 잠금</li>
+      <li>글래드핸드 패킹 갈라짐·경화 확인</li>
+      <li>릴레이밸브 배기구 이물질·물기 제거</li>
+      <li>드럼·라이닝에 물기 있는 상태로 주차하지 않기(가능하면 짧게 제동해 건조)</li>
+    </ul>
+    <div class="rel">
+      <h2>관련 가이드</h2>
+      <ul>
+        <li><a href="/guide/air-leak-check.html">트레일러 에어 누기 5분 구역별 진단과 글래드핸드·릴레이밸브 점검<span>에어 누기 진단 · GUIDE 04</span></a></li>
+        <li><a href="/guide/brake-lining-chamber.html">브레이크 라이닝 마모 한계선·슬랙 어저스터·스프링 챔버 점검과 석방 볼트 주의<span>라이닝·챔버 · GUIDE 08</span></a></li>
+        <li><a href="/guide/periodic-inspection-prep.html">트레일러·샤시 자동차 정기검사 단골 불합격(제동편차·등화·타이어) 사전 점검표<span>정기검사 사전 점검 · GUIDE 09</span></a></li>
+      </ul>
+    </div>
+    <p class="disclaimer">이 글의 수치와 판정 기준은 현장 참고치입니다. 차종·축 형번·부품 세대에 따라 값이 다르므로 작업 전 차량 명판과 제조사·부품사 매뉴얼을 확인하십시오. 제동·에어 계통의 분해와 교체는 장비와 안전 규정이 갖춰진 곳에서 진행해야 합니다.</p>
+  </article>
+  <div class="cta"><a href="/">샤시랩 자가진단 앱 열기 <b>→</b></a></div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <ul class="fnav">
+      <li><a href="/">홈</a></li>
+      <li><a href="/guide/">기술 가이드</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/contact.html">문의</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+    </ul>
+    <p>샤시랩(Chassis Lab) — 트레일러·컨테이너 샤시 정비 필드 노트. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다.</p>
+    <p>© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('cl.theme');
+    if(s==='light'||s==='dark') document.documentElement.setAttribute('data-theme',s);
+  }catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{ localStorage.setItem('cl.theme',next); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

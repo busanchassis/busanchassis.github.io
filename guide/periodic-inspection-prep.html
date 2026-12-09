@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>정기검사 단골 불합격 사전 점검표 — 샤시랩 기술 가이드</title>
+<meta name="description" content="자동차 정기검사에서 트레일러·샤시가 자주 걸리는 제동력·좌우 편차·주차제동·타이어 무늬 깊이·등화 항목의 기준과, 검사 전날 30분으로 정리하는 사전 점검표. 제동력 복원 시간과 연결장치 확인 항목 포함.">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://chassislab.kr/guide/periodic-inspection-prep.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="샤시랩">
+<meta property="og:title" content="정기검사 단골 불합격 사전 점검표 — 샤시랩 기술 가이드">
+<meta property="og:description" content="자동차 정기검사에서 트레일러·샤시가 자주 걸리는 제동력·좌우 편차·주차제동·타이어 무늬 깊이·등화 항목의 기준과, 검사 전날 30분으로 정리하는 사전 점검표. 제동력 복원 시간과 연결장치 확인 항목 포함.">
+<meta property="og:url" content="https://chassislab.kr/guide/periodic-inspection-prep.html">
+<meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9231361252632491" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BP99NBV4GL');
+</script>
+<style>
+:root{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2; --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+    --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+    --code:#0E1727; --line:#1D2942; --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+html[data-theme="light"]{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2;
+}
+html[data-theme="dark"]{
+  --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+  --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+  --code:#0E1727; --line:#1D2942;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.78;font-size:16px;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:var(--steel)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:880px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.2px}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(145deg,#25344E,#111A2B);border:1px solid rgba(127,178,229,.45);color:#7FB2E5;font-size:12px;font-weight:800}
+.brand .bt{font-size:16px}
+.nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:#B9C7DB;text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 9px;border-radius:7px;white-space:nowrap}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav a[aria-current="page"]{color:#0F172A;background:#7FB2E5}
+.tbtn{flex:0 0 auto;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:transparent;color:#DCE7F5;font-size:15px;line-height:1;cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:22px 18px 56px}
+.crumb{font-size:12.5px;color:var(--mut);margin:0 0 14px}
+.crumb a{color:var(--mut);text-decoration:none}
+.crumb a:hover{color:var(--steel)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:26px 24px 28px;box-shadow:var(--shadow)}
+.kicker{margin:0 0 6px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);font-weight:800}
+h1{margin:0 0 10px;font-size:25px;line-height:1.42;letter-spacing:-.4px}
+.lead{margin:0 0 12px;font-size:15.5px;color:var(--mut)}
+.meta{margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+h2{margin:34px 0 10px;font-size:18px;letter-spacing:-.3px;line-height:1.45;
+  padding-left:11px;border-left:4px solid var(--steel)}
+h3{margin:22px 0 6px;font-size:15.5px;color:var(--fg)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+li>b, p>b{color:var(--fg)}
+.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px;display:block;overflow-x:auto}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+.tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
+.tb tr:nth-child(even) td{background:var(--code)}
+.tb code{white-space:nowrap}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.8px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note,.warn{border-radius:10px;padding:13px 15px;margin:16px 0;font-size:14.3px}
+.note{background:var(--steelbg);border:1px solid var(--bd)}
+.warn{background:var(--amberbg);border:1px solid rgba(169,106,17,.35)}
+html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .warn{border-color:rgba(242,178,74,.35)}}
+.note b,.warn b{display:block;margin-bottom:3px;font-size:12.5px;letter-spacing:.04em}
+.warn b{color:var(--amber)}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:34px;margin:11px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:23px;height:23px;border-radius:50%;
+  background:var(--steelbg);border:1px solid var(--bd);color:var(--steel);font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.chk{list-style:none;padding-left:0}
+.chk>li{position:relative;padding-left:26px}
+.chk>li::before{content:"□";position:absolute;left:2px;top:0;color:var(--steel);font-weight:800}
+.rel{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.rel h2{margin-top:0;border-left:0;padding-left:0;font-size:15.5px}
+.rel ul{list-style:none;padding-left:0}
+.rel li{margin:8px 0}
+.rel a{display:block;text-decoration:none;color:var(--fg);font-weight:600;font-size:14.3px;
+  background:var(--code);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.rel a:hover{border-color:var(--steel)}
+.rel a span{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:2px}
+.disclaimer{margin:26px 0 0;padding:12px 14px;border:1px dashed var(--bd);border-radius:9px;
+  font-size:12.5px;color:var(--mut);line-height:1.65}
+.cta{text-align:center;margin:22px 0 0}
+.cta a{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;
+  padding:13px 22px;border-radius:10px;border:1px solid var(--navy)}
+.cta a b{color:#7FB2E5}
+.foot{border-top:1px solid var(--bd);background:var(--card)}
+.foot-in{max-width:880px;margin:0 auto;padding:22px 18px 34px;font-size:12.5px;color:var(--mut)}
+.fnav{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;padding:0;list-style:none}
+.fnav a{color:var(--mut);text-decoration:none;font-weight:600}
+.fnav a:hover{color:var(--steel)}
+.foot p{margin:6px 0}
+/* guide index */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+@media (max-width:660px){.grid{grid-template-columns:1fr}}
+.grid a{display:block;height:100%;text-decoration:none;color:var(--fg);background:var(--card);
+  border:1px solid var(--bd);border-radius:11px;padding:14px 15px}
+.grid a:hover{border-color:var(--steel)}
+.grid .no{font-size:11px;font-weight:800;color:var(--steel);letter-spacing:.1em}
+.grid b{display:block;margin:4px 0 4px;font-size:14.6px;line-height:1.45}
+.grid span{display:block;font-size:12.6px;color:var(--mut);line-height:1.6}
+/* about */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0;padding:0;list-style:none}
+@media (min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats li{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.stats b{display:block;font-size:17px;color:var(--steel);line-height:1.3}
+.stats span{font-size:12px;color:var(--mut)}
+.chan{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chan a{display:inline-block;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--fg);
+  border:1px solid var(--bd);background:var(--code);border-radius:9px;padding:9px 13px}
+.chan a:hover{border-color:var(--steel)}
+.mail{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "트레일러·샤시 자동차 정기검사 단골 불합격(제동편차·등화·타이어) 사전 점검표",
+  "description": "자동차 정기검사에서 트레일러·샤시가 자주 걸리는 제동력·좌우 편차·주차제동·타이어 무늬 깊이·등화 항목의 기준과, 검사 전날 30분으로 정리하는 사전 점검표. 제동력 복원 시간과 연결장치 확인 항목 포함.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "url": "https://chassislab.kr/guide/periodic-inspection-prep.html",
+  "author": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "샤시랩 기술 가이드"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="mark">샤시</span><span class="bt">샤시랩</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/guide/" aria-current="page">기술 가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+    </nav>
+    <button class="tbtn" type="button" id="themeBtn" aria-label="라이트·다크 전환" title="라이트·다크 전환">◐</button>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/guide/">기술 가이드</a> › <span>정기검사 사전 점검</span></nav>
+  <article class="card">
+    <p class="kicker">GUIDE 09 · 검사·점검</p>
+    <h1>트레일러·샤시 자동차 정기검사 단골 불합격(제동편차·등화·타이어) 사전 점검표</h1>
+    <p class="lead">검사장에서 떨어지는 이유는 대부분 서너 가지입니다. 제동력·편차·타이어·등화 기준을 숫자로 맞추고, 전날 30분 점검표로 정리했습니다.</p>
+    <p class="meta">현장 실무 정리 (2026.12 기준) · 읽는 시간 약 7분 · 샤시랩 기술 아카이브</p>
+    <h2>1. 기준을 숫자로 외운다</h2>
+    <p>정기검사에서 떨어지는 이유는 생각보다 좁습니다. 제동, 등화, 타이어, 연결장치. 이 네 가지를 숫자로 맞춰 가면 대부분 한 번에 통과합니다. 아래는 트레일러·샤시에서 자주 문제가 되는 기준입니다.</p>
+    <table class="tb">
+      <thead><tr><th>항목</th><th>기준</th></tr></thead>
+      <tbody>
+        <tr><td>주제동 제동력</td><td>모든 축 합계가 공차중량의 50% 이상</td></tr>
+        <tr><td>축별 제동력</td><td>해당 축하중의 50% 이상(뒤축 20%)</td></tr>
+        <tr><td>좌우 제동력 차</td><td>같은 축에서 축하중의 8% 이내</td></tr>
+        <tr><td>주차 제동력</td><td>차량 중량의 20% 이상</td></tr>
+        <tr><td>제동력 복원</td><td>3초 안에 축하중의 20% 이하로</td></tr>
+        <tr><td>타이어</td><td>무늬 깊이 1.6mm 이상 · 손상·코드 노출 없음</td></tr>
+        <tr><td>등화·반사</td><td>점등·등광색·설치상태 · 반사기·반사띠</td></tr>
+        <tr><td>연결장치</td><td>커플러·킹핀 변형 없음, 공기라인 분리 시 자동 정지·주차·비상 제동 작동</td></tr>
+      </tbody>
+    </table>
+    <p>숫자 중에서 실제로 가장 많이 걸리는 것은 <b>좌우 편차 8%</b>와 <b>타이어 1.6mm</b>입니다. 이 둘은 검사장 가서 고칠 수 없으므로 미리 봐야 합니다.</p>
+
+    <h2>2. 제동 — 편차는 조정에서 갈린다</h2>
+    <p>제동력이 전체적으로 부족할 때는 라이닝 두께·잔압·공급 압력을 봅니다. 반면 <b>한쪽으로 쏠리거나 편차가 클 때</b>는 원인이 조금 다릅니다.</p>
+    <ul>
+      <li><b>슬랙 조정 차이</b> — 좌우 행정이 다르면 제동 시점이 어긋납니다. 가장 흔하고 가장 빨리 잡히는 원인입니다.</li>
+      <li><b>라이닝 오염</b> — 한쪽 라이닝에 오일·물이 묻으면 그 바퀴만 죽습니다. 씰 누유를 함께 확인합니다.</li>
+      <li><b>잔압</b> — 브레이크를 놓아도 드럼이 끌리면 검사대에서 편차로 나타납니다. 릴레이밸브 배기구를 봅니다.</li>
+      <li><b>공급 압력 부족</b> — 8bar 미만이면 전체 제동력이 떨어집니다. 누기를 먼저 잡습니다.</li>
+    </ul>
+    <p>검사 전에는 <b>좌우 슬랙 조정값을 같게</b> 맞추고, 8bar를 채운 뒤 10분 압력 유지와 제동 복원을 확인하고 들어갑니다. 라이닝이 3~4mm 이하이거나 리벳이 드럼에 닿을 듯하면 검사 전에 교체합니다. 자세한 기준은 <a href="/guide/brake-lining-chamber.html">라이닝·슬랙·챔버 점검</a>에 있습니다.</p>
+
+    <h2>3. 등화 — 전수 점등이 답</h2>
+    <p>등화는 "대충 다 들어온다"가 가장 위험합니다. 등광색(백색·적색·황색)과 설치 상태까지 봅니다. 시험 순서는 다음과 같이 정해 두면 빠집니다.</p>
+    <ol class="steps">
+      <li>미등·차폭등·번호판등 — 좌우 모두, 깜빡임 없이 일정한 밝기인지</li>
+      <li>제동등 — 좌우, 밟는 즉시 들어오고 놓으면 바로 꺼지는지</li>
+      <li>방향지시등 — 좌우, 점멸 속도가 같은지</li>
+      <li>후진등 — 후진 기어에서만 들어오는지</li>
+      <li>반사기·반사띠 — 떨어짐·변색·가림 없이 부착</li>
+    </ol>
+    <p>등이 약하거나 다른 등과 같이 깜빡이면 등기구가 아니라 접지입니다. 검사 당일 발견하면 시간이 없으니 전날 점검에서 잡아야 합니다. 접지 점검 방법은 <a href="/guide/7pin-15pin-lighting.html">7핀·15핀 등화 점검</a>에 정리했습니다.</p>
+
+    <h2>4. 타이어 — 1.6mm와 코드 노출</h2>
+    <p>무늬 깊이는 1.6mm 이상이어야 하고, 손상이나 코드(카카스) 노출이 있으면 즉시 불합격입니다. 깊이만 보고 통과했다가 옆면 손상으로 걸리는 경우가 많으므로 <b>홈 깊이 + 옆면 상태</b>를 함께 봅니다.</p>
+    <ul>
+      <li>홈 깊이를 손가락이 아니라 게이지로 잽니다. 마모지시선(TWI)이 지면과 닿으면 끝입니다.</li>
+      <li>옆면 갈라짐·부풀음·이물질 박힘·코드 노출을 확인합니다.</li>
+      <li>좌우 공기압을 규정값으로 맞춥니다. 편마모는 검사 때마다 지적됩니다.</li>
+      <li>복륜(트윈) 차는 안쪽 타이어도 봅니다. 안쪽만 마모된 차가 흔합니다.</li>
+    </ul>
+
+    <h2>5. 연결장치·공기라인</h2>
+    <p>피견인차는 공기라인을 분리했을 때 <b>자동으로 정지하고 주차·비상 제동이 작동</b>해야 합니다. 이 시험을 미리 해 두지 않으면 검사대에서 처음 알게 됩니다. 커플러 조와 킹핀의 변형·마모, 랜딩기어 고정 상태도 함께 봅니다. 킹핀 마모 한계(2인치 기준 49mm)는 <a href="/guide/twistlock-kingpin-check.html">트위스트락·킹핀 점검</a>에 있습니다.</p>
+
+    <h2>6. 검사 전날 30분 점검표</h2>
+    <ul class="chk">
+      <li>8bar 충전 후 10분 압력 강하 기록(기준: 0.02bar/min 이하 양호)</li>
+      <li>제동 밟았다 놓기 반복 — 푸시로드 복원과 잔압 확인</li>
+      <li>좌우 슬랙 행정 비교·동일 조정</li>
+      <li>라이닝 잔량 3~4mm 이상, 오일 오염 없음</li>
+      <li>등화 5종 전수 점등(미등·제동·방향·후진·번호판)</li>
+      <li>타이어 홈 1.6mm 이상, 옆면 손상·코드 노출 없음</li>
+      <li>에어라인 분리 시 자동 제동 작동</li>
+      <li>커플러·킹핀·랜딩기어 변형·유격 없음</li>
+      <li>번호판 등·반사판 부착 상태</li>
+    </ul>
+    <div class="note"><b>검사 당일 팁</b>
+    검사장에 들어가기 전 빈 차 상태에서 제동을 몇 번 나눠 밟아 라이닝과 드럼의 물기·녹을 정리합니다. 서 있던 차는 드럼 표면이 거칠어 첫 제동에서 편차가 크게 나오는 경우가 있습니다.</div>
+    <div class="rel">
+      <h2>관련 가이드</h2>
+      <ul>
+        <li><a href="/guide/brake-lining-chamber.html">브레이크 라이닝 마모 한계선·슬랙 어저스터·스프링 챔버 점검과 석방 볼트 주의<span>라이닝·챔버 · GUIDE 08</span></a></li>
+        <li><a href="/guide/7pin-15pin-lighting.html">트레일러 7핀(ISO 1185)·15핀(ISO 12098) 등화류 접지 불량 및 24V 테스트램프 점검<span>7핀·15핀 등화 · GUIDE 03</span></a></li>
+        <li><a href="/guide/twistlock-kingpin-check.html">컨테이너 트위스트락·킹핀·랜딩기어 출차 전 5분 안전 점검 기준<span>트위스트락·킹핀 · GUIDE 11</span></a></li>
+      </ul>
+    </div>
+    <p class="disclaimer">이 글의 수치와 판정 기준은 현장 참고치입니다. 차종·축 형번·부품 세대에 따라 값이 다르므로 작업 전 차량 명판과 제조사·부품사 매뉴얼을 확인하십시오. 제동·에어 계통의 분해와 교체는 장비와 안전 규정이 갖춰진 곳에서 진행해야 합니다.</p>
+  </article>
+  <div class="cta"><a href="/">샤시랩 자가진단 앱 열기 <b>→</b></a></div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <ul class="fnav">
+      <li><a href="/">홈</a></li>
+      <li><a href="/guide/">기술 가이드</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/contact.html">문의</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+    </ul>
+    <p>샤시랩(Chassis Lab) — 트레일러·컨테이너 샤시 정비 필드 노트. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다.</p>
+    <p>© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('cl.theme');
+    if(s==='light'||s==='dark') document.documentElement.setAttribute('data-theme',s);
+  }catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{ localStorage.setItem('cl.theme',next); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

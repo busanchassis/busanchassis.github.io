@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>기술 가이드 — 트레일러·컨테이너 샤시 실무 12편 | 샤시랩</title>
+<meta name="description" content="트레일러·컨테이너 샤시 실무 기술 가이드 12편. WABCO TEBS-E 고장코드, ABS 센서 할당, 7핀·15핀 등화, 에어 누기, 동절기 에어드라이어, 리프팅축, 허브 토크, 브레이크 라이닝·챔버, 정기검사 사전 점검, TEBS 비교, 트위스트락·킹핀, ISO 7638 전원·CAN.">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://chassislab.kr/guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="샤시랩">
+<meta property="og:title" content="기술 가이드 — 트레일러·컨테이너 샤시 실무 12편 | 샤시랩">
+<meta property="og:description" content="트레일러·컨테이너 샤시 실무 기술 가이드 12편. WABCO TEBS-E 고장코드, ABS 센서 할당, 7핀·15핀 등화, 에어 누기, 동절기 에어드라이어, 리프팅축, 허브 토크, 브레이크 라이닝·챔버, 정기검사 사전 점검, TEBS 비교, 트위스트락·킹핀, ISO 7638 전원·CAN.">
+<meta property="og:url" content="https://chassislab.kr/guide/">
+<meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9231361252632491" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BP99NBV4GL');
+</script>
+<style>
+:root{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2; --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+    --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+    --code:#0E1727; --line:#1D2942; --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+html[data-theme="light"]{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2;
+}
+html[data-theme="dark"]{
+  --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+  --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+  --code:#0E1727; --line:#1D2942;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.78;font-size:16px;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:var(--steel)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:880px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.2px}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(145deg,#25344E,#111A2B);border:1px solid rgba(127,178,229,.45);color:#7FB2E5;font-size:12px;font-weight:800}
+.brand .bt{font-size:16px}
+.nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:#B9C7DB;text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 9px;border-radius:7px;white-space:nowrap}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav a[aria-current="page"]{color:#0F172A;background:#7FB2E5}
+.tbtn{flex:0 0 auto;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:transparent;color:#DCE7F5;font-size:15px;line-height:1;cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:22px 18px 56px}
+.crumb{font-size:12.5px;color:var(--mut);margin:0 0 14px}
+.crumb a{color:var(--mut);text-decoration:none}
+.crumb a:hover{color:var(--steel)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:26px 24px 28px;box-shadow:var(--shadow)}
+.kicker{margin:0 0 6px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);font-weight:800}
+h1{margin:0 0 10px;font-size:25px;line-height:1.42;letter-spacing:-.4px}
+.lead{margin:0 0 12px;font-size:15.5px;color:var(--mut)}
+.meta{margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+h2{margin:34px 0 10px;font-size:18px;letter-spacing:-.3px;line-height:1.45;
+  padding-left:11px;border-left:4px solid var(--steel)}
+h3{margin:22px 0 6px;font-size:15.5px;color:var(--fg)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+li>b, p>b{color:var(--fg)}
+.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px;display:block;overflow-x:auto}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+.tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
+.tb tr:nth-child(even) td{background:var(--code)}
+.tb code{white-space:nowrap}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.8px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note,.warn{border-radius:10px;padding:13px 15px;margin:16px 0;font-size:14.3px}
+.note{background:var(--steelbg);border:1px solid var(--bd)}
+.warn{background:var(--amberbg);border:1px solid rgba(169,106,17,.35)}
+html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .warn{border-color:rgba(242,178,74,.35)}}
+.note b,.warn b{display:block;margin-bottom:3px;font-size:12.5px;letter-spacing:.04em}
+.warn b{color:var(--amber)}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:34px;margin:11px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:23px;height:23px;border-radius:50%;
+  background:var(--steelbg);border:1px solid var(--bd);color:var(--steel);font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.chk{list-style:none;padding-left:0}
+.chk>li{position:relative;padding-left:26px}
+.chk>li::before{content:"□";position:absolute;left:2px;top:0;color:var(--steel);font-weight:800}
+.rel{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.rel h2{margin-top:0;border-left:0;padding-left:0;font-size:15.5px}
+.rel ul{list-style:none;padding-left:0}
+.rel li{margin:8px 0}
+.rel a{display:block;text-decoration:none;color:var(--fg);font-weight:600;font-size:14.3px;
+  background:var(--code);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.rel a:hover{border-color:var(--steel)}
+.rel a span{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:2px}
+.disclaimer{margin:26px 0 0;padding:12px 14px;border:1px dashed var(--bd);border-radius:9px;
+  font-size:12.5px;color:var(--mut);line-height:1.65}
+.cta{text-align:center;margin:22px 0 0}
+.cta a{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;
+  padding:13px 22px;border-radius:10px;border:1px solid var(--navy)}
+.cta a b{color:#7FB2E5}
+.foot{border-top:1px solid var(--bd);background:var(--card)}
+.foot-in{max-width:880px;margin:0 auto;padding:22px 18px 34px;font-size:12.5px;color:var(--mut)}
+.fnav{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;padding:0;list-style:none}
+.fnav a{color:var(--mut);text-decoration:none;font-weight:600}
+.fnav a:hover{color:var(--steel)}
+.foot p{margin:6px 0}
+/* guide index */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+@media (max-width:660px){.grid{grid-template-columns:1fr}}
+.grid a{display:block;height:100%;text-decoration:none;color:var(--fg);background:var(--card);
+  border:1px solid var(--bd);border-radius:11px;padding:14px 15px}
+.grid a:hover{border-color:var(--steel)}
+.grid .no{font-size:11px;font-weight:800;color:var(--steel);letter-spacing:.1em}
+.grid b{display:block;margin:4px 0 4px;font-size:14.6px;line-height:1.45}
+.grid span{display:block;font-size:12.6px;color:var(--mut);line-height:1.6}
+/* about */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0;padding:0;list-style:none}
+@media (min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats li{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.stats b{display:block;font-size:17px;color:var(--steel);line-height:1.3}
+.stats span{font-size:12px;color:var(--mut)}
+.chan{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chan a{display:inline-block;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--fg);
+  border:1px solid var(--bd);background:var(--code);border-radius:9px;padding:9px 13px}
+.chan a:hover{border-color:var(--steel)}
+.mail{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="mark">샤시</span><span class="bt">샤시랩</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/guide/" aria-current="page">기술 가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+    </nav>
+    <button class="tbtn" type="button" id="themeBtn" aria-label="라이트·다크 전환" title="라이트·다크 전환">◐</button>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <span>기술 가이드</span></nav>
+  <article class="card">
+    <p class="kicker">TECHNICAL GUIDE · 12편</p>
+    <h1>기술 가이드 — 트레일러·컨테이너 샤시 실무 12편</h1>
+    <p class="lead">경고등 판독부터 에어 누기, 제동·액슬·등화·통신까지. 현장에서 순서대로 따라 할 수 있게 점검 순서와 판정 기준으로 정리했습니다.</p>
+    <p class="meta">전 12편 · 2026.12 기준 정리 · 각 편마다 실무 수치와 점검 순서, 관련 편 링크</p>
+
+    <div class="note"><b>먼저 보면 좋은 편</b>
+    증상이 애매하면 <a href="/">메인 자가진단</a>에서 원인 후보를 먼저 좁히고, 경고등이 떠 있으면 GUIDE 01(경고등 판별) → GUIDE 12(7핀 전원·CAN) 순서로 내려오십시오. 제동 계통은 GUIDE 08(라이닝·챔버)과 GUIDE 09(검사 사전 점검)를 함께 봅니다.</div>
+
+    <h2>12편 한눈에 보기</h2>
+    <ul class="grid">
+      <li><a href="/guide/wabco-tebs-e-codes.html"><span class="no">GUIDE 01 · EBS·ABS</span><b>WABCO TEBS-E 자주 뜨는 고장코드와 황색·적색 경고등 판별 순서</b><span>경고등 색·소등 속도로 판별하고 SPN·FMI로 코드를 나눠 읽는 순서.</span></a></li>
+      <li><a href="/guide/abs-sensor-assignment.html"><span class="no">GUIDE 02 · EBS·ABS</span><b>모듈레이터 교체 후 ABS 센서 할당(Start-up) 실전 절차와 커넥터 구분</b><span>교체 후 센서 할당을 왜·어떤 순서로 하는지, 커넥터 구분과 오할당 증상.</span></a></li>
+      <li><a href="/guide/7pin-15pin-lighting.html"><span class="no">GUIDE 03 · 등화·전기</span><b>트레일러 7핀(ISO 1185)·15핀(ISO 12098) 등화류 접지 불량 및 24V 테스트램프 점검</b><span>7핀·15핀 핀 배열과 접지 불량 판별, 24V 테스트램프 점검 순서.</span></a></li>
+      <li><a href="/guide/air-leak-check.html"><span class="no">GUIDE 04 · 에어 계통</span><b>트레일러 에어 누기 5분 구역별 진단과 글래드핸드·릴레이밸브 점검</b><span>10분 강하 판정 기준과 커플링·릴레이밸브·에어백·탱크 5분 구역 진단.</span></a></li>
+      <li><a href="/guide/winter-air-dryer.html"><span class="no">GUIDE 05 · 에어 계통</span><b>동절기 에어드라이어 카트리지·퍼지밸브 결빙 예방과 에어탱크 물빼기 기준</b><span>카트리지·퍼지밸브·탱크 드레인 주기와 결빙 시 응급 처치.</span></a></li>
+      <li><a href="/guide/lifting-axle-malfunction.html"><span class="no">GUIDE 06 · 에어서스·리프팅</span><b>리프팅축(가변축) 안 올라감·안 내려감 원인과 LACV·압력스위치 점검</b><span>헤드·샤시 30초 판별, LACV·압력스위치·솔레노이드 점검 순서.</span></a></li>
+      <li><a href="/guide/hub-bearing-torque.html"><span class="no">GUIDE 07 · 액슬·하체</span><b>수입축(BPW·SAF·ROR) 허브 베어링 유격 점검과 액슬 너트 규정 토크 기준</b><span>BPW 세대별 액슬 너트·허브캡 토크표와 유격 측정·점검 주기.</span></a></li>
+      <li><a href="/guide/brake-lining-chamber.html"><span class="no">GUIDE 08 · 제동</span><b>브레이크 라이닝 마모 한계선·슬랙 어저스터·스프링 챔버 점검과 석방 볼트 주의</b><span>라이닝 3~4mm 기준, 슬랙 행정 측정, 스프링 챔버 석방 순서.</span></a></li>
+      <li><a href="/guide/periodic-inspection-prep.html"><span class="no">GUIDE 09 · 검사·점검</span><b>트레일러·샤시 자동차 정기검사 단골 불합격(제동편차·등화·타이어) 사전 점검표</b><span>제동력·편차·타이어·등화 기준 숫자와 검사 전 30분 점검표.</span></a></li>
+      <li><a href="/guide/knorr-haldex-tebs.html"><span class="no">GUIDE 10 · EBS·ABS</span><b>Knorr TEBS vs Haldex EB+ vs WABCO TEBS-E 현장 비교와 호환 주의점</b><span>3사 램프 소등 속도·진단 도구·커넥터·교체 셋업 비교와 혼용 주의.</span></a></li>
+      <li><a href="/guide/twistlock-kingpin-check.html"><span class="no">GUIDE 11 · 하체·안전</span><b>컨테이너 트위스트락·킹핀·랜딩기어 출차 전 5분 안전 점검 기준</b><span>트위스트락 4곳·킹핀 49mm·랜딩기어 5분 점검 순서.</span></a></li>
+      <li><a href="/guide/iso7638-can-troubleshooting.html"><span class="no">GUIDE 12 · 등화·전기</span><b>ISO 7638 ABS/EBS 7핀 전원(1~4번)·CAN 통신(6~7번) 단선·부식 진단법</b><span>7638 핀별 측정값, 부하 시험, 60Ω이 안 나오는 이유와 부식 처리.</span></a></li>
+    </ul>
+
+    <h2>이 아카이브를 쓰는 순서</h2>
+    <ol class="steps">
+      <li><b>증상을 한 문장으로 적습니다.</b> "미등이 약하고 깜빡인다", "10km/h 넘기면 노란불이 남는다"처럼 색·속도·위치를 붙이면 원인이 빨리 좁혀집니다.</li>
+      <li><b>앱에서 후보를 좁힙니다.</b> 메인 화면의 문장 진단·질문 진단은 원인 1~3순위와 점검 순서를 먼저 보여 줍니다.</li>
+      <li><b>가이드에서 순서와 수치를 확인합니다.</b> 각 편은 '무엇을 먼저 보고, 무엇을 재고, 어디서 멈추는가' 순으로 적었습니다.</li>
+      <li><b>측정값을 남깁니다.</b> 전압·저항·압력·토크·간극을 적어 두면 다음 정비에서 비교가 됩니다.</li>
+      <li><b>판단이 서지 않으면 멈춥니다.</b> 제동·에어 계통은 추정으로 부품을 갈지 않고, 진단기와 매뉴얼이 있는 곳으로 넘깁니다.</li>
+    </ol>
+
+    <div class="warn"><b>작업 전 공통 안전</b>
+    바퀴를 띄우는 작업은 잭 스탠드와 고임목을 먼저 확보하고, 에어·전원을 끊은 뒤 시작합니다. 24V가 실린 커넥터를 분리할 때는 배터리 음극을 먼저 떼고, 스프링 챔버는 석방 볼트 없이 풀지 않습니다.</div>
+
+    <p class="disclaimer">각 편의 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다.</p>
+  </article>
+  <div class="cta"><a href="/">샤시랩 자가진단 앱 열기 <b>→</b></a></div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <ul class="fnav">
+      <li><a href="/">홈</a></li>
+      <li><a href="/guide/">기술 가이드</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/contact.html">문의</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+    </ul>
+    <p>샤시랩(Chassis Lab) — 트레일러·컨테이너 샤시 정비 필드 노트. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다.</p>
+    <p>© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('cl.theme');
+    if(s==='light'||s==='dark') document.documentElement.setAttribute('data-theme',s);
+  }catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{ localStorage.setItem('cl.theme',next); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>트위스트락·킹핀·랜딩기어 출차 전 5분 점검 — 샤시랩 기술 가이드</title>
+<meta name="description" content="출차 전 5분 안에 컨테이너 트위스트락 4곳 잠금과 코너캐스팅, 킹핀 마모(2인치 49mm), 커플러 조 틈새, 랜딩기어 크랭크·잭 스크류를 확인하는 순서. 놓쳤을 때 생기는 사고 형태와 그리스 급지 요령.">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://chassislab.kr/guide/twistlock-kingpin-check.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="샤시랩">
+<meta property="og:title" content="트위스트락·킹핀·랜딩기어 출차 전 5분 점검 — 샤시랩 기술 가이드">
+<meta property="og:description" content="출차 전 5분 안에 컨테이너 트위스트락 4곳 잠금과 코너캐스팅, 킹핀 마모(2인치 49mm), 커플러 조 틈새, 랜딩기어 크랭크·잭 스크류를 확인하는 순서. 놓쳤을 때 생기는 사고 형태와 그리스 급지 요령.">
+<meta property="og:url" content="https://chassislab.kr/guide/twistlock-kingpin-check.html">
+<meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9231361252632491" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BP99NBV4GL');
+</script>
+<style>
+:root{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2; --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+    --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+    --code:#0E1727; --line:#1D2942; --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+html[data-theme="light"]{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2;
+}
+html[data-theme="dark"]{
+  --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+  --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+  --code:#0E1727; --line:#1D2942;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.78;font-size:16px;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:var(--steel)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:880px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.2px}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(145deg,#25344E,#111A2B);border:1px solid rgba(127,178,229,.45);color:#7FB2E5;font-size:12px;font-weight:800}
+.brand .bt{font-size:16px}
+.nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:#B9C7DB;text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 9px;border-radius:7px;white-space:nowrap}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav a[aria-current="page"]{color:#0F172A;background:#7FB2E5}
+.tbtn{flex:0 0 auto;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:transparent;color:#DCE7F5;font-size:15px;line-height:1;cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:22px 18px 56px}
+.crumb{font-size:12.5px;color:var(--mut);margin:0 0 14px}
+.crumb a{color:var(--mut);text-decoration:none}
+.crumb a:hover{color:var(--steel)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:26px 24px 28px;box-shadow:var(--shadow)}
+.kicker{margin:0 0 6px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);font-weight:800}
+h1{margin:0 0 10px;font-size:25px;line-height:1.42;letter-spacing:-.4px}
+.lead{margin:0 0 12px;font-size:15.5px;color:var(--mut)}
+.meta{margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+h2{margin:34px 0 10px;font-size:18px;letter-spacing:-.3px;line-height:1.45;
+  padding-left:11px;border-left:4px solid var(--steel)}
+h3{margin:22px 0 6px;font-size:15.5px;color:var(--fg)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+li>b, p>b{color:var(--fg)}
+.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px;display:block;overflow-x:auto}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+.tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
+.tb tr:nth-child(even) td{background:var(--code)}
+.tb code{white-space:nowrap}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.8px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note,.warn{border-radius:10px;padding:13px 15px;margin:16px 0;font-size:14.3px}
+.note{background:var(--steelbg);border:1px solid var(--bd)}
+.warn{background:var(--amberbg);border:1px solid rgba(169,106,17,.35)}
+html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .warn{border-color:rgba(242,178,74,.35)}}
+.note b,.warn b{display:block;margin-bottom:3px;font-size:12.5px;letter-spacing:.04em}
+.warn b{color:var(--amber)}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:34px;margin:11px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:23px;height:23px;border-radius:50%;
+  background:var(--steelbg);border:1px solid var(--bd);color:var(--steel);font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.chk{list-style:none;padding-left:0}
+.chk>li{position:relative;padding-left:26px}
+.chk>li::before{content:"□";position:absolute;left:2px;top:0;color:var(--steel);font-weight:800}
+.rel{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.rel h2{margin-top:0;border-left:0;padding-left:0;font-size:15.5px}
+.rel ul{list-style:none;padding-left:0}
+.rel li{margin:8px 0}
+.rel a{display:block;text-decoration:none;color:var(--fg);font-weight:600;font-size:14.3px;
+  background:var(--code);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.rel a:hover{border-color:var(--steel)}
+.rel a span{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:2px}
+.disclaimer{margin:26px 0 0;padding:12px 14px;border:1px dashed var(--bd);border-radius:9px;
+  font-size:12.5px;color:var(--mut);line-height:1.65}
+.cta{text-align:center;margin:22px 0 0}
+.cta a{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;
+  padding:13px 22px;border-radius:10px;border:1px solid var(--navy)}
+.cta a b{color:#7FB2E5}
+.foot{border-top:1px solid var(--bd);background:var(--card)}
+.foot-in{max-width:880px;margin:0 auto;padding:22px 18px 34px;font-size:12.5px;color:var(--mut)}
+.fnav{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;padding:0;list-style:none}
+.fnav a{color:var(--mut);text-decoration:none;font-weight:600}
+.fnav a:hover{color:var(--steel)}
+.foot p{margin:6px 0}
+/* guide index */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+@media (max-width:660px){.grid{grid-template-columns:1fr}}
+.grid a{display:block;height:100%;text-decoration:none;color:var(--fg);background:var(--card);
+  border:1px solid var(--bd);border-radius:11px;padding:14px 15px}
+.grid a:hover{border-color:var(--steel)}
+.grid .no{font-size:11px;font-weight:800;color:var(--steel);letter-spacing:.1em}
+.grid b{display:block;margin:4px 0 4px;font-size:14.6px;line-height:1.45}
+.grid span{display:block;font-size:12.6px;color:var(--mut);line-height:1.6}
+/* about */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0;padding:0;list-style:none}
+@media (min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats li{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.stats b{display:block;font-size:17px;color:var(--steel);line-height:1.3}
+.stats span{font-size:12px;color:var(--mut)}
+.chan{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chan a{display:inline-block;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--fg);
+  border:1px solid var(--bd);background:var(--code);border-radius:9px;padding:9px 13px}
+.chan a:hover{border-color:var(--steel)}
+.mail{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "컨테이너 트위스트락·킹핀·랜딩기어 출차 전 5분 안전 점검 기준",
+  "description": "출차 전 5분 안에 컨테이너 트위스트락 4곳 잠금과 코너캐스팅, 킹핀 마모(2인치 49mm), 커플러 조 틈새, 랜딩기어 크랭크·잭 스크류를 확인하는 순서. 놓쳤을 때 생기는 사고 형태와 그리스 급지 요령.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "url": "https://chassislab.kr/guide/twistlock-kingpin-check.html",
+  "author": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "샤시랩 기술 가이드"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="mark">샤시</span><span class="bt">샤시랩</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/guide/" aria-current="page">기술 가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+    </nav>
+    <button class="tbtn" type="button" id="themeBtn" aria-label="라이트·다크 전환" title="라이트·다크 전환">◐</button>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/guide/">기술 가이드</a> › <span>트위스트락·킹핀</span></nav>
+  <article class="card">
+    <p class="kicker">GUIDE 11 · 하체·안전</p>
+    <h1>컨테이너 트위스트락·킹핀·랜딩기어 출차 전 5분 안전 점검 기준</h1>
+    <p class="lead">컨테이너가 빠지고 킹핀이 빠지는 사고는 대부분 출차 전 5분으로 막을 수 있습니다. 트위스트락 → 킹핀 → 랜딩기어 순서로 정리했습니다.</p>
+    <p class="meta">현장 실무 정리 (2026.12 기준) · 읽는 시간 약 6분 · 샤시랩 기술 아카이브</p>
+    <h2>1. 5분이면 끝나는 순서</h2>
+    <p>컨테이너가 빠지거나 킹핀이 빠지는 사고는 대부분 출차 전 5분으로 막을 수 있습니다. 순서를 정해 두면 눈이 먼저 가는 곳이 생기고, 그 순서가 곧 습관이 됩니다. 트위스트락 → 킹핀 → 랜딩기어 순으로 봅니다.</p>
+    <table class="tb">
+      <thead><tr><th>순서</th><th>보는 것</th><th>합격 기준</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>트위스트락 4곳 잠금 레버</td><td>네 곳 모두 끝까지 걸리고 스토퍼가 잠김</td></tr>
+        <tr><td>2</td><td>코너캐스팅(컨테이너 모서리 구멍)</td><td>찢어짐·벌어짐 없이 컨테이너가 바르게 앉음</td></tr>
+        <tr><td>3</td><td>킹핀 마모</td><td>2인치 킹핀 외경 49mm 이상</td></tr>
+        <tr><td>4</td><td>커플러 조와 킹핀 틈새</td><td>틈이 벌어지지 않고 잠금쇠가 걸림</td></tr>
+        <tr><td>5</td><td>랜딩기어</td><td>완전히 올라가 고정, 크랭크·잭 스크류 이상 없음</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. 트위스트락 — 네 곳을 손으로</h2>
+    <p>트위스트락은 컨테이너를 샤시에 고정하는 회전 잠금핀입니다. 사고는 대부분 <b>반잠금(하프록)</b> 상태로 출발할 때 생깁니다. 레버가 조금 걸린 것처럼 보이지만 핀이 코너캐스팅 안에서 완전히 돌지 않아, 곡선이나 요철에서 풀립니다.</p>
+    <ul>
+      <li><b>레버를 손으로 끝까지</b> 돌립니다. 발로 차거나 대충 넘기지 않습니다.</li>
+      <li>스토퍼(걸림쇠)가 홈에 들어갔는지 확인합니다. 스프링이 약해 헐거우면 교체 대상입니다.</li>
+      <li>핀이 휘었는지, 코너캐스팅 구멍이 찢어졌는지 봅니다. 구멍이 벌어지면 핀이 헐겁게 물립니다.</li>
+      <li>구멍 안 흙·녹·얼음을 털어 낸 뒤 넣습니다. 겨울에는 물이 얼어 핀이 안 들어가는 경우가 있습니다.</li>
+    </ul>
+    <p>네 곳을 다 확인했으면 마지막에 한 번 더 순서대로 훑습니다. 한 곳만 빠뜨려도 그 모서리에 하중이 몰립니다.</p>
+
+    <h2>3. 킹핀 — 49mm와 틈새</h2>
+    <p>트레일러 앞축 조향의 중심이 되는 킹핀은 마모되면 조향 유격과 타이어 편마모로 나타나고, 한계를 넘으면 핀이 빠질 위험이 있습니다. <b>2인치 킹핀은 외경 49mm 미만이면 한계</b>입니다. 마모 게이지를 끼워 재는 것이 가장 정확합니다.</p>
+    <ul>
+      <li>커플러를 내려 조(jaw)와 킹핀 사이 틈새를 눈으로 봅니다. 틈이 벌어졌으면 마모입니다.</li>
+      <li>킹핀 목과 커플러 플레이트에 그리스를 급지합니다. 마른 채로 돌면 킹핀과 조가 빨리 닳습니다.</li>
+      <li>마운팅 플레이트 볼트와 용접부에 균열이 없는지 봅니다.</li>
+      <li>잠금쇠가 걸리고 커플러 핸들이 제 위치에 있는지 확인합니다.</li>
+    </ul>
+    <p>킹핀 마모는 타이어 편마모로도 나타납니다. 타이어 한쪽만 닳는 차는 축정렬 전에 킹핀과 커플러를 먼저 봅니다.</p>
+
+    <h2>4. 랜딩기어 — 올라간 상태도 점검 대상</h2>
+    <p>랜딩기어는 주차·분리할 때 앞쪽 하중을 받는 다리입니다. 출차 전에는 <b>완전히 올라가 고정됐는지</b>가 핵심이지만, 그 상태에서도 볼 것이 있습니다.</p>
+    <ul>
+      <li>크랭크 나사산과 기어에 그리스를 얇게 급지합니다. 물청소 후에 특히.</li>
+      <li>잭 스크류 유격과 기어 소리를 봅니다. 2단 기어(저속·고속)가 확실히 물리는지 확인합니다.</li>
+      <li>다리 받침(풋)이 헐거워 흔들리지 않는지 봅니다.</li>
+      <li>주차 시에는 단단한 바닥에 받침목을 받치고, 경사진 곳에서는 고임목을 함께 씁니다.</li>
+    </ul>
+
+    <h2>5. 놓쳤을 때 생기는 일</h2>
+    <p>트위스트락 반잠금은 곡선에서 컨테이너가 틀어지며 코너캐스팅을 찢습니다. 심하면 컨테이너가 이탈합니다. 킹핀 마모는 조향 유격으로 시작해 타이어 편마모, 최악의 경우 주행 중 분리로 이어집니다. 랜딩기어 미고정은 주행 중 다리가 내려와 노면과 부딪히며 프레임까지 상합니다. 세 가지 모두 <b>비용이 큰 사고를 5분 점검으로 막는</b> 대표 사례입니다.</p>
+    <div class="warn"><b>안전</b>
+    컨테이너 위에 올라가 점검하지 않습니다. 트위스트락 조작은 지상에서 하고, 크레인 작업 구역에서는 신호수 지시를 따릅니다. 차 밑에서 랜딩기어를 만질 때는 반드시 고임목을 먼저 확보합니다.</div>
+
+    <h2>6. 출차 전 5분 체크</h2>
+    <ul class="chk">
+      <li>트위스트락 4곳 끝까지 잠금 + 스토퍼 걸림</li>
+      <li>코너캐스팅 찢어짐·벌어짐 없음</li>
+      <li>킹핀 외경 49mm 이상(2인치), 커플러 조 틈새 정상</li>
+      <li>잠금쇠·커플러 핸들 제 위치</li>
+      <li>랜딩기어 완전 상승·고정</li>
+      <li>에어라인·전기 커넥터 결합(7핀 래치 확인)</li>
+      <li>미등·제동등·방향지시등 점등</li>
+    </ul>
+    <p>에어라인과 전기 커넥터가 함께 풀리면 제동이 늦거나 등화가 죽습니다. 커넥터 결합 상태와 등화 점등은 <a href="/guide/7pin-15pin-lighting.html">7핀·15핀 등화 점검</a>에서 더 자세히 다룹니다. 검사 전 점검은 <a href="/guide/periodic-inspection-prep.html">정기검사 사전 점검표</a>를 참고하십시오.</p>
+    <div class="rel">
+      <h2>관련 가이드</h2>
+      <ul>
+        <li><a href="/guide/periodic-inspection-prep.html">트레일러·샤시 자동차 정기검사 단골 불합격(제동편차·등화·타이어) 사전 점검표<span>정기검사 사전 점검 · GUIDE 09</span></a></li>
+        <li><a href="/guide/air-leak-check.html">트레일러 에어 누기 5분 구역별 진단과 글래드핸드·릴레이밸브 점검<span>에어 누기 진단 · GUIDE 04</span></a></li>
+        <li><a href="/guide/brake-lining-chamber.html">브레이크 라이닝 마모 한계선·슬랙 어저스터·스프링 챔버 점검과 석방 볼트 주의<span>라이닝·챔버 · GUIDE 08</span></a></li>
+      </ul>
+    </div>
+    <p class="disclaimer">이 글의 수치와 판정 기준은 현장 참고치입니다. 차종·축 형번·부품 세대에 따라 값이 다르므로 작업 전 차량 명판과 제조사·부품사 매뉴얼을 확인하십시오. 제동·에어 계통의 분해와 교체는 장비와 안전 규정이 갖춰진 곳에서 진행해야 합니다.</p>
+  </article>
+  <div class="cta"><a href="/">샤시랩 자가진단 앱 열기 <b>→</b></a></div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <ul class="fnav">
+      <li><a href="/">홈</a></li>
+      <li><a href="/guide/">기술 가이드</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/contact.html">문의</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+    </ul>
+    <p>샤시랩(Chassis Lab) — 트레일러·컨테이너 샤시 정비 필드 노트. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다.</p>
+    <p>© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('cl.theme');
+    if(s==='light'||s==='dark') document.documentElement.setAttribute('data-theme',s);
+  }catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{ localStorage.setItem('cl.theme',next); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

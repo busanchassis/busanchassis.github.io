@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ISO 7638 7핀 전원·CAN 단선·부식 진단 — 샤시랩 기술 가이드</title>
+<meta name="description" content="ISO 7638 7핀 커넥터의 핀별 기능과 측정값(1·4번 26V, 2·3번 26V, 5번 경고등, 6·7번 ISO 11992 CAN 125kbit/s), 부하를 걸어 전압 강하를 보는 진단법과 물기·핀 벌어짐 처리. 60Ω이 안 나와도 정상인 이유.">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://chassislab.kr/guide/iso7638-can-troubleshooting.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="샤시랩">
+<meta property="og:title" content="ISO 7638 7핀 전원·CAN 단선·부식 진단 — 샤시랩 기술 가이드">
+<meta property="og:description" content="ISO 7638 7핀 커넥터의 핀별 기능과 측정값(1·4번 26V, 2·3번 26V, 5번 경고등, 6·7번 ISO 11992 CAN 125kbit/s), 부하를 걸어 전압 강하를 보는 진단법과 물기·핀 벌어짐 처리. 60Ω이 안 나와도 정상인 이유.">
+<meta property="og:url" content="https://chassislab.kr/guide/iso7638-can-troubleshooting.html">
+<meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9231361252632491" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BP99NBV4GL');
+</script>
+<style>
+:root{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2; --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+    --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+    --code:#0E1727; --line:#1D2942; --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+html[data-theme="light"]{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2;
+}
+html[data-theme="dark"]{
+  --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+  --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+  --code:#0E1727; --line:#1D2942;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.78;font-size:16px;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:var(--steel)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:880px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.2px}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(145deg,#25344E,#111A2B);border:1px solid rgba(127,178,229,.45);color:#7FB2E5;font-size:12px;font-weight:800}
+.brand .bt{font-size:16px}
+.nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:#B9C7DB;text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 9px;border-radius:7px;white-space:nowrap}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav a[aria-current="page"]{color:#0F172A;background:#7FB2E5}
+.tbtn{flex:0 0 auto;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:transparent;color:#DCE7F5;font-size:15px;line-height:1;cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:22px 18px 56px}
+.crumb{font-size:12.5px;color:var(--mut);margin:0 0 14px}
+.crumb a{color:var(--mut);text-decoration:none}
+.crumb a:hover{color:var(--steel)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:26px 24px 28px;box-shadow:var(--shadow)}
+.kicker{margin:0 0 6px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);font-weight:800}
+h1{margin:0 0 10px;font-size:25px;line-height:1.42;letter-spacing:-.4px}
+.lead{margin:0 0 12px;font-size:15.5px;color:var(--mut)}
+.meta{margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+h2{margin:34px 0 10px;font-size:18px;letter-spacing:-.3px;line-height:1.45;
+  padding-left:11px;border-left:4px solid var(--steel)}
+h3{margin:22px 0 6px;font-size:15.5px;color:var(--fg)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+li>b, p>b{color:var(--fg)}
+.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px;display:block;overflow-x:auto}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+.tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
+.tb tr:nth-child(even) td{background:var(--code)}
+.tb code{white-space:nowrap}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.8px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note,.warn{border-radius:10px;padding:13px 15px;margin:16px 0;font-size:14.3px}
+.note{background:var(--steelbg);border:1px solid var(--bd)}
+.warn{background:var(--amberbg);border:1px solid rgba(169,106,17,.35)}
+html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .warn{border-color:rgba(242,178,74,.35)}}
+.note b,.warn b{display:block;margin-bottom:3px;font-size:12.5px;letter-spacing:.04em}
+.warn b{color:var(--amber)}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:34px;margin:11px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:23px;height:23px;border-radius:50%;
+  background:var(--steelbg);border:1px solid var(--bd);color:var(--steel);font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.chk{list-style:none;padding-left:0}
+.chk>li{position:relative;padding-left:26px}
+.chk>li::before{content:"□";position:absolute;left:2px;top:0;color:var(--steel);font-weight:800}
+.rel{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.rel h2{margin-top:0;border-left:0;padding-left:0;font-size:15.5px}
+.rel ul{list-style:none;padding-left:0}
+.rel li{margin:8px 0}
+.rel a{display:block;text-decoration:none;color:var(--fg);font-weight:600;font-size:14.3px;
+  background:var(--code);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.rel a:hover{border-color:var(--steel)}
+.rel a span{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:2px}
+.disclaimer{margin:26px 0 0;padding:12px 14px;border:1px dashed var(--bd);border-radius:9px;
+  font-size:12.5px;color:var(--mut);line-height:1.65}
+.cta{text-align:center;margin:22px 0 0}
+.cta a{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;
+  padding:13px 22px;border-radius:10px;border:1px solid var(--navy)}
+.cta a b{color:#7FB2E5}
+.foot{border-top:1px solid var(--bd);background:var(--card)}
+.foot-in{max-width:880px;margin:0 auto;padding:22px 18px 34px;font-size:12.5px;color:var(--mut)}
+.fnav{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;padding:0;list-style:none}
+.fnav a{color:var(--mut);text-decoration:none;font-weight:600}
+.fnav a:hover{color:var(--steel)}
+.foot p{margin:6px 0}
+/* guide index */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+@media (max-width:660px){.grid{grid-template-columns:1fr}}
+.grid a{display:block;height:100%;text-decoration:none;color:var(--fg);background:var(--card);
+  border:1px solid var(--bd);border-radius:11px;padding:14px 15px}
+.grid a:hover{border-color:var(--steel)}
+.grid .no{font-size:11px;font-weight:800;color:var(--steel);letter-spacing:.1em}
+.grid b{display:block;margin:4px 0 4px;font-size:14.6px;line-height:1.45}
+.grid span{display:block;font-size:12.6px;color:var(--mut);line-height:1.6}
+/* about */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0;padding:0;list-style:none}
+@media (min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats li{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.stats b{display:block;font-size:17px;color:var(--steel);line-height:1.3}
+.stats span{font-size:12px;color:var(--mut)}
+.chan{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chan a{display:inline-block;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--fg);
+  border:1px solid var(--bd);background:var(--code);border-radius:9px;padding:9px 13px}
+.chan a:hover{border-color:var(--steel)}
+.mail{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "ISO 7638 ABS/EBS 7핀 전원(1~4번)·CAN 통신(6~7번) 단선·부식 진단법",
+  "description": "ISO 7638 7핀 커넥터의 핀별 기능과 측정값(1·4번 26V, 2·3번 26V, 5번 경고등, 6·7번 ISO 11992 CAN 125kbit/s), 부하를 걸어 전압 강하를 보는 진단법과 물기·핀 벌어짐 처리. 60Ω이 안 나와도 정상인 이유.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "url": "https://chassislab.kr/guide/iso7638-can-troubleshooting.html",
+  "author": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "샤시랩 기술 가이드"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="mark">샤시</span><span class="bt">샤시랩</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/guide/" aria-current="page">기술 가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+    </nav>
+    <button class="tbtn" type="button" id="themeBtn" aria-label="라이트·다크 전환" title="라이트·다크 전환">◐</button>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/guide/">기술 가이드</a> › <span>ISO 7638 전원·CAN</span></nav>
+  <article class="card">
+    <p class="kicker">GUIDE 12 · 등화·전기</p>
+    <h1>ISO 7638 ABS/EBS 7핀 전원(1~4번)·CAN 통신(6~7번) 단선·부식 진단법</h1>
+    <p class="lead">EBS 고장의 상당수는 ECU가 아니라 7핀 커넥터에서 끝납니다. 핀별 측정값과 부하 시험, 부식·단선을 가리는 순서를 정리했습니다.</p>
+    <p class="meta">현장 실무 정리 (2026.12 기준) · 읽는 시간 약 8분 · 샤시랩 기술 아카이브</p>
+    <h2>1. 핀 배열과 측정값을 먼저 외운다</h2>
+    <p>ISO 7638 7핀은 트랙터와 트레일러 사이에서 제동 전원·경고등·CAN이 지나가는 커넥터입니다. EBS 고장으로 진단기를 물렸는데 코드가 애매할 때, 실제로는 이 커넥터에서 끝나는 경우가 적지 않습니다.</p>
+    <table class="tb">
+      <thead><tr><th>핀</th><th>전선</th><th>기능</th><th>측정</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>적색 4mm²</td><td>+24V 상시 전원 · 밸브·솔레노이드(30)</td><td>1–4번 사이 26V 내외</td></tr>
+        <tr><td>2</td><td>흑색 1.5mm²</td><td>+24V 점화 전원 · ECU 전자 제어(15)</td><td>점화 ON에서 2–3번 사이 26V 내외</td></tr>
+        <tr><td>3</td><td>황색 1.5mm²</td><td>ECU 전자 접지(31)</td><td>2번의 기준 접지</td></tr>
+        <tr><td>4</td><td>갈색 4mm²</td><td>밸브·액추에이터 접지(31)</td><td>1번의 기준 접지</td></tr>
+        <tr><td>5</td><td>백색 1.5mm²</td><td>경고등 출력(warning lamp)</td><td>정상일 때 개방</td></tr>
+        <tr><td>6</td><td>백록 1.5mm²</td><td>CAN High(ISO 11992-2)</td><td>7번과 쌍</td></tr>
+        <tr><td>7</td><td>백갈 1.5mm²</td><td>CAN Low(ISO 11992-2)</td><td>6번과 쌍</td></tr>
+      </tbody>
+    </table>
+    <p>전원이 두 갈래인 이유가 있습니다. 1번은 밸브처럼 큰 전류가 순간적으로 드는 쪽, 2번은 ECU 전자부입니다. 접지도 3번과 4번이 나뉩니다. 이 구분을 무시하고 한쪽만 재면 "전압은 있는데 왜 동작이 안 하지" 하는 상황에 갇힙니다.</p>
+
+    <h2>2. 전압만 보지 말고 부하를 건다</h2>
+    <p>테스터로 재면 26V가 나오는데 실제로는 동작하지 않는 경우가 많습니다. 접촉 저항이 커서 <b>전류를 흘리면 전압이 뚝 떨어지는</b> 상태이기 때문입니다. 이때는 부하를 걸어 확인합니다.</p>
+    <ol class="steps">
+      <li><b>무부하 전압을 잽니다.</b> 1–4, 2–3 사이를 각각 잽니다. 26V 내외면 배선이 끊긴 것은 아닙니다.</li>
+      <li><b>24V 테스트램프를 겁니다.</b> 같은 지점에 램프를 걸어 밝기가 유지되는지 봅니다. 어두워지거나 깜빡이면 접촉 불량입니다.</li>
+      <li><b>전압 강하를 잽니다.</b> 부하를 건 상태에서 다시 전압을 재어 차이가 큰지 봅니다. 차이가 크면 그 구간의 단자·커넥터가 원인입니다.</li>
+      <li><b>한쪽 핀씩 흔듭니다.</b> 커넥터를 살짝 흔들며 전압이 흔들리는지 봅니다. 흔들리면 핀 텐션 부족입니다.</li>
+    </ol>
+    <p>핀을 탐침으로 벌리면 접촉 불량을 스스로 만듭니다. 측정은 커넥터 뒤쪽 배선에서 하고, 암핀은 소폭만 조정합니다.</p>
+
+    <h2>3. CAN은 60Ω이 안 나오는 게 정상</h2>
+    <p>일반 CAN을 재 본 사람이 가장 많이 하는 오해가 "6·7번이 60Ω이 안 나오니 케이블이 끊겼다"입니다. ISO 7638의 6·7번은 <b>ISO 11992</b>이고, 속도는 125kbit/s, 트랙터와 트레일러가 점대점으로 통신합니다. 종단 저항은 트랜시버 안에 있어 일반 CAN처럼 60Ω이 측정되지 않습니다.</p>
+    <ul>
+      <li>통신 두절 코드가 뜨면 6·7번 단선·핀 벌어짐·물 유입을 봅니다.</li>
+      <li><b>5핀(캔 없는) 케이블</b>로 바꿔 물리면 통신이 아예 죽습니다. 반드시 7핀 코일을 씁니다.</li>
+      <li>다른 트랙터에 물려 증상이 따라오는지 보면 트랙터 쪽 CAN 고장인지 갈립니다.</li>
+      <li>코일 케이블의 피복이 눌리거나 꺾인 자리를 따라가며 봅니다.</li>
+    </ul>
+
+    <h2>4. 물기와 부식 — 반복 고장의 절반</h2>
+    <p>커넥터 안에 물이 들어가면 핀이 녹슬고, 비 오는 날이나 물을 지날 때만 경고등이 뜨는 간헐 고장이 됩니다. 처리 순서는 다음과 같습니다.</p>
+    <ul>
+      <li>커넥터를 분리해 <b>핀 7개를 하나씩</b> 눈으로 봅니다. 녹색·백색 부식, 검은 자국을 찾습니다.</li>
+      <li>물기를 압축공기나 마른 천으로 제거하고, 접점 부활제를 소량 씁니다.</li>
+      <li>방수 그리스로 마감하고 <b>래치가 딸깍 걸리게</b> 끝까지 결합합니다.</li>
+      <li>케이블이 아래로 처져 물이 고이면 U자 대신 완만한 곡선으로 고정합니다.</li>
+    </ul>
+    <p>결합 후에는 시동 OFF/ON 한 번, 그리고 10km/h 100m 주행으로 램프 소등을 확인합니다. 이 절차를 건너뛰고 출고하면 다음 비에 같은 증상이 돌아옵니다.</p>
+
+    <h2>5. 24N 비상전원 모드 구별</h2>
+    <p>7638 전원이 끊기면 TEBS-E는 브레이크등(24N) 전원으로 ECU를 살립니다. 이 상태에서는 LSV 제동 배분과 제한된 ABS만 동작하고 RSS·ECAS·GIO는 꺼집니다. 증상은 <b>브레이크를 밟을 때만 경고등이 살아나고, 리프팅·ECAS가 안 움직이는</b> 모습입니다. 등화 계통 고장을 먼저 고쳐야 하고, 그 전에는 야간·장거리 운행을 미룹니다. 제동등 회로(24N 4번) 퓨즈도 함께 봅니다.</p>
+
+    <h2>6. 진단 순서 요약</h2>
+    <table class="tb">
+      <thead><tr><th>단계</th><th>확인</th><th>결과로 갈리는 것</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>다른 트랙터에 물려 보기</td><td>샤시 문제인지 트랙터 문제인지</td></tr>
+        <tr><td>2</td><td>핀·물기·래치</td><td>접촉 불량</td></tr>
+        <tr><td>3</td><td>1–4, 2–3 무부하·부하 전압</td><td>전원·접지 단선, 전압 강하</td></tr>
+        <tr><td>4</td><td>퓨즈</td><td>단선과 뒤따르는 단락</td></tr>
+        <tr><td>5</td><td>6·7번 CAN과 5핀 케이블 여부</td><td>통신 두절</td></tr>
+        <tr><td>6</td><td>10km/h 100m 주행</td><td>저장 고장과 활성 고장</td></tr>
+      </tbody>
+    </table>
+    <div class="warn"><b>주의</b>
+    24V가 실린 커넥터를 분리할 때는 배터리 음극을 먼저 뗍니다. 더 큰 용량의 퓨즈로 버티지 않고, 개조한 5핀 케이블로 통신 문제를 덮지 않습니다. ECU 교체 판단은 진단기로 코드를 확인한 뒤에 합니다.</div>
+    <p>여기까지 해도 코드가 남으면 ECU·밸브 진단으로 넘어갑니다. 코드 해석은 <a href="/guide/wabco-tebs-e-codes.html">TEBS-E 고장코드</a>, 제품별 차이는 <a href="/guide/knorr-haldex-tebs.html">TEBS 3사 비교</a>에 정리했습니다.</p>
+    <div class="rel">
+      <h2>관련 가이드</h2>
+      <ul>
+        <li><a href="/guide/wabco-tebs-e-codes.html">WABCO TEBS-E 자주 뜨는 고장코드와 황색·적색 경고등 판별 순서<span>WABCO TEBS-E 고장코드 · GUIDE 01</span></a></li>
+        <li><a href="/guide/7pin-15pin-lighting.html">트레일러 7핀(ISO 1185)·15핀(ISO 12098) 등화류 접지 불량 및 24V 테스트램프 점검<span>7핀·15핀 등화 · GUIDE 03</span></a></li>
+        <li><a href="/guide/knorr-haldex-tebs.html">Knorr TEBS vs Haldex EB+ vs WABCO TEBS-E 현장 비교와 호환 주의점<span>TEBS 3사 비교 · GUIDE 10</span></a></li>
+      </ul>
+    </div>
+    <p class="disclaimer">이 글의 수치와 판정 기준은 현장 참고치입니다. 차종·축 형번·부품 세대에 따라 값이 다르므로 작업 전 차량 명판과 제조사·부품사 매뉴얼을 확인하십시오. 제동·에어 계통의 분해와 교체는 장비와 안전 규정이 갖춰진 곳에서 진행해야 합니다.</p>
+  </article>
+  <div class="cta"><a href="/">샤시랩 자가진단 앱 열기 <b>→</b></a></div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <ul class="fnav">
+      <li><a href="/">홈</a></li>
+      <li><a href="/guide/">기술 가이드</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/contact.html">문의</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+    </ul>
+    <p>샤시랩(Chassis Lab) — 트레일러·컨테이너 샤시 정비 필드 노트. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다.</p>
+    <p>© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('cl.theme');
+    if(s==='light'||s==='dark') document.documentElement.setAttribute('data-theme',s);
+  }catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{ localStorage.setItem('cl.theme',next); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

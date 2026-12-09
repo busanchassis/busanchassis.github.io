@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>모듈레이터 교체 후 ABS 센서 할당 절차 — 샤시랩 기술 가이드</title>
+<meta name="description" content="WABCO TEBS-E 모듈레이터(ECU) 교체 후 ABS 센서 할당(Sensor Assignment)을 하는 이유와 순서. 4개 센서 커넥터를 바퀴별로 구분하는 법, 잘못 할당했을 때 나타나는 증상, 교체 전 파라미터 백업과 시운전 확인법.">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://chassislab.kr/guide/abs-sensor-assignment.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="샤시랩">
+<meta property="og:title" content="모듈레이터 교체 후 ABS 센서 할당 절차 — 샤시랩 기술 가이드">
+<meta property="og:description" content="WABCO TEBS-E 모듈레이터(ECU) 교체 후 ABS 센서 할당(Sensor Assignment)을 하는 이유와 순서. 4개 센서 커넥터를 바퀴별로 구분하는 법, 잘못 할당했을 때 나타나는 증상, 교체 전 파라미터 백업과 시운전 확인법.">
+<meta property="og:url" content="https://chassislab.kr/guide/abs-sensor-assignment.html">
+<meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9231361252632491" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BP99NBV4GL');
+</script>
+<style>
+:root{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2; --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+    --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+    --code:#0E1727; --line:#1D2942; --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+html[data-theme="light"]{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2;
+}
+html[data-theme="dark"]{
+  --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+  --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+  --code:#0E1727; --line:#1D2942;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.78;font-size:16px;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:var(--steel)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:880px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.2px}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(145deg,#25344E,#111A2B);border:1px solid rgba(127,178,229,.45);color:#7FB2E5;font-size:12px;font-weight:800}
+.brand .bt{font-size:16px}
+.nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:#B9C7DB;text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 9px;border-radius:7px;white-space:nowrap}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav a[aria-current="page"]{color:#0F172A;background:#7FB2E5}
+.tbtn{flex:0 0 auto;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:transparent;color:#DCE7F5;font-size:15px;line-height:1;cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:22px 18px 56px}
+.crumb{font-size:12.5px;color:var(--mut);margin:0 0 14px}
+.crumb a{color:var(--mut);text-decoration:none}
+.crumb a:hover{color:var(--steel)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:26px 24px 28px;box-shadow:var(--shadow)}
+.kicker{margin:0 0 6px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);font-weight:800}
+h1{margin:0 0 10px;font-size:25px;line-height:1.42;letter-spacing:-.4px}
+.lead{margin:0 0 12px;font-size:15.5px;color:var(--mut)}
+.meta{margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+h2{margin:34px 0 10px;font-size:18px;letter-spacing:-.3px;line-height:1.45;
+  padding-left:11px;border-left:4px solid var(--steel)}
+h3{margin:22px 0 6px;font-size:15.5px;color:var(--fg)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+li>b, p>b{color:var(--fg)}
+.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px;display:block;overflow-x:auto}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+.tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
+.tb tr:nth-child(even) td{background:var(--code)}
+.tb code{white-space:nowrap}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.8px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note,.warn{border-radius:10px;padding:13px 15px;margin:16px 0;font-size:14.3px}
+.note{background:var(--steelbg);border:1px solid var(--bd)}
+.warn{background:var(--amberbg);border:1px solid rgba(169,106,17,.35)}
+html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .warn{border-color:rgba(242,178,74,.35)}}
+.note b,.warn b{display:block;margin-bottom:3px;font-size:12.5px;letter-spacing:.04em}
+.warn b{color:var(--amber)}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:34px;margin:11px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:23px;height:23px;border-radius:50%;
+  background:var(--steelbg);border:1px solid var(--bd);color:var(--steel);font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.chk{list-style:none;padding-left:0}
+.chk>li{position:relative;padding-left:26px}
+.chk>li::before{content:"□";position:absolute;left:2px;top:0;color:var(--steel);font-weight:800}
+.rel{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.rel h2{margin-top:0;border-left:0;padding-left:0;font-size:15.5px}
+.rel ul{list-style:none;padding-left:0}
+.rel li{margin:8px 0}
+.rel a{display:block;text-decoration:none;color:var(--fg);font-weight:600;font-size:14.3px;
+  background:var(--code);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.rel a:hover{border-color:var(--steel)}
+.rel a span{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:2px}
+.disclaimer{margin:26px 0 0;padding:12px 14px;border:1px dashed var(--bd);border-radius:9px;
+  font-size:12.5px;color:var(--mut);line-height:1.65}
+.cta{text-align:center;margin:22px 0 0}
+.cta a{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;
+  padding:13px 22px;border-radius:10px;border:1px solid var(--navy)}
+.cta a b{color:#7FB2E5}
+.foot{border-top:1px solid var(--bd);background:var(--card)}
+.foot-in{max-width:880px;margin:0 auto;padding:22px 18px 34px;font-size:12.5px;color:var(--mut)}
+.fnav{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;padding:0;list-style:none}
+.fnav a{color:var(--mut);text-decoration:none;font-weight:600}
+.fnav a:hover{color:var(--steel)}
+.foot p{margin:6px 0}
+/* guide index */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+@media (max-width:660px){.grid{grid-template-columns:1fr}}
+.grid a{display:block;height:100%;text-decoration:none;color:var(--fg);background:var(--card);
+  border:1px solid var(--bd);border-radius:11px;padding:14px 15px}
+.grid a:hover{border-color:var(--steel)}
+.grid .no{font-size:11px;font-weight:800;color:var(--steel);letter-spacing:.1em}
+.grid b{display:block;margin:4px 0 4px;font-size:14.6px;line-height:1.45}
+.grid span{display:block;font-size:12.6px;color:var(--mut);line-height:1.6}
+/* about */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0;padding:0;list-style:none}
+@media (min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats li{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.stats b{display:block;font-size:17px;color:var(--steel);line-height:1.3}
+.stats span{font-size:12px;color:var(--mut)}
+.chan{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chan a{display:inline-block;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--fg);
+  border:1px solid var(--bd);background:var(--code);border-radius:9px;padding:9px 13px}
+.chan a:hover{border-color:var(--steel)}
+.mail{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "모듈레이터 교체 후 ABS 센서 할당(Start-up) 실전 절차와 커넥터 구분",
+  "description": "WABCO TEBS-E 모듈레이터(ECU) 교체 후 ABS 센서 할당(Sensor Assignment)을 하는 이유와 순서. 4개 센서 커넥터를 바퀴별로 구분하는 법, 잘못 할당했을 때 나타나는 증상, 교체 전 파라미터 백업과 시운전 확인법.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "url": "https://chassislab.kr/guide/abs-sensor-assignment.html",
+  "author": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "샤시랩 기술 가이드"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="mark">샤시</span><span class="bt">샤시랩</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/guide/" aria-current="page">기술 가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+    </nav>
+    <button class="tbtn" type="button" id="themeBtn" aria-label="라이트·다크 전환" title="라이트·다크 전환">◐</button>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/guide/">기술 가이드</a> › <span>ABS 센서 할당</span></nav>
+  <article class="card">
+    <p class="kicker">GUIDE 02 · EBS·ABS</p>
+    <h1>모듈레이터 교체 후 ABS 센서 할당(Start-up) 실전 절차와 커넥터 구분</h1>
+    <p class="lead">모듈레이터를 새로 달면 고장이 없어도 램프가 남습니다. ECU가 어느 커넥터에 어느 바퀴가 물렸는지 아직 모르기 때문입니다. 할당 순서와 커넥터 구분법을 순서대로 정리했습니다.</p>
+    <p class="meta">현장 실무 정리 (2026.12 기준) · 읽는 시간 약 7분 · 샤시랩 기술 아카이브</p>
+    <h2>1. 교체 후 램프가 남는 이유</h2>
+    <p>모듈레이터(ECU)를 새것으로 바꾸면 고장이 하나도 없는데도 ABS·EBS 램프가 남는 경우가 흔합니다. ECU는 출고 상태에서 <b>어느 커넥터에 어느 바퀴의 센서가 물렸는지 모르기</b> 때문입니다. 이 연결을 알려 주는 작업이 센서 할당(Sensor Assignment), 또는 Start-up/셋업입니다. 할당 없이 주행하면 ECU가 바퀴 속도를 엉뚱한 축의 것으로 계산합니다.</p>
+    <p>그래서 교체 작업은 '볼트를 다시 조이는 일'이 아니라 '파라미터를 다시 심는 일'로 봐야 합니다. 새 ECU를 달고 10km/h 100m를 달렸는데도 램프가 안 꺼지면 부품 불량을 의심하기 전에 할당부터 확인합니다.</p>
+
+    <h2>2. 작업 전에 반드시 기록할 것</h2>
+    <ul>
+      <li><b>명판 형번</b> — ECU 측면 라벨의 형번과 진단 식별자(E5·E6·E7 등), 소프트웨어 버전.</li>
+      <li><b>축 구성</b> — 2축·3축·4축, 리프팅축 위치, 조향축 유무.</li>
+      <li><b>센서 개수와 위치</b> — 커넥터 4개가 각각 어느 바퀴로 가는지, 리프팅축 센서가 할당 대상인지.</li>
+      <li><b>원 ECU 파라미터</b> — 진단기가 있으면 교체 전에 백업합니다. 백업이 없으면 타이어 반경·펄스 수·축하중 관련 값부터 다시 넣어야 합니다.</li>
+    </ul>
+    <p>명판 확인은 세대 판별에도 필요합니다. 세대가 다르면 진단 메뉴 구조와 램프 소등 속도가 달라집니다. 자세한 차이는 <a href="/guide/knorr-haldex-tebs.html">TEBS 3사 비교</a>에 정리해 두었습니다.</p>
+
+    <h2>3. 커넥터를 바퀴별로 구분하는 법</h2>
+    <p>할당 작업에서 가장 많은 실수가 커넥터를 바꿔 꽂는 것입니다. ECU 본체에 붙은 커넥터는 보통 1~4번으로 표기되지만, 차량 하네스 쪽 라벨이 지워졌거나 임의로 재결선된 차도 적지 않습니다.</p>
+    <table class="tb">
+      <thead><tr><th>확인 방법</th><th>요령</th></tr></thead>
+      <tbody>
+        <tr><td>하네스 라벨</td><td>제작사 라벨의 축·좌우 표기를 우선 신뢰합니다. 지워졌으면 다른 방법으로 교차 확인합니다.</td></tr>
+        <tr><td>케이블 길이·주행 경로</td><td>1축 좌우는 짧고, 뒤축·리프팅축은 길게 프레임을 따라 갑니다. 경로를 눈으로 따라가면 대개 갈립니다.</td></tr>
+        <tr><td>센서 저항 측정</td><td>각 커넥터에서 센서 코일 저항을 재어 서로 다른 값을 표로 적어 둡니다. 같은 값이 나오면 바퀴를 하나씩 흔들어 신호 변화를 봅니다.</td></tr>
+        <tr><td>바퀴 회전 시험</td><td>진단기로 각 바퀴 속도를 보면서 해당 바퀴만 돌립니다. 값이 변하는 커넥터가 그 바퀴입니다.</td></tr>
+      </tbody>
+    </table>
+    <p>가장 확실한 것은 마지막 방법입니다. 진단기의 휠스피드 표시를 띄워 두고 바퀴를 하나씩 손으로 돌리면, 어느 커넥터가 어느 바퀴인지 표에 적을 수 있습니다. 이 표를 작업 일지에 남기면 다음 사람이 같은 고생을 하지 않습니다.</p>
+
+    <h2>4. 할당 순서</h2>
+    <ol class="steps">
+      <li><b>차를 세우고 고임목을 확보합니다.</b> 시동 OFF, 주차 브레이크 체결. 바퀴를 띄워야 하는 단계가 있으면 잭 스탠드를 먼저 겁니다.</li>
+      <li><b>7638 커넥터에 진단기를 물립니다.</b> 시동 ON. 진단기가 ECU를 인식하는지, 식별자·소프트웨어 버전이 명판과 맞는지 확인합니다.</li>
+      <li><b>파라미터 메뉴로 들어갑니다.</b> WABCO TEBS-E 기준 System → Parameter 경로에서 축수·타이어 관련 값을 확인합니다. 값이 비어 있으면 먼저 채웁니다.</li>
+      <li><b>센서 할당 화면에서 커넥터별 바퀴를 지정합니다.</b> 3번에서 만든 표를 그대로 옮깁니다. 리프팅축 센서가 있으면 '리프팅'으로 지정하고, 없는 차는 비워 둡니다.</li>
+      <li><b>저장 후 시동을 완전히 껐다 켭니다.</b> 저장만 하고 주행하면 ECU가 새 값을 반영하지 않는 경우가 있습니다.</li>
+      <li><b>10km/h 이상 100m 주행합니다.</b> 램프가 꺼지는지 봅니다. 남아 있으면 할당 화면으로 돌아가 지정이 맞는지 다시 봅니다.</li>
+      <li><b>저속 ABS 동작을 확인합니다.</b> 안전한 빈 공터에서 20km/h 이하로 제동해 한 바퀴만 잠기거나 페달이 이상하게 떨리지 않는지 봅니다.</li>
+    </ol>
+
+    <h2>5. 잘못 할당했을 때 나타나는 증상</h2>
+    <ul>
+      <li><b>저속에서만 ABS가 논다</b> — 바퀴 속도가 실제와 다르게 계산되어 저속 구간에서 개입합니다. 톤휠 편심과 증상이 비슷하니 할당 이력부터 확인합니다.</li>
+      <li><b>한쪽 바퀴만 잠긴다</b> — 좌우를 바꿔 지정한 전형적인 증상입니다. 젖은 노면에서 특히 위험합니다.</li>
+      <li><b>제동이 한쪽으로 쏠린다</b> — 축을 바꿔 지정하면 축별 제동 배분이 어긋납니다.</li>
+      <li><b>주행해도 램프가 안 꺼진다</b> — 할당 누락, 축수 미입력, 리프팅축 센서 지정 오류입니다.</li>
+    </ul>
+    <div class="warn"><b>주의</b>
+    센서를 밀어 넣을 때 브레이크 드럼과 타이어 사이에 손을 넣지 않습니다. 센서를 망치로 두들기면 톤휠이 깨지고, 그때는 축을 분해해야 합니다. 24V가 실린 커넥터를 분리할 때는 배터리 음극을 먼저 뗍니다.</div>
+
+    <h2>6. 교체 후 남는 확인 두 가지</h2>
+    <p>첫째, <b>에어갭</b>입니다. 센서를 끝까지 밀어 넣고 브래킷 볼트 조임을 확인합니다. 허브 베어링 유격이 크면 새 센서를 넣어도 에어갭이 흔들려 FMI 7이 다시 뜹니다. 유격은 <a href="/guide/hub-bearing-torque.html">허브 베어링 유격과 토크 기준</a>에서 재는 법을 확인하십시오.</p>
+    <p>둘째, <b>전원·접지</b>입니다. 할당이 맞는데도 코드가 남으면 7638 1·2·4번 전압과 접지를 잽니다. 전압 강하가 크면 ECU가 저장값을 잃거나 통신이 끊깁니다. 핀별 측정값은 <a href="/guide/iso7638-can-troubleshooting.html">ISO 7638 전원·CAN 진단</a>에 있습니다.</p>
+    <div class="rel">
+      <h2>관련 가이드</h2>
+      <ul>
+        <li><a href="/guide/wabco-tebs-e-codes.html">WABCO TEBS-E 자주 뜨는 고장코드와 황색·적색 경고등 판별 순서<span>WABCO TEBS-E 고장코드 · GUIDE 01</span></a></li>
+        <li><a href="/guide/knorr-haldex-tebs.html">Knorr TEBS vs Haldex EB+ vs WABCO TEBS-E 현장 비교와 호환 주의점<span>TEBS 3사 비교 · GUIDE 10</span></a></li>
+        <li><a href="/guide/iso7638-can-troubleshooting.html">ISO 7638 ABS/EBS 7핀 전원(1~4번)·CAN 통신(6~7번) 단선·부식 진단법<span>ISO 7638 전원·CAN · GUIDE 12</span></a></li>
+      </ul>
+    </div>
+    <p class="disclaimer">이 글의 수치와 판정 기준은 현장 참고치입니다. 차종·축 형번·부품 세대에 따라 값이 다르므로 작업 전 차량 명판과 제조사·부품사 매뉴얼을 확인하십시오. 제동·에어 계통의 분해와 교체는 장비와 안전 규정이 갖춰진 곳에서 진행해야 합니다.</p>
+  </article>
+  <div class="cta"><a href="/">샤시랩 자가진단 앱 열기 <b>→</b></a></div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <ul class="fnav">
+      <li><a href="/">홈</a></li>
+      <li><a href="/guide/">기술 가이드</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/contact.html">문의</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+    </ul>
+    <p>샤시랩(Chassis Lab) — 트레일러·컨테이너 샤시 정비 필드 노트. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다.</p>
+    <p>© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('cl.theme');
+    if(s==='light'||s==='dark') document.documentElement.setAttribute('data-theme',s);
+  }catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{ localStorage.setItem('cl.theme',next); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

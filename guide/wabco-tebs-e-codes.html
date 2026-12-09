@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WABCO TEBS-E 고장코드와 경고등 판별 순서 — 샤시랩 기술 가이드</title>
+<meta name="description" content="WABCO TEBS-E에서 자주 뜨는 고장코드를 SPN·FMI로 나눠 읽고, 황색·적색 경고등을 색과 소등 속도로 판별하는 순서. 7638 전원·휠센서·통신 코드의 현장 확인법과 부품을 먼저 갈면 안 되는 이유.">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://chassislab.kr/guide/wabco-tebs-e-codes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="샤시랩">
+<meta property="og:title" content="WABCO TEBS-E 고장코드와 경고등 판별 순서 — 샤시랩 기술 가이드">
+<meta property="og:description" content="WABCO TEBS-E에서 자주 뜨는 고장코드를 SPN·FMI로 나눠 읽고, 황색·적색 경고등을 색과 소등 속도로 판별하는 순서. 7638 전원·휠센서·통신 코드의 현장 확인법과 부품을 먼저 갈면 안 되는 이유.">
+<meta property="og:url" content="https://chassislab.kr/guide/wabco-tebs-e-codes.html">
+<meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9231361252632491" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BP99NBV4GL');
+</script>
+<style>
+:root{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2; --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+    --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+    --code:#0E1727; --line:#1D2942; --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+html[data-theme="light"]{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2;
+}
+html[data-theme="dark"]{
+  --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+  --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+  --code:#0E1727; --line:#1D2942;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.78;font-size:16px;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:var(--steel)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:880px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.2px}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(145deg,#25344E,#111A2B);border:1px solid rgba(127,178,229,.45);color:#7FB2E5;font-size:12px;font-weight:800}
+.brand .bt{font-size:16px}
+.nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:#B9C7DB;text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 9px;border-radius:7px;white-space:nowrap}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav a[aria-current="page"]{color:#0F172A;background:#7FB2E5}
+.tbtn{flex:0 0 auto;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:transparent;color:#DCE7F5;font-size:15px;line-height:1;cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:22px 18px 56px}
+.crumb{font-size:12.5px;color:var(--mut);margin:0 0 14px}
+.crumb a{color:var(--mut);text-decoration:none}
+.crumb a:hover{color:var(--steel)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:26px 24px 28px;box-shadow:var(--shadow)}
+.kicker{margin:0 0 6px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);font-weight:800}
+h1{margin:0 0 10px;font-size:25px;line-height:1.42;letter-spacing:-.4px}
+.lead{margin:0 0 12px;font-size:15.5px;color:var(--mut)}
+.meta{margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+h2{margin:34px 0 10px;font-size:18px;letter-spacing:-.3px;line-height:1.45;
+  padding-left:11px;border-left:4px solid var(--steel)}
+h3{margin:22px 0 6px;font-size:15.5px;color:var(--fg)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+li>b, p>b{color:var(--fg)}
+.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px;display:block;overflow-x:auto}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+.tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
+.tb tr:nth-child(even) td{background:var(--code)}
+.tb code{white-space:nowrap}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.8px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note,.warn{border-radius:10px;padding:13px 15px;margin:16px 0;font-size:14.3px}
+.note{background:var(--steelbg);border:1px solid var(--bd)}
+.warn{background:var(--amberbg);border:1px solid rgba(169,106,17,.35)}
+html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .warn{border-color:rgba(242,178,74,.35)}}
+.note b,.warn b{display:block;margin-bottom:3px;font-size:12.5px;letter-spacing:.04em}
+.warn b{color:var(--amber)}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:34px;margin:11px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:23px;height:23px;border-radius:50%;
+  background:var(--steelbg);border:1px solid var(--bd);color:var(--steel);font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.chk{list-style:none;padding-left:0}
+.chk>li{position:relative;padding-left:26px}
+.chk>li::before{content:"□";position:absolute;left:2px;top:0;color:var(--steel);font-weight:800}
+.rel{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.rel h2{margin-top:0;border-left:0;padding-left:0;font-size:15.5px}
+.rel ul{list-style:none;padding-left:0}
+.rel li{margin:8px 0}
+.rel a{display:block;text-decoration:none;color:var(--fg);font-weight:600;font-size:14.3px;
+  background:var(--code);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.rel a:hover{border-color:var(--steel)}
+.rel a span{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:2px}
+.disclaimer{margin:26px 0 0;padding:12px 14px;border:1px dashed var(--bd);border-radius:9px;
+  font-size:12.5px;color:var(--mut);line-height:1.65}
+.cta{text-align:center;margin:22px 0 0}
+.cta a{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;
+  padding:13px 22px;border-radius:10px;border:1px solid var(--navy)}
+.cta a b{color:#7FB2E5}
+.foot{border-top:1px solid var(--bd);background:var(--card)}
+.foot-in{max-width:880px;margin:0 auto;padding:22px 18px 34px;font-size:12.5px;color:var(--mut)}
+.fnav{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;padding:0;list-style:none}
+.fnav a{color:var(--mut);text-decoration:none;font-weight:600}
+.fnav a:hover{color:var(--steel)}
+.foot p{margin:6px 0}
+/* guide index */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+@media (max-width:660px){.grid{grid-template-columns:1fr}}
+.grid a{display:block;height:100%;text-decoration:none;color:var(--fg);background:var(--card);
+  border:1px solid var(--bd);border-radius:11px;padding:14px 15px}
+.grid a:hover{border-color:var(--steel)}
+.grid .no{font-size:11px;font-weight:800;color:var(--steel);letter-spacing:.1em}
+.grid b{display:block;margin:4px 0 4px;font-size:14.6px;line-height:1.45}
+.grid span{display:block;font-size:12.6px;color:var(--mut);line-height:1.6}
+/* about */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0;padding:0;list-style:none}
+@media (min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats li{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.stats b{display:block;font-size:17px;color:var(--steel);line-height:1.3}
+.stats span{font-size:12px;color:var(--mut)}
+.chan{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chan a{display:inline-block;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--fg);
+  border:1px solid var(--bd);background:var(--code);border-radius:9px;padding:9px 13px}
+.chan a:hover{border-color:var(--steel)}
+.mail{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "WABCO TEBS-E 자주 뜨는 고장코드와 황색·적색 경고등 판별 순서",
+  "description": "WABCO TEBS-E에서 자주 뜨는 고장코드를 SPN·FMI로 나눠 읽고, 황색·적색 경고등을 색과 소등 속도로 판별하는 순서. 7638 전원·휠센서·통신 코드의 현장 확인법과 부품을 먼저 갈면 안 되는 이유.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "url": "https://chassislab.kr/guide/wabco-tebs-e-codes.html",
+  "author": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "샤시랩 기술 가이드"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="mark">샤시</span><span class="bt">샤시랩</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/guide/" aria-current="page">기술 가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+    </nav>
+    <button class="tbtn" type="button" id="themeBtn" aria-label="라이트·다크 전환" title="라이트·다크 전환">◐</button>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/guide/">기술 가이드</a> › <span>WABCO TEBS-E 고장코드</span></nav>
+  <article class="card">
+    <p class="kicker">GUIDE 01 · EBS·ABS</p>
+    <h1>WABCO TEBS-E 자주 뜨는 고장코드와 황색·적색 경고등 판별 순서</h1>
+    <p class="lead">경고등 색과 소등 속도만 제대로 읽어도 절반은 끝납니다. TEBS-E의 코드를 SPN(대상 부품)과 FMI(고장 형태)로 나눠 보고, 현장에서 확인할 수 있는 순서대로 정리했습니다.</p>
+    <p class="meta">현장 실무 정리 (2026.12 기준) · 읽는 시간 약 8분 · 샤시랩 기술 아카이브</p>
+    <h2>1. 경고등은 색으로 먼저 가른다</h2>
+    <p>EBS 경고등이 들어왔을 때 가장 먼저 볼 것은 코드가 아니라 색입니다. 같은 램프라도 적색과 황색은 뜻이 다르고, 그 자리에서 멈춰야 하는지 판단이 갈립니다.</p>
+    <table class="tb">
+      <thead><tr><th>램프</th><th>뜻</th><th>현장 판단</th></tr></thead>
+      <tbody>
+        <tr><td>적색</td><td>제동 압력 부족 또는 EBS 중대 고장</td><td>안전한 곳에 즉시 정차. 고속도로에서는 갓길 견인을 요청합니다. 계속 주행하면 제동거리가 늘고 한쪽 제동이 죽을 수 있습니다.</td></tr>
+        <tr><td>황색</td><td>ABS·EBS 제어 정지(기본 제동은 남음)</td><td>주행은 가능하지만 ABS가 개입하지 않습니다. 젖은 노면·빈 차에서 특히 조심하고, 가까운 곳에서 원인을 확인합니다.</td></tr>
+        <tr><td>황색 점멸</td><td>센서 신호 이상 또는 시스템 자기진단 중</td><td>저속 구간에서만 깜빡이면 톤휠·에어갭을, 주행 내내면 배선·커넥터를 먼저 봅니다.</td></tr>
+      </tbody>
+    </table>
+    <p>적색이 들어왔는데 공급 압력 게이지가 8bar 이상이라면 압력 문제가 아니라 ECU가 중대 고장을 잡은 경우입니다. 이때도 주행하지 않고 정차한 상태에서 확인합니다. 압력이 6.5~8.5bar 범위를 벗어나면 에어라인·커플링부터 보십시오.</p>
+
+    <h2>2. 소등 속도로 '지금 고장'과 '저장 고장'을 가른다</h2>
+    <p>시동 직후 2초 남짓 들어왔다가 꺼지는 것은 정상적인 자기진단입니다. 문제는 그 뒤에도 남아 있을 때입니다. 이때 <b>10km/h 이상으로 100m쯤 주행</b>해 램프가 꺼지는지 보면 절반이 갈립니다.</p>
+    <ul>
+      <li><b>WABCO TEBS-E</b> — 저장 고장 램프는 차속이 7km/h를 넘으면 꺼집니다.</li>
+      <li><b>Knorr TEBS G2</b> — 10km/h를 넘겨 주행할 때 동적 고장을 판정합니다.</li>
+      <li><b>ECE R13</b> — 센서 이상은 10km/h(필요 시 15km/h)까지 검출하도록 허용합니다.</li>
+    </ul>
+    <p>그래서 현장 확인은 세대와 무관하게 <b>10km/h 이상 100m 주행</b>으로 통일하는 편이 안전합니다. 주행 후 꺼지면 지난 주행에서 잡힌 저장 고장이고, 남아 있으면 지금 살아 있는 고장입니다. 저장 고장이라도 원인은 그대로 남아 있으므로 진단기로 코드를 확인한 뒤 지우는 순서를 지킵니다.</p>
+
+    <h2>3. 코드는 SPN과 FMI로 나눠 읽는다</h2>
+    <p>TEBS-E 코드는 대개 <code>SPN ㅇㅇㅇ / FMI ㅇ</code> 형태로 나옵니다. SPN은 <b>어느 부품인가</b>, FMI는 <b>어떤 형태로 고장 났는가</b>입니다. 이 둘을 나눠 읽으면 "휠센서"라는 부품명보다 훨씬 정확한 판단이 됩니다.</p>
+    <table class="tb">
+      <thead><tr><th>FMI</th><th>의미</th><th>먼저 볼 것</th></tr></thead>
+      <tbody>
+        <tr><td>3</td><td>전압이 정상보다 높음(단락)</td><td>배선 단락, 충전전압 이상</td></tr>
+        <tr><td>4</td><td>전압이 정상보다 낮음</td><td>접지 불량, 전압 강하, 커넥터 부식</td></tr>
+        <tr><td>5</td><td>전류가 흐르지 않음(단선)</td><td>코일 단선, 커넥터 이탈, 배선 절단</td></tr>
+        <tr><td>7</td><td>기계 계통이 응답하지 않음</td><td>에어갭, 허브 유격, 톤휠 편심, 밸브 걸림</td></tr>
+        <tr><td>12</td><td>부품 자체 고장</td><td>ECU·밸브 내부 불량 — 교체 판단은 진단기로</td></tr>
+      </tbody>
+    </table>
+    <p>현장에서 자주 만나는 조합은 네 갈래입니다. <b>휠스피드 센서</b> 계열은 해당 바퀴의 배선 쓸림·커넥터 이탈·에어갭 순으로, <b>공급 전압</b> 계열(FMI 3·4·5)은 7638 커넥터와 퓨즈·접지 순으로, <b>릴레이밸브·모듈레이터 솔레노이드</b> 계열은 코일 저항과 배기구로, <b>통신</b> 계열은 6·7번 CAN 선으로 들어갑니다. 통신 코드는 <a href="/guide/iso7638-can-troubleshooting.html">ISO 7638 전원·CAN 진단</a>에서 핀별 측정값을 함께 보십시오.</p>
+
+    <h2>4. 코드가 서너 개씩 뜰 때 — 부품이 아니라 공통부를 본다</h2>
+    <p>서로 다른 부품 코드가 한꺼번에 뜨면 부품이 여럿 고장 난 것이 아니라 <b>공통되는 전원·접지·통신이 흔들린 경우</b>가 대부분입니다. 실제로 전원(SPN 251·114)과 통신(SPN 220·231) 계열 코드가 섞여 있으면 그 둘을 먼저 정리하는 것이 순서입니다.</p>
+    <ol class="steps">
+      <li><b>전원 코드가 있는지 본다.</b> SPN 251·114 계열이 있으면 24V 공급과 접지를 먼저 확인합니다. 7638 커넥터 1·4번(밸브)과 2·3번(전자) 전압을 각각 잽니다.</li>
+      <li><b>통신 코드가 있는지 본다.</b> SPN 220·231 계열이면 6·7번 CAN과 5핀 케이블 사용 여부를 봅니다. 캔이 없는 5핀 케이블로 바꿔 물리면 통신이 죽습니다.</li>
+      <li><b>퓨즈를 본다.</b> 끊겼다면 뒤에 단락이 있습니다. 같은 용량으로 다시 넣고 5분 두었다가 확인하고, 큰 용량으로 버티지 않습니다.</li>
+      <li><b>커넥터를 다시 결합한다.</b> 핀 벌어짐·물기를 정리하고 래치가 딸깍 걸리게 끝까지 끼웁니다.</li>
+      <li><b>그다음에 개별 센서·밸브 코드를 본다.</b> 공통부가 살아난 뒤에도 남는 코드만 진짜 부품 고장입니다.</li>
+    </ol>
+
+    <h2>5. 24N 비상전원으로 살아 있는 상태를 구분한다</h2>
+    <p>TEBS-E는 7638 전원이 끊기면 브레이크등(24N) 전원으로 ECU를 살리는 안전 기능이 있습니다. 이때는 LSV 제동 배분과 제한된 ABS만 동작하고 RSS·ECAS·GIO는 꺼집니다. 증상이 특징적입니다. <b>브레이크를 밟을 때만 경고등이 살아나거나, 리프팅·ECAS가 안 움직이는데 제동은 되는 것처럼 보입니다.</b></p>
+    <p>이 상태를 등화 계통 고장으로 오해하고 ECU를 갈면 안 됩니다. 7핀 코일 케이블 단선과 24N 4번(제동등) 회로를 먼저 확인하고, 고치기 전에는 야간·장거리 운행을 미룹니다.</p>
+
+    <h2>6. 진단기 없이 확인할 수 있는 범위</h2>
+    <p>진단기가 없어도 확인할 수 있는 선은 분명합니다. ① 7핀 커넥터의 핀·물기, ② 퓨즈, ③ 네 바퀴 센서 커넥터와 배선 쓸림, ④ 센서를 끝까지 밀어 넣은 뒤 에어갭, ⑤ 10km/h 100m 주행 후 소등 확인까지입니다. 여기까지 해도 남으면 ECU·밸브 교체를 추정으로 진행하지 말고 진단기 보유 정비소로 넘깁니다. ECU를 임의로 교환하면 파라미터가 맞지 않아 제동 특성이 달라질 수 있습니다.</p>
+    <div class="warn"><b>하면 안 되는 것</b>
+    코드를 확인하지 않고 지우기만 하면 재발했을 때 원인을 잃습니다. 경고등을 끄려고 배선을 끊은 채 출고하면 실제 ABS 고장을 놓칩니다. 챔버·밸브 분해는 장비와 규정이 갖춰진 곳에서 합니다.</div>
+
+    <h2>7. 남겨야 하는 기록</h2>
+    <p>같은 차가 다시 들어왔을 때를 위해 램프 색, 점멸 횟수, 소등된 주행 조건(속도·거리), 읽은 코드의 SPN·FMI, 측정한 전압값, 조치한 부품을 적어 둡니다. 코드 한 줄과 그날의 전압값이 다음 진단의 절반을 줄여 줍니다. 센서 할당이나 모듈레이터 교체가 있었던 차라면 <a href="/guide/abs-sensor-assignment.html">ABS 센서 할당 절차</a>도 함께 확인해 두십시오.</p>
+    <div class="rel">
+      <h2>관련 가이드</h2>
+      <ul>
+        <li><a href="/guide/iso7638-can-troubleshooting.html">ISO 7638 ABS/EBS 7핀 전원(1~4번)·CAN 통신(6~7번) 단선·부식 진단법<span>ISO 7638 전원·CAN · GUIDE 12</span></a></li>
+        <li><a href="/guide/abs-sensor-assignment.html">모듈레이터 교체 후 ABS 센서 할당(Start-up) 실전 절차와 커넥터 구분<span>ABS 센서 할당 · GUIDE 02</span></a></li>
+        <li><a href="/guide/knorr-haldex-tebs.html">Knorr TEBS vs Haldex EB+ vs WABCO TEBS-E 현장 비교와 호환 주의점<span>TEBS 3사 비교 · GUIDE 10</span></a></li>
+      </ul>
+    </div>
+    <p class="disclaimer">이 글의 수치와 판정 기준은 현장 참고치입니다. 차종·축 형번·부품 세대에 따라 값이 다르므로 작업 전 차량 명판과 제조사·부품사 매뉴얼을 확인하십시오. 제동·에어 계통의 분해와 교체는 장비와 안전 규정이 갖춰진 곳에서 진행해야 합니다.</p>
+  </article>
+  <div class="cta"><a href="/">샤시랩 자가진단 앱 열기 <b>→</b></a></div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <ul class="fnav">
+      <li><a href="/">홈</a></li>
+      <li><a href="/guide/">기술 가이드</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/contact.html">문의</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+    </ul>
+    <p>샤시랩(Chassis Lab) — 트레일러·컨테이너 샤시 정비 필드 노트. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다.</p>
+    <p>© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('cl.theme');
+    if(s==='light'||s==='dark') document.documentElement.setAttribute('data-theme',s);
+  }catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{ localStorage.setItem('cl.theme',next); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

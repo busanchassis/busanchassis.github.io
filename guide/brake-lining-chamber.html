@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>브레이크 라이닝·슬랙 어저스터·스프링 챔버 점검 — 샤시랩 기술 가이드</title>
+<meta name="description" content="브레이크 라이닝 잔량 3~4mm 교체 기준과 점검 주기, 오토 슬랙 어저스터 행정 측정과 조정, 스프링 챔버(맥시) 석방 볼트를 반드시 걸어야 하는 이유와 순서. 오일 오염·잔압·과열로 이어지는 연쇄 고장 정리.">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://chassislab.kr/guide/brake-lining-chamber.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="샤시랩">
+<meta property="og:title" content="브레이크 라이닝·슬랙 어저스터·스프링 챔버 점검 — 샤시랩 기술 가이드">
+<meta property="og:description" content="브레이크 라이닝 잔량 3~4mm 교체 기준과 점검 주기, 오토 슬랙 어저스터 행정 측정과 조정, 스프링 챔버(맥시) 석방 볼트를 반드시 걸어야 하는 이유와 순서. 오일 오염·잔압·과열로 이어지는 연쇄 고장 정리.">
+<meta property="og:url" content="https://chassislab.kr/guide/brake-lining-chamber.html">
+<meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9231361252632491" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BP99NBV4GL');
+</script>
+<style>
+:root{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2; --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+    --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+    --code:#0E1727; --line:#1D2942; --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+html[data-theme="light"]{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2;
+}
+html[data-theme="dark"]{
+  --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+  --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+  --code:#0E1727; --line:#1D2942;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.78;font-size:16px;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:var(--steel)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:880px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.2px}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(145deg,#25344E,#111A2B);border:1px solid rgba(127,178,229,.45);color:#7FB2E5;font-size:12px;font-weight:800}
+.brand .bt{font-size:16px}
+.nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:#B9C7DB;text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 9px;border-radius:7px;white-space:nowrap}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav a[aria-current="page"]{color:#0F172A;background:#7FB2E5}
+.tbtn{flex:0 0 auto;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:transparent;color:#DCE7F5;font-size:15px;line-height:1;cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:22px 18px 56px}
+.crumb{font-size:12.5px;color:var(--mut);margin:0 0 14px}
+.crumb a{color:var(--mut);text-decoration:none}
+.crumb a:hover{color:var(--steel)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:26px 24px 28px;box-shadow:var(--shadow)}
+.kicker{margin:0 0 6px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);font-weight:800}
+h1{margin:0 0 10px;font-size:25px;line-height:1.42;letter-spacing:-.4px}
+.lead{margin:0 0 12px;font-size:15.5px;color:var(--mut)}
+.meta{margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+h2{margin:34px 0 10px;font-size:18px;letter-spacing:-.3px;line-height:1.45;
+  padding-left:11px;border-left:4px solid var(--steel)}
+h3{margin:22px 0 6px;font-size:15.5px;color:var(--fg)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+li>b, p>b{color:var(--fg)}
+.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px;display:block;overflow-x:auto}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+.tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
+.tb tr:nth-child(even) td{background:var(--code)}
+.tb code{white-space:nowrap}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.8px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note,.warn{border-radius:10px;padding:13px 15px;margin:16px 0;font-size:14.3px}
+.note{background:var(--steelbg);border:1px solid var(--bd)}
+.warn{background:var(--amberbg);border:1px solid rgba(169,106,17,.35)}
+html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .warn{border-color:rgba(242,178,74,.35)}}
+.note b,.warn b{display:block;margin-bottom:3px;font-size:12.5px;letter-spacing:.04em}
+.warn b{color:var(--amber)}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:34px;margin:11px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:23px;height:23px;border-radius:50%;
+  background:var(--steelbg);border:1px solid var(--bd);color:var(--steel);font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.chk{list-style:none;padding-left:0}
+.chk>li{position:relative;padding-left:26px}
+.chk>li::before{content:"□";position:absolute;left:2px;top:0;color:var(--steel);font-weight:800}
+.rel{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.rel h2{margin-top:0;border-left:0;padding-left:0;font-size:15.5px}
+.rel ul{list-style:none;padding-left:0}
+.rel li{margin:8px 0}
+.rel a{display:block;text-decoration:none;color:var(--fg);font-weight:600;font-size:14.3px;
+  background:var(--code);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.rel a:hover{border-color:var(--steel)}
+.rel a span{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:2px}
+.disclaimer{margin:26px 0 0;padding:12px 14px;border:1px dashed var(--bd);border-radius:9px;
+  font-size:12.5px;color:var(--mut);line-height:1.65}
+.cta{text-align:center;margin:22px 0 0}
+.cta a{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;
+  padding:13px 22px;border-radius:10px;border:1px solid var(--navy)}
+.cta a b{color:#7FB2E5}
+.foot{border-top:1px solid var(--bd);background:var(--card)}
+.foot-in{max-width:880px;margin:0 auto;padding:22px 18px 34px;font-size:12.5px;color:var(--mut)}
+.fnav{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;padding:0;list-style:none}
+.fnav a{color:var(--mut);text-decoration:none;font-weight:600}
+.fnav a:hover{color:var(--steel)}
+.foot p{margin:6px 0}
+/* guide index */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+@media (max-width:660px){.grid{grid-template-columns:1fr}}
+.grid a{display:block;height:100%;text-decoration:none;color:var(--fg);background:var(--card);
+  border:1px solid var(--bd);border-radius:11px;padding:14px 15px}
+.grid a:hover{border-color:var(--steel)}
+.grid .no{font-size:11px;font-weight:800;color:var(--steel);letter-spacing:.1em}
+.grid b{display:block;margin:4px 0 4px;font-size:14.6px;line-height:1.45}
+.grid span{display:block;font-size:12.6px;color:var(--mut);line-height:1.6}
+/* about */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0;padding:0;list-style:none}
+@media (min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats li{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.stats b{display:block;font-size:17px;color:var(--steel);line-height:1.3}
+.stats span{font-size:12px;color:var(--mut)}
+.chan{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chan a{display:inline-block;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--fg);
+  border:1px solid var(--bd);background:var(--code);border-radius:9px;padding:9px 13px}
+.chan a:hover{border-color:var(--steel)}
+.mail{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "브레이크 라이닝 마모 한계선·슬랙 어저스터·스프링 챔버 점검과 석방 볼트 주의",
+  "description": "브레이크 라이닝 잔량 3~4mm 교체 기준과 점검 주기, 오토 슬랙 어저스터 행정 측정과 조정, 스프링 챔버(맥시) 석방 볼트를 반드시 걸어야 하는 이유와 순서. 오일 오염·잔압·과열로 이어지는 연쇄 고장 정리.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "url": "https://chassislab.kr/guide/brake-lining-chamber.html",
+  "author": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "샤시랩 기술 가이드"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="mark">샤시</span><span class="bt">샤시랩</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/guide/" aria-current="page">기술 가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+    </nav>
+    <button class="tbtn" type="button" id="themeBtn" aria-label="라이트·다크 전환" title="라이트·다크 전환">◐</button>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/guide/">기술 가이드</a> › <span>라이닝·챔버</span></nav>
+  <article class="card">
+    <p class="kicker">GUIDE 08 · 제동</p>
+    <h1>브레이크 라이닝 마모 한계선·슬랙 어저스터·스프링 챔버 점검과 석방 볼트 주의</h1>
+    <p class="lead">라이닝은 리벳이 드럼에 닿는 순간부터 드럼까지 갈기 시작합니다. 잔량 기준과 슬랙 행정, 스프링 챔버 석방 볼트 순서를 정리했습니다.</p>
+    <p class="meta">현장 실무 정리 (2026.12 기준) · 읽는 시간 약 8분 · 샤시랩 기술 아카이브</p>
+    <h2>1. 라이닝은 '남은 두께'보다 '리벳'이 먼저다</h2>
+    <p>브레이크 라이닝은 서서히 닳지만, 위험은 마지막에 급격히 커집니다. 리벳 머리가 드럼에 닿는 순간부터 드럼이 깎이고, 그때부터 제동력이 밀리면서 드럼까지 교체 범위가 됩니다. 그래서 판정 기준은 "얼마나 남았나"가 아니라 <b>"리벳까지 얼마나 남았나"</b>입니다.</p>
+    <table class="tb">
+      <thead><tr><th>항목</th><th>기준</th></tr></thead>
+      <tbody>
+        <tr><td>라이닝 잔량</td><td>3~4mm 이하이면 교체. 리벳이 드럼에 닿기 전에 교체해야 합니다.</td></tr>
+        <tr><td>점검 주기</td><td>1개월마다 또는 5,000~10,000km마다 점검창 육안 확인</td></tr>
+        <tr><td>드럼 내경</td><td>교체 시 규정 한계와 비교. 한계를 넘었으면 드럼도 교체</td></tr>
+        <tr><td>편마모</td><td>같은 축 좌우 두께 차가 크면 슬랙·캠·부싱까지 확인</td></tr>
+      </tbody>
+    </table>
+    <p>점검창이 없는 차는 드럼을 들어내야 합니다. 들어낸 김에 드럼 내경을 재고, 좌우를 함께 봅니다. 한쪽만 새로 갈면 제동이 한쪽으로 쏠려 검사에서 편차로 걸립니다.</p>
+
+    <h2>2. 오일 한 방울이 라이닝을 끝낸다</h2>
+    <p>휠 실(오일 씰)에서 새는 오일이 라이닝에 묻으면 닦아도 제동력이 돌아오지 않습니다. 연마해서 쓰는 방법도 권하지 않습니다. 마찰재 안쪽까지 스며든 오일은 열을 받으면 다시 올라옵니다. 이때는 <b>씰과 라이닝을 함께</b> 갑니다. 씰만 갈고 라이닝을 두면 얼마 뒤 같은 증상이 반복됩니다.</p>
+    <p>물에 젖은 경우는 다릅니다. 주행 중 물을 지나 젖은 정도는 제동을 몇 번 나눠 밟으면 회복됩니다. 다만 회복되지 않거나 한쪽만 계속 약하면 오일을 의심합니다.</p>
+
+    <h2>3. 슬랙 어저스터 — 행정을 재야 한다</h2>
+    <p>오토 슬랙 어저스터는 라이닝 마모만큼 챔버 행정을 자동으로 보정합니다. 정상 동작하면 푸시로드 행정이 일정 범위 안에 머뭅니다. 행정이 길어지면 제동이 늦고, 너무 짧으면 잔압으로 라이닝이 끌려 과열됩니다.</p>
+    <ul>
+      <li><b>행정 측정</b> — 브레이크를 완전히 밟은 상태에서 푸시로드가 나온 길이를 잽니다. 매뉴얼의 규정 범위와 비교합니다.</li>
+      <li><b>초기 조정</b> — 새로 장착한 어저스터는 초기 조정값(예: 12mm)을 맞춘 뒤 장착합니다.</li>
+      <li><b>암 길이</b> — 135~150mm 범위의 암을 쓰는 형번이 많습니다. 차종별 규정을 확인합니다.</li>
+      <li><b>스플라인</b> — 10/28 스플라인 등 형번에 맞는 것을 씁니다. 헐거우면 마모로 풀립니다.</li>
+      <li><b>자동 조정 확인</b> — 제동을 여러 번 밟았다 놓으면서 행정이 줄어드는지 봅니다. 줄지 않으면 어저스터 불량입니다.</li>
+    </ul>
+    <p>좌우 슬랙을 다르게 조정하면 제동 편차가 생깁니다. 검사 기준으로 같은 축 좌우 제동력 차가 축하중의 8%를 넘으면 불합격입니다. 조정은 반드시 좌우를 같은 값으로 맞춥니다.</p>
+
+    <h2>4. 스프링 챔버(맥시) — 석방 볼트를 먼저</h2>
+    <p>스프링 챔버 안에는 강한 압축 스프링이 들어 있습니다. 이 스프링은 주차 브레이크가 걸릴 때와 공기압이 빠졌을 때 브레이크를 잠그는 힘을 냅니다. 그래서 <b>분해·교체 전에 반드시 석방(케이징) 볼트를 걸어 스프링을 기계적으로 잡아 두어야</b> 합니다.</p>
+    <ol class="steps">
+      <li><b>고임목과 주차 브레이크를 확보합니다.</b> 차가 움직이지 않게 한 뒤 시작합니다.</li>
+      <li><b>에어를 완전히 뺍니다.</b> 잔압이 있으면 챔버가 예상과 다르게 동작합니다.</li>
+      <li><b>석방 볼트를 규정 길이까지 겁니다.</b> 볼트를 풀어 스프링을 압축 상태로 고정합니다. 이 상태에서야 푸시로드가 들어갑니다.</li>
+      <li><b>에어라인과 마운팅 볼트를 분리합니다.</b> 챔버를 흔들어 빼낼 때 손가락이 끼지 않게 주의합니다.</li>
+      <li><b>새 챔버는 석방 상태로 장착하고, 마지막에 석방 볼트를 풉니다.</b> 풀기 전에 주변에 사람이 없는지 확인합니다.</li>
+    </ol>
+    <div class="warn"><b>절대 금지</b>
+    스프링 챔버를 석방 볼트 없이 열거나, 챔버를 망치로 두들겨 분해하지 않습니다. 스프링이 튀어 나오면 치명상입니다. 챔버 내부 수리는 하지 않고 어셈블리 교체만 합니다. 24V 배선과 에어라인을 분리할 때는 압력과 전원을 먼저 끊습니다.</div>
+
+    <h2>5. 잔압과 과열 — 연쇄 고장의 시작</h2>
+    <p>브레이크를 놓았는데 푸시로드가 바로 돌아오지 않으면 라이닝이 드럼에 끌립니다. 이때 나타나는 순서는 정해져 있습니다. <b>드럼 과열 → 라이닝 급마모·경화 → 제동력 저하 → 페이드</b>. 원인은 릴레이밸브·ABS 밸브 배기 막힘, 슬랙 과조임, 라인 막힘입니다.</p>
+    <p>주행 후 바퀴 하나만 유난히 뜨거우면 그 바퀴의 잔압을 의심합니다. 비눗물로 배기구를 확인하고, 압력을 뺀 뒤 푸시로드가 돌아오는지 봅니다. 잔압이 있는 상태로 계속 달리면 화재 위험도 있습니다. 에어 계통 진단은 <a href="/guide/air-leak-check.html">에어 누기 5분 구역 진단</a>을 참고하십시오.</p>
+
+    <h2>6. 검사 전에는 숫자로 맞춘다</h2>
+    <p>정기검사에서 제동 항목은 정성적 판단이 아니라 수치입니다. 모든 축 제동력 합계가 공차중량의 50% 이상, 축별로는 해당 축하중의 50% 이상(뒤축 20%), 같은 축 좌우 차이는 축하중의 8% 이내, 주차 제동력은 차량 중량의 20% 이상입니다. 제동을 놓은 뒤 3초 안에 축하중의 20% 이하로 복원되어야 합니다. 검사 전 점검 항목은 <a href="/guide/periodic-inspection-prep.html">정기검사 사전 점검표</a>에 정리했습니다.</p>
+    <div class="rel">
+      <h2>관련 가이드</h2>
+      <ul>
+        <li><a href="/guide/periodic-inspection-prep.html">트레일러·샤시 자동차 정기검사 단골 불합격(제동편차·등화·타이어) 사전 점검표<span>정기검사 사전 점검 · GUIDE 09</span></a></li>
+        <li><a href="/guide/air-leak-check.html">트레일러 에어 누기 5분 구역별 진단과 글래드핸드·릴레이밸브 점검<span>에어 누기 진단 · GUIDE 04</span></a></li>
+        <li><a href="/guide/hub-bearing-torque.html">수입축(BPW·SAF·ROR) 허브 베어링 유격 점검과 액슬 너트 규정 토크 기준<span>허브 베어링·토크 · GUIDE 07</span></a></li>
+      </ul>
+    </div>
+    <p class="disclaimer">이 글의 수치와 판정 기준은 현장 참고치입니다. 차종·축 형번·부품 세대에 따라 값이 다르므로 작업 전 차량 명판과 제조사·부품사 매뉴얼을 확인하십시오. 제동·에어 계통의 분해와 교체는 장비와 안전 규정이 갖춰진 곳에서 진행해야 합니다.</p>
+  </article>
+  <div class="cta"><a href="/">샤시랩 자가진단 앱 열기 <b>→</b></a></div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <ul class="fnav">
+      <li><a href="/">홈</a></li>
+      <li><a href="/guide/">기술 가이드</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/contact.html">문의</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+    </ul>
+    <p>샤시랩(Chassis Lab) — 트레일러·컨테이너 샤시 정비 필드 노트. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다.</p>
+    <p>© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('cl.theme');
+    if(s==='light'||s==='dark') document.documentElement.setAttribute('data-theme',s);
+  }catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{ localStorage.setItem('cl.theme',next); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>리프팅축 안 올라감·안 내려감 원인과 점검 — 샤시랩 기술 가이드</title>
+<meta name="description" content="리프팅축이 안 올라가거나 안 내려갈 때 헤드와 샤시를 30초에 가르는 법, LACV·압력스위치·솔레노이드 점검, TEBS-E 스위치 레벨과 15핀 12번 축리프트 신호, 배기 막힘과 잔압 확인 순서.">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://chassislab.kr/guide/lifting-axle-malfunction.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="샤시랩">
+<meta property="og:title" content="리프팅축 안 올라감·안 내려감 원인과 점검 — 샤시랩 기술 가이드">
+<meta property="og:description" content="리프팅축이 안 올라가거나 안 내려갈 때 헤드와 샤시를 30초에 가르는 법, LACV·압력스위치·솔레노이드 점검, TEBS-E 스위치 레벨과 15핀 12번 축리프트 신호, 배기 막힘과 잔압 확인 순서.">
+<meta property="og:url" content="https://chassislab.kr/guide/lifting-axle-malfunction.html">
+<meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9231361252632491" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BP99NBV4GL');
+</script>
+<style>
+:root{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2; --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+    --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+    --code:#0E1727; --line:#1D2942; --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+html[data-theme="light"]{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2;
+}
+html[data-theme="dark"]{
+  --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+  --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+  --code:#0E1727; --line:#1D2942;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.78;font-size:16px;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:var(--steel)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:880px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.2px}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(145deg,#25344E,#111A2B);border:1px solid rgba(127,178,229,.45);color:#7FB2E5;font-size:12px;font-weight:800}
+.brand .bt{font-size:16px}
+.nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:#B9C7DB;text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 9px;border-radius:7px;white-space:nowrap}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav a[aria-current="page"]{color:#0F172A;background:#7FB2E5}
+.tbtn{flex:0 0 auto;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:transparent;color:#DCE7F5;font-size:15px;line-height:1;cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:22px 18px 56px}
+.crumb{font-size:12.5px;color:var(--mut);margin:0 0 14px}
+.crumb a{color:var(--mut);text-decoration:none}
+.crumb a:hover{color:var(--steel)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:26px 24px 28px;box-shadow:var(--shadow)}
+.kicker{margin:0 0 6px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);font-weight:800}
+h1{margin:0 0 10px;font-size:25px;line-height:1.42;letter-spacing:-.4px}
+.lead{margin:0 0 12px;font-size:15.5px;color:var(--mut)}
+.meta{margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+h2{margin:34px 0 10px;font-size:18px;letter-spacing:-.3px;line-height:1.45;
+  padding-left:11px;border-left:4px solid var(--steel)}
+h3{margin:22px 0 6px;font-size:15.5px;color:var(--fg)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+li>b, p>b{color:var(--fg)}
+.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px;display:block;overflow-x:auto}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+.tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
+.tb tr:nth-child(even) td{background:var(--code)}
+.tb code{white-space:nowrap}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.8px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note,.warn{border-radius:10px;padding:13px 15px;margin:16px 0;font-size:14.3px}
+.note{background:var(--steelbg);border:1px solid var(--bd)}
+.warn{background:var(--amberbg);border:1px solid rgba(169,106,17,.35)}
+html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .warn{border-color:rgba(242,178,74,.35)}}
+.note b,.warn b{display:block;margin-bottom:3px;font-size:12.5px;letter-spacing:.04em}
+.warn b{color:var(--amber)}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:34px;margin:11px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:23px;height:23px;border-radius:50%;
+  background:var(--steelbg);border:1px solid var(--bd);color:var(--steel);font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.chk{list-style:none;padding-left:0}
+.chk>li{position:relative;padding-left:26px}
+.chk>li::before{content:"□";position:absolute;left:2px;top:0;color:var(--steel);font-weight:800}
+.rel{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.rel h2{margin-top:0;border-left:0;padding-left:0;font-size:15.5px}
+.rel ul{list-style:none;padding-left:0}
+.rel li{margin:8px 0}
+.rel a{display:block;text-decoration:none;color:var(--fg);font-weight:600;font-size:14.3px;
+  background:var(--code);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.rel a:hover{border-color:var(--steel)}
+.rel a span{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:2px}
+.disclaimer{margin:26px 0 0;padding:12px 14px;border:1px dashed var(--bd);border-radius:9px;
+  font-size:12.5px;color:var(--mut);line-height:1.65}
+.cta{text-align:center;margin:22px 0 0}
+.cta a{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;
+  padding:13px 22px;border-radius:10px;border:1px solid var(--navy)}
+.cta a b{color:#7FB2E5}
+.foot{border-top:1px solid var(--bd);background:var(--card)}
+.foot-in{max-width:880px;margin:0 auto;padding:22px 18px 34px;font-size:12.5px;color:var(--mut)}
+.fnav{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;padding:0;list-style:none}
+.fnav a{color:var(--mut);text-decoration:none;font-weight:600}
+.fnav a:hover{color:var(--steel)}
+.foot p{margin:6px 0}
+/* guide index */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+@media (max-width:660px){.grid{grid-template-columns:1fr}}
+.grid a{display:block;height:100%;text-decoration:none;color:var(--fg);background:var(--card);
+  border:1px solid var(--bd);border-radius:11px;padding:14px 15px}
+.grid a:hover{border-color:var(--steel)}
+.grid .no{font-size:11px;font-weight:800;color:var(--steel);letter-spacing:.1em}
+.grid b{display:block;margin:4px 0 4px;font-size:14.6px;line-height:1.45}
+.grid span{display:block;font-size:12.6px;color:var(--mut);line-height:1.6}
+/* about */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0;padding:0;list-style:none}
+@media (min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats li{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.stats b{display:block;font-size:17px;color:var(--steel);line-height:1.3}
+.stats span{font-size:12px;color:var(--mut)}
+.chan{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chan a{display:inline-block;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--fg);
+  border:1px solid var(--bd);background:var(--code);border-radius:9px;padding:9px 13px}
+.chan a:hover{border-color:var(--steel)}
+.mail{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "리프팅축(가변축) 안 올라감·안 내려감 원인과 LACV·압력스위치 점검",
+  "description": "리프팅축이 안 올라가거나 안 내려갈 때 헤드와 샤시를 30초에 가르는 법, LACV·압력스위치·솔레노이드 점검, TEBS-E 스위치 레벨과 15핀 12번 축리프트 신호, 배기 막힘과 잔압 확인 순서.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "url": "https://chassislab.kr/guide/lifting-axle-malfunction.html",
+  "author": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "샤시랩 기술 가이드"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="mark">샤시</span><span class="bt">샤시랩</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/guide/" aria-current="page">기술 가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+    </nav>
+    <button class="tbtn" type="button" id="themeBtn" aria-label="라이트·다크 전환" title="라이트·다크 전환">◐</button>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/guide/">기술 가이드</a> › <span>리프팅축</span></nav>
+  <article class="card">
+    <p class="kicker">GUIDE 06 · 에어서스·리프팅</p>
+    <h1>리프팅축(가변축) 안 올라감·안 내려감 원인과 LACV·압력스위치 점검</h1>
+    <p class="lead">리프팅축은 밸브보다 신호가 먼저입니다. 다른 헤드에서 되는지로 샤시와 트랙터를 가르고, LACV·압력스위치·배기 순으로 좁히는 순서를 정리했습니다.</p>
+    <p class="meta">현장 실무 정리 (2026.12 기준) · 읽는 시간 약 8분 · 샤시랩 기술 아카이브</p>
+    <h2>1. 먼저 헤드와 샤시를 가른다 (30초)</h2>
+    <p>리프팅축은 샤시에 달린 밸브가 움직이지만, <b>움직이라는 신호는 트랙터(헤드)에서 옵니다</b>. 그래서 버튼이 안 먹을 때 샤시 밸브부터 갈면 절반은 헛수고가 됩니다. 가장 빠른 판별은 다른 헤드에 물려 보는 것입니다.</p>
+    <ul>
+      <li><b>다른 헤드에서는 된다</b> — 샤시 밸브·파라미터는 정상입니다. 헤드의 스위치 신호 방식(접지/24V), 15핀 12번(축 리프트), 계기판 표시 사양을 봅니다.</li>
+      <li><b>어느 헤드에서도 안 된다</b> — 샤시 쪽입니다. 전원·스위치·솔레노이드·밸브 순으로 내려갑니다.</li>
+      <li><b>한쪽만 안 된다</b> — 그쪽 에어백·호스·높이센서 링크 문제일 가능성이 큽니다.</li>
+    </ul>
+    <p>신호가 어느 길로 오는지도 차종마다 다릅니다. 유럽계는 ISO 7638의 전원과 EBS 파라미터를 쓰고, 국산 헤드는 15핀 12번과 차체 버튼(GIO) 배선을 쓰는 경우가 많습니다. 구형 24N 방식도 남아 있습니다.</p>
+
+    <h2>2. 증상별로 갈래를 나눈다</h2>
+    <table class="tb">
+      <thead><tr><th>증상</th><th>가장 흔한 원인</th><th>먼저 볼 것</th></tr></thead>
+      <tbody>
+        <tr><td>버튼을 눌러도 아예 무반응</td><td>퓨즈·스위치 전원·솔레노이드 배선</td><td>버튼 램프가 들어오는지 → 솔레노이드에 24V가 오는지</td></tr>
+        <tr><td>올라가다 멈춘다</td><td>공급 압력 부족, 벨로우 누기</td><td>시스템 압력 8bar, 리프트 에어라인 비눗물</td></tr>
+        <tr><td>내려오지 않는다</td><td>밸브 배기구 막힘·잔압</td><td>배기구 이물질, 압력 뺀 뒤 수동 배기</td></tr>
+        <tr><td>한쪽만 안 된다</td><td>그쪽 에어백·호스·높이센서</td><td>좌우 에어백 높이 비교, 높이센서 링크</td></tr>
+        <tr><td>주행 중 저절로 오르내린다</td><td>높이센서 신호, 파라미터, 스위치 레벨</td><td>센서 링크 유격, ECU의 스위치 레벨 설정</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. LACV(리프팅축 제어 밸브) 점검</h2>
+    <p>리프팅축 공기를 넣고 빼는 밸브를 현장에서 흔히 LACV라 부릅니다. 이 밸브는 ① 들어오는 공급 압력, ② ECU에서 오는 전기 신호, ③ 배기 통로 세 가지가 모두 살아 있어야 동작합니다. 어느 하나만 막혀도 증상이 나타납니다.</p>
+    <ol class="steps">
+      <li><b>공급 압력을 봅니다.</b> 시스템 압력이 8bar 이상인지 게이지로 확인합니다. 압력이 낮으면 버튼을 계속 눌러도 올라가지 않습니다.</li>
+      <li><b>솔레노이드 전원을 잽니다.</b> 버튼을 누른 상태에서 밸브 커넥터에 24V가 오는지 봅니다. 오는데 안 움직이면 코일 저항을 재어 단선·단락을 확인합니다.</li>
+      <li><b>배기구를 봅니다.</b> 내려오지 않을 때는 배기구가 흙·얼음·이물질로 막혔는지 확인합니다. 공기를 뺀 뒤 청소하고 다시 시험합니다.</li>
+      <li><b>에어라인을 봅니다.</b> 밸브에서 에어백까지 호스 접합부에 비눗물을 뿌립니다. 올라가다 멈추는 증상은 대개 여기입니다.</li>
+      <li><b>밸브 교체 판단.</b> 전원·압력·배기·라인이 모두 정상인데 동작이 없으면 밸브 어셈블리 교체입니다. 내부 분해는 하지 않습니다.</li>
+    </ol>
+
+    <h2>4. 압력스위치와 높이센서</h2>
+    <p>리프팅축 계통에는 축의 공기압이 일정 수준에 도달했는지 알려 주는 <b>압력스위치</b>가 붙는 경우가 있습니다. 스위치가 붙어 있지 않은 상태로 판단하면 ECU가 상승을 중단하거나, 반대로 계속 공기를 넣으려 합니다. 스위치 신호가 이상하면 진단기에서 상태가 바뀌는지(공기를 넣고 뺄 때) 확인합니다.</p>
+    <p><b>높이센서</b>는 차고를 읽어 리프팅·레벨링을 판단합니다. 링크가 휘었거나 볼트가 풀리면 차고 값이 틀어져 한쪽만 움직이거나 계속 오르내립니다. 링크의 유격과 볼트 조임을 눈으로 확인하는 것만으로도 많은 사례가 잡힙니다.</p>
+
+    <h2>5. TEBS-E 파라미터에서 자주 걸리는 항목</h2>
+    <p>밸브와 배선이 정상인데 동작이 어긋나면 파라미터입니다. TEBS-E 진단기의 리프팅축 관련 설정에서 현장에서 자주 문제가 되는 항목은 다음과 같습니다.</p>
+    <ul>
+      <li><b>상승 허용 속도</b> — 0(정지 상태에서만) 또는 10~20km/h. 헤드마다 이 값이 다르면 "어떤 차에서는 되고 어떤 차에서는 안 되는" 증상이 생깁니다.</li>
+      <li><b>파킹 중 상승 중단</b> — 주차 브레이크가 걸리면 상승을 멈추도록 설정된 차가 있습니다.</li>
+      <li><b>시동 OFF 시 자동 하강</b> — 설정에 따라 시동을 끄면 축이 내려갑니다. 고장으로 오해하기 쉬운 정상 동작입니다.</li>
+      <li><b>스위치 레벨 검출</b> — Ground and +24V로 두고 다이오드를 쓰는 설정이 있습니다. 접지 방식 스위치와 24V 방식 스위치가 섞이면 동작이 안 됩니다.</li>
+      <li><b>요요 방지(힐팅)</b> — 압력 차이 Δ≥1.0bar 조건이 걸려 있어, 그보다 작은 변화에는 반응하지 않습니다.</li>
+    </ul>
+    <p>파라미터는 차종·축 구성에 맞춰 넣어야 합니다. 임의로 바꾸면 제동·차고에 영향을 주므로, 진단기로 백업한 뒤 변경하고 변경 이력을 남깁니다.</p>
+    <div class="warn"><b>안전</b>
+    리프팅축 아래에 손이나 머리를 넣고 동작을 확인하지 않습니다. 반드시 고임목을 확보하고, 가능하면 리프트 조작은 다른 사람이 하도록 합니다. 한쪽만 올린 채 주행하면 축과 프레임이 틀어집니다.</div>
+
+    <h2>6. 기록과 다음 단계</h2>
+    <p>어느 헤드에서 되고 안 되었는지, 버튼 램프가 들어왔는지, 솔레노이드 전압과 코일 저항, 시스템 압력, 배기 상태를 적어 둡니다. 이 다섯 줄이면 다음 정비에서 같은 시행착오를 반복하지 않습니다. 에어 계통 전반이 의심되면 <a href="/guide/air-leak-check.html">에어 누기 진단</a>을, ECU 파라미터와 코드는 <a href="/guide/wabco-tebs-e-codes.html">TEBS-E 고장코드</a>를 함께 보십시오.</p>
+    <div class="rel">
+      <h2>관련 가이드</h2>
+      <ul>
+        <li><a href="/guide/wabco-tebs-e-codes.html">WABCO TEBS-E 자주 뜨는 고장코드와 황색·적색 경고등 판별 순서<span>WABCO TEBS-E 고장코드 · GUIDE 01</span></a></li>
+        <li><a href="/guide/air-leak-check.html">트레일러 에어 누기 5분 구역별 진단과 글래드핸드·릴레이밸브 점검<span>에어 누기 진단 · GUIDE 04</span></a></li>
+        <li><a href="/guide/knorr-haldex-tebs.html">Knorr TEBS vs Haldex EB+ vs WABCO TEBS-E 현장 비교와 호환 주의점<span>TEBS 3사 비교 · GUIDE 10</span></a></li>
+      </ul>
+    </div>
+    <p class="disclaimer">이 글의 수치와 판정 기준은 현장 참고치입니다. 차종·축 형번·부품 세대에 따라 값이 다르므로 작업 전 차량 명판과 제조사·부품사 매뉴얼을 확인하십시오. 제동·에어 계통의 분해와 교체는 장비와 안전 규정이 갖춰진 곳에서 진행해야 합니다.</p>
+  </article>
+  <div class="cta"><a href="/">샤시랩 자가진단 앱 열기 <b>→</b></a></div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <ul class="fnav">
+      <li><a href="/">홈</a></li>
+      <li><a href="/guide/">기술 가이드</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/contact.html">문의</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+    </ul>
+    <p>샤시랩(Chassis Lab) — 트레일러·컨테이너 샤시 정비 필드 노트. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다.</p>
+    <p>© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('cl.theme');
+    if(s==='light'||s==='dark') document.documentElement.setAttribute('data-theme',s);
+  }catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{ localStorage.setItem('cl.theme',next); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
