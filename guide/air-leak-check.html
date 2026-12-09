@@ -83,8 +83,9 @@ p{margin:10px 0}
 ul,ol{margin:10px 0;padding-left:22px}
 li{margin:5px 0}
 li>b, p>b{color:var(--fg)}
-.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px;display:block;overflow-x:auto}
-.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+.tbwrap{width:100%;overflow-x:auto;margin:14px 0}
+.tb{width:100%;border-collapse:collapse;font-size:13.8px}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
 .tb tr:nth-child(even) td{background:var(--code)}
 .tb code{white-space:nowrap}
@@ -195,14 +196,14 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
     <p class="meta">현장 실무 정리 (2026.12 기준) · 읽는 시간 약 8분 · 샤시랩 기술 아카이브</p>
     <h2>1. 판정 기준을 먼저 정한다</h2>
     <p>"에어가 새는 것 같다"는 말은 판정이 아닙니다. 기준을 정해 놓고 재야 합니다. 현장에서 쓰는 방법은 <b>8bar 근처까지 채우고 시동을 끈 뒤 10분을 세는 것</b>입니다.</p>
-    <table class="tb">
+    <div class="tbwrap"><table class="tb">
       <thead><tr><th>10분 강하</th><th>분당 누기율</th><th>판정</th><th>조치</th></tr></thead>
       <tbody>
         <tr><td>0.2bar 이하</td><td>0.02bar/min 이하</td><td>PASS(양호)</td><td>정상 범위. 다음 정기 점검까지 운행 가능</td></tr>
         <tr><td>0.2 ~ 5bar</td><td>0.02 ~ 0.5bar/min</td><td>WARNING(미세 누기)</td><td>비눗물로 위치 확인. 1시간에 2bar 넘게 떨어지면 운행을 미룸</td></tr>
         <tr><td>5bar 이상</td><td>0.5bar/min 이상</td><td>FAIL(큰 누기)</td><td>커플링·릴레이밸브 배기구 즉시 확인. 압이 안 차면 운행 금지</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p>게이지 눈금이 0.01bar 단위까지 읽히지 않는 차라면, <b>1분에 0.1bar 이내</b>를 정상 범위로 보는 현장 기준도 함께 씁니다. 중요한 것은 <b>같은 조건에서 여러 번 재는 것</b>입니다. 주차 브레이크를 건 상태와 푼 상태를 나눠 재면 챔버·릴레이밸브 쪽 누기인지 라인 쪽인지 갈립니다.</p>
 
     <h2>2. 5분 구역 진단 — 앞에서 뒤로</h2>

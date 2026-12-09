@@ -83,8 +83,9 @@ p{margin:10px 0}
 ul,ol{margin:10px 0;padding-left:22px}
 li{margin:5px 0}
 li>b, p>b{color:var(--fg)}
-.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px;display:block;overflow-x:auto}
-.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+.tbwrap{width:100%;overflow-x:auto;margin:14px 0}
+.tb{width:100%;border-collapse:collapse;font-size:13.8px}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
 .tb tr:nth-child(even) td{background:var(--code)}
 .tb code{white-space:nowrap}
@@ -195,7 +196,7 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
     <p class="meta">현장 실무 정리 (2026.12 기준) · 읽는 시간 약 8분 · 샤시랩 기술 아카이브</p>
     <h2>1. 라이닝은 '남은 두께'보다 '리벳'이 먼저다</h2>
     <p>브레이크 라이닝은 서서히 닳지만, 위험은 마지막에 급격히 커집니다. 리벳 머리가 드럼에 닿는 순간부터 드럼이 깎이고, 그때부터 제동력이 밀리면서 드럼까지 교체 범위가 됩니다. 그래서 판정 기준은 "얼마나 남았나"가 아니라 <b>"리벳까지 얼마나 남았나"</b>입니다.</p>
-    <table class="tb">
+    <div class="tbwrap"><table class="tb">
       <thead><tr><th>항목</th><th>기준</th></tr></thead>
       <tbody>
         <tr><td>라이닝 잔량</td><td>3~4mm 이하이면 교체. 리벳이 드럼에 닿기 전에 교체해야 합니다.</td></tr>
@@ -203,7 +204,7 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
         <tr><td>드럼 내경</td><td>교체 시 규정 한계와 비교. 한계를 넘었으면 드럼도 교체</td></tr>
         <tr><td>편마모</td><td>같은 축 좌우 두께 차가 크면 슬랙·캠·부싱까지 확인</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p>점검창이 없는 차는 드럼을 들어내야 합니다. 들어낸 김에 드럼 내경을 재고, 좌우를 함께 봅니다. 한쪽만 새로 갈면 제동이 한쪽으로 쏠려 검사에서 편차로 걸립니다.</p>
 
     <h2>2. 오일 한 방울이 라이닝을 끝낸다</h2>

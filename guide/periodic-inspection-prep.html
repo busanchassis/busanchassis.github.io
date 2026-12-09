@@ -83,8 +83,9 @@ p{margin:10px 0}
 ul,ol{margin:10px 0;padding-left:22px}
 li{margin:5px 0}
 li>b, p>b{color:var(--fg)}
-.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px;display:block;overflow-x:auto}
-.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+.tbwrap{width:100%;overflow-x:auto;margin:14px 0}
+.tb{width:100%;border-collapse:collapse;font-size:13.8px}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
 .tb tr:nth-child(even) td{background:var(--code)}
 .tb code{white-space:nowrap}
@@ -195,7 +196,7 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
     <p class="meta">현장 실무 정리 (2026.12 기준) · 읽는 시간 약 7분 · 샤시랩 기술 아카이브</p>
     <h2>1. 기준을 숫자로 외운다</h2>
     <p>정기검사에서 떨어지는 이유는 생각보다 좁습니다. 제동, 등화, 타이어, 연결장치. 이 네 가지를 숫자로 맞춰 가면 대부분 한 번에 통과합니다. 아래는 트레일러·샤시에서 자주 문제가 되는 기준입니다.</p>
-    <table class="tb">
+    <div class="tbwrap"><table class="tb">
       <thead><tr><th>항목</th><th>기준</th></tr></thead>
       <tbody>
         <tr><td>주제동 제동력</td><td>모든 축 합계가 공차중량의 50% 이상</td></tr>
@@ -207,7 +208,7 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
         <tr><td>등화·반사</td><td>점등·등광색·설치상태 · 반사기·반사띠</td></tr>
         <tr><td>연결장치</td><td>커플러·킹핀 변형 없음, 공기라인 분리 시 자동 정지·주차·비상 제동 작동</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p>숫자 중에서 실제로 가장 많이 걸리는 것은 <b>좌우 편차 8%</b>와 <b>타이어 1.6mm</b>입니다. 이 둘은 검사장 가서 고칠 수 없으므로 미리 봐야 합니다.</p>
 
     <h2>2. 제동 — 편차는 조정에서 갈린다</h2>

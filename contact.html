@@ -83,8 +83,9 @@ p{margin:10px 0}
 ul,ol{margin:10px 0;padding-left:22px}
 li{margin:5px 0}
 li>b, p>b{color:var(--fg)}
-.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px;display:block;overflow-x:auto}
-.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+.tbwrap{width:100%;overflow-x:auto;margin:14px 0}
+.tb{width:100%;border-collapse:collapse;font-size:13.8px}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
 .tb tr:nth-child(even) td{background:var(--code)}
 .tb code{white-space:nowrap}
@@ -169,14 +170,14 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
     <p class="meta">운영: 샤시랩 · 회신은 순차적으로 드립니다</p>
 
     <h2>1. 문의·제보 창구</h2>
-    <table class="tb">
+    <div class="tbwrap"><table class="tb">
       <thead><tr><th>용도</th><th>보내실 곳</th></tr></thead>
       <tbody>
         <tr><td>고장코드·수치·품번 오류 제보, 자료 추가 건의</td><td><a href="https://docs.google.com/forms/d/e/1FAIpQLScFIQ01MENrpjKMVsi1s_IQI7Vy4_E4YS-WjJu2g08nc-HJDA/viewform" target="_blank" rel="noopener">구글 폼으로 제보하기 →</a></td></tr>
         <tr><td>일반 문의, 제휴·자료 사용 문의</td><td><a class="mail" href="mailto:nsj5199@gmail.com">nsj5199@gmail.com</a></td></tr>
         <tr><td>작업 사진·영상으로 보는 현장 이야기</td><td><a href="https://blog.naver.com/flea_farm" target="_blank" rel="noopener noreferrer">네이버 블로그</a> · <a href="https://www.youtube.com/@chassislab_kr" target="_blank" rel="noopener noreferrer">유튜브</a></td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p>폼과 이메일 중 편한 쪽으로 보내 주십시오. 폼은 항목이 정해져 있어 제보 내용을 빠뜨리지 않고 정리하기 좋고, 이메일은 사진·파일을 함께 보내기 좋습니다.</p>
 
     <h2>2. 제보할 때 적어 주시면 좋은 것</h2>

@@ -83,8 +83,9 @@ p{margin:10px 0}
 ul,ol{margin:10px 0;padding-left:22px}
 li{margin:5px 0}
 li>b, p>b{color:var(--fg)}
-.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px;display:block;overflow-x:auto}
-.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+.tbwrap{width:100%;overflow-x:auto;margin:14px 0}
+.tb{width:100%;border-collapse:collapse;font-size:13.8px}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
 .tb tr:nth-child(even) td{background:var(--code)}
 .tb code{white-space:nowrap}
@@ -195,7 +196,7 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
     <p class="meta">현장 실무 정리 (2026.12 기준) · 읽는 시간 약 8분 · 샤시랩 기술 아카이브</p>
     <h2>1. 핀 배열과 측정값을 먼저 외운다</h2>
     <p>ISO 7638 7핀은 트랙터와 트레일러 사이에서 제동 전원·경고등·CAN이 지나가는 커넥터입니다. EBS 고장으로 진단기를 물렸는데 코드가 애매할 때, 실제로는 이 커넥터에서 끝나는 경우가 적지 않습니다.</p>
-    <table class="tb">
+    <div class="tbwrap"><table class="tb">
       <thead><tr><th>핀</th><th>전선</th><th>기능</th><th>측정</th></tr></thead>
       <tbody>
         <tr><td>1</td><td>적색 4mm²</td><td>+24V 상시 전원 · 밸브·솔레노이드(30)</td><td>1–4번 사이 26V 내외</td></tr>
@@ -206,7 +207,7 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
         <tr><td>6</td><td>백록 1.5mm²</td><td>CAN High(ISO 11992-2)</td><td>7번과 쌍</td></tr>
         <tr><td>7</td><td>백갈 1.5mm²</td><td>CAN Low(ISO 11992-2)</td><td>6번과 쌍</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p>전원이 두 갈래인 이유가 있습니다. 1번은 밸브처럼 큰 전류가 순간적으로 드는 쪽, 2번은 ECU 전자부입니다. 접지도 3번과 4번이 나뉩니다. 이 구분을 무시하고 한쪽만 재면 "전압은 있는데 왜 동작이 안 하지" 하는 상황에 갇힙니다.</p>
 
     <h2>2. 전압만 보지 말고 부하를 건다</h2>
@@ -242,7 +243,7 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
     <p>7638 전원이 끊기면 TEBS-E는 브레이크등(24N) 전원으로 ECU를 살립니다. 이 상태에서는 LSV 제동 배분과 제한된 ABS만 동작하고 RSS·ECAS·GIO는 꺼집니다. 증상은 <b>브레이크를 밟을 때만 경고등이 살아나고, 리프팅·ECAS가 안 움직이는</b> 모습입니다. 등화 계통 고장을 먼저 고쳐야 하고, 그 전에는 야간·장거리 운행을 미룹니다. 제동등 회로(24N 4번) 퓨즈도 함께 봅니다.</p>
 
     <h2>6. 진단 순서 요약</h2>
-    <table class="tb">
+    <div class="tbwrap"><table class="tb">
       <thead><tr><th>단계</th><th>확인</th><th>결과로 갈리는 것</th></tr></thead>
       <tbody>
         <tr><td>1</td><td>다른 트랙터에 물려 보기</td><td>샤시 문제인지 트랙터 문제인지</td></tr>
@@ -252,7 +253,7 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
         <tr><td>5</td><td>6·7번 CAN과 5핀 케이블 여부</td><td>통신 두절</td></tr>
         <tr><td>6</td><td>10km/h 100m 주행</td><td>저장 고장과 활성 고장</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <div class="warn"><b>주의</b>
     24V가 실린 커넥터를 분리할 때는 배터리 음극을 먼저 뗍니다. 더 큰 용량의 퓨즈로 버티지 않고, 개조한 5핀 케이블로 통신 문제를 덮지 않습니다. ECU 교체 판단은 진단기로 코드를 확인한 뒤에 합니다.</div>
     <p>여기까지 해도 코드가 남으면 ECU·밸브 진단으로 넘어갑니다. 코드 해석은 <a href="/guide/wabco-tebs-e-codes.html">TEBS-E 고장코드</a>, 제품별 차이는 <a href="/guide/knorr-haldex-tebs.html">TEBS 3사 비교</a>에 정리했습니다.</p>

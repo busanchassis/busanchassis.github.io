@@ -83,8 +83,9 @@ p{margin:10px 0}
 ul,ol{margin:10px 0;padding-left:22px}
 li{margin:5px 0}
 li>b, p>b{color:var(--fg)}
-.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px;display:block;overflow-x:auto}
-.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+.tbwrap{width:100%;overflow-x:auto;margin:14px 0}
+.tb{width:100%;border-collapse:collapse;font-size:13.8px}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
 .tb tr:nth-child(even) td{background:var(--code)}
 .tb code{white-space:nowrap}
@@ -208,7 +209,7 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
 
     <h2>3. 커넥터를 바퀴별로 구분하는 법</h2>
     <p>할당 작업에서 가장 많은 실수가 커넥터를 바꿔 꽂는 것입니다. ECU 본체에 붙은 커넥터는 보통 1~4번으로 표기되지만, 차량 하네스 쪽 라벨이 지워졌거나 임의로 재결선된 차도 적지 않습니다.</p>
-    <table class="tb">
+    <div class="tbwrap"><table class="tb">
       <thead><tr><th>확인 방법</th><th>요령</th></tr></thead>
       <tbody>
         <tr><td>하네스 라벨</td><td>제작사 라벨의 축·좌우 표기를 우선 신뢰합니다. 지워졌으면 다른 방법으로 교차 확인합니다.</td></tr>
@@ -216,7 +217,7 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
         <tr><td>센서 저항 측정</td><td>각 커넥터에서 센서 코일 저항을 재어 서로 다른 값을 표로 적어 둡니다. 같은 값이 나오면 바퀴를 하나씩 흔들어 신호 변화를 봅니다.</td></tr>
         <tr><td>바퀴 회전 시험</td><td>진단기로 각 바퀴 속도를 보면서 해당 바퀴만 돌립니다. 값이 변하는 커넥터가 그 바퀴입니다.</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p>가장 확실한 것은 마지막 방법입니다. 진단기의 휠스피드 표시를 띄워 두고 바퀴를 하나씩 손으로 돌리면, 어느 커넥터가 어느 바퀴인지 표에 적을 수 있습니다. 이 표를 작업 일지에 남기면 다음 사람이 같은 고생을 하지 않습니다.</p>
 
     <h2>4. 할당 순서</h2>

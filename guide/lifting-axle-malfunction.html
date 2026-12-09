@@ -83,8 +83,9 @@ p{margin:10px 0}
 ul,ol{margin:10px 0;padding-left:22px}
 li{margin:5px 0}
 li>b, p>b{color:var(--fg)}
-.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px;display:block;overflow-x:auto}
-.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+.tbwrap{width:100%;overflow-x:auto;margin:14px 0}
+.tb{width:100%;border-collapse:collapse;font-size:13.8px}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
 .tb tr:nth-child(even) td{background:var(--code)}
 .tb code{white-space:nowrap}
@@ -203,7 +204,7 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
     <p>신호가 어느 길로 오는지도 차종마다 다릅니다. 유럽계는 ISO 7638의 전원과 EBS 파라미터를 쓰고, 국산 헤드는 15핀 12번과 차체 버튼(GIO) 배선을 쓰는 경우가 많습니다. 구형 24N 방식도 남아 있습니다.</p>
 
     <h2>2. 증상별로 갈래를 나눈다</h2>
-    <table class="tb">
+    <div class="tbwrap"><table class="tb">
       <thead><tr><th>증상</th><th>가장 흔한 원인</th><th>먼저 볼 것</th></tr></thead>
       <tbody>
         <tr><td>버튼을 눌러도 아예 무반응</td><td>퓨즈·스위치 전원·솔레노이드 배선</td><td>버튼 램프가 들어오는지 → 솔레노이드에 24V가 오는지</td></tr>
@@ -212,7 +213,7 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
         <tr><td>한쪽만 안 된다</td><td>그쪽 에어백·호스·높이센서</td><td>좌우 에어백 높이 비교, 높이센서 링크</td></tr>
         <tr><td>주행 중 저절로 오르내린다</td><td>높이센서 신호, 파라미터, 스위치 레벨</td><td>센서 링크 유격, ECU의 스위치 레벨 설정</td></tr>
       </tbody>
-    </table>
+    </table></div>
 
     <h2>3. LACV(리프팅축 제어 밸브) 점검</h2>
     <p>리프팅축 공기를 넣고 빼는 밸브를 현장에서 흔히 LACV라 부릅니다. 이 밸브는 ① 들어오는 공급 압력, ② ECU에서 오는 전기 신호, ③ 배기 통로 세 가지가 모두 살아 있어야 동작합니다. 어느 하나만 막혀도 증상이 나타납니다.</p>

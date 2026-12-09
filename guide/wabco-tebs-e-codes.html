@@ -83,8 +83,9 @@ p{margin:10px 0}
 ul,ol{margin:10px 0;padding-left:22px}
 li{margin:5px 0}
 li>b, p>b{color:var(--fg)}
-.tb{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.8px;display:block;overflow-x:auto}
-.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+.tbwrap{width:100%;overflow-x:auto;margin:14px 0}
+.tb{width:100%;border-collapse:collapse;font-size:13.8px}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
 .tb tr:nth-child(even) td{background:var(--code)}
 .tb code{white-space:nowrap}
@@ -195,14 +196,14 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
     <p class="meta">현장 실무 정리 (2026.12 기준) · 읽는 시간 약 8분 · 샤시랩 기술 아카이브</p>
     <h2>1. 경고등은 색으로 먼저 가른다</h2>
     <p>EBS 경고등이 들어왔을 때 가장 먼저 볼 것은 코드가 아니라 색입니다. 같은 램프라도 적색과 황색은 뜻이 다르고, 그 자리에서 멈춰야 하는지 판단이 갈립니다.</p>
-    <table class="tb">
+    <div class="tbwrap"><table class="tb">
       <thead><tr><th>램프</th><th>뜻</th><th>현장 판단</th></tr></thead>
       <tbody>
         <tr><td>적색</td><td>제동 압력 부족 또는 EBS 중대 고장</td><td>안전한 곳에 즉시 정차. 고속도로에서는 갓길 견인을 요청합니다. 계속 주행하면 제동거리가 늘고 한쪽 제동이 죽을 수 있습니다.</td></tr>
         <tr><td>황색</td><td>ABS·EBS 제어 정지(기본 제동은 남음)</td><td>주행은 가능하지만 ABS가 개입하지 않습니다. 젖은 노면·빈 차에서 특히 조심하고, 가까운 곳에서 원인을 확인합니다.</td></tr>
         <tr><td>황색 점멸</td><td>센서 신호 이상 또는 시스템 자기진단 중</td><td>저속 구간에서만 깜빡이면 톤휠·에어갭을, 주행 내내면 배선·커넥터를 먼저 봅니다.</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p>적색이 들어왔는데 공급 압력 게이지가 8bar 이상이라면 압력 문제가 아니라 ECU가 중대 고장을 잡은 경우입니다. 이때도 주행하지 않고 정차한 상태에서 확인합니다. 압력이 6.5~8.5bar 범위를 벗어나면 에어라인·커플링부터 보십시오.</p>
 
     <h2>2. 소등 속도로 '지금 고장'과 '저장 고장'을 가른다</h2>
@@ -216,7 +217,7 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
 
     <h2>3. 코드는 SPN과 FMI로 나눠 읽는다</h2>
     <p>TEBS-E 코드는 대개 <code>SPN ㅇㅇㅇ / FMI ㅇ</code> 형태로 나옵니다. SPN은 <b>어느 부품인가</b>, FMI는 <b>어떤 형태로 고장 났는가</b>입니다. 이 둘을 나눠 읽으면 "휠센서"라는 부품명보다 훨씬 정확한 판단이 됩니다.</p>
-    <table class="tb">
+    <div class="tbwrap"><table class="tb">
       <thead><tr><th>FMI</th><th>의미</th><th>먼저 볼 것</th></tr></thead>
       <tbody>
         <tr><td>3</td><td>전압이 정상보다 높음(단락)</td><td>배선 단락, 충전전압 이상</td></tr>
@@ -225,7 +226,7 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
         <tr><td>7</td><td>기계 계통이 응답하지 않음</td><td>에어갭, 허브 유격, 톤휠 편심, 밸브 걸림</td></tr>
         <tr><td>12</td><td>부품 자체 고장</td><td>ECU·밸브 내부 불량 — 교체 판단은 진단기로</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p>현장에서 자주 만나는 조합은 네 갈래입니다. <b>휠스피드 센서</b> 계열은 해당 바퀴의 배선 쓸림·커넥터 이탈·에어갭 순으로, <b>공급 전압</b> 계열(FMI 3·4·5)은 7638 커넥터와 퓨즈·접지 순으로, <b>릴레이밸브·모듈레이터 솔레노이드</b> 계열은 코일 저항과 배기구로, <b>통신</b> 계열은 6·7번 CAN 선으로 들어갑니다. 통신 코드는 <a href="/guide/iso7638-can-troubleshooting.html">ISO 7638 전원·CAN 진단</a>에서 핀별 측정값을 함께 보십시오.</p>
 
     <h2>4. 코드가 서너 개씩 뜰 때 — 부품이 아니라 공통부를 본다</h2>
