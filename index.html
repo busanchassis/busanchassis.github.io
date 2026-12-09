@@ -663,6 +663,9 @@ a.bsubmit{text-align:center;text-decoration:none}
 .fn{margin:0 0 12px;font-size:12px;line-height:1.7;color:#93A6BD;max-width:70ch}
 .fdisc{margin:0 0 16px;padding:9px 11px;border-left:3px solid var(--amber);background:rgba(242,178,74,.07);font-size:12px;line-height:1.65;color:#C6D3E4;max-width:70ch}
 .fdisc b{color:#F2F6FC;font-weight:800}
+.flinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.flink{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #334866;border-radius:6px;background:rgba(255,255,255,.05);color:#E2ECF8;font-size:12.5px;font-weight:700;text-decoration:none;transition:background .15s,border-color .15s}
+.flink:hover{background:rgba(255,255,255,.12);border-color:var(--amber);color:#FFF}
 .mono{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6E829C}
 
 /* ---------- wide ---------- */
@@ -3045,6 +3048,11 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     </div>
     <p class="fn">현장 실무를 위해 정리한 기술 아카이브입니다. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다. 본 자료와 판정 결과는 현장 참고용이며, 실제 정비·운행 판단은 제조사 공식 매뉴얼과 안전 규정을 우선합니다. 제동 계통의 분해·교체는 장비와 규정이 갖춰진 곳에서 하십시오.</p>
     <p class="fdisc"><b>참고용 안내</b> — 본 앱의 정비 절차·수치·부품 이미지는 현장 참고용이며, 실제 작업 전 제조사 매뉴얼과 차량 명판을 반드시 확인하시기 바랍니다.</p>
+    <div class="flinks" aria-label="샤시랩 공식 채널">
+      <a class="flink" href="https://www.youtube.com/@chassislab_kr" target="_blank" rel="noopener noreferrer">▶ 샤시랩 유튜브</a>
+      <a class="flink" href="https://blog.naver.com/flea_farm" target="_blank" rel="noopener noreferrer">📝 샤시랩 네이버 블로그</a>
+      <a class="flink" href="https://bookk.co.kr/bookStore/6b11351570f831da4b166dd2" target="_blank" rel="noopener noreferrer">📘 종이책 보기</a>
+    </div>
     <p class="frep"><a href="https://docs.google.com/forms/d/e/1FAIpQLScFIQ01MENrpjKMVsi1s_IQI7Vy4_E4YS-WjJu2g08nc-HJDA/viewform" target="_blank" rel="noopener">베타 신청 · 고장코드/수치 오류 제보 →</a></p>
     <p class="mono">© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
   </div>
