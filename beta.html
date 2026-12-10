@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>샤시랩 베타 테스터 · 현장 증상 제보 모집 — 컨테이너 샤시 무료 진단 앱</title>
+<meta name="description" content="샤시랩(Chassis Lab) 무료 웹앱 베타 테스터를 모집합니다. 말로 하는 증상 진단, 고장코드·사례 146건, 기초 팁 53건, 표준 품번 108종, 전국 샤시·특장 정비소 210곳, 7핀·15핀·ABS 커넥터 핀 배열까지. 현장에서 겪은 증상과 틀린 정보를 제보해 주십시오.">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://chassislab.kr/beta.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="샤시랩">
+<meta property="og:title" content="샤시랩 베타 테스터 · 현장 증상 제보 모집">
+<meta property="og:description" content="트레일러·컨테이너 샤시를 다루는 기사님·정비사분들을 위한 무료 웹앱입니다. 말로 하는 증상 진단, 고장코드·사례 146건, 표준 품번 108종, 전국 정비소 210곳. 현장 제보를 받습니다.">
+<meta property="og:url" content="https://chassislab.kr/beta.html">
+<meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BP99NBV4GL');
+</script>
+<style>
+:root{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2; --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+    --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+    --code:#0E1727; --line:#1D2942; --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+html[data-theme="light"]{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2;
+}
+html[data-theme="dark"]{
+  --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+  --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+  --code:#0E1727; --line:#1D2942;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.78;font-size:16px;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:var(--steel)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:880px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.2px}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(145deg,#25344E,#111A2B);border:1px solid rgba(127,178,229,.45);color:#7FB2E5;font-size:12px;font-weight:800}
+.brand .bt{font-size:16px}
+.nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:flex-end}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:#B9C7DB;text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 9px;border-radius:7px;white-space:nowrap}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav a[aria-current="page"]{color:#0F172A;background:#7FB2E5}
+.tbtn{flex:0 0 auto;width:32px;height:32px;margin-left:2px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:transparent;color:#DCE7F5;font-size:15px;line-height:1;cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:22px 18px 56px}
+.crumb{font-size:12.5px;color:var(--mut);margin:0 0 14px}
+.crumb a{color:var(--mut);text-decoration:none}
+.crumb a:hover{color:var(--steel)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:26px 24px 28px;box-shadow:var(--shadow)}
+.kicker{margin:0 0 6px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);font-weight:800}
+h1{margin:0 0 10px;font-size:25px;line-height:1.42;letter-spacing:-.4px}
+.lead{margin:0 0 12px;font-size:15.5px;color:var(--mut)}
+.meta{margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+h2{margin:34px 0 10px;font-size:18px;letter-spacing:-.3px;line-height:1.45;
+  padding-left:11px;border-left:4px solid var(--steel)}
+h3{margin:22px 0 6px;font-size:15.5px;color:var(--fg)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+li>b, p>b{color:var(--fg)}
+.note,.warn{border-radius:10px;padding:13px 15px;margin:16px 0;font-size:14.3px}
+.note{background:var(--steelbg);border:1px solid var(--bd)}
+.warn{background:var(--amberbg);border:1px solid rgba(169,106,17,.35)}
+html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .warn{border-color:rgba(242,178,74,.35)}}
+.note b,.warn b{display:block;margin-bottom:3px;font-size:12.5px;letter-spacing:.04em}
+.warn b{color:var(--amber)}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:34px;margin:11px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:23px;height:23px;border-radius:50%;
+  background:var(--steelbg);border:1px solid var(--bd);color:var(--steel);font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.disclaimer{margin:26px 0 0;padding:12px 14px;border:1px dashed var(--bd);border-radius:9px;
+  font-size:12.5px;color:var(--mut);line-height:1.65}
+.cta{text-align:center;margin:26px 0 0}
+.cta a{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;
+  padding:13px 22px;border-radius:10px;border:1px solid var(--navy)}
+.cta a b{color:#7FB2E5}
+.cta .alt{display:block;margin-top:10px;background:transparent;color:var(--steel);border:1px solid var(--bd);font-size:13.5px;padding:11px 18px}
+.foot{border-top:1px solid var(--bd);background:var(--card)}
+.foot-in{max-width:880px;margin:0 auto;padding:22px 18px 34px;font-size:12.5px;color:var(--mut)}
+.fnav{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;padding:0;list-style:none}
+.fnav a{color:var(--mut);text-decoration:none;font-weight:600}
+.fnav a:hover{color:var(--steel)}
+.foot p{margin:6px 0}
+/* beta */
+.join{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.join li{margin:0}
+.join a{display:inline-block;text-decoration:none;font-size:14px;font-weight:700;color:#fff;background:var(--navy);
+  border:1px solid var(--navy);border-radius:10px;padding:12px 18px}
+.join a.ghost{color:var(--steel);background:transparent;border-color:var(--bd)}
+.join a:hover{opacity:.92}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0;padding:0;list-style:none}
+@media (min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats li{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin:0}
+.stats b{display:block;font-size:19px;color:var(--steel);line-height:1.3}
+.stats span{font-size:12px;color:var(--mut)}
+.feats{list-style:none;padding-left:0;margin:14px 0}
+.feats>li{margin:0 0 10px;padding:14px 15px;background:var(--code);border:1px solid var(--line);border-radius:11px}
+.feats>li>b{display:block;margin-bottom:3px;font-size:15px}
+.feats>li>span{display:block;font-size:13.6px;color:var(--mut);line-height:1.68}
+.tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:20px;background:var(--amberbg);
+  border:1px solid rgba(169,106,17,.35);color:var(--amber);font-size:11px;font-weight:800;vertical-align:2px}
+.chan{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chan li{margin:0}
+.chan a{display:inline-block;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--fg);
+  border:1px solid var(--bd);background:var(--code);border-radius:9px;padding:9px 13px}
+.chan a:hover{border-color:var(--steel)}
+.formbox{margin:18px 0 0;padding:18px 16px;border:1px solid var(--line);border-left:4px solid var(--amber);
+  background:var(--steelbg);border-radius:11px;text-align:center}
+.formbox b{display:block;font-size:16px;margin-bottom:4px}
+.formbox p{margin:0 0 12px;font-size:13.4px;color:var(--mut)}
+.formbox a{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;
+  font-size:14.5px;padding:13px 20px;border-radius:10px}
+@media (max-width:460px){
+  .top-in{padding:9px 12px;gap:8px}
+  .brand .bt{font-size:15px}
+  .nav a{font-size:12.6px;padding:5px 7px}
+  .wrap{padding:16px 12px 46px}
+  .card{padding:20px 15px 24px;border-radius:12px}
+  h1{font-size:21px}
+  h2{font-size:16.5px;margin-top:28px}
+  body{font-size:15.4px}
+  .join a{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="mark">샤시</span><span class="bt">샤시랩</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/guide/">기술 가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/beta.html" aria-current="page">베타 모집</a>
+      <a href="/contact.html">문의</a>
+    </nav>
+    <button class="tbtn" type="button" id="themeBtn" aria-label="라이트·다크 전환" title="라이트·다크 전환">◐</button>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <span>베타 테스터 · 현장 제보 모집</span></nav>
+  <article class="card">
+    <p class="kicker">BETA · 현장 증상 제보 모집</p>
+    <h1>샤시랩 베타 테스터 · 현장 증상 제보 모집</h1>
+    <p class="lead">트레일러·컨테이너 샤시를 다루는 기사님과 정비사분들을 위한 <b>무료 웹앱</b>입니다. 회원가입도, 앱 설치도 없이 휴대폰 브라우저에서 바로 열립니다. 지금은 현장에서 써 보시며 <b>틀린 것과 빠진 것</b>을 알려 주실 분을 찾고 있습니다.</p>
+    <ul class="join">
+      <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScFIQ01MENrpjKMVsi1s_IQI7Vy4_E4YS-WjJu2g08nc-HJDA/viewform" target="_blank" rel="noopener noreferrer">베타 참여 신청 · 제보하기 →</a></li>
+      <li><a class="ghost" href="/">앱 먼저 써 보기</a></li>
+    </ul>
+    <p class="meta" style="margin-top:18px">운영: 샤시랩 · 현장 실무 정리 (2026.12 기준) · 무료 공개 · 광고로 운영</p>
+
+    <ul class="stats">
+      <li><b>146건</b><span>고장코드·증상 사례</span></li>
+      <li><b>53건</b><span>기초 팁</span></li>
+      <li><b>108종</b><span>표준 품번</span></li>
+      <li><b>210곳</b><span>전국 정비소</span></li>
+    </ul>
+
+    <h2>지금 이 앱으로 할 수 있는 것</h2>
+    <p>거창한 기능은 없습니다. 차 앞에서 <b>급할 때 바로 꺼내 쓰는 것</b>을 기준으로 만들었습니다.</p>
+    <ul class="feats">
+      <li><b>증상은 한 줄로, 진단은 바로</b><span>“7번핀 경고등이 안 꺼져요”, “에어가 안 차요”, “고속에서 헌팅이 있어요”처럼 말하듯 적으면 원인 1~3순위와 점검 순서, 관련 품번을 보여 줍니다. 앞차(트랙터)와 샤시를 가르는 판별도 함께 나옵니다.</span></li>
+      <li><b>🎤 말로 하는 음성 입력 <span class="tag">NEW</span></b><span>증상 입력창 옆 마이크를 누르고 그냥 말하면, 글로 옮겨 적은 뒤 알아서 진단까지 이어집니다. 장갑을 낀 채로, 차 앞에서 손을 대지 않고 쓸 수 있게 넣었습니다.</span></li>
+      <li><b>고장코드·사례 146건 + 기초 팁 53건</b><span>WABCO TEBS-E의 SPN·FMI, Knorr, Haldex 코드를 한 검색창에서 찾습니다. 코드마다 원인 후보, 확인 순서, 현장에서 하면 안 되는 조치를 함께 적었습니다.</span></li>
+      <li><b>표준 품번 108종 <span class="tag">09 품번 검색</span></b><span>EBS·제동, 에어서스·리프팅, 에어라인·커플링, 등화·전기, 하체·액슬 5계통의 품번을 제조사 카탈로그와 대조해 정리했습니다. 공백·하이픈을 지우고 쳐도 찾아집니다.</span></li>
+      <li><b>전국 샤시·특장 정비소 210곳</b><span>지역·취급 계통으로 찾고 전화·지도로 바로 넘어갑니다. 개인 휴대폰 번호는 싣지 않았습니다. 방문 전 전화 확인을 권합니다.</span></li>
+      <li><b>7핀·15핀·ABS 커넥터 핀 배열 크게 보기</b><span>커넥터 그림을 눌러 크게 띄울 수 있습니다. 손전등 들고 배선 앞에 앉아 있을 때, 숫자가 헷갈릴 때 쓰라고 만들었습니다.</span></li>
+      <li><b>즐겨찾기 · 1클릭 제보</b><span>자주 보는 코드·품번은 즐겨찾기로 모아 둡니다. 진단 결과 맨 아래 <b>제보 버튼</b>을 누르면 방금 찾던 증상이 제보 내용 칸에 그대로 들어간 채로 열립니다.</span></li>
+    </ul>
+
+    <h2>이번에 새로 들어간 것 — 말로 하는 음성 진단</h2>
+    <p>현장에서 가장 번거로운 건 손으로 글자를 치는 일입니다. 장갑을 끼고, 비 오는 날, 어두운 차 밑에서 작은 글씨를 두드리는 건 시간도 걸리고 오타도 납니다.</p>
+    <p>그래서 증상 입력창 옆에 <b>🎤 음성 입력</b>을 달았습니다. 버튼을 누르고 “에어서스가 계속 오르내리고 안 멈춥니다”처럼 평소 말하듯 하시면, 화면에 글로 적히고 이어서 진단 결과까지 나옵니다. 잘못 적힌 부분은 그 자리에서 고쳐 다시 찾으면 됩니다.</p>
+    <p>휴대폰이 마이크 사용을 한 번 물어보면 허용해 주십시오. 바람 소리가 큰 곳에서는 두어 번 다시 말하는 편이 정확합니다. 음성은 브라우저 안에서 글자로 바뀔 뿐, 따로 저장하지 않습니다.</p>
+
+    <h2>베타 테스터가 해 주실 일</h2>
+    <p>잘 만든 부분을 칭찬해 주시는 것보다, <b>현장과 다른 부분</b>을 알려 주시는 쪽이 훨씬 도움이 됩니다.</p>
+    <ul>
+      <li><b>증상이 안 잡히는 경우</b> — 앱에 없는 증상, 검색해도 안 나오는 표현, 엉뚱한 결과가 나온 경우. 쓰신 말 그대로 적어 주시면 그 표현을 앱에 등록합니다.</li>
+      <li><b>수치·고장코드가 다른 경우</b> — 차종·연식과 함께 알려 주시면 매뉴얼과 다시 대조합니다.</li>
+      <li><b>정비소 정보가 바뀐 경우</b> — 번호·주소·취급 계통이 달라졌으면 알려 주십시오. 확인 후 고칩니다.</li>
+      <li><b>쓰기 불편한 점</b> — 글자가 작다, 버튼이 손에 안 잡힌다 같은 것도 그대로 적어 주시면 됩니다.</li>
+    </ul>
+
+    <h2>베타 참여 혜택</h2>
+    <ul>
+      <li><b>제보가 앱에 먼저 반영됩니다</b> — 제보해 주신 증상·고장코드는 검수 후 앱에 우선 반영합니다. 그동안 앱에 없던 증상도 그때부터 검색됩니다.</li>
+      <li><b>새 기능을 먼저 씁니다</b> — 음성 입력, 핀 배열 확대, 제보 버튼 같은 기능은 베타 기간에 먼저 넣고 고쳐 왔습니다. 다음 기능도 같은 순서로 엽니다.</li>
+      <li><b>의견을 반영해 고칩니다</b> — “이건 순서가 반대다”, “이 수치는 우리 차와 다르다” 같은 지적은 실제로 반영해 왔습니다. 반영된 내용은 사이트와 영상에서 다시 알려 드립니다.</li>
+    </ul>
+    <p>회비나 결제는 없습니다. 베타 기간에도 앱은 무료로 열려 있고, 앞으로도 현장에서 쓰는 기본 기능은 무료로 둘 생각입니다.</p>
+
+    <h2>참여 방법</h2>
+    <ol class="steps">
+      <li><b>앱을 열어 봅니다</b> — <a href="/">chassislab.kr</a>을 휴대폰 브라우저로 열고, 홈 화면에 추가해 두면 신호가 약한 곳에서도 뜹니다.</li>
+      <li><b>현장에서 한 번 써 봅니다</b> — 증상을 한 줄 넣어 보시고, 자주 보는 코드와 품번을 찾아보십시오. 말로 하는 음성 입력도 한 번 눌러 보시면 됩니다.</li>
+      <li><b>다르거나 빠진 것을 알려 주십니다</b> — 아래 <b>구글 폼</b>에 적어 주시거나, 앱의 <b>00 증상 진단</b> 맨 아래 <b>제보 버튼</b>을 누르면 방금 찾던 증상이 채워진 채로 폼이 열립니다. 틀린 부분만 짧게 적어 주셔도 됩니다.</li>
+      <li><b>반영 결과를 확인합니다</b> — 확인해서 고친 내용은 앱에 반영하고, 필요하면 회신 연락처로 답을 드립니다. 연락처는 선택이라 비워 두셔도 제보는 그대로 접수됩니다.</li>
+    </ol>
+
+    <div class="formbox">
+      <b>베타 참여 신청 · 현장 제보</b>
+      <p>구글 폼에서 참여 유형(테스터 신청 / 오류 제보 / 자료 건의)을 고르고 내용을 적어 주십시오. 연락처는 회신이 필요할 때만 쓰고, 비워 두셔도 됩니다.</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScFIQ01MENrpjKMVsi1s_IQI7Vy4_E4YS-WjJu2g08nc-HJDA/viewform" target="_blank" rel="noopener noreferrer">구글 폼 열기 →</a>
+    </div>
+
+    <h2>참고용 안내</h2>
+    <div class="warn"><b>꼭 읽어 주십시오 — 제조사 매뉴얼이 먼저입니다</b>
+    본 앱의 진단 결과·수치·절차는 현장 참고용입니다. 실제 정비·수리 작업에서는 차량 제조사·부품사 매뉴얼과 현장 안전 수칙이 언제나 우선합니다. 제동·에어 계통의 분해와 교체는 장비와 안전 규정이 갖춰진 곳에서 하십시오. 본 자료를 근거로 한 판단의 결과에 대해서는 책임지지 않습니다.</div>
+    <p>수치와 주기는 차종·축 형번·부품 세대에 따라 다릅니다. 작업 전 차량 명판과 매뉴얼을 확인하십시오. 베타 기간에는 내용이 자주 바뀌므로, 화면에 보이는 기준일을 함께 봐 두시면 좋습니다.</p>
+
+    <h2>채널</h2>
+    <ul class="chan">
+      <li><a href="https://www.youtube.com/@chassislab_kr" target="_blank" rel="noopener noreferrer">▶ 샤시랩 유튜브</a></li>
+      <li><a href="https://blog.naver.com/flea_farm" target="_blank" rel="noopener noreferrer">📝 네이버 블로그</a></li>
+      <li><a href="https://bookk.co.kr/bookStore/6b11351570f831da4b166dd2" target="_blank" rel="noopener noreferrer">📘 종이책 보기</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/contact.html">✉ 문의</a></li>
+    </ul>
+
+    <p class="disclaimer">샤시랩은 트레일러·컨테이너 샤시를 다루는 사람을 위한 무료 기술 아카이브입니다. 회원가입·로그인 없이 쓰며, 제보에 적어 주신 연락처는 회신 목적으로만 사용합니다. 자세한 내용은 <a href="/privacy.html">개인정보처리방침</a>에 있습니다. 사이트 운영 비용은 광고로 충당하며, 광고가 내용을 바꾸지는 않습니다.</p>
+  </article>
+  <div class="cta">
+    <a href="/">샤시랩 앱 열기 <b>→</b></a>
+    <a class="alt" href="https://docs.google.com/forms/d/e/1FAIpQLScFIQ01MENrpjKMVsi1s_IQI7Vy4_E4YS-WjJu2g08nc-HJDA/viewform" target="_blank" rel="noopener noreferrer">베타 참여 신청 · 제보하기</a>
+  </div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <ul class="fnav">
+      <li><a href="/">홈</a></li>
+      <li><a href="/guide/">기술 가이드</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/beta.html">베타 모집</a></li>
+      <li><a href="/contact.html">문의</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+    </ul>
+    <p>샤시랩(Chassis Lab) — 트레일러·컨테이너 샤시 정비 필드 노트. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다.</p>
+    <p>© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('cl.theme');
+    if(s==='light'||s==='dark') document.documentElement.setAttribute('data-theme',s);
+  }catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{ localStorage.setItem('cl.theme',next); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
