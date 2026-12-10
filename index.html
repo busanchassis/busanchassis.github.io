@@ -654,6 +654,17 @@ a.bsubmit{text-align:center;text-decoration:none}
 .bask li{position:relative;margin:0 0 8px;padding-left:15px;font-size:12.5px;line-height:1.6;color:var(--ink2)}
 .bask li:before{content:"·";position:absolute;left:3px;top:0;color:var(--amber);font-weight:800}
 .bask b{color:var(--ink)}
+.brep{margin:0 0 14px;padding:12px 12px 11px;border:1px solid var(--amber);background:var(--amber-bg)}
+.brep[hidden]{display:none}
+.brep-lab{display:block;margin:0 0 7px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--amber-ink)}
+.brep-lab span{display:block;margin-top:3px;font-family:inherit;font-size:10.5px;font-weight:600;letter-spacing:0;color:var(--ink2)}
+.brep textarea{display:block;width:100%;min-height:70px;padding:9px 10px;border:1px solid var(--line2);background:var(--sheet);color:var(--ink);font-family:inherit;font-size:15px;line-height:1.55;resize:vertical;border-radius:0}
+.brep textarea:focus{outline:2px solid var(--amber);outline-offset:-2px}
+.brep-note{margin:8px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink2)}
+.brep-note b{color:var(--ink)}
+.brep-cp{margin-top:8px;border:1px solid var(--line2);background:var(--sheet);color:var(--ink2);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:7px 10px;cursor:pointer}
+.brep-cp:hover,.brep-cp:focus-visible{border-color:var(--steel);color:var(--ink)}
+.brep-cp[data-done]{border-color:var(--amber);background:var(--amber-bg);color:var(--ink)}
 .frep{margin:0 0 16px;font-size:12.5px;line-height:1.7}
 .frep a{color:var(--amber);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(242,178,74,.5)}
 .frep a:hover{color:#F7C878;border-bottom-color:#F7C878}
@@ -1316,6 +1327,17 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 #sfq::placeholder{color:var(--muted);font-size:14.5px}
 #sfgo{flex:0 0 auto;border:0;background:var(--accent-solid);color:var(--accent-on);font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.08em;padding:0 18px;cursor:pointer}
 #sfgo:hover,#sfgo:focus-visible{background:var(--amber);color:#1A1206}
+#sfmic{flex:0 0 auto;display:flex;align-items:center;justify-content:center;min-width:46px;border:0;border-left:1px solid var(--line2);background:var(--sheet);color:var(--ink2);cursor:pointer;padding:0 10px;line-height:1}
+#sfmic .smi{display:block;font-size:18px;line-height:1}
+#sfmic:hover,#sfmic:focus-visible{background:var(--amber-bg);border-color:var(--amber);color:var(--ink)}
+#sfmic[aria-pressed="true"]{background:var(--amber);color:#1A1206;box-shadow:inset 0 0 0 2px #1A1206}
+#sfmic[aria-pressed="true"] .smi{animation:sfmicpulse 1.1s ease-in-out infinite}
+@keyframes sfmicpulse{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){#sfmic[aria-pressed="true"] .smi{animation:none}}
+.sf-voice{margin:9px 0 0;padding:8px 10px;border:1px dashed var(--amber);background:var(--amber-bg);font-size:12.5px;line-height:1.55;color:var(--ink)}
+.sf-voice b{font-weight:800}
+.sf-voice em{display:block;margin-top:2px;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--ink2)}
+.sf-voice[data-state="err"]{border-style:solid;border-color:var(--line2);background:var(--sheet2);color:var(--ink2)}
 .sf-exlab{margin:14px 0 0;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
 .sf-ex{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
 .sf-chip{border:1px solid var(--line2);background:var(--sheet);padding:8px 11px;cursor:pointer;font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;text-align:left}
@@ -1359,6 +1381,8 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 .sf-sug-h{display:block;margin:0 0 7px;font-size:12px;font-weight:700;color:var(--steel)}
 .sf-sug-list{display:flex;flex-wrap:wrap;gap:6px}
 .sf-repbox{margin:0 0 10px}
+.sf-repbox-b{margin:16px 0 2px;padding:12px 13px;border:1px solid var(--amber);background:var(--amber-bg)}
+.sf-repbox-b .sf-rep{max-width:none;background:var(--sheet);border-width:1.5px}
 .sf-rep{display:block;width:100%;max-width:420px;padding:10px 12px;font-size:13px;font-weight:800;border-color:var(--amber);color:var(--ink);background:var(--amber-bg)}
 .sf-rep:hover,.sf-rep:focus-visible{border-color:var(--amber);filter:brightness(1.06)}
 .sf-repnote{margin:7px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink2)}
@@ -1377,6 +1401,8 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   .sf-box{padding:12px}
   #sfq{font-size:15.5px}
   #sfgo{padding:0 13px;font-size:11px}
+  #sfmic{padding:0 8px;min-width:42px}
+  #sfmic .smi{font-size:17px}
   .sf-r{padding:12px 12px}
   .sf-r .ftbl{font-size:11.5px}
   .sf-r .ftbl th,.sf-r .ftbl td{padding:5px 5px}
@@ -1587,8 +1613,10 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <div class="sf-field">
       <textarea id="sfq" rows="2" maxlength="140" enterkeyhint="search" autocomplete="off" spellcheck="false"
                 aria-label="증상 문장 입력" placeholder="예: 에어서스가 계속 춤추고 안 멈춰요"></textarea>
+      <button id="sfmic" type="button" aria-pressed="false" aria-controls="sfq" aria-label="말로 증상 입력 (음성 입력)" title="말로 증상 입력"><span class="smi" aria-hidden="true">🎤</span></button>
       <button id="sfgo" type="button">진단</button>
     </div>
+    <p class="sf-voice" id="sfVoice" role="status" aria-live="polite" hidden></p>
     <p class="sf-exlab">자주 묻는 증상 — 한 번 누르면 바로 진단합니다</p>
     <div class="sf-ex" id="sfEx" role="group" aria-label="자주 묻는 증상 원터치 진단">
       <button type="button" class="sf-chip" data-sf-ex="미등만 다 나갔어요">미등만 다 나갔어요</button>
@@ -3166,7 +3194,14 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
       <li><b>제보 반영</b> — 제보해 주신 증상·고장코드는 앱에 우선 반영합니다</li>
     </ul>
 
-    <a class="bsubmit" href="https://docs.google.com/forms/d/e/1FAIpQLScFIQ01MENrpjKMVsi1s_IQI7Vy4_E4YS-WjJu2g08nc-HJDA/viewform" target="_blank" rel="noopener">구글 폼에서 신청 · 제보하기 →</a>
+    <div class="brep" id="betaRep" hidden>
+      <label class="brep-lab" for="betaMsg">제보 내용 <span>방금 찾던 증상이 자동으로 들어갑니다. 고쳐서 보내도 됩니다.</span></label>
+      <textarea id="betaMsg" rows="3" maxlength="400" autocomplete="off" spellcheck="false" placeholder="예: 에어서스가 계속 오르내리고 안 멈춥니다. 2020년 3축"></textarea>
+      <p class="brep-note">차종·연식·주행거리를 한 줄 덧붙이면 확인이 빠릅니다. 아래 <b>구글 폼</b>을 누르면 이 내용이 제보 내용 칸에 그대로 들어간 채로 열립니다.</p>
+      <button class="brep-cp" type="button" id="betaCopy">내용 복사</button>
+    </div>
+
+    <a class="bsubmit" id="betaFormLink" href="https://docs.google.com/forms/d/e/1FAIpQLScFIQ01MENrpjKMVsi1s_IQI7Vy4_E4YS-WjJu2g08nc-HJDA/viewform" target="_blank" rel="noopener">구글 폼에서 신청 · 제보하기 →</a>
     <p class="bnote">새 창에서 폼이 열립니다. 제보만 하실 때는 연락처를 비워 두셔도 됩니다. 고장코드·제원 오류는 차종·연식과 함께 적어 주시면 확인이 빠릅니다.</p>
   </div>
 </div>
@@ -7059,14 +7094,10 @@ function cpBlockHtml(q){
         '<div class="sf-sug"><span class="sf-sug-h">혹시 이런 증상인가요? 눌러서 바로 보기</span><div class="sf-sug-list">' +
         sugs.map(function(t){ return '<button class="sf-btn" type="button" data-sf-try="' + escHtml(t) + '">' + escHtml(t) + "</button>"; }).join("") +
         "</div></div>" +
-        '<div class="sf-repbox">' +
-          '<button class="sf-btn sf-rep" type="button" data-sf-report="1">찾는 증상이 없나요? 증상 제보하기</button>' +
-          '<p class="sf-repnote">이 증상을 <b>제보 폼</b>으로 보내 주시면 다음 업데이트에 원인·점검 순서로 정리해 넣습니다. 차종·연식과 함께 적어 주시면 빠릅니다.</p>' +
-        "</div>" +
         '<div class="sf-act">' +
           '<button class="sf-btn pri" type="button" data-sf-tab="6">질문으로 진단하기 (' + ((DT && DT.trees) ? DT.trees.length : 0) + "종)</button>" +
           '<button class="sf-btn" type="button" data-sf-tab="5">전체 사례 검색</button>' +
-        "</div></div>";
+        "</div></div>" + repBlock(q);
       outEl.innerHTML = h;
       return 0;
     }
@@ -7086,23 +7117,38 @@ function cpBlockHtml(q){
          : row.it.kind === "tip" ? tipCard(row, i + 1)
          : partCard(row, i + 1);
     }
-    h += '<p class="sf-more">목록에 맞는 게 없으면 <a href="' + FEEDBACK + '" target="_blank" rel="noopener">제보 폼</a>으로 보내 주십시오. ' +
-         "sec.06 질문 진단과 sec.05 전체 검색도 함께 쓰십시오.</p>";
-    if (shown.length < 3){
-      h += '<div class="sf-more-rep"><button class="sf-btn" type="button" data-sf-report="1">찾는 증상이 없나요? 증상 제보하기</button></div>';
-    }
+    h += '<p class="sf-more">sec.06 질문 진단과 sec.05 전체 검색도 함께 쓰십시오. 찾는 증상이 없으면 아래 맨 끝 제보 버튼으로 보내 주십시오.</p>';
     h += cpBlockHtml(q);
+    h += repBlock(q);
     outEl.innerHTML = h;
     return shown.length;
   }
 
-  /* 제보·베타 구글 폼 모달을 결과 영역에서 바로 연다(모달 JS가 없으면 폼 링크로). */
+  /* 결과 영역 맨 아래 — 방금 검색어를 그대로 넣어 제보 모달을 연다(0건·결과 있음 모두). */
+  function repBlock(q){
+    return '<div class="sf-repbox sf-repbox-b">' +
+      '<button class="sf-btn sf-rep" type="button" data-sf-report="1">찾는 증상이 없나요? 이 검색어로 제보하기</button>' +
+      '<p class="sf-repnote">누르면 <b>‘' + escHtml(q) + "’</b>가 제보 내용 칸에 그대로 들어갑니다. 차종·연식만 한 줄 덧붙여 보내 주시면 다음 업데이트에 원인·점검 순서로 정리해 넣습니다.</p>" +
+      "</div>";
+  }
+
+  /* 제보·베타 구글 폼 모달을 결과 영역에서 바로 연다(모달 JS가 없으면 폼 링크로).
+     방금 검색한 문장을 모달 제보 칸에 넣어 주고, 폼도 그 문장이 채워진 채로 연다. */
   function openReport(){
+    var q = qEl.value.replace(/\s+/g, " ").trim();
+    if (typeof window.__openBetaReport === "function"){
+      window.__openBetaReport(q);
+      return;
+    }
     if (typeof window.__openBetaModal === "function"){
       window.__openBetaModal();
       return;
     }
-    try{ window.open(FEEDBACK, "_blank", "noopener"); }catch(e){}
+    var url = FEEDBACK;
+    if (typeof window.__betaPrefillUrl === "function") {
+      try{ url = window.__betaPrefillUrl(q); }catch(e){}
+    }
+    try{ window.open(url, "_blank", "noopener"); }catch(e){}
   }
 
   /* GA4 symptom_search — 진단이 실제로 실행된 때만 한 번 보낸다. 타이핑 중에는 보내지 않는다. */
@@ -7120,7 +7166,7 @@ function cpBlockHtml(q){
         search_term: term,
         matched_count: count,
         is_matched: count > 0,
-        input_mode: mode === "chip" ? "chip" : "manual"
+        input_mode: mode === "chip" ? "chip" : mode === "voice" ? "voice" : "manual"
       });
     }catch(e){}
   }
@@ -7141,6 +7187,107 @@ function cpBlockHtml(q){
   }
 
   goEl.addEventListener("click", function(){ run(true, "manual"); });
+
+  /* ---------- 🎤 증상 음성 입력 ----------
+     한 번 누르면 “말씀하세요” 안내와 함께 듣고, 말이 끝나면 입력창에 넣고 바로 진단한다.
+     지원하지 않는 브라우저(인앱 브라우저 등)에서는 에러 없이 직접 입력 안내만 보여 준다. */
+  var micEl = document.getElementById("sfmic");
+  var voiceEl = document.getElementById("sfVoice");
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var recog = null;
+  var vOn = false;
+
+  function vHide(){ if (voiceEl){ voiceEl.hidden = true; voiceEl.innerHTML = ""; voiceEl.removeAttribute("data-state"); } }
+  function vMsg(html, state){
+    if (!voiceEl) return;
+    voiceEl.hidden = false;
+    voiceEl.setAttribute("data-state", state || "ok");
+    voiceEl.innerHTML = html;
+  }
+  function vPut(base, txt){
+    var t = String(txt || "").replace(/\s+/g, " ").trim();
+    var v = (base ? base + " " : "") + t;
+    qEl.value = v.replace(/\s+/g, " ").trim().slice(0, 140);
+  }
+
+  if (micEl){
+    micEl.addEventListener("click", function(){
+      if (!SR){
+        vMsg("<b>이 브라우저에서는 음성 입력을 지원하지 않습니다.</b> 입력창에 직접 적어 주십시오. 크롬·삼성 인터넷·사파리에서는 🎤를 쓸 수 있습니다.", "err");
+        return;
+      }
+      if (vOn && recog){
+        try{ recog.stop(); }catch(e){}
+        return;
+      }
+      try{ recog = new SR(); }catch(e){
+        vMsg("<b>이 브라우저에서는 음성 입력을 지원하지 않습니다.</b> 입력창에 직접 적어 주십시오.", "err");
+        return;
+      }
+      var base = qEl.value.replace(/\s+/g, " ").trim().slice(0, 60);
+      var finalTxt = "";
+      var errored = false;
+
+      recog.lang = "ko-KR";
+      recog.interimResults = true;
+      recog.continuous = false;
+      recog.maxAlternatives = 1;
+
+      recog.onstart = function(){
+        vOn = true;
+        micEl.setAttribute("aria-pressed", "true");
+        vPut(base, "");
+        vMsg("<b>말씀하세요…</b> 증상을 한 문장으로 말하면 알아서 적고 바로 진단합니다.<em>다시 누르면 멈춥니다.</em>");
+      };
+      recog.onresult = function(ev){
+        var interim = "";
+        for (var i = ev.resultIndex; i < ev.results.length; i++){
+          var r = ev.results[i];
+          var alt = r[0] ? r[0].transcript : "";
+          if (r.isFinal) finalTxt += alt;
+          else interim += alt;
+        }
+        vPut(base, finalTxt + interim);
+        if (finalTxt.trim()){
+          vMsg("<b>적는 중…</b> ‘" + escHtml(finalTxt.replace(/\s+/g, " ").trim()) + "’<em>말이 끝나면 바로 진단합니다.</em>");
+        }
+      };
+      recog.onerror = function(ev){
+        errored = true;
+        vOn = false;
+        micEl.setAttribute("aria-pressed", "false");
+        var code = (ev && ev.error) || "";
+        if (code === "aborted") return;
+        if (code === "not-allowed" || code === "service-not-allowed"){
+          vMsg("<b>마이크 사용이 허용되지 않았습니다.</b> 주소창 옆 설정에서 마이크를 허용하거나, 입력창에 직접 적어 주십시오.", "err");
+        } else if (code === "no-speech"){
+          vMsg("<b>소리가 들리지 않았습니다.</b> 🎤를 다시 누르고 조금 크게 말씀하시거나, 입력창에 직접 적어 주십시오.", "err");
+        } else if (code === "network"){
+          vMsg("<b>음성 인식 서버에 연결하지 못했습니다.</b> 신호가 약한 곳이면 직접 입력해 주십시오.", "err");
+        } else {
+          vMsg("<b>음성 입력을 마치지 못했습니다.</b> 입력창에 직접 적어 주십시오.", "err");
+        }
+      };
+      recog.onend = function(){
+        vOn = false;
+        micEl.setAttribute("aria-pressed", "false");
+        var t = qEl.value.replace(/\s+/g, " ").trim();
+        if (errored || !finalTxt.trim() || !t) { return; }
+        vMsg("<b>이렇게 들었습니다.</b> ‘" + escHtml(t) + "’<em>바로 진단합니다.</em>");
+        run(true, "voice");
+        setTimeout(function(){ if (!vOn) vHide(); }, 2800);
+      };
+
+      try{ recog.start(); }catch(e){
+        vOn = false;
+        micEl.setAttribute("aria-pressed", "false");
+        vMsg("<b>음성 입력을 시작하지 못했습니다.</b> 입력창에 직접 적어 주십시오.", "err");
+      }
+    });
+
+    /* PC·키보드만 쓰는 환경에서도 버튼 위치가 보이도록 설명을 붙여 둔다. */
+    micEl.setAttribute("title", SR ? "말로 증상 입력" : "음성 입력 미지원 · 직접 입력");
+  }
   qEl.addEventListener("keydown", function(e){
     if (e.key === "Enter" && !e.shiftKey){
       e.preventDefault();
@@ -7473,13 +7620,40 @@ if (dq){
   var modal = document.getElementById("betaModal");
   if (!modal) return;
   var lastFocus = null;
+  var repEl = document.getElementById("betaRep");
+  var msgEl = document.getElementById("betaMsg");
+  var cpEl = document.getElementById("betaCopy");
+  var formLink = document.getElementById("betaFormLink");
 
-  function open(){
+  /* 구글 폼 추천 채우기 — 현장 내용(단답형)과 참여 유형에 검색어·제보 내용을 넘긴다. */
+  var ENTRY_KIND = "entry.1443295615";
+  var ENTRY_BODY = "entry.1618783913";
+  var KIND_DEFAULT = "기능·자료 추가 건의";
+
+  function prefillUrl(text){
+    var base = formLink ? formLink.getAttribute("data-base") || formLink.href.split("?")[0] : "";
+    if (!base) return "";
+    var t = String(text || "").replace(/\s+/g, " ").trim().slice(0, 400);
+    if (!t) return base;
+    return base + "?usp=pp_url&" + ENTRY_KIND + "=" + encodeURIComponent(KIND_DEFAULT) +
+      "&" + ENTRY_BODY + "=" + encodeURIComponent(t);
+  }
+  function syncLink(){
+    if (!formLink) return;
+    if (!formLink.getAttribute("data-base")) formLink.setAttribute("data-base", formLink.href.split("?")[0]);
+    formLink.href = prefillUrl(msgEl ? msgEl.value : "");
+  }
+
+  function open(text){
     lastFocus = document.activeElement;
+    var report = typeof text === "string" && text.replace(/\s+/g, " ").trim() !== "";
+    if (repEl) repEl.hidden = !report;
+    if (msgEl) msgEl.value = report ? text.replace(/\s+/g, " ").trim().slice(0, 400) : "";
+    syncLink();
     modal.hidden = false;
     document.body.classList.add("modal-open");
-    var go = modal.querySelector("a.bsubmit");
-    setTimeout(function(){ try{ (go || modal).focus(); }catch(e){} }, 40);
+    var target = (report && msgEl) ? msgEl : modal.querySelector("a.bsubmit");
+    setTimeout(function(){ try{ (target || modal).focus(); }catch(e){} }, 40);
   }
   function close(){
     modal.hidden = true;
@@ -7487,11 +7661,37 @@ if (dq){
     if (lastFocus && lastFocus.focus){ try{ lastFocus.focus(); }catch(e){} }
   }
 
-  window.__openBetaModal = open;
+  window.__openBetaModal = function(){ open(); };
+  window.__openBetaReport = function(text){ open(text || ""); };
+  window.__betaPrefillUrl = prefillUrl;
+
+  if (msgEl) msgEl.addEventListener("input", syncLink);
+  if (cpEl && msgEl){
+    cpEl.addEventListener("click", function(){
+      var t = msgEl.value;
+      if (!t){ msgEl.focus(); return; }
+      var done = function(){
+        var h = cpEl.innerHTML;
+        cpEl.setAttribute("data-done", "1");
+        cpEl.innerHTML = "복사됨 ✓ — 폼 칸에 붙여넣으세요";
+        setTimeout(function(){ cpEl.removeAttribute("data-done"); cpEl.innerHTML = h; }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(done, function(){ try{ msgEl.focus(); msgEl.select(); }catch(e){} });
+        return;
+      }
+      try{
+        msgEl.focus();
+        if (msgEl.setSelectionRange) msgEl.setSelectionRange(0, t.length);
+        var ok = document.execCommand && document.execCommand("copy");
+        if (ok) done();
+      }catch(e){}
+    });
+  }
 
   ["betaOpen", "betaOpen2"].forEach(function(id){
     var b = document.getElementById(id);
-    if (b) b.addEventListener("click", open);
+    if (b) b.addEventListener("click", function(){ open(); });
   });
   Array.prototype.forEach.call(modal.querySelectorAll("[data-beta-close]"), function(b){
     b.addEventListener("click", close);
