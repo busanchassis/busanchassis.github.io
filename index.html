@@ -7124,18 +7124,18 @@ function cpBlockHtml(q){
     return shown.length;
   }
 
-  /* 결과 영역 맨 아래 — 방금 검색어를 그대로 넣어 제보 모달을 연다(0건·결과 있음 모두). */
+  /* 결과 영역 맨 아래 — 방금 진단한 검색어를 그대로 넣어 제보 모달을 연다(0건·결과 있음 모두). */
   function repBlock(q){
     return '<div class="sf-repbox sf-repbox-b">' +
-      '<button class="sf-btn sf-rep" type="button" data-sf-report="1">찾는 증상이 없나요? 이 검색어로 제보하기</button>' +
+      '<button class="sf-btn sf-rep" type="button" data-sf-report="1" data-sf-q="' + escHtml(q) + '">찾는 증상이 없나요? 이 검색어로 제보하기</button>' +
       '<p class="sf-repnote">누르면 <b>‘' + escHtml(q) + "’</b>가 제보 내용 칸에 그대로 들어갑니다. 차종·연식만 한 줄 덧붙여 보내 주시면 다음 업데이트에 원인·점검 순서로 정리해 넣습니다.</p>" +
       "</div>";
   }
 
   /* 제보·베타 구글 폼 모달을 결과 영역에서 바로 연다(모달 JS가 없으면 폼 링크로).
      방금 검색한 문장을 모달 제보 칸에 넣어 주고, 폼도 그 문장이 채워진 채로 연다. */
-  function openReport(){
-    var q = qEl.value.replace(/\s+/g, " ").trim();
+  function openReport(q){
+    if (typeof q !== "string" || !q) q = qEl.value.replace(/\s+/g, " ").trim();
     if (typeof window.__openBetaReport === "function"){
       window.__openBetaReport(q);
       return;
@@ -7310,7 +7310,7 @@ function cpBlockHtml(q){
       return;
     }
     var rep = pick(e.target, "[data-sf-report]");
-    if (rep){ openReport(); return; }
+    if (rep){ openReport(rep.getAttribute("data-sf-q") || ""); return; }
     var cp = pick(e.target, "[data-sf-cp]");
     if (cp){ copyOut(cp, cp.getAttribute("data-sf-cp")); return; }
     var sh = pick(e.target, "[data-sf-share]");
