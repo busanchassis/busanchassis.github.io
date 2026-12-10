@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>트레일러 에어 누기 5분 구역별 진단 — 샤시랩 기술 가이드</title>
-<meta name="description" content="8bar까지 채우고 10분 강하로 판정하는 에어 누기 기준(0.02 / 0.5 bar/min)과, 5분 안에 구역을 좁히는 순서. 글래드핸드 커플링 패킹, 릴레이밸브 배기구, 에어백·높이밸브, 탱크·드레인별 확인법과 숨은 내부 누기 판별.">
+<meta name="description" content="8bar까지 채우고 10분 강하로 판정하는 에어 누기 기준(0.02 / 0.1 bar/min)과, 5분 안에 구역을 좁히는 순서. 글래드핸드 커플링 패킹, 릴레이밸브 배기구, 에어백·높이밸브, 탱크·드레인별 확인법과 숨은 내부 누기 판별.">
 <meta name="theme-color" content="#0F172A">
 <link rel="canonical" href="https://chassislab.kr/guide/air-leak-check.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="샤시랩">
 <meta property="og:title" content="트레일러 에어 누기 5분 구역별 진단 — 샤시랩 기술 가이드">
-<meta property="og:description" content="8bar까지 채우고 10분 강하로 판정하는 에어 누기 기준(0.02 / 0.5 bar/min)과, 5분 안에 구역을 좁히는 순서. 글래드핸드 커플링 패킹, 릴레이밸브 배기구, 에어백·높이밸브, 탱크·드레인별 확인법과 숨은 내부 누기 판별.">
+<meta property="og:description" content="8bar까지 채우고 10분 강하로 판정하는 에어 누기 기준(0.02 / 0.1 bar/min)과, 5분 안에 구역을 좁히는 순서. 글래드핸드 커플링 패킹, 릴레이밸브 배기구, 에어백·높이밸브, 탱크·드레인별 확인법과 숨은 내부 누기 판별.">
 <meta property="og:url" content="https://chassislab.kr/guide/air-leak-check.html">
 <meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -164,7 +164,7 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "트레일러 에어 누기 5분 구역별 진단과 글래드핸드·릴레이밸브 점검",
-  "description": "8bar까지 채우고 10분 강하로 판정하는 에어 누기 기준(0.02 / 0.5 bar/min)과, 5분 안에 구역을 좁히는 순서. 글래드핸드 커플링 패킹, 릴레이밸브 배기구, 에어백·높이밸브, 탱크·드레인별 확인법과 숨은 내부 누기 판별.",
+  "description": "8bar까지 채우고 10분 강하로 판정하는 에어 누기 기준(0.02 / 0.1 bar/min)과, 5분 안에 구역을 좁히는 순서. 글래드핸드 커플링 패킹, 릴레이밸브 배기구, 에어백·높이밸브, 탱크·드레인별 확인법과 숨은 내부 누기 판별.",
   "inLanguage": "ko",
   "datePublished": "2026-12-10",
   "dateModified": "2026-12-10",
@@ -212,11 +212,11 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
       <thead><tr><th>10분 강하</th><th>분당 누기율</th><th>판정</th><th>조치</th></tr></thead>
       <tbody>
         <tr><td>0.2bar 이하</td><td>0.02bar/min 이하</td><td>PASS(양호)</td><td>정상 범위. 다음 정기 점검까지 운행 가능</td></tr>
-        <tr><td>0.2 ~ 5bar</td><td>0.02 ~ 0.5bar/min</td><td>WARNING(미세 누기)</td><td>비눗물로 위치 확인. 1시간에 2bar 넘게 떨어지면 운행을 미룸</td></tr>
-        <tr><td>5bar 이상</td><td>0.5bar/min 이상</td><td>FAIL(큰 누기)</td><td>커플링·릴레이밸브 배기구 즉시 확인. 압이 안 차면 운행 금지</td></tr>
+        <tr><td>0.2 ~ 1.0bar</td><td>0.02 ~ 0.1bar/min</td><td>WARNING(미세 누기)</td><td>비눗물로 위치 확인. 1시간에 2bar를 넘어 6bar(분당 0.1bar)에 가까워지면 운행을 미룸</td></tr>
+        <tr><td>1.0bar 이상</td><td>0.1bar/min 이상</td><td>FAIL(큰 누기)</td><td>커플링·릴레이밸브 배기구 즉시 확인. 압이 안 차면 운행 금지</td></tr>
       </tbody>
     </table></div>
-    <p>게이지 눈금이 0.01bar 단위까지 읽히지 않는 차라면, <b>1분에 0.1bar 이내</b>를 정상 범위로 보는 현장 기준도 함께 씁니다. 중요한 것은 <b>같은 조건에서 여러 번 재는 것</b>입니다. 주차 브레이크를 건 상태와 푼 상태를 나눠 재면 챔버·릴레이밸브 쪽 누기인지 라인 쪽인지 갈립니다.</p>
+    <p>게이지 눈금이 0.01bar 단위까지 읽히지 않는 차라면, 30분 재서 <b>10분 환산 0.2bar 이하</b>인지로 판정합니다(분당 0.02bar 이내). 분당 0.1bar는 10분에 1bar로 FAIL입니다. 중요한 것은 <b>같은 조건에서 여러 번 재는 것</b>입니다. 주차 브레이크를 건 상태와 푼 상태를 나눠 재면 챔버·릴레이밸브 쪽 누기인지 라인 쪽인지 갈립니다.</p>
 
     <h2>2. 5분 구역 진단 — 앞에서 뒤로</h2>
     <p>누기를 찾을 때 가장 비효율적인 방법은 차 밑을 기어 다니며 귀를 기울이는 것입니다. 아래 순서대로 구역을 좁히면 5분 안에 후보를 두세 곳으로 줄일 수 있습니다.</p>
