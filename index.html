@@ -6889,12 +6889,28 @@ function sfPartsFor(txt, extra){
 
 /* ==== 쿠팡 파트너스 추천 (현장 점검·조치 공구·소모품) ====
    증상 문장의 낱말로 계통을 가릅니다.
-   등화 계열 낱말(미등·뿔등·작업등…)이면 해당 등화류 1종 + 퓨즈(또는 테스터기),
-   전기 계열이면 그중 2종, 에어·제동·차고 계열이면 에어호스+고임목,
-   그 밖에는 대표 2종. URL은 발급받은 쿠팡 파트너스 단축 주소 그대로 둡니다. */
+   등화 계열 낱말(미등·뿔등…)이면 해당 등화류 1종 + 퓨즈(또는 포켓테스터),
+   측정 계열 낱말(발열·유격·간극·토크·에어압·배선 단선·조명)이면 그 측정 공구 +
+   짝이 되는 소모품·부품 1종, 전기 계열이면 그중 2종,
+   에어·제동·차고 계열이면 에어호스+고임목, 그 밖에는 포켓테스터+접점부활제.
+   URL은 발급받은 쿠팡 파트너스 단축 주소 그대로 둡니다. */
 var CP_ITEMS = [
-  {id:"mul", cat:"전기 · 계측", n:"ZOYI 디지털 멀티테스터기 ZT102", u:"7핀·15핀 전압·도통, ABS 휠센서 저항 측정", price:"약 22,770원", url:"https://link.coupang.com/a/jkB6iLZwXs",
-   k:["전압","도통","저항","측정","멀티","테스터","7핀","15핀","abs","ebs","휠센서","단선","통전","누전"]},
+  /* 측정 공구 7종 — 진단 결과에서 증상 낱말에 맞춰 먼저 보여 줍니다. */
+  {id:"ir", cat:"측정 · 온도", n:"루아즈 비접촉 산업용 적외선 온도계 LUAZ-GM320", u:"주행 직후 허브·드럼·캘리퍼 온도를 좌우로 비교 — 손으로 대지 않고 숫자로", price:"약 10,700원", url:"https://link.coupang.com/a/jm9MeLzqBU",
+   k:["발열","과열","온도","뜨겁","뜨거","드래그","끌리","탄","냄새"]},
+  {id:"dg", cat:"측정 · 유격", n:"다이얼게이지 10mm 인디게이터 마그네틱베이스 세트", u:"베어링 유격·디스크 런아웃·허브 엔드플레이를 숫자로 측정", price:"약 16,110원", url:"https://link.coupang.com/a/jm9M1frC7E",
+   k:["유격","베어링","런아웃","흔들","엔드플레이","허브"]},
+  {id:"fg", cat:"측정 · 간극", n:"사타 필러 게이지 32p 세트 0.02~1mm (09407)", u:"어저스터·태핏 간극을 규정값과 맞출 때", price:"약 7,700원", url:"https://link.coupang.com/a/jm9NQ6LUpU",
+   k:["간극","어저스터","태핏","슬랙"]},
+  {id:"tq", cat:"측정 · 토크", n:"프로라인 토크렌치 28-210Nm", u:"가이드 핀·캘리퍼 볼트를 형번별 규정 토크로 조일 때", price:"약 22,610원", url:"https://link.coupang.com/a/jm9OFmTPsi",
+   k:["토크","가이드핀","캘리퍼","볼트","너트","조임"]},
+  {id:"pkt", cat:"측정 · 전기", n:"아사히 디지털 멀티 포켓테스터기 4201", u:"센서 전압·저항 실측, 배선 단선(도통) 확인", price:"약 13,160원", url:"https://link.coupang.com/a/jm9Pw6mq3U",
+   k:["전압","도통","저항","측정","멀티","테스터","7핀","15핀","abs","ebs","휠센서","단선","통전","누전","센서","경고등","톤휠"]},
+  {id:"pg", cat:"측정 · 에어", n:"HISCO GPA100X10 공압 압력 게이지 (100파이 1MPa 10bar PT 3/8)", u:"테스트 포트에 물려 공급압·빌드업을 눈금으로 확인", price:"약 12,810원", url:"https://link.coupang.com/a/jm9QnBRTRQ",
+   k:["에어","압력","누기","새는","안참","빌드업","차고"]},
+  {id:"led", cat:"현장 · 조명", n:"34구 LED 충전식 다용도 작업등 LYS18650", u:"차 밑 배선·커넥터·부식 부위를 비추어 확인", price:"약 13,410원", url:"https://link.coupang.com/a/jm9ReY1yfY",
+   k:["조명","비추","불빛","차밑","작업등","야간"]},
+  /* 기존 소모품·배선·등화 */
   {id:"cln", cat:"전기 · 세척", n:"벡스 전기 접점부활제 (BW-100급)", u:"7핀 소켓·EBS 커넥터 부식·접촉불량 세척", price:"약 13,840원", url:"https://link.coupang.com/a/jkCfVKIM1c",
    k:["접점","부활제","부식","녹","커넥터","접촉","소켓","세척","물기","습기","청록","7핀"]},
   {id:"har", cat:"전기 · 배선", n:"ABS/EBS 7P 24V 돼지꼬리 배선 (ISO 1185)", u:"트랙터-트레일러 7핀·ABS 케이블 단선 교체", price:"약 68,550원", url:"https://link.coupang.com/a/jkChkMLlHE",
@@ -6913,7 +6929,28 @@ var CP_ITEMS = [
    k:["작업등","서치","라이트","방수","확산","야간","조명","후진등"]}
 ];
 var CP_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
-var CP_ELEC = ["mul","cln","har","fus"];
+var CP_ELEC = ["pkt","cln","har","fus"];
+/* 측정 공구 — 증상 낱말이 가리키는 계측기. 앞에서부터 먼저 걸리는 것을 씁니다. */
+var CP_MEASURE = [
+  {id:"pkt", re:/abs|ebs|이비에스|에이비에스|7핀|15핀|휠센서|센서|톤휠|배선|하네스|단선|도통|전압|저항|커넥터|접점|누전/},
+  {id:"pg",  re:/에어|공기|누기|새는|샌다|새서|압력|안참|안차|빌드업|차고|높이|레벨|처지|주저앉|리프트|서스|춤|헌팅|출렁/},
+  {id:"ir",  re:/발열|과열|뜨겁|뜨거|온도|드래그|끌리|끌려|끌림|타는|탄|소손|냄새/},
+  {id:"dg",  re:/유격|베어링|런아웃|흔들|떨림|떨려|진동|엔드플레이|웨빙|허브/},
+  {id:"fg",  re:/간극|어저스터|태핏|슬랙/},
+  {id:"tq",  re:/토크|가이드핀|캘리퍼|볼트|너트|조임/},
+  {id:"led", re:/조명|비추|불빛|차밑|작업등|야간작업/}
+];
+/* 측정 공구 옆에 한 장 더 — 재고 나서 바로 쓰는 소모품·부품. */
+function cpMate(s, id){
+  if (id === "pkt") return /조명|비추|불빛|차밑|작업등|야간작업/.test(s) ? "led" : "cln";
+  if (id === "pg")  return "air";
+  if (id === "ir")  return "dg";
+  if (id === "dg")  return "tq";
+  if (id === "fg")  return "tq";
+  if (id === "tq")  return "fg";
+  if (id === "led") return "pkt";
+  return "cln";
+}
 /* 등화 계열 낱말 → 바꿔 달 등화류. 앞에서부터 먼저 걸리는 것을 씁니다. */
 var CP_LAMP = [
   {id:"horn", re:/뿔등|토끼등|차폭|폭등|코너등/},
@@ -6930,13 +6967,32 @@ function cpItemById(id){
 }
 function cpPick(q){
   var s = String(q || "").toLowerCase().replace(/\s+/g, "");
-  if (CP_RE.elec.test(s)){
+  /* 1) 등화류 고장 — 등기구를 바꾸는 것이 먼저. 확인용으로 포켓테스터 또는 퓨즈.
+     계기판·경고등 이야기는 등기구 교체 건이 아니므로 전기·측정 계열로 넘깁니다. */
+  var meter = /계기판|경고등/.test(s) && !/미등|후미등|브레이크등|데루|꼬리등|테일|콤비|등기구|차폭|뿔등|토끼등|코너등|방향등|번호판등|전구|작업등|서치|후진등/.test(s);
+  if (!meter && CP_RE.elec.test(s)){
     for (var L = 0; L < CP_LAMP.length; L++){
       if (CP_LAMP[L].re.test(s)){
-        var mate = /테스터|멀티|전압|도통|측정|저항/.test(s) ? "mul" : "fus";
+        var mate = /테스터|멀티|전압|도통|측정|저항|단선/.test(s) ? "pkt" : "fus";
         return [CP_LAMP[L].id, mate];
       }
     }
+  }
+  /* 2) 측정 계열 — 증상이 가리키는 계측기(최대 2종)와 짝이 되는 1종. */
+  var meas = [];
+  for (var m = 0; m < CP_MEASURE.length; m++){
+    if (CP_MEASURE[m].re.test(s) && meas.indexOf(CP_MEASURE[m].id) < 0) meas.push(CP_MEASURE[m].id);
+  }
+  if (meas.length){
+    var picked = meas.slice(0, 2);
+    if (picked.length === 1){
+      var m2 = cpMate(s, picked[0]);
+      if (picked.indexOf(m2) < 0) picked.push(m2);
+    }
+    return picked;
+  }
+  /* 3) 전기 계열 일반 — 낱말 점수로 2종. */
+  if (CP_RE.elec.test(s)){
     var rank = CP_ELEC.map(function(id, i){
       var it = cpItemById(id), sc = 0;
       for (var j = 0; j < it.k.length; j++){
@@ -6950,8 +7006,12 @@ function cpPick(q){
     }
     return out;
   }
-  if (CP_RE.air.test(s)) return ["air", "chk"];
-  return ["mul", "cln"];
+  /* 4) 에어·제동·차고 계열 / 그 밖의 대표 2종. */
+  if (CP_RE.air.test(s)){
+    if (/고임목|버팀목|밀림|밀리|경사/.test(s)) return ["chk", "air"];
+    return ["air", "chk"];
+  }
+  return ["pkt", "cln"];
 }
 function cpCardHtml(it){
   return '<a class="cp-card" href="' + it.url + '" target="_blank" rel="noopener noreferrer sponsored">' +
