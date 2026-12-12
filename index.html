@@ -197,6 +197,13 @@ button{font-family:inherit}
 .brand{min-width:0}
 .brand b{display:block;font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1.25;color:#F2F6FC}
 .brand span{display:block;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#8CA0BA;margin-top:3px}
+/* 로고 = 처음 화면으로 새로고침 (모바일 터치·데스크톱 클릭 공통) */
+.homelink{display:flex;align-items:center;gap:12px;min-width:0;flex:0 1 auto;text-decoration:none;color:inherit;cursor:pointer;border-radius:3px;-webkit-tap-highlight-color:rgba(242,178,74,.18);touch-action:manipulation}
+.homelink .logo{transition:border-color .15s,background .15s}
+.homelink:hover .logo,.homelink:focus-visible .logo{border-color:#FFF;background:linear-gradient(135deg,rgba(242,178,74,.3),rgba(242,178,74,.04) 62%)}
+.homelink:hover .brand b,.homelink:focus-visible .brand b{color:var(--amber)}
+.homelink:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.homelink:active{opacity:.7}
 .helpbtn{
   margin-left:auto;height:38px;padding:0 11px;flex:0 0 auto;background:transparent;
   border:1px solid rgba(232,238,247,.28);color:#DCE6F3;cursor:pointer;font-size:12px;font-weight:700;line-height:1;
@@ -1521,11 +1528,13 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 
 <header class="masthead">
   <div class="mast-in">
-    <div class="logo" aria-hidden="true">샤시</div>
-    <div class="brand">
-      <b>샤시랩</b>
-      <span>Chassis field manual · vol.01</span>
-    </div>
+    <a class="homelink" id="homeLink" href="./" aria-label="샤시랩 — 처음 화면으로 새로고침" title="처음 화면으로">
+      <div class="logo" aria-hidden="true">샤시</div>
+      <div class="brand">
+        <b>샤시랩</b>
+        <span>Chassis field manual · vol.01</span>
+      </div>
+    </a>
     <button class="helpbtn" id="helpOpen" type="button" aria-label="샤시랩 처음 사용법 보기">? 사용법</button>
     <button class="themebtn" id="themebtn" type="button" aria-label="라이트·다크 테마 바꾸기">◐</button>
   </div>
@@ -3514,6 +3523,22 @@ if (themebtn){
     var next = dark ? "light" : "dark";
     try{ localStorage.setItem("sasshi.theme", next); }catch(e){}
     applyTheme(next);
+  });
+}
+
+/* ---------------- 상단 로고 → 처음 화면으로 새로고침 ---------------- */
+var homeLink = document.getElementById("homeLink");
+if (homeLink){
+  homeLink.addEventListener("click", function(e){
+    e.preventDefault();
+    if (location.hash || location.search){
+      try{ history.replaceState(null, "", location.pathname); }catch(err){}
+    }
+    /* 지난번 보던 탭(sessionStorage)을 지워 00 첫 화면부터 연다 — 새로고침만 하면 그 탭으로 돌아온다. */
+    try{ sessionStorage.removeItem("sasshi.tab"); }catch(err){}
+    /* 새로고침 뒤 브라우저가 스크롤 위치를 되돌리지 않게 해 맨 위에서 시작 */
+    try{ history.scrollRestoration = "manual"; window.scrollTo(0, 0); }catch(err){}
+    location.reload();
   });
 }
 
