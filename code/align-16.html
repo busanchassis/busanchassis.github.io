@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="샤시랩">
+<meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9231361252632491" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BP99NBV4GL');
+</script>
+<title>타이어 양쪽 가장자리(숄더)가 나란히 닳는다 — 공기압 부족(저압 주행) (숄더 마모) — 샤시랩 고장코드</title>
+<meta name="description" content="트레드 가운데는 남아 있는데 좌우 가장자리(숄더) 두 줄이 나란히, 고르게 닳으면 공기압 부족(저압 주행)을 먼저 봅니다. 압이 모자라면 타이어 단면이 눌려 가운데가 들리고 숄더에 하중이 몰리면서 양쪽 어깨가 같이 깎입니다. 한쪽만 닳거나 톱니로 닳는 것과 달리 좌우가 대...">
+<link rel="canonical" href="https://chassislab.kr/code/align-16.html">
+<meta property="og:title" content="타이어 양쪽 가장자리(숄더)가 나란히 닳는다 — 공기압 부족(저압 주행) (숄더 마모) — 샤시랩 고장코드">
+<meta property="og:description" content="트레드 가운데는 남아 있는데 좌우 가장자리(숄더) 두 줄이 나란히, 고르게 닳으면 공기압 부족(저압 주행)을 먼저 봅니다. 압이 모자라면 타이어 단면이 눌려 가운데가 들리고 숄더에 하중이 몰리면서 양쪽 어깨가 같이 깎입니다. 한쪽만 닳거나 톱니로 닳는 것과 달리 좌우가 대...">
+<meta property="og:url" content="https://chassislab.kr/code/align-16.html">
+<style>
+:root{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --red:#B91C1C; --redbg:#FEF2F2; --code:#EEF3F9; --line:#E4EAF2;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+    --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+    --red:#F87171; --redbg:#2A1215; --code:#0E1727; --line:#1D2942;
+    --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+html[data-theme="light"]{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --red:#B91C1C; --redbg:#FEF2F2; --code:#EEF3F9; --line:#E4EAF2;
+}
+html[data-theme="dark"]{
+  --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+  --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+  --red:#F87171; --redbg:#2A1215; --code:#0E1727; --line:#1D2942;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.72;font-size:16px;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:var(--steel)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;background:#F2B24A;color:#0F172A;font-size:13px;font-weight:900}
+.top-nav{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13.5px}
+.top-nav a{color:#CBD5E1;text-decoration:none;white-space:nowrap}
+.top-nav a:hover,.top-nav a.on{color:#fff;font-weight:700}
+.tbtn{background:none;border:1px solid rgba(255,255,255,.22);color:#E2E8F0;border-radius:7px;padding:4px 9px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
+.crumb{font-size:13px;color:var(--mut);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumb a{color:var(--mut);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px 20px;box-shadow:var(--shadow)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.badge{display:inline-block;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:700;background:var(--steelbg);color:var(--steel)}
+.badge.code{background:var(--amberbg);color:var(--amber);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.badge.src{background:var(--code);color:var(--mut);font-weight:600}
+h1{margin:0 0 12px;font-size:24px;line-height:1.35;letter-spacing:-.4px}
+.lead{margin:0 0 18px;font-size:16px;color:var(--fg);background:var(--code);padding:14px 16px;border-radius:10px;border-left:3px solid var(--steel)}
+h2{margin:24px 0 10px;font-size:17px;line-height:1.4;border-bottom:1px solid var(--line);padding-bottom:6px}
+p{margin:0 0 12px}
+ol.steps{margin:0 0 14px;padding-left:20px}
+ol.steps li{margin-bottom:8px}
+.box{padding:14px 16px;border-radius:10px;margin:14px 0;font-size:15px}
+.box.judge{background:var(--steelbg);border-left:3px solid var(--steel)}
+.box.safe{background:var(--amberbg);border-left:3px solid var(--amber)}
+.box strong{display:block;font-size:13px;margin-bottom:4px;letter-spacing:.2px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.meta-item{background:var(--code);padding:12px 14px;border-radius:10px;font-size:14.5px}
+.meta-item span{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:3px}
+table.ref{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+table.ref th,table.ref td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+table.ref th{background:var(--code);font-weight:700}
+ul.parts{margin:8px 0 14px;padding-left:18px;font-size:14.5px}
+ul.parts li{margin-bottom:5px}
+ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size:13px}
+.rel{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.rel h2{margin-top:0;border-bottom:0;padding-bottom:0;font-size:16px}
+.rel-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.rel-list a{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;text-decoration:none;color:var(--fg);background:var(--bg);font-size:14.5px;font-weight:600}
+.rel-list a:hover{border-color:var(--steel);color:var(--steel)}
+.rel-list a span{font-size:12px;color:var(--mut);font-weight:500;white-space:nowrap}
+.disclaimer{margin:22px 0 0;padding:12px 14px;border-radius:10px;background:var(--code);font-size:13px;color:var(--mut);line-height:1.6}
+.cta{margin-top:18px;text-align:center}
+.cta a{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:11px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.foot{border-top:1px solid var(--bd);background:var(--card);padding:26px 16px 40px;font-size:13px;color:var(--mut)}
+.foot-in{max-width:880px;margin:0 auto}
+.fnav{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:14px}
+.fnav a{color:var(--fg);text-decoration:none;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px}
+.chip{display:inline-block;padding:5px 11px;border:1px solid var(--bd);border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;color:var(--fg);background:var(--card)}
+.chip:hover{border-color:var(--steel);color:var(--steel)}
+.search-box{width:100%;padding:11px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font-size:15px;margin-bottom:10px}
+.grp-sec{margin-top:26px}
+.grp-sec h2{display:flex;justify-content:space-between;align-items:center}
+.grp-sec h2 span{font-size:13px;color:var(--mut);font-weight:600}
+@media (max-width:600px){
+  .card{padding:18px 14px}
+  h1{font-size:21px}
+  .meta-grid{grid-template-columns:1fr}
+  .top-nav{gap:8px;font-size:12.5px}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "타이어 양쪽 가장자리(숄더)가 나란히 닳는다 — 공기압 부족(저압 주행)", "description": "트레드 가운데는 남아 있는데 좌우 가장자리(숄더) 두 줄이 나란히, 고르게 닳으면 공기압 부족(저압 주행)을 먼저 봅니다. 압이 모자라면 타이어 단면이 눌려 가운데가 들리고 숄더에 하중이 몰리면서 양쪽 어깨가 같이 깎입니다. 한쪽만 닳거나 톱니로 닳는 것과 달리 좌우가 대...", "inLanguage": "ko", "mainEntityOfPage": "https://chassislab.kr/code/align-16.html", "author": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "publisher": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "dateModified": "2026-12-14"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://chassislab.kr/"}, {"@type": "ListItem", "position": 2, "name": "고장코드 목록", "item": "https://chassislab.kr/code/"}, {"@type": "ListItem", "position": 3, "name": "얼라이먼트·액슬", "item": "https://chassislab.kr/code/#align"}, {"@type": "ListItem", "position": 4, "name": "타이어 양쪽 가장자리(숄더)가 나란히 닳는다 — 공기압 부족(저압 주행)", "item": "https://chassislab.kr/code/align-16.html"}]}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="mark">샤시</span><span>샤시랩</span></a>
+    <nav class="top-nav" aria-label="주 메뉴">
+      <a href="/">진단 앱</a>
+      <a href="/code/" class="on">고장코드</a>
+      <a href="/guide/">기술 가이드</a>
+      <button class="tbtn" id="themeBtn" type="button" aria-label="화면 테마 전환">테마</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumb" aria-label="경로">
+    <a href="/">홈</a><span>›</span>
+    <a href="/code/">고장코드 목록</a><span>›</span>
+    <a href="/code/#align">얼라이먼트·액슬</a>
+  </nav>
+  <article class="card">
+    <div class="badges">
+      <span class="badge">얼라이먼트·액슬</span>
+      <span class="badge code">숄더 마모</span>
+      <span class="badge src">양쪽 마모 · 저압</span>
+      <span class="badge src">현장 판독 기준 · 타이어 제조사 공기압 기준</span>
+    </div>
+    <h1>타이어 양쪽 가장자리(숄더)가 나란히 닳는다 — 공기압 부족(저압 주행)</h1>
+    <p class="lead">트레드 가운데는 남아 있는데 좌우 가장자리(숄더) 두 줄이 나란히, 고르게 닳으면 공기압 부족(저압 주행)을 먼저 봅니다. 압이 모자라면 타이어 단면이 눌려 가운데가 들리고 숄더에 하중이 몰리면서 양쪽 어깨가 같이 깎입니다. 한쪽만 닳거나 톱니로 닳는 것과 달리 좌우가 대칭이라는 점이 구분점입니다.</p>
+
+    <h2>원인 순서</h2>
+    <p>1순위 공기압 부족 — 냉간 규정보다 10~20% 모자란 채 장거리·고속을 달린 경우입니다. 2순위 복륜 안쪽 밸브·밸브 익스텐션(연장 호스)의 미세 누기, 밸브 코어·림 비드 누기로 서서히 빠지는 경우입니다. 3순위 과적·축 하중 초과, 야드 급선회로 숄더에 횡력이 걸린 경우, 림 폭·규격이 다른 타이어 혼용입니다. 가운데만 닳으면 공기압 과다, 안쪽이나 바깥쪽 한 줄만 닳으면 캠버·토우·액슬 틀어짐이나 허브 베어링 유격입니다.</p>
+
+    <h2>점검 순서</h2>
+    <ol class="steps">
+      <li>1순위 · 냉간 실측 — 주행 전이나 3시간 이상 세운 상태에서 같은 축 좌우, 복륜은 안쪽까지 네 바퀴 모두 게이지로 잽니다. 주행 직후는 마찰열로 10~20% 높게 나오므로 그때 빼지 않습니다.</li>
+      <li>규정값 확인 — 트레일러 11R22.5·12R22.5는 보통 약 110~120 PSI(7.6~8.3 bar)입니다. 타이어 사이드월의 최대 공기압과 차량 제원표(명판)를 먼저 보고, 제조사 권장값이 있으면 그 값을 씁니다.</li>
+      <li>마모 3점 측정 — 같은 축 좌우 트레드를 안·중·밖 세 점에서 재어 좌우 차이와 가운데·가장자리 차이를 적습니다. 가운데가 남고 양쪽이 깎였으면 저압, 가운데만 깎였으면 과압입니다.</li>
+      <li>복륜 안쪽 밸브 누기 — 밸브 코어와 밸브 익스텐션 연결부·패킹에 비눗물을 뿌려 거품이 계속 커지는지 봅니다. 익스텐션을 물린 차는 연결부에서 서서히 새는 경우가 많습니다.</li>
+      <li>림·비드 누기 — 림 플랜지, 용접부, 밸브 구멍 주변에 비눗물을 뿌리고 비드 시트 주변에 검은 가루가 묻었는지 봅니다. 저압으로 오래 달린 타이어는 비드가 림에서 밀린 자국이 남습니다.</li>
+      <li>저압 흔적 확인 — 사이드월 주름·갈라짐, 복륜 두 타이어 사이가 닿아 문지른 자국, 주행 직후 타이어 발열(손등으로 짧게)을 봅니다.</li>
+      <li>과적·운행 조건 — 축 하중이 제원을 넘었는지, 최근 야드에서 급선회를 반복했는지 확인합니다. 저압에 횡력이 겹치면 숄더 마모가 몇 천 km 만에 드러납니다.</li>
+      <li>보충 후 재확인 — 규정압을 넣고 하루 뒤, 다시 1주일 뒤 같은 방법으로 재어 빠지는 속도를 봅니다. 계속 빠지면 타이어를 떼어 물에 담가 밸브·림·타이어 중 어디서 새는지 찾습니다.</li>
+      <li>마무리 — 마모가 1.6mm 이하이거나 코드가 보이면 교체하고, 같은 축에는 같은 규격·비슷한 마모의 타이어를 답니다. 원인을 고치지 않고 새 타이어만 끼우면 같은 모양으로 다시 닳습니다.</li>
+    </ol>
+
+    <h2>참고 기준표</h2>
+    <table class="ref">
+      <thead><tr><th>마모 모양</th><th>먼저 볼 원인</th><th>확인 방법</th></tr></thead>
+      <tbody>
+        <tr><td>양쪽 가장자리(숄더)가 대칭으로</td><td>공기압 부족(저압 주행)</td><td>냉간 공기압 실측 · 복륜 안쪽 밸브 누기</td></tr>
+        <tr><td>가운데만 깎임</td><td>공기압 과다</td><td>규정압 초과 여부 · 제원표 대조</td></tr>
+        <tr><td>안쪽 또는 바깥쪽 한 줄만</td><td>캠버·토우·액슬 틀어짐, 허브 유격</td><td>킹핀–1축·축간 치수 · 허브 유격</td></tr>
+        <tr><td>톱니·물결(컵핑)</td><td>트래킹 틀어짐, 부싱·쇼크 마모</td><td>부싱 유격 · 축간 거리 · 댐퍼 누유</td></tr>
+        <tr><td>복륜 한 짝만, 사이 접촉 자국</td><td>복륜 짝 공기압 차, 과적</td><td>축 하중 · 좌우 압 비교</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box judge">
+      <strong>운행 판단</strong>
+      저압 상태로 고속·장거리를 달리면 발열로 트레드가 벗겨지거나 파열됩니다. 규정보다 20% 이상 모자라면 보충 전 만재·고속 주행을 미루고, 사이드월이 갈라졌거나 코드가 보이면 그 자리에서 교체합니다.
+    </div>
+
+    <div class="box safe">
+      <strong>작업 전 안전</strong>
+      공기압은 반드시 게이지로 재고, 주행 직후 타이어는 열기를 식힌 뒤 장갑을 끼고 짧게 만집니다. 타이어를 띄워야 하면 고임목과 잭 스탠드를 먼저 받치고 복륜 사이에 손을 넣지 않습니다. 공기를 넣는 동안에는 타이어 옆면이 아니라 트레드 쪽에 섭니다.
+    </div>
+
+    <h2>비용·시간 참고</h2>
+    <div class="meta-grid">
+      <div class="meta-item"><span>예상 비용 참고</span>공기압 점검·보충 무료~2만 · 밸브 코어·익스텐션 1~3만 · 타이어 1본 15~35만</div>
+      <div class="meta-item"><span>예상 작업 시간</span>점검 20~40분 (누기 탐색 시 1시간 안팎)</div>
+    </div>
+
+    <div class="rel">
+      <h2>같은 계통(얼라이먼트·액슬) 항목</h2>
+      <ul class="rel-list">
+        <li><a href="/code/align-01.html">한쪽으로 쏠리고 앞 타이어 안쪽만 닳는다 — 행거식 얼라이먼트<span>기간트 · 행거식</span></a></li>
+        <li><a href="/code/align-02.html">킹핀–1축 좌우 A·B, 축간 C·D, 차체 중심 E — 측정 기준<span>얼라이먼트 측정</span></a></li>
+        <li><a href="/code/align-03.html">직진이 안 되고 2·3축 안쪽만 닳는다 — 픽업볼트·슬라이드식<span>픽업볼트 · 슬라이드</span></a></li>
+        <li><a href="/code/align-04.html">픽업볼트·유볼트 조정 후 토크 체결과 재확인<span>픽업볼트 체결</span></a></li>
+        <li><a href="/code/align-05.html">2·3축 트래킹이 틀어졌다 — 토크로드 길이 조절식<span>도큐로드 · 토크로드</span></a></li>
+        <li><a href="/code/align-06.html">제동할 때만 한쪽으로 쏠리고 타이어가 물결처럼 닳는다 — 트레일링 암 부싱<span>SAF-HOLLAND</span></a></li>
+        <li><a href="/code/align-07.html">액슬이 한쪽으로 밀려 안쪽만 닳는다 — BPW 액슬 정렬과 허브 유격<span>BPW · 허브</span></a></li>
+        <li><a href="/code/align-08.html">트랙터는 곧은데 샤시가 따라오지 않는다 — 킹핀·커플링 마모<span>JOST · 킹핀</span></a></li>
+        <li><a href="/code/align-09.html">타이어 편마모 모양으로 원인을 가른다 — 내측·외측·톱니<span>편마모 판독</span></a></li>
+        <li><a href="/code/align-10.html">주행 중 우웅~ 소리와 허브 발열, 실에서 그리스가 샌다<span>허브 실 · 소음</span></a></li>
+        <li><a href="/code/align-11.html">허브 너트를 임팩트로 조였다 — BPW 토크와 베어링 유격<span>BPW · 허브 너트 토크</span></a></li>
+        <li><a href="/code/align-12.html">허브를 조인 뒤에도 유격이 남는다 — SAF 토크와 다이얼 게이지<span>SAF-HOLLAND · 허브 토크</span></a></li>
+        <li><a href="/code/align-13.html">정기검사 타이어 — 무늬 깊이 1.6mm와 편마모<span>검사 · 타이어</span></a></li>
+        <li><a href="/code/align-14.html">ROR(메리터) 허브 — 271→68 Nm→1/4 되돌림과 엔드플레이<span>ROR·Meritor · 허브</span></a></li>
+        <li><a href="/code/align-15.html">고속에서 차가 춤춘다 / 출렁인다 — 쇼바 누유와 축간 얼라이먼트<span>주행 헌팅</span></a></li>
+      </ul>
+    </div>
+    <p class="disclaimer">이 페이지의 수치와 판정 기준은 현장 참고치입니다. 차종·축 형번·부품 세대에 따라 값이 다르므로 작업 전 차량 명판과 제조사·부품사 매뉴얼을 확인하십시오. 제동·에어 계통의 분해와 교체는 장비와 안전 규정이 갖춰진 곳에서 진행해야 합니다.</p>
+  </article>
+  <div class="cta"><a href="/">샤시랩 자가진단 앱 열기 <b>→</b></a></div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <ul class="fnav">
+      <li><a href="/">홈</a></li>
+      <li><a href="/code/">고장코드 목록</a></li>
+      <li><a href="/guide/">기술 가이드</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/contact.html">문의</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+    </ul>
+    <p>샤시랩(Chassis Lab) — 트레일러·컨테이너 샤시 정비 필드 노트. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다.</p>
+    <p>© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('cl.theme');
+    if(s==='light'||s==='dark') document.documentElement.setAttribute('data-theme',s);
+  }catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{ localStorage.setItem('cl.theme',next); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
