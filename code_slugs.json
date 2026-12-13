@@ -1,0 +1,1186 @@
+[
+  {
+    "slug": "lamp-01",
+    "g": "lamp",
+    "group_name": "경고등",
+    "c": "황색등",
+    "t": "주행해도 황색 경고등이 안 꺼진다",
+    "url": "/code/lamp-01.html"
+  },
+  {
+    "slug": "lamp-02",
+    "g": "lamp",
+    "group_name": "경고등",
+    "c": "적색등",
+    "t": "적색 경고등이 켜졌다 — 그 자리에서 멈춤",
+    "url": "/code/lamp-02.html"
+  },
+  {
+    "slug": "lamp-03",
+    "g": "lamp",
+    "group_name": "경고등",
+    "c": "간헐 점등",
+    "t": "경고등이 가끔 켜졌다 꺼진다 (진동·비 올 때)",
+    "url": "/code/lamp-03.html"
+  },
+  {
+    "slug": "lamp-04",
+    "g": "lamp",
+    "group_name": "경고등",
+    "c": "무점등",
+    "t": "시동을 걸어도 경고등이 아예 안 들어온다",
+    "url": "/code/lamp-04.html"
+  },
+  {
+    "slug": "sensor-01",
+    "g": "sensor",
+    "group_name": "휠스피드",
+    "c": "SPN 1~6 · FMI 5",
+    "t": "휠스피드 센서 단선 — 회로가 끊겼다",
+    "url": "/code/sensor-01.html"
+  },
+  {
+    "slug": "sensor-02",
+    "g": "sensor",
+    "group_name": "휠스피드",
+    "c": "SPN 1~6 · FMI 7",
+    "t": "에어갭이 벌어졌다 (센서–톤휠 간극)",
+    "url": "/code/sensor-02.html"
+  },
+  {
+    "slug": "sensor-03",
+    "g": "sensor",
+    "group_name": "휠스피드",
+    "c": "SPN 1~6 · FMI 4",
+    "t": "센서 배선이 접지와 붙었다 (단락)",
+    "url": "/code/sensor-03.html"
+  },
+  {
+    "slug": "sensor-04",
+    "g": "sensor",
+    "group_name": "휠스피드",
+    "c": "SPN 1~6 · FMI 8·9",
+    "t": "신호는 오는데 값이 튄다 (슬립·신호 실패)",
+    "url": "/code/sensor-04.html"
+  },
+  {
+    "slug": "sensor-05",
+    "g": "sensor",
+    "group_name": "휠스피드",
+    "c": "SPN 1~6 · FMI 13",
+    "t": "톤휠 편심·특성 곡선 오류",
+    "url": "/code/sensor-05.html"
+  },
+  {
+    "slug": "sensor-06",
+    "g": "sensor",
+    "group_name": "휠스피드",
+    "c": "저속 점멸",
+    "t": "저속에서만 ABS 램프가 깜빡이거나 한 바퀴만 논다",
+    "url": "/code/sensor-06.html"
+  },
+  {
+    "slug": "sensor-07",
+    "g": "sensor",
+    "group_name": "휠스피드",
+    "c": "측정 기준",
+    "t": "휠센서 저항·출력 측정 기준",
+    "url": "/code/sensor-07.html"
+  },
+  {
+    "slug": "valve-01",
+    "g": "valve",
+    "group_name": "밸브",
+    "c": "SPN 7",
+    "t": "EBS(ABS) 릴레이밸브 솔레노이드 고장",
+    "url": "/code/valve-01.html"
+  },
+  {
+    "slug": "valve-02",
+    "g": "valve",
+    "group_name": "밸브",
+    "c": "SPN 9·10",
+    "t": "트레일러 모듈레이터(축 밸브) 솔레노이드",
+    "url": "/code/valve-02.html"
+  },
+  {
+    "slug": "valve-03",
+    "g": "valve",
+    "group_name": "밸브",
+    "c": "SPN 58·61",
+    "t": "리던던시(예비 채널) 이상",
+    "url": "/code/valve-03.html"
+  },
+  {
+    "slug": "valve-04",
+    "g": "valve",
+    "group_name": "밸브",
+    "c": "SPN 59·62·81",
+    "t": "밸브 내장 압력센서 값 이상",
+    "url": "/code/valve-04.html"
+  },
+  {
+    "slug": "valve-05",
+    "g": "valve",
+    "group_name": "밸브",
+    "c": "SPN 77·78·80",
+    "t": "요구압(브레이크 신호) 센서 이상",
+    "url": "/code/valve-05.html"
+  },
+  {
+    "slug": "valve-06",
+    "g": "valve",
+    "group_name": "밸브",
+    "c": "배기음",
+    "t": "릴레이밸브 배기구에서 계속 쉬~ 소리",
+    "url": "/code/valve-06.html"
+  },
+  {
+    "slug": "valve-07",
+    "g": "valve",
+    "group_name": "밸브",
+    "c": "코일 저항",
+    "t": "솔레노이드 코일 저항 측정값",
+    "url": "/code/valve-07.html"
+  },
+  {
+    "slug": "power-01",
+    "g": "power",
+    "group_name": "전원·핀맵",
+    "c": "SPN 251",
+    "t": "공급 전압 고장 (FMI 3·4·5)",
+    "url": "/code/power-01.html"
+  },
+  {
+    "slug": "power-02",
+    "g": "power",
+    "group_name": "전원·핀맵",
+    "c": "SPN 114",
+    "t": "진단 전원 부족",
+    "url": "/code/power-02.html"
+  },
+  {
+    "slug": "power-03",
+    "g": "power",
+    "group_name": "전원·핀맵",
+    "c": "ELEX · GIO",
+    "t": "전자 확장 모듈(ELEX) 전원·배선 이상",
+    "url": "/code/power-03.html"
+  },
+  {
+    "slug": "power-04",
+    "g": "power",
+    "group_name": "전원·핀맵",
+    "c": "ISO 7638",
+    "t": "7핀 제동 커넥터 핀 배열과 측정값",
+    "url": "/code/power-04.html"
+  },
+  {
+    "slug": "power-05",
+    "g": "power",
+    "group_name": "전원·핀맵",
+    "c": "24N",
+    "t": "등화 7핀(24N) 배열 — 국내 현장 기준",
+    "url": "/code/power-05.html"
+  },
+  {
+    "slug": "power-06",
+    "g": "power",
+    "group_name": "전원·핀맵",
+    "c": "24S",
+    "t": "보조 7핀(24S) 배열 — 백색 하우징",
+    "url": "/code/power-06.html"
+  },
+  {
+    "slug": "power-07",
+    "g": "power",
+    "group_name": "전원·핀맵",
+    "c": "15핀",
+    "t": "15핀(ISO 12098) 배열 — 24N·24S 통합",
+    "url": "/code/power-07.html"
+  },
+  {
+    "slug": "power-08",
+    "g": "power",
+    "group_name": "전원·핀맵",
+    "c": "퓨즈",
+    "t": "트레일러 ABS·EBS 퓨즈가 끊겼다",
+    "url": "/code/power-08.html"
+  },
+  {
+    "slug": "power-09",
+    "g": "power",
+    "group_name": "전원·핀맵",
+    "c": "24N 비상전원",
+    "t": "7638이 죽었는데 브레이크등 전원으로 버티는 차",
+    "url": "/code/power-09.html"
+  },
+  {
+    "slug": "can-01",
+    "g": "can",
+    "group_name": "CAN",
+    "c": "SPN 220",
+    "t": "트랙터–트레일러 데이터링크 두절 (ISO 11992)",
+    "url": "/code/can-01.html"
+  },
+  {
+    "slug": "can-02",
+    "g": "can",
+    "group_name": "CAN",
+    "c": "SPN 231·639",
+    "t": "J1939 차량 CAN 통신 고장",
+    "url": "/code/can-02.html"
+  },
+  {
+    "slug": "can-03",
+    "g": "can",
+    "group_name": "CAN",
+    "c": "CAN 측정",
+    "t": "CAN 전압·종단 확인 (일반 CAN과 다름)",
+    "url": "/code/can-03.html"
+  },
+  {
+    "slug": "height-01",
+    "g": "height",
+    "group_name": "LSV·높이",
+    "c": "SPN 120·121·127·128",
+    "t": "하이트센서(높이센서) 신호 이상",
+    "url": "/code/height-01.html"
+  },
+  {
+    "slug": "height-02",
+    "g": "height",
+    "group_name": "LSV·높이",
+    "c": "SPN 69",
+    "t": "축하중 센서 내부 고장",
+    "url": "/code/height-02.html"
+  },
+  {
+    "slug": "height-03",
+    "g": "height",
+    "group_name": "LSV·높이",
+    "c": "LSV",
+    "t": "공차에서 뒤가 잠기거나 제동이 약하다 (LSV)",
+    "url": "/code/height-03.html"
+  },
+  {
+    "slug": "lift-01",
+    "g": "lift",
+    "group_name": "리프팅축",
+    "c": "SPN 141·142",
+    "t": "리프팅축 밸브 1·2 고장",
+    "url": "/code/lift-01.html"
+  },
+  {
+    "slug": "lift-02",
+    "g": "lift",
+    "group_name": "리프팅축",
+    "c": "SPN 140",
+    "t": "트랙션 헬프(잔압 유지) 밸브",
+    "url": "/code/lift-02.html"
+  },
+  {
+    "slug": "lift-03",
+    "g": "lift",
+    "group_name": "리프팅축",
+    "c": "SPN 112·158·159",
+    "t": "리프팅축 스위치·강제 하강 버튼",
+    "url": "/code/lift-03.html"
+  },
+  {
+    "slug": "lift-04",
+    "g": "lift",
+    "group_name": "리프팅축",
+    "c": "리프팅축 증상",
+    "t": "리프팅축이 안 올라가거나 안 내려간다",
+    "url": "/code/lift-04.html"
+  },
+  {
+    "slug": "prs-01",
+    "g": "prs",
+    "group_name": "압력·에어",
+    "c": "SPN 144",
+    "t": "공급 압력 센서 (시스템 압력)",
+    "url": "/code/prs-01.html"
+  },
+  {
+    "slug": "prs-02",
+    "g": "prs",
+    "group_name": "압력·에어",
+    "c": "FMI 15",
+    "t": "잔류 압력 — 브레이크를 놓아도 압이 남는다",
+    "url": "/code/prs-02.html"
+  },
+  {
+    "slug": "prs-03",
+    "g": "prs",
+    "group_name": "압력·에어",
+    "c": "에어 누기",
+    "t": "에어 누기 찾는 순서",
+    "url": "/code/prs-03.html"
+  },
+  {
+    "slug": "prs-04",
+    "g": "prs",
+    "group_name": "압력·에어",
+    "c": "동절기",
+    "t": "동절기 결빙 응급처치",
+    "url": "/code/prs-04.html"
+  },
+  {
+    "slug": "knorr-01",
+    "g": "knorr",
+    "group_name": "Knorr",
+    "c": "Knorr 읽는 법",
+    "t": "크노르(Knorr) 블링크 코드 읽는 순서",
+    "url": "/code/knorr-01.html"
+  },
+  {
+    "slug": "knorr-02",
+    "g": "knorr",
+    "group_name": "Knorr",
+    "c": "Knorr 6-2",
+    "t": "크노르 — 전원부 전압 낮음",
+    "url": "/code/knorr-02.html"
+  },
+  {
+    "slug": "knorr-03",
+    "g": "knorr",
+    "group_name": "Knorr",
+    "c": "Knorr 2-1",
+    "t": "크노르 — 센서 에어갭 과대",
+    "url": "/code/knorr-03.html"
+  },
+  {
+    "slug": "knorr-04",
+    "g": "knorr",
+    "group_name": "Knorr",
+    "c": "Knorr TEBS",
+    "t": "크노르 TEBS G2 — TIM·ECUtalk로 코드 읽기",
+    "url": "/code/knorr-04.html"
+  },
+  {
+    "slug": "ecu-01",
+    "g": "ecu",
+    "group_name": "TEBS-E",
+    "c": "E5·E6·E7",
+    "t": "TEBS-E 세대 구분 — 명판과 진단 식별자",
+    "url": "/code/ecu-01.html"
+  },
+  {
+    "slug": "ecu-02",
+    "g": "ecu",
+    "group_name": "TEBS-E",
+    "c": "Start-up",
+    "t": "모듈레이터 교체 후 경고등이 안 꺼진다",
+    "url": "/code/ecu-02.html"
+  },
+  {
+    "slug": "ecu-03",
+    "g": "ecu",
+    "group_name": "TEBS-E",
+    "c": "PIN",
+    "t": "TEBS-E 파라미터 — PIN 없이 되는 일",
+    "url": "/code/ecu-03.html"
+  },
+  {
+    "slug": "ecu-04",
+    "g": "ecu",
+    "group_name": "TEBS-E",
+    "c": "SPN 132·133",
+    "t": "RSS(전복방지) · ABS 활성 출력 신호 (GIO)",
+    "url": "/code/ecu-04.html"
+  },
+  {
+    "slug": "ecu-05",
+    "g": "ecu",
+    "group_name": "TEBS-E",
+    "c": "SPN 137·138",
+    "t": "ISS 1·2 속도 스위치 출력 오류",
+    "url": "/code/ecu-05.html"
+  },
+  {
+    "slug": "ecu-06",
+    "g": "ecu",
+    "group_name": "TEBS-E",
+    "c": "TailGUARD · LIN",
+    "t": "후방 사각지대 센서(TailGUARD) · LIN 통신 오류",
+    "url": "/code/ecu-06.html"
+  },
+  {
+    "slug": "ecu-07",
+    "g": "ecu",
+    "group_name": "TEBS-E",
+    "c": "RSS 경사각",
+    "t": "RSS 횡가속도 센서 영점·기울기 이상",
+    "url": "/code/ecu-07.html"
+  },
+  {
+    "slug": "fmi-01",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 1",
+    "t": "값이 정상 범위보다 낮다 (가장 심하지 않음)",
+    "url": "/code/fmi-01.html"
+  },
+  {
+    "slug": "fmi-02",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 2",
+    "t": "값이 불규칙하다 (간헐·튀는 값)",
+    "url": "/code/fmi-02.html"
+  },
+  {
+    "slug": "fmi-03",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 3",
+    "t": "전압이 정상보다 높다 — 전원 단락",
+    "url": "/code/fmi-03.html"
+  },
+  {
+    "slug": "fmi-04",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 4",
+    "t": "전압이 정상보다 낮다 — 접지 단락",
+    "url": "/code/fmi-04.html"
+  },
+  {
+    "slug": "fmi-05",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 5",
+    "t": "전류가 정상보다 낮다 — 회로 단선",
+    "url": "/code/fmi-05.html"
+  },
+  {
+    "slug": "fmi-06",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 6",
+    "t": "전류가 정상보다 높다 — 접지 단락",
+    "url": "/code/fmi-06.html"
+  },
+  {
+    "slug": "fmi-07",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 7",
+    "t": "기계계가 응답하지 않는다",
+    "url": "/code/fmi-07.html"
+  },
+  {
+    "slug": "fmi-08",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 8",
+    "t": "주파수·펄스폭이 이상하다",
+    "url": "/code/fmi-08.html"
+  },
+  {
+    "slug": "fmi-09",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 9",
+    "t": "갱신 주기가 이상하다 — 데이터가 안 온다",
+    "url": "/code/fmi-09.html"
+  },
+  {
+    "slug": "fmi-10",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 10",
+    "t": "값의 변화율이 이상하다",
+    "url": "/code/fmi-10.html"
+  },
+  {
+    "slug": "fmi-11",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 11",
+    "t": "원인을 특정할 수 없다",
+    "url": "/code/fmi-11.html"
+  },
+  {
+    "slug": "fmi-12",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 12",
+    "t": "장치·메모리 불량 (ECU 내부)",
+    "url": "/code/fmi-12.html"
+  },
+  {
+    "slug": "fmi-13",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 13",
+    "t": "캘리브레이션이 안 됐거나 범위를 벗어났다",
+    "url": "/code/fmi-13.html"
+  },
+  {
+    "slug": "fmi-14",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 14",
+    "t": "특별 지시 — 제조사 자료를 봐야 한다",
+    "url": "/code/fmi-14.html"
+  },
+  {
+    "slug": "fmi-15",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 15",
+    "t": "값이 정상보다 높다 (가장 심하지 않음)",
+    "url": "/code/fmi-15.html"
+  },
+  {
+    "slug": "fmi-16",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 16",
+    "t": "값이 정상보다 높다 (중간 단계)",
+    "url": "/code/fmi-16.html"
+  },
+  {
+    "slug": "fmi-17",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 17",
+    "t": "값이 정상보다 낮다 (가장 심하지 않음)",
+    "url": "/code/fmi-17.html"
+  },
+  {
+    "slug": "fmi-18",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 18",
+    "t": "값이 정상보다 낮다 (중간 단계)",
+    "url": "/code/fmi-18.html"
+  },
+  {
+    "slug": "fmi-19",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 19",
+    "t": "받은 네트워크 데이터가 틀렸다",
+    "url": "/code/fmi-19.html"
+  },
+  {
+    "slug": "fmi-20",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 20",
+    "t": "값이 위로 흘러 올라간다 (드리프트)",
+    "url": "/code/fmi-20.html"
+  },
+  {
+    "slug": "fmi-21",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 21",
+    "t": "값이 아래로 흘러 내려간다 (드리프트)",
+    "url": "/code/fmi-21.html"
+  },
+  {
+    "slug": "fmi-22",
+    "g": "fmi",
+    "group_name": "FMI",
+    "c": "FMI 31",
+    "t": "조건이 있다 — 상태만 알리는 코드",
+    "url": "/code/fmi-22.html"
+  },
+  {
+    "slug": "blink-01",
+    "g": "blink",
+    "group_name": "블링크",
+    "c": "블링크 2-x",
+    "t": "블링크 앞자리 2 — 밸브(모듈레이터) 고장",
+    "url": "/code/blink-01.html"
+  },
+  {
+    "slug": "blink-02",
+    "g": "blink",
+    "group_name": "블링크",
+    "c": "블링크 3-x",
+    "t": "블링크 앞자리 3 — 에어갭(센서–톤휠 간극)",
+    "url": "/code/blink-02.html"
+  },
+  {
+    "slug": "blink-03",
+    "g": "blink",
+    "group_name": "블링크",
+    "c": "블링크 4-x",
+    "t": "블링크 앞자리 4 — 단선 또는 단락",
+    "url": "/code/blink-03.html"
+  },
+  {
+    "slug": "blink-04",
+    "g": "blink",
+    "group_name": "블링크",
+    "c": "블링크 5-x",
+    "t": "블링크 앞자리 5 — 신호는 오는데 값이 이상하다",
+    "url": "/code/blink-04.html"
+  },
+  {
+    "slug": "blink-05",
+    "g": "blink",
+    "group_name": "블링크",
+    "c": "블링크 6-x",
+    "t": "블링크 앞자리 6 — 톤휠(링) 자체 이상",
+    "url": "/code/blink-05.html"
+  },
+  {
+    "slug": "blink-06",
+    "g": "blink",
+    "group_name": "블링크",
+    "c": "블링크 7-x",
+    "t": "블링크 앞자리 7 — 시스템(배선·전원) 이상",
+    "url": "/code/blink-06.html"
+  },
+  {
+    "slug": "blink-07",
+    "g": "blink",
+    "group_name": "블링크",
+    "c": "블링크 8-x",
+    "t": "블링크 앞자리 8 — ECU 내부",
+    "url": "/code/blink-07.html"
+  },
+  {
+    "slug": "blink-08",
+    "g": "blink",
+    "group_name": "블링크",
+    "c": "블링크 뒷자리",
+    "t": "블링크 뒷자리 1~6 — 어느 바퀴인가",
+    "url": "/code/blink-08.html"
+  },
+  {
+    "slug": "lamp-05",
+    "g": "lamp",
+    "group_name": "경고등",
+    "c": "저장 고장",
+    "t": "코드는 남아 있는데 램프는 꺼져 있다",
+    "url": "/code/lamp-05.html"
+  },
+  {
+    "slug": "lamp-06",
+    "g": "lamp",
+    "group_name": "경고등",
+    "c": "동시 다발",
+    "t": "코드가 여러 개 한꺼번에 뜬다 — 읽는 순서",
+    "url": "/code/lamp-06.html"
+  },
+  {
+    "slug": "lamp-07",
+    "g": "lamp",
+    "group_name": "경고등",
+    "c": "클리어 후 재발",
+    "t": "코드를 지워도 같은 자리에서 다시 뜬다",
+    "url": "/code/lamp-07.html"
+  },
+  {
+    "slug": "lamp-08",
+    "g": "lamp",
+    "group_name": "경고등",
+    "c": "진단기 없이",
+    "t": "진단기가 없을 때 코드 대신 확인할 것",
+    "url": "/code/lamp-08.html"
+  },
+  {
+    "slug": "abs-01",
+    "g": "abs",
+    "group_name": "ABS",
+    "c": "ABS 자기진단",
+    "t": "주행 중 ABS 램프가 다시 켜진다 — 저장 고장 재판정",
+    "url": "/code/abs-01.html"
+  },
+  {
+    "slug": "abs-02",
+    "g": "abs",
+    "group_name": "ABS",
+    "c": "ABS 밸브 배기",
+    "t": "ABS 밸브 배기 막힘 — 제동을 놓아도 바퀴가 늦게 풀린다",
+    "url": "/code/abs-02.html"
+  },
+  {
+    "slug": "abs-03",
+    "g": "abs",
+    "group_name": "ABS",
+    "c": "ABS 센서 할당",
+    "t": "모듈레이터 교체 후 ABS 센서 할당(방법·안 될 때)",
+    "url": "/code/abs-03.html"
+  },
+  {
+    "slug": "ecu-08",
+    "g": "ecu",
+    "group_name": "TEBS-E",
+    "c": "림프홈",
+    "t": "TEBS-E 림프홈 모드 — 경고등이 켜지고 제동이 뻣뻣하다",
+    "url": "/code/ecu-08.html"
+  },
+  {
+    "slug": "ecu-09",
+    "g": "ecu",
+    "group_name": "TEBS-E",
+    "c": "압력 테스트",
+    "t": "EBS 압력 테스트 — 축별 제동압 편차 확인",
+    "url": "/code/ecu-09.html"
+  },
+  {
+    "slug": "ecu-10",
+    "g": "ecu",
+    "group_name": "TEBS-E",
+    "c": "파라미터 소실",
+    "t": "배터리를 뺐다 끼운 뒤 차고·축수 설정이 달라졌다",
+    "url": "/code/ecu-10.html"
+  },
+  {
+    "slug": "haldex-01",
+    "g": "haldex",
+    "group_name": "Haldex",
+    "c": "EB+ 진단",
+    "t": "할덱스 EB+ — 램프·블링크로 코드 읽는 법",
+    "url": "/code/haldex-01.html"
+  },
+  {
+    "slug": "haldex-02",
+    "g": "haldex",
+    "group_name": "Haldex",
+    "c": "EB+ 배선",
+    "t": "할덱스 EB+ — 커넥터 배열이 WABCO와 다르다",
+    "url": "/code/haldex-02.html"
+  },
+  {
+    "slug": "haldex-03",
+    "g": "haldex",
+    "group_name": "Haldex",
+    "c": "EB+ 교체",
+    "t": "할덱스 EB+ ECU 교체 후 램프가 남는다",
+    "url": "/code/haldex-03.html"
+  },
+  {
+    "slug": "knorr-05",
+    "g": "knorr",
+    "group_name": "Knorr",
+    "c": "Knorr 4-x",
+    "t": "크노르 — 밸브(모듈레이터) 고장 블링크 4-x",
+    "url": "/code/knorr-05.html"
+  },
+  {
+    "slug": "knorr-06",
+    "g": "knorr",
+    "group_name": "Knorr",
+    "c": "Knorr 패드마모",
+    "t": "크노르 TEBS G2 — 패드 마모 경고가 뜬다",
+    "url": "/code/knorr-06.html"
+  },
+  {
+    "slug": "susp-01",
+    "g": "susp",
+    "group_name": "에어서스",
+    "c": "에어벨로우",
+    "t": "한쪽만 주저앉는다 — 에어벨로우 파열",
+    "url": "/code/susp-01.html"
+  },
+  {
+    "slug": "susp-02",
+    "g": "susp",
+    "group_name": "에어서스",
+    "c": "ECAS 차고",
+    "t": "ECAS 차고 조절이 안 된다 — 버튼을 눌러도 그대로",
+    "url": "/code/susp-02.html"
+  },
+  {
+    "slug": "susp-03",
+    "g": "susp",
+    "group_name": "에어서스",
+    "c": "레벨 캘리브레이션",
+    "t": "높이센서 교체 후 차고가 규정과 다르다 (레벨 설정)",
+    "url": "/code/susp-03.html"
+  },
+  {
+    "slug": "susp-04",
+    "g": "susp",
+    "group_name": "에어서스",
+    "c": "서스 밸브 배기",
+    "t": "레벨링 밸브 배기 지연 — 내려오기가 느리다",
+    "url": "/code/susp-04.html"
+  },
+  {
+    "slug": "brake-01",
+    "g": "brake",
+    "group_name": "브레이크",
+    "c": "슬랙 조정기",
+    "t": "자동 슬랙 조정기 과다 스트로크 — 제동이 밀린다",
+    "url": "/code/brake-01.html"
+  },
+  {
+    "slug": "brake-02",
+    "g": "brake",
+    "group_name": "브레이크",
+    "c": "브레이크 챔버",
+    "t": "에어 챔버 다이어프램 파열 — 제동이 한쪽만 듣는다",
+    "url": "/code/brake-02.html"
+  },
+  {
+    "slug": "brake-03",
+    "g": "brake",
+    "group_name": "브레이크",
+    "c": "드럼·슈 마모",
+    "t": "드럼·브레이크 슈 마모와 편마모",
+    "url": "/code/brake-03.html"
+  },
+  {
+    "slug": "brake-04",
+    "g": "brake",
+    "group_name": "브레이크",
+    "c": "주차브레이크",
+    "t": "주차브레이크(스프링브레이크)가 풀리지 않는다",
+    "url": "/code/brake-04.html"
+  },
+  {
+    "slug": "power-10",
+    "g": "power",
+    "group_name": "전원·핀맵",
+    "c": "LED 등기구",
+    "t": "LED 등기구가 깜빡이거나 일부만 들어온다 (24V)",
+    "url": "/code/power-10.html"
+  },
+  {
+    "slug": "power-11",
+    "g": "power",
+    "group_name": "전원·핀맵",
+    "c": "공통접지",
+    "t": "여러 등이 동시에 약해진다 — 24N 1번 접지 부식",
+    "url": "/code/power-11.html"
+  },
+  {
+    "slug": "power-12",
+    "g": "power",
+    "group_name": "전원·핀맵",
+    "c": "7638 코일케이블",
+    "t": "ISO 7638 코일 케이블(스파이럴) 단선",
+    "url": "/code/power-12.html"
+  },
+  {
+    "slug": "power-13",
+    "g": "power",
+    "group_name": "전원·핀맵",
+    "c": "방수 마감",
+    "t": "24V 배선 방수 커넥터·열수축 마감 기준",
+    "url": "/code/power-13.html"
+  },
+  {
+    "slug": "power-14",
+    "g": "power",
+    "group_name": "전원·핀맵",
+    "c": "퓨즈박스 부식",
+    "t": "트레일러 퓨즈박스·소켓 부식으로 전원이 들쭉날쭉",
+    "url": "/code/power-14.html"
+  },
+  {
+    "slug": "align-01",
+    "g": "align",
+    "group_name": "얼라이먼트·액슬",
+    "c": "기간트 · 행거식",
+    "t": "한쪽으로 쏠리고 앞 타이어 안쪽만 닳는다 — 행거식 얼라이먼트",
+    "url": "/code/align-01.html"
+  },
+  {
+    "slug": "align-02",
+    "g": "align",
+    "group_name": "얼라이먼트·액슬",
+    "c": "얼라이먼트 측정",
+    "t": "킹핀–1축 좌우 A·B, 축간 C·D, 차체 중심 E — 측정 기준",
+    "url": "/code/align-02.html"
+  },
+  {
+    "slug": "align-03",
+    "g": "align",
+    "group_name": "얼라이먼트·액슬",
+    "c": "픽업볼트 · 슬라이드",
+    "t": "직진이 안 되고 2·3축 안쪽만 닳는다 — 픽업볼트·슬라이드식",
+    "url": "/code/align-03.html"
+  },
+  {
+    "slug": "align-04",
+    "g": "align",
+    "group_name": "얼라이먼트·액슬",
+    "c": "픽업볼트 체결",
+    "t": "픽업볼트·유볼트 조정 후 토크 체결과 재확인",
+    "url": "/code/align-04.html"
+  },
+  {
+    "slug": "align-05",
+    "g": "align",
+    "group_name": "얼라이먼트·액슬",
+    "c": "도큐로드 · 토크로드",
+    "t": "2·3축 트래킹이 틀어졌다 — 토크로드 길이 조절식",
+    "url": "/code/align-05.html"
+  },
+  {
+    "slug": "align-06",
+    "g": "align",
+    "group_name": "얼라이먼트·액슬",
+    "c": "SAF-HOLLAND",
+    "t": "제동할 때만 한쪽으로 쏠리고 타이어가 물결처럼 닳는다 — 트레일링 암 부싱",
+    "url": "/code/align-06.html"
+  },
+  {
+    "slug": "align-07",
+    "g": "align",
+    "group_name": "얼라이먼트·액슬",
+    "c": "BPW · 허브",
+    "t": "액슬이 한쪽으로 밀려 안쪽만 닳는다 — BPW 액슬 정렬과 허브 유격",
+    "url": "/code/align-07.html"
+  },
+  {
+    "slug": "align-08",
+    "g": "align",
+    "group_name": "얼라이먼트·액슬",
+    "c": "JOST · 킹핀",
+    "t": "트랙터는 곧은데 샤시가 따라오지 않는다 — 킹핀·커플링 마모",
+    "url": "/code/align-08.html"
+  },
+  {
+    "slug": "align-09",
+    "g": "align",
+    "group_name": "얼라이먼트·액슬",
+    "c": "편마모 판독",
+    "t": "타이어 편마모 모양으로 원인을 가른다 — 내측·외측·톱니",
+    "url": "/code/align-09.html"
+  },
+  {
+    "slug": "align-10",
+    "g": "align",
+    "group_name": "얼라이먼트·액슬",
+    "c": "허브 실 · 소음",
+    "t": "주행 중 우웅~ 소리와 허브 발열, 실에서 그리스가 샌다",
+    "url": "/code/align-10.html"
+  },
+  {
+    "slug": "align-11",
+    "g": "align",
+    "group_name": "얼라이먼트·액슬",
+    "c": "BPW · 허브 너트 토크",
+    "t": "허브 너트를 임팩트로 조였다 — BPW 토크와 베어링 유격",
+    "url": "/code/align-11.html"
+  },
+  {
+    "slug": "align-12",
+    "g": "align",
+    "group_name": "얼라이먼트·액슬",
+    "c": "SAF-HOLLAND · 허브 토크",
+    "t": "허브를 조인 뒤에도 유격이 남는다 — SAF 토크와 다이얼 게이지",
+    "url": "/code/align-12.html"
+  },
+  {
+    "slug": "frame-01",
+    "g": "frame",
+    "group_name": "프레임·랜딩기어",
+    "c": "프레임 · 구조",
+    "t": "프레임이 휘었거나 크랙이 간다 — 균열·용접부·부식 점검",
+    "url": "/code/frame-01.html"
+  },
+  {
+    "slug": "frame-02",
+    "g": "frame",
+    "group_name": "프레임·랜딩기어",
+    "c": "랜딩기어 · 고착",
+    "t": "랜딩기어가 안 올라가거나 크랭크가 헛돈다 — 고착·기어 파손",
+    "url": "/code/frame-02.html"
+  },
+  {
+    "slug": "susp-05",
+    "g": "susp",
+    "group_name": "에어서스",
+    "c": "에어서스 헌팅",
+    "t": "에어서스가 계속 춤춘다 — 상승·하강이 안 멈춘다 (헌팅)",
+    "url": "/code/susp-05.html"
+  },
+  {
+    "slug": "susp-06",
+    "g": "susp",
+    "group_name": "에어서스",
+    "c": "옵티링크 · 차고 확인",
+    "t": "옵티링크(OptiLink)로 세워 둔 채 차고 수치 보는 법",
+    "url": "/code/susp-06.html"
+  },
+  {
+    "slug": "lift-05",
+    "g": "lift",
+    "group_name": "리프팅축",
+    "c": "리프팅 축 세팅",
+    "t": "리프팅 축이 주행·사이드(파킹)·시동 OFF에서 다르게 움직인다 — Tab 5 세팅·브레이크 3번",
+    "url": "/code/lift-05.html"
+  },
+  {
+    "slug": "lift-06",
+    "g": "lift",
+    "group_name": "리프팅축",
+    "c": "트랙터 호환",
+    "t": "트랙터(헤드)를 바꾸면 리프팅 축이 안 움직인다 — 스위치 레벨·24V·계기판",
+    "url": "/code/lift-06.html"
+  },
+  {
+    "slug": "susp-07",
+    "g": "susp",
+    "group_name": "에어서스",
+    "c": "스마트보드 간섭 · 침수",
+    "t": "에어서스 헌팅 — 센서·케이블·eTASC가 정상인데 스마트보드 뽑으니 바로 멈춘다",
+    "url": "/code/susp-07.html"
+  },
+  {
+    "slug": "lift-07",
+    "g": "lift",
+    "group_name": "리프팅축",
+    "c": "Lifting axle 2 · 중간 하중",
+    "t": "중간 중량에서 6축만 처진다 — Lifting axle 2 상승압 과소·하강압 과대",
+    "url": "/code/lift-07.html"
+  },
+  {
+    "slug": "can-04",
+    "g": "can",
+    "group_name": "CAN",
+    "c": "구형 샤시 호환",
+    "t": "2017 엑시언트 + 구형 샤시(비CAN) — 적색 EBS BRAKE·트레일러 ABS 경고등 동시 점등",
+    "url": "/code/can-04.html"
+  },
+  {
+    "slug": "ecu-11",
+    "g": "ecu",
+    "group_name": "TEBS-E",
+    "c": "파라미터 (1)~(11)",
+    "t": "TEBS-E 진단기 파라미터 (1)~(11) 전체 지도 — 어느 탭에서 무엇을 바꾸나",
+    "url": "/code/ecu-11.html"
+  },
+  {
+    "slug": "ecu-12",
+    "g": "ecu",
+    "group_name": "TEBS-E",
+    "c": "진단기 사용법",
+    "t": "TEBS-E 진단기 실전 사용법 — 고장코드 이력·측정값·강제구동·ODR 순서",
+    "url": "/code/ecu-12.html"
+  },
+  {
+    "slug": "lift-08",
+    "g": "lift",
+    "group_name": "리프팅축",
+    "c": "강제 구동",
+    "t": "혼자서 밸브 시험 — Actuation으로 밸브 고착과 배선 불량 가르기",
+    "url": "/code/lift-08.html"
+  },
+  {
+    "slug": "brake-05",
+    "g": "brake",
+    "group_name": "브레이크",
+    "c": "검사 · 제동력",
+    "t": "정기검사 제동력 부적합 — 합계 50%·축별 50%·좌우 8%",
+    "url": "/code/brake-05.html"
+  },
+  {
+    "slug": "lamp-09",
+    "g": "lamp",
+    "group_name": "경고등",
+    "c": "검사 · 등화",
+    "t": "정기검사 등화·반사 불합격 — 번호등·반사기·반사띠",
+    "url": "/code/lamp-09.html"
+  },
+  {
+    "slug": "align-13",
+    "g": "align",
+    "group_name": "얼라이먼트·액슬",
+    "c": "검사 · 타이어",
+    "t": "정기검사 타이어 — 무늬 깊이 1.6mm와 편마모",
+    "url": "/code/align-13.html"
+  },
+  {
+    "slug": "prs-05",
+    "g": "prs",
+    "group_name": "압력·에어",
+    "c": "검사 · 에어",
+    "t": "정기검사 에어 계통 — 공기라인 분리 자동정지와 누기",
+    "url": "/code/prs-05.html"
+  },
+  {
+    "slug": "align-14",
+    "g": "align",
+    "group_name": "얼라이먼트·액슬",
+    "c": "ROR·Meritor · 허브",
+    "t": "ROR(메리터) 허브 — 271→68 Nm→1/4 되돌림과 엔드플레이",
+    "url": "/code/align-14.html"
+  },
+  {
+    "slug": "prs-06",
+    "g": "prs",
+    "group_name": "압력·에어",
+    "c": "알코올·부동액",
+    "t": "에어라인에 알코올·부동액을 부었다 — 씰 팽윤과 밸브 손상",
+    "url": "/code/prs-06.html"
+  },
+  {
+    "slug": "prs-07",
+    "g": "prs",
+    "group_name": "압력·에어",
+    "c": "에어드라이어",
+    "t": "에어드라이어 카트리지 수명 초과 — 겨울 결빙의 뿌리",
+    "url": "/code/prs-07.html"
+  },
+  {
+    "slug": "abs-04",
+    "g": "abs",
+    "group_name": "ABS",
+    "c": "휠센서 에어갭",
+    "t": "노란불이 간헐적으로 들어왔다 꺼진다 — 휠스피드 센서 에어갭과 톤휠",
+    "url": "/code/abs-04.html"
+  },
+  {
+    "slug": "prs-08",
+    "g": "prs",
+    "group_name": "압력·에어",
+    "c": "에어 미충전",
+    "t": "에어가 안 찬다 / 천천히 찬다 — 커플링과 압력보호밸브",
+    "url": "/code/prs-08.html"
+  },
+  {
+    "slug": "brake-06",
+    "g": "brake",
+    "group_name": "브레이크",
+    "c": "편제동·끌림",
+    "t": "한쪽 바퀴만 끌린다 / 제동 시 한쪽으로 쏠린다 — 캘리퍼 슬라이드핀과 슬랙",
+    "url": "/code/brake-06.html"
+  },
+  {
+    "slug": "lift-09",
+    "g": "lift",
+    "group_name": "리프팅축",
+    "c": "리프팅축 하강",
+    "t": "리프팅축이 안 내려온다 — 솔레노이드 배기와 압력 조건",
+    "url": "/code/lift-09.html"
+  },
+  {
+    "slug": "align-15",
+    "g": "align",
+    "group_name": "얼라이먼트·액슬",
+    "c": "주행 헌팅",
+    "t": "고속에서 차가 춤춘다 / 출렁인다 — 쇼바 누유와 축간 얼라이먼트",
+    "url": "/code/align-15.html"
+  },
+  {
+    "slug": "lamp-10",
+    "g": "lamp",
+    "group_name": "경고등",
+    "c": "미등·방향지시등이 안 들어온다",
+    "t": "미등이 안 들어와요. 방향지시등도 한쪽만 안 들어오거나 깜빡임이 빨라요.",
+    "url": "/code/lamp-10.html"
+  },
+  {
+    "slug": "brake-07",
+    "g": "brake",
+    "group_name": "브레이크",
+    "c": "브레이크를 밟으면 쇳소리가 난다",
+    "t": "브레이크 밟으면 쇳소리가 나요. 끼익, 또는 긁는 소리가 나요.",
+    "url": "/code/brake-07.html"
+  }
+]

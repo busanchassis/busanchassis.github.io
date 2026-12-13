@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="샤시랩">
+<meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9231361252632491" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BP99NBV4GL');
+</script>
+<title>특별 지시 — 제조사 자료를 봐야 한다 (FMI 14) — 샤시랩 고장코드</title>
+<meta name="description" content="표준 표로는 뜻이 정해지지 않고, 차종·부품사 매뉴얼에 따로 적힌 조치를 보라는 뜻입니다.">
+<link rel="canonical" href="https://chassislab.kr/code/fmi-14.html">
+<meta property="og:title" content="특별 지시 — 제조사 자료를 봐야 한다 (FMI 14) — 샤시랩 고장코드">
+<meta property="og:description" content="표준 표로는 뜻이 정해지지 않고, 차종·부품사 매뉴얼에 따로 적힌 조치를 보라는 뜻입니다.">
+<meta property="og:url" content="https://chassislab.kr/code/fmi-14.html">
+<style>
+:root{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --red:#B91C1C; --redbg:#FEF2F2; --code:#EEF3F9; --line:#E4EAF2;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+    --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+    --red:#F87171; --redbg:#2A1215; --code:#0E1727; --line:#1D2942;
+    --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+html[data-theme="light"]{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --red:#B91C1C; --redbg:#FEF2F2; --code:#EEF3F9; --line:#E4EAF2;
+}
+html[data-theme="dark"]{
+  --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+  --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+  --red:#F87171; --redbg:#2A1215; --code:#0E1727; --line:#1D2942;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.72;font-size:16px;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:var(--steel)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;background:#F2B24A;color:#0F172A;font-size:13px;font-weight:900}
+.top-nav{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13.5px}
+.top-nav a{color:#CBD5E1;text-decoration:none;white-space:nowrap}
+.top-nav a:hover,.top-nav a.on{color:#fff;font-weight:700}
+.tbtn{background:none;border:1px solid rgba(255,255,255,.22);color:#E2E8F0;border-radius:7px;padding:4px 9px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
+.crumb{font-size:13px;color:var(--mut);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumb a{color:var(--mut);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px 20px;box-shadow:var(--shadow)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.badge{display:inline-block;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:700;background:var(--steelbg);color:var(--steel)}
+.badge.code{background:var(--amberbg);color:var(--amber);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.badge.src{background:var(--code);color:var(--mut);font-weight:600}
+h1{margin:0 0 12px;font-size:24px;line-height:1.35;letter-spacing:-.4px}
+.lead{margin:0 0 18px;font-size:16px;color:var(--fg);background:var(--code);padding:14px 16px;border-radius:10px;border-left:3px solid var(--steel)}
+h2{margin:24px 0 10px;font-size:17px;line-height:1.4;border-bottom:1px solid var(--line);padding-bottom:6px}
+p{margin:0 0 12px}
+ol.steps{margin:0 0 14px;padding-left:20px}
+ol.steps li{margin-bottom:8px}
+.box{padding:14px 16px;border-radius:10px;margin:14px 0;font-size:15px}
+.box.judge{background:var(--steelbg);border-left:3px solid var(--steel)}
+.box.safe{background:var(--amberbg);border-left:3px solid var(--amber)}
+.box strong{display:block;font-size:13px;margin-bottom:4px;letter-spacing:.2px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.meta-item{background:var(--code);padding:12px 14px;border-radius:10px;font-size:14.5px}
+.meta-item span{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:3px}
+table.ref{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+table.ref th,table.ref td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+table.ref th{background:var(--code);font-weight:700}
+ul.parts{margin:8px 0 14px;padding-left:18px;font-size:14.5px}
+ul.parts li{margin-bottom:5px}
+ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size:13px}
+.rel{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.rel h2{margin-top:0;border-bottom:0;padding-bottom:0;font-size:16px}
+.rel-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.rel-list a{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;text-decoration:none;color:var(--fg);background:var(--bg);font-size:14.5px;font-weight:600}
+.rel-list a:hover{border-color:var(--steel);color:var(--steel)}
+.rel-list a span{font-size:12px;color:var(--mut);font-weight:500;white-space:nowrap}
+.disclaimer{margin:22px 0 0;padding:12px 14px;border-radius:10px;background:var(--code);font-size:13px;color:var(--mut);line-height:1.6}
+.cta{margin-top:18px;text-align:center}
+.cta a{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:11px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.foot{border-top:1px solid var(--bd);background:var(--card);padding:26px 16px 40px;font-size:13px;color:var(--mut)}
+.foot-in{max-width:880px;margin:0 auto}
+.fnav{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:14px}
+.fnav a{color:var(--fg);text-decoration:none;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px}
+.chip{display:inline-block;padding:5px 11px;border:1px solid var(--bd);border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;color:var(--fg);background:var(--card)}
+.chip:hover{border-color:var(--steel);color:var(--steel)}
+.search-box{width:100%;padding:11px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font-size:15px;margin-bottom:10px}
+.grp-sec{margin-top:26px}
+.grp-sec h2{display:flex;justify-content:space-between;align-items:center}
+.grp-sec h2 span{font-size:13px;color:var(--mut);font-weight:600}
+@media (max-width:600px){
+  .card{padding:18px 14px}
+  h1{font-size:21px}
+  .meta-grid{grid-template-columns:1fr}
+  .top-nav{gap:8px;font-size:12.5px}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "특별 지시 — 제조사 자료를 봐야 한다", "description": "표준 표로는 뜻이 정해지지 않고, 차종·부품사 매뉴얼에 따로 적힌 조치를 보라는 뜻입니다.", "inLanguage": "ko", "mainEntityOfPage": "https://chassislab.kr/code/fmi-14.html", "author": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "publisher": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "dateModified": "2026-12-14"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://chassislab.kr/"}, {"@type": "ListItem", "position": 2, "name": "고장코드 목록", "item": "https://chassislab.kr/code/"}, {"@type": "ListItem", "position": 3, "name": "FMI", "item": "https://chassislab.kr/code/#fmi"}, {"@type": "ListItem", "position": 4, "name": "특별 지시 — 제조사 자료를 봐야 한다", "item": "https://chassislab.kr/code/fmi-14.html"}]}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="mark">샤시</span><span>샤시랩</span></a>
+    <nav class="top-nav" aria-label="주 메뉴">
+      <a href="/">진단 앱</a>
+      <a href="/code/" class="on">고장코드</a>
+      <a href="/guide/">기술 가이드</a>
+      <button class="tbtn" id="themeBtn" type="button" aria-label="화면 테마 전환">테마</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumb" aria-label="경로">
+    <a href="/">홈</a><span>›</span>
+    <a href="/code/">고장코드 목록</a><span>›</span>
+    <a href="/code/#fmi">FMI</a>
+  </nav>
+  <article class="card">
+    <div class="badges">
+      <span class="badge">FMI</span>
+      <span class="badge code">FMI 14</span>
+      
+      <span class="badge src">SAE J1939-73</span>
+    </div>
+    <h1>특별 지시 — 제조사 자료를 봐야 한다</h1>
+    <p class="lead">표준 표로는 뜻이 정해지지 않고, 차종·부품사 매뉴얼에 따로 적힌 조치를 보라는 뜻입니다.</p>
+
+    <h2>원인 순서</h2>
+    <p>특수 옵션(리프팅축·EBS 옵션) 관련 설정, 시운전 모드 등입니다.</p>
+
+    <h2>점검 순서</h2>
+    <ol class="steps">
+      <li>차종과 ECU 명판을 적는다.</li>
+      <li>부품사 매뉴얼의 해당 코드 항목을 찾는다.</li>
+      <li>임의로 설정을 바꾸지 않는다.</li>
+    </ol>
+
+
+    <div class="box judge">
+      <strong>운행 판단</strong>
+      뜻을 모르는 채로 설정을 건드리지 않는다. 램프 색 기준으로 서행하고 매뉴얼 확인 후 조치한다.
+    </div>
+
+    <div class="box safe">
+      <strong>작업 전 안전</strong>
+      뜻을 모르는 코드에서 파라미터를 건드리지 않는다.
+    </div>
+
+    <h2>비용·시간 참고</h2>
+    <div class="meta-grid">
+      <div class="meta-item"><span>예상 비용 참고</span>제조사 자료 확인 후 결정</div>
+      <div class="meta-item"><span>예상 작업 시간</span>자료 확인 1일 이상</div>
+    </div>
+
+    <div class="rel">
+      <h2>같은 계통(FMI) 항목</h2>
+      <ul class="rel-list">
+        <li><a href="/code/fmi-01.html">값이 정상 범위보다 낮다 (가장 심하지 않음)<span>FMI 1</span></a></li>
+        <li><a href="/code/fmi-02.html">값이 불규칙하다 (간헐·튀는 값)<span>FMI 2</span></a></li>
+        <li><a href="/code/fmi-03.html">전압이 정상보다 높다 — 전원 단락<span>FMI 3</span></a></li>
+        <li><a href="/code/fmi-04.html">전압이 정상보다 낮다 — 접지 단락<span>FMI 4</span></a></li>
+        <li><a href="/code/fmi-05.html">전류가 정상보다 낮다 — 회로 단선<span>FMI 5</span></a></li>
+        <li><a href="/code/fmi-06.html">전류가 정상보다 높다 — 접지 단락<span>FMI 6</span></a></li>
+        <li><a href="/code/fmi-07.html">기계계가 응답하지 않는다<span>FMI 7</span></a></li>
+        <li><a href="/code/fmi-08.html">주파수·펄스폭이 이상하다<span>FMI 8</span></a></li>
+        <li><a href="/code/fmi-09.html">갱신 주기가 이상하다 — 데이터가 안 온다<span>FMI 9</span></a></li>
+        <li><a href="/code/fmi-10.html">값의 변화율이 이상하다<span>FMI 10</span></a></li>
+        <li><a href="/code/fmi-11.html">원인을 특정할 수 없다<span>FMI 11</span></a></li>
+        <li><a href="/code/fmi-12.html">장치·메모리 불량 (ECU 내부)<span>FMI 12</span></a></li>
+        <li><a href="/code/fmi-13.html">캘리브레이션이 안 됐거나 범위를 벗어났다<span>FMI 13</span></a></li>
+        <li><a href="/code/fmi-15.html">값이 정상보다 높다 (가장 심하지 않음)<span>FMI 15</span></a></li>
+        <li><a href="/code/fmi-16.html">값이 정상보다 높다 (중간 단계)<span>FMI 16</span></a></li>
+        <li><a href="/code/fmi-17.html">값이 정상보다 낮다 (가장 심하지 않음)<span>FMI 17</span></a></li>
+        <li><a href="/code/fmi-18.html">값이 정상보다 낮다 (중간 단계)<span>FMI 18</span></a></li>
+        <li><a href="/code/fmi-19.html">받은 네트워크 데이터가 틀렸다<span>FMI 19</span></a></li>
+        <li><a href="/code/fmi-20.html">값이 위로 흘러 올라간다 (드리프트)<span>FMI 20</span></a></li>
+        <li><a href="/code/fmi-21.html">값이 아래로 흘러 내려간다 (드리프트)<span>FMI 21</span></a></li>
+        <li><a href="/code/fmi-22.html">조건이 있다 — 상태만 알리는 코드<span>FMI 31</span></a></li>
+      </ul>
+    </div>
+    <p class="disclaimer">이 페이지의 수치와 판정 기준은 현장 참고치입니다. 차종·축 형번·부품 세대에 따라 값이 다르므로 작업 전 차량 명판과 제조사·부품사 매뉴얼을 확인하십시오. 제동·에어 계통의 분해와 교체는 장비와 안전 규정이 갖춰진 곳에서 진행해야 합니다.</p>
+  </article>
+  <div class="cta"><a href="/">샤시랩 자가진단 앱 열기 <b>→</b></a></div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <ul class="fnav">
+      <li><a href="/">홈</a></li>
+      <li><a href="/code/">고장코드 목록</a></li>
+      <li><a href="/guide/">기술 가이드</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/contact.html">문의</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+    </ul>
+    <p>샤시랩(Chassis Lab) — 트레일러·컨테이너 샤시 정비 필드 노트. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다.</p>
+    <p>© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('cl.theme');
+    if(s==='light'||s==='dark') document.documentElement.setAttribute('data-theme',s);
+  }catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{ localStorage.setItem('cl.theme',next); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
