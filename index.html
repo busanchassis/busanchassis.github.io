@@ -1386,6 +1386,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 .sf-btn{border:1px solid var(--line2);background:var(--sheet);padding:7px 10px;cursor:pointer;font-size:12px;font-weight:700;color:var(--ink2)}
 .sf-btn:hover,.sf-btn:focus-visible{border-color:var(--steel);color:var(--ink)}
 .sf-btn.pri{background:var(--accent-solid);border-color:var(--accent-solid);color:var(--accent-on)}
+.sf-btn[data-done]{border-color:var(--amber);background:var(--amber-bg);color:var(--ink)}
 .sf-none{padding:14px;border:1px solid var(--line2);border-left:3px solid var(--steel);background:var(--sheet)}
 .sf-none b{display:block;margin:0 0 6px;font-size:15px;line-height:1.45}
 .sf-none p{margin:0 0 10px;font-size:13.5px;line-height:1.62;color:var(--ink2)}
@@ -1442,6 +1443,8 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   .sf-r .ftbl th:first-child,.sf-r .ftbl td:first-child{white-space:nowrap;padding-right:4px}
   .sf-cp{font-size:11px}
   .sf-cp em{font-size:10.5px}
+  /* 결과 카드 버튼을 조금 좁혀 sec.05·공유·링크 복사가 한 줄에 들어가게 합니다. */
+  .sf-r .sf-act .sf-btn{padding:6px 8px;font-size:11.5px}
 }
 
 /* ---------- sec.10 : 리콜·무상수리 ---------- */
@@ -4026,6 +4029,18 @@ var BASICS = [
       "등이 안 들어오면 7핀 1번 접지와 커넥터 체결부터 봅니다. 한쪽만 안 되면 그 회로 퓨즈와 전자퓨즈 차단을 의심합니다."],
    w:"깜빡이·제동등 불량은 추돌 사고의 직접 원인입니다. 출고 전 확인을 생략하지 않습니다."},
 
+  {n:"작업등(보조등) 설치·불량 점검", en:"Work Light / Auxiliary Lamp", g:"elec",
+   k:"작업등 보조등 서치라이트 작업 조명 야간등 작업등을 달고 싶다 달기 설치 결선 24s 상시전원 30 점화 15 정션박스 퓨즈 접지 방수 커넥터 그로밋 안 들어온다 안 켜진다",
+   m:"샤시 뒤·옆에 다는 야간 작업용 등입니다. 등화 회로와 따로 선을 새로 깔아야 하고, 전원은 보조 7핀(24S·ISO 3731)의 상시전원(4번, 적색, 30)이나 점화전원(6번, 갈색, 15)에서 받는 것이 기본입니다. 설치와 불량은 확인 순서가 다릅니다.",
+   p:["<b>설치 · 전원을 어디서 받을지 먼저 정합니다.</b> 24S 4번(적색, 상시 24V·30)이면 시동을 꺼도 켜지고, 6번(갈색, 점화 15)이면 시동을 켜야 들어옵니다. 3번(황색)은 후진등, 1번(흰색)은 공통 접지입니다.",
+      "<b>설치 · 퓨즈는 새 회로에 따로 넣습니다.</b> 트랙터 퓨즈박스의 트레일러 ABS·EBS 퓨즈(보통 15~20A)에 얹으면 작업등 단락 때 제동 전원까지 같이 죽습니다. 샤시 정션박스의 등화·마커 퓨즈에도 얹지 않습니다.",
+      "<b>설치 · 퓨즈 용량은 작업등 소비전류와 도선 굵기에 맞춰 매뉴얼·규격값으로 정합니다.</b> 적힌 값 없이 큰 퓨즈로 버티면 배선이 탑니다.",
+      "<b>설치 · 프레임을 지나는 곳은 그로밋·슬리브로 피복을 보호하고 방수 커넥터로 마무리합니다.</b> 등기구 고정 볼트만 접지로 쓰지 말고 접지선을 프레임 깨끗한 금속면에 따로 잡습니다.",
+      "<b>불량 · 안 들어오면 스위치·릴레이 → 퓨즈 → 등기구까지 24V(테스트램프) → 접지 → 등기구(LED 모듈) 순서로 봅니다.</b>",
+      "<b>불량 · 24S 4번(30)에 상시 24V가 살아 있는지 먼저 찍습니다.</b> 4번이 죽었으면 ABS·EBS 쪽 전원을 함께 의심하고, 점화로 받았으면 6번(15)과 키 상태를 봅니다.",
+      "<b>불량 · 전구형은 벌브, LED 일체형은 등기구 단위 교체입니다.</b> 24V 차량에 12V용 전구를 달면 곧 다시 끊깁니다."],
+   w:"상시전원(30)은 시동을 꺼도 24V가 살아 있습니다. 결선 전에 배터리 음극을 분리하고 절연 장갑을 쓰십시오. 작업등을 ABS·EBS 퓨즈나 제동 회로에 얹지 마십시오."},
+
   /* ---- 현장 보충 : 바퀴 · 운행 ---- */
   {n:"허브캡 · 휠베어링 구리스·발열 점검", en:"Hub Cap / Wheel Bearing", g:"car",
    k:"허브캡 허브 캡 휠베어링 휠 베어링 구리스 발열 열 손등 소착 유격 누유 윤활",
@@ -6481,7 +6496,7 @@ PARTS = PARTS.filter(function(p){ return p.v !== "×"; });
 /* ==== SF ENGINE START ==== */
 var SF_SYN = [
   {id:"susp", pk:"에어서스", w:2.2, lab:"에어서스",
-   q:["에어서스","에어서스펜션","에어백","에어벨로우","벨로우","에어스프링","에어싸스","에어샤시","서스펜션","서스","옵티링크","optilink","옵티레벨","optilevel"],
+   q:["에어서스","에어서스펜션","에어백","큰백","에어벨로우","벨로우","에어스프링","에어싸스","에어샤시","서스펜션","서스","옵티링크","optilink","옵티레벨","optilevel"],
    k:["에어서스","에어백","벨로우","서스펜션","에어스프링","ecas","레벨링","리프트"]},
   {id:"hunt", pk:"헌팅", w:3.0, lab:"춤·헌팅",
    q:["춤","헌팅","출렁","위아래","오르락","내리락","오르내리","상승하강","계속올라","계속내려","안멈추","멈추지","멈추질","들썩","요동","왔다갔다","반복해서","계속움직"],
@@ -6499,8 +6514,11 @@ var SF_SYN = [
    q:["빨간불","빨간","빨강","적색","빨간색"],
    k:["적색","빨간","운행 중지"]},
   {id:"lightN", pk:"미등", w:1.7, lab:"등화",
-   q:["미등","차폭등","등화","등기구","브레이크등","방향등","번호판등","반사띠","반사판","반사기","깜빡이","방향지시","나갔","다나갔","죽었"],
+   q:["미등","차폭등","등화","등기구","브레이크등","방향등","번호판등","반사띠","반사판","반사기","깜빡이","방향지시","나갔","다나갔","죽었","데루등","테루등","테일등"],
    k:["미등","차폭","등화","등기구","방향등","반사띠","반사기"]},
+  {id:"worklamp", pk:"작업등", w:2.6, lab:"작업등·보조등",
+   q:["작업등","보조등","작업용등","작업조명","서치라이트","서치","야간조명"],
+   k:["작업등","보조등","서치라이트","작업 조명"]},
   {id:"dim", pk:"약해", w:1.8, lab:"약함·어두움",
    q:["약하","약해","약한","어둡","어두","희미"],
    k:["약해","약하","어둡","어두","전압 강하"]},
@@ -6550,7 +6568,7 @@ var SF_SYN = [
    q:["얼라이먼트","정렬","액슬","축정렬","허브"],
    k:["얼라이먼트","정렬","액슬","허브"]},
   {id:"sag", pk:"처짐", w:2.9, lab:"처짐·가라앉음",
-   q:["처져","처짐","쳐져","쳐짐","가라앉","내려앉","주저앉","낮아져"],
+   q:["처져","처짐","쳐져","쳐짐","가라앉","내려앉","주저앉","주져앉","주져앉음","낮아져"],
    k:["처지","처짐","가라앉","주저앉","하강압","상승압"]},
   {id:"axis", pk:"축", w:1.3, lab:"추가축 위치",
    q:["6축","5축","4축","추가축","보조축"],
@@ -6576,6 +6594,9 @@ var SF_SYN = [
   {id:"meas", pk:"측정값", w:2.0, lab:"측정값·실시간 값",
    q:["측정값","실시간","라이브데이터","measured","measuredvalues","measured values","livedata"],
    k:["측정값","실시간","measured values","하이트 tt"]},
+  {id:"ohm", pk:"저항", w:2.4, lab:"저항·코일 측정",
+   q:["저항","저항값","저항치","코일저항","코일 저항","옴","Ω","ohm"],
+   k:["저항","코일","센서 저항","저항값"]},
   {id:"actu", pk:"강제구동", w:2.2, lab:"강제 구동·Actuation",
    q:["강제구동","강제 구동","강제작동","강제 작동","액추에이션","actuation","actuator","강제로"],
    k:["강제 구동","강제구동","actuation","강제 작동"]},
@@ -7084,6 +7105,25 @@ function cpBlockHtml(q){
     fb();
   }
 
+  /* 카드 하나를 그대로 가리키는 주소.
+     사례는 /code/{g}-{NN}.html 전용 페이지(CODES 순서대로 그룹별 번호가 붙습니다),
+     팁처럼 전용 페이지가 없는 카드는 같은 검색어를 여는 ?q= 주소를 씁니다. */
+  function codeSlug(e){
+    if (!e || !e.g) return "";
+    var n = 0;
+    for (var i = 0; i < CODES.length; i++){
+      if (CODES[i].g === e.g) n++;
+      if (CODES[i] === e) return e.g + "-" + (n < 10 ? "0" + n : "" + n);
+    }
+    return "";
+  }
+  function cardUrl(kind, e, q){
+    var slug = kind === "case" ? codeSlug(e) : "";
+    if (slug) return "https://chassislab.kr/code/" + slug + ".html";
+    var s = String(q || "").replace(/\s+/g, " ").trim();
+    return "https://chassislab.kr/?q=" + encodeURIComponent(s);
+  }
+
   function partsHtml(txt, extra){
     var list = sfPartsFor(txt, extra);
     if (!list.length) return "";
@@ -7100,7 +7140,7 @@ function cpBlockHtml(q){
     return h + "</div>";
   }
 
-  function caseCard(row, rank, tree){
+  function caseCard(row, rank, tree, q){
     var e = row.it.ref;
     var blob = [e.c, e.t, e.k, e.m, e.w || "", (e.s || []).join(" ")].join(" ");
     var steps = (e.s || []).map(function(x){ return "<li>" + escHtml(x) + "</li>"; }).join("");
@@ -7127,6 +7167,7 @@ function cpBlockHtml(q){
       '<div class="sf-act">' +
         '<button class="sf-btn" type="button" data-sf-code="' + escHtml(e.t) + '">sec.05에서 크게 보기</button>' +
         '<button class="sf-btn" type="button" data-sf-share="' + escHtml(e.t) + '">📤 동료에게 공유</button>' +
+        '<button class="sf-btn" type="button" data-sf-link="' + escHtml(cardUrl("case", e, q)) + '">🔗 링크 복사</button>' +
         (tree && rank === 1 ? '<button class="sf-btn pri" type="button" data-sf-dt="' + escHtml(tree.id) + '">질문으로 더 좁히기 · ' + escHtml(tree.title) + "</button>" : "") +
       "</div>" +
       partsHtml(blob, e.pt) + ppBlock(blob, 2) +
@@ -7134,7 +7175,7 @@ function cpBlockHtml(q){
     return h;
   }
 
-  function tipCard(row, rank){
+  function tipCard(row, rank, q){
     var e = row.it.ref;
     var pts = (e.p || []).map(function(x){ return "<li>" + x + "</li>"; }).join("");
     return '<article class="sf-r" data-rank="' + rank + '">' +
@@ -7146,7 +7187,8 @@ function cpBlockHtml(q){
       '<p class="frow">' + escHtml(e.m) + "</p>" +
       (pts ? '<ul class="blist">' + pts + "</ul>" : "") +
       (e.w ? '<div class="fem"><b>주의</b>' + e.w + "</div>" : "") +
-      '<div class="sf-act"><button class="sf-btn" type="button" data-sf-code="' + escHtml(e.n) + '">sec.05에서 크게 보기</button></div>' +
+      '<div class="sf-act"><button class="sf-btn" type="button" data-sf-code="' + escHtml(e.n) + '">sec.05에서 크게 보기</button>' +
+        '<button class="sf-btn" type="button" data-sf-link="' + escHtml(cardUrl("tip", e, q)) + '">🔗 링크 복사</button></div>' +
       "</article>";
   }
 
@@ -7208,8 +7250,8 @@ function cpBlockHtml(q){
     h += shopCta();
     for (var i = 0; i < shown.length; i++){
       var row = shown[i];
-      h += row.it.kind === "case" ? caseCard(row, i + 1, tree)
-         : row.it.kind === "tip" ? tipCard(row, i + 1)
+      h += row.it.kind === "case" ? caseCard(row, i + 1, tree, q)
+         : row.it.kind === "tip" ? tipCard(row, i + 1, q)
          : partCard(row, i + 1);
     }
     h += '<p class="sf-more">sec.06 질문 진단과 sec.05 전체 검색도 함께 쓰십시오. 찾는 증상이 없으면 아래 맨 끝 제보 버튼으로 보내 주십시오.</p>';
@@ -7419,6 +7461,8 @@ function cpBlockHtml(q){
     if (rep){ openReport(rep.getAttribute("data-sf-q") || ""); return; }
     var cp = pick(e.target, "[data-sf-cp]");
     if (cp){ copyOut(cp, cp.getAttribute("data-sf-cp")); return; }
+    var lk = pick(e.target, "[data-sf-link]");
+    if (lk){ copyOut(lk, lk.getAttribute("data-sf-link")); return; }
     var sh = pick(e.target, "[data-sf-share]");
     if (sh && window.__clShare){
       var cardEl2 = pick(sh, ".sf-r");
