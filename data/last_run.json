@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T08:55:23+09:00",
+  "generated_at": "2026-12-14T08:53:52+09:00",
   "new_count": 0,
   "item_count": 0,
   "sources": [
@@ -9,7 +9,7 @@
       "url": "https://www.car.go.kr/ri/stat/list.do",
       "status": "ok",
       "detail": "",
-      "total": 4583,
+      "total": 4585,
       "scanned": 63,
       "matched": 17
     },
@@ -19,7 +19,7 @@
       "url": "https://www.car.go.kr/ri/grts/list.do",
       "status": "ok",
       "detail": "",
-      "total": 4211,
+      "total": 4212,
       "scanned": 110,
       "matched": 4
     }
