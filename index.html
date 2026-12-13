@@ -863,8 +863,12 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 .ws-flag-t{color:var(--muted);background:var(--sheet2);border-color:var(--line)}
 .ws-fix{margin:8px 0 0;font-size:13.5px;line-height:1.55}
 .ws-fix a{color:var(--amber-ink);font-weight:800;text-decoration:none;border-bottom:1px solid currentColor}
-.ws-order{margin:2px 0 6px;font-size:12px;line-height:1.55;color:var(--muted)}
+.ws-order{margin:2px 0 6px;font-size:12px;line-height:1.55;color:var(--muted);transition:background .25s,box-shadow .25s}
 .ws-order b{color:var(--steel);font-weight:700}
+.ws-order-k{display:inline-block;margin:0 5px 0 0;padding:1px 5px;border:1px solid var(--line2);background:var(--amber-bg);
+  font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.04em;color:var(--amber-ink);vertical-align:1px}
+/* 00 진단 결과에서 넘어왔을 때 — 특장·샤시 우선 정렬이 켜졌다는 것을 잠깐 표시 */
+.ws-order.is-hit{background:var(--amber-bg);box-shadow:0 0 0 6px var(--amber-bg);color:var(--ink)}
 .ws-loc{margin:5px 0 0;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.03em;color:var(--steel)}
 .ws-addr{margin:3px 0 0;font-size:13px;line-height:1.5;color:var(--ink2)}
 .ws-spec{margin:9px 0 0;padding:0;list-style:none}
@@ -1405,6 +1409,26 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 .sf-how b{display:block;margin:0 0 5px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
 .sf-how p{margin:0;font-size:12.5px;line-height:1.62;color:var(--ink2)}
 .sf-how p b{display:inline;font-family:inherit;font-size:inherit;letter-spacing:inherit;text-transform:none;color:var(--ink);font-weight:700}
+
+/* ---------- 00 증상 진단 결과 → 정비소 탭 연결 ----------
+   진단을 마치고 '부품 교체까지는 어렵다'는 판단이 설 때 바로 정비소로 넘어가도록 결과 맨 위에 한 줄로 둡니다. */
+.sf-shop{margin:0 0 12px;border:1px solid var(--line2);border-left:3px solid var(--steel);background:var(--sheet)}
+.sf-shop-in{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px;padding:11px 13px}
+.sf-shop-tx{flex:1 1 200px;min-width:0}
+.sf-shop-tx b{display:block;font-size:13px;font-weight:800;letter-spacing:-.03em;line-height:1.35;color:var(--ink);word-break:keep-all}
+.sf-shop-tx span{display:block;margin-top:3px;font-size:11.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.sf-shop-tx span b{display:inline;font-size:inherit;color:var(--ink2);font-weight:700}
+.sf-shop-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 15px;
+  border:1px solid var(--accent-solid);background:var(--accent-solid);color:var(--accent-on);
+  font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;cursor:pointer;white-space:nowrap}
+.sf-shop-btn:hover,.sf-shop-btn:focus-visible{background:var(--amber);border-color:var(--amber);color:#141008;outline:none}
+.sf-shop-btn:active{opacity:.88}
+@media (max-width:520px){
+  .sf-shop-in{padding:11px 12px 12px;gap:8px}
+  .sf-shop-tx{flex:1 1 100%}
+  .sf-shop-btn{flex:1 1 100%;min-height:44px;white-space:normal;text-align:center;padding:0 10px}
+}
+
 @media (max-width:430px){
   .tab{flex:0 0 auto;padding:11px 8px 8px}
   .sf-box{padding:12px}
@@ -1599,7 +1623,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <button class="betabtn" type="button" id="betaOpen" aria-haspopup="dialog"><span class="dot" aria-hidden="true"></span>베타테스터 모집중</button>
   </div>
   <p class="kickline">컨테이너 샤시 고장 진단을 <span>3분 안에</span></p>
-  <h1>샤시의 <span class="accent">모든 것</span></h1>
+  <h1>샤시 현장 <span class="accent">진단 노트</span></h1>
   <p class="lead">컨테이너 샤시 정비 현장의 진단 순서와 <b>고장코드·사례 149건</b>, 정비소 210곳·품번 108종을 한 곳에 모았습니다. 증상은 한 줄로 적으면 바로 진단합니다.</p>
   <div class="stats">
     <div class="stat"><b id="stCodes">149</b><span>고장코드·사례</span></div>
@@ -2855,7 +2879,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <button class="freset" id="wsReset" type="button" hidden>초기화</button>
   </div>
 
-  <p class="ws-order"><b>샤시·특장 전문</b> 업체를 먼저, 순수 트럭·상용차 정비 업체를 뒤에 배치했습니다. 카드 오른쪽 배지로 구분됩니다.</p>
+  <p class="ws-order"><span class="ws-order-k">샤시·특장 우선</span><b>샤시·특장 전문</b> 업체를 먼저, 순수 트럭·상용차 정비 업체를 뒤에 배치했습니다. 카드 오른쪽 배지로 구분됩니다.</p>
 
   <div class="ws-list" id="wsList" aria-live="polite"></div>
 
@@ -5168,6 +5192,25 @@ var WREGIONS = [
 
   chips();
   render();
+
+  /* 00 증상 진단 결과의 「근처 샤시·특장 정비소 찾기」가 부른다.
+     검색어·권역·태그를 모두 풀어 210곳을 특장·샤시 우선 정렬로 다시 그리고,
+     화면을 옮길 기준점(검색창)을 돌려준다. */
+  window.__clShopFocus = function(){
+    wsState = { region: "all", tag: "all", q: "" };
+    if (qEl) qEl.value = "";
+    chipOn(regionEl, "data-wsr", "all");
+    chipOn(tagEl, "data-wst", "all");
+    render();
+    var order = document.querySelector("#p-7 .ws-order");
+    if (order){
+      order.classList.remove("is-hit");
+      void order.offsetWidth;
+      order.classList.add("is-hit");
+      window.setTimeout(function(){ order.classList.remove("is-hit"); }, 2800);
+    }
+    return document.querySelector("#p-7 .ws-field") || qEl || regionEl;
+  };
 })();
 
 /* ---------------- sec.07 : 증상 요약 복사 (정비소에 전화·문자 전) ---------------- */
@@ -7148,7 +7191,7 @@ function cpBlockHtml(q){
         '<div class="sf-act">' +
           '<button class="sf-btn pri" type="button" data-sf-tab="6">질문으로 진단하기 (' + ((DT && DT.trees) ? DT.trees.length : 0) + "종)</button>" +
           '<button class="sf-btn" type="button" data-sf-tab="5">전체 사례 검색</button>' +
-        "</div></div>" + repBlock(q);
+        "</div></div>" + shopCta() + repBlock(q);
       outEl.innerHTML = h;
       return 0;
     }
@@ -7162,6 +7205,7 @@ function cpBlockHtml(q){
       (res.consNeg && res.consNeg.length ? '<span class="sf-neg">‘안·없다·빼고’로 읽어 <b>' +
         escHtml(res.consNeg.map(function(c){ return c.lab; }).join(" · ")) + "</b>는 빼고 찾았습니다.</span>" : "") +
       "</div>";
+    h += shopCta();
     for (var i = 0; i < shown.length; i++){
       var row = shown[i];
       h += row.it.kind === "case" ? caseCard(row, i + 1, tree)
@@ -7173,6 +7217,17 @@ function cpBlockHtml(q){
     h += repBlock(q);
     outEl.innerHTML = h;
     return shown.length;
+  }
+
+  /* 진단 결과 맨 위 — 부품 교체까지 직접 하기 어려운 사람을 정비소 탭으로 넘긴다. 0건일 때도 같은 자리에 둔다. */
+  function shopCta(){
+    var n = (typeof SHOPS !== "undefined" && SHOPS.length) ? SHOPS.length : 210;
+    return '<div class="sf-shop">' +
+      '<div class="sf-shop-in">' +
+        '<div class="sf-shop-tx"><b>부품 교체까지는 어렵겠다 싶을 때</b>' +
+          '<span>전국 정비소 <b>' + n + '곳</b> 가운데 <b>샤시·특장 전문</b>을 먼저 보여 줍니다. 권역을 고르면 그 지역만 추려 볼 수 있습니다.</span></div>' +
+        '<button class="sf-shop-btn" type="button" data-sf-shop="1">📍 근처 샤시·특장 정비소 찾기</button>' +
+      '</div></div>';
   }
 
   /* 결과 영역 맨 아래 — 방금 진단한 검색어를 그대로 넣어 제보 모달을 연다(0건·결과 있음 모두). */
@@ -7391,6 +7446,22 @@ function cpBlockHtml(q){
         setType("all");
         setTimeout(scrollToResults, 80);
       }
+      return;
+    }
+    var shopGo = pick(e.target, "[data-sf-shop]");
+    if (shopGo){
+      /* 정비소 탭으로 바꾸고(자동 스크롤은 끔), 필터를 푼 뒤 목록 위쪽으로 부드럽게 이동한다. */
+      var sTab = document.getElementById("tab-7");
+      if (sTab) selectTab(sTab, false, true);
+      var focusEl = (typeof window.__clShopFocus === "function") ? window.__clShopFocus() : null;
+      window.setTimeout(function(){
+        var el = focusEl || document.querySelector("#p-7 .ws-field");
+        if (!el) return;
+        var tb = document.querySelector(".tabbar");
+        var off = (tb ? tb.getBoundingClientRect().height : 0) + 12;
+        var y = window.pageYOffset + el.getBoundingClientRect().top - off;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }, 70);
       return;
     }
     var tabBtn = pick(e.target, "[data-sf-tab]");
