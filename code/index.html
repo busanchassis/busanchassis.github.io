@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="샤시랩">
+<meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9231361252632491" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BP99NBV4GL');
+</script>
+<title>트레일러·컨테이너 샤시 고장코드 전체 목록 — 샤시랩</title>
+<meta name="description" content="WABCO TEBS-E, Knorr, Haldex, ISO 7638 전원·핀맵, 에어서스, 리프팅축, 브레이크, 얼라이먼트 등 고장코드·증상 148건 전체 목록.">
+<link rel="canonical" href="https://chassislab.kr/code/">
+<meta property="og:title" content="트레일러·컨테이너 샤시 고장코드 전체 목록 — 샤시랩">
+<meta property="og:description" content="WABCO TEBS-E, Knorr, Haldex, ISO 7638 전원·핀맵, 에어서스, 리프팅축, 브레이크, 얼라이먼트 등 고장코드·증상 148건 전체 목록.">
+<meta property="og:url" content="https://chassislab.kr/code/">
+<style>
+:root{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --red:#B91C1C; --redbg:#FEF2F2; --code:#EEF3F9; --line:#E4EAF2;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+    --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+    --red:#F87171; --redbg:#2A1215; --code:#0E1727; --line:#1D2942;
+    --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+html[data-theme="light"]{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --red:#B91C1C; --redbg:#FEF2F2; --code:#EEF3F9; --line:#E4EAF2;
+}
+html[data-theme="dark"]{
+  --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+  --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+  --red:#F87171; --redbg:#2A1215; --code:#0E1727; --line:#1D2942;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.72;font-size:16px;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:var(--steel)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;background:#F2B24A;color:#0F172A;font-size:13px;font-weight:900}
+.top-nav{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13.5px}
+.top-nav a{color:#CBD5E1;text-decoration:none;white-space:nowrap}
+.top-nav a:hover,.top-nav a.on{color:#fff;font-weight:700}
+.tbtn{background:none;border:1px solid rgba(255,255,255,.22);color:#E2E8F0;border-radius:7px;padding:4px 9px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
+.crumb{font-size:13px;color:var(--mut);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumb a{color:var(--mut);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px 20px;box-shadow:var(--shadow)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.badge{display:inline-block;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:700;background:var(--steelbg);color:var(--steel)}
+.badge.code{background:var(--amberbg);color:var(--amber);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.badge.src{background:var(--code);color:var(--mut);font-weight:600}
+h1{margin:0 0 12px;font-size:24px;line-height:1.35;letter-spacing:-.4px}
+.lead{margin:0 0 18px;font-size:16px;color:var(--fg);background:var(--code);padding:14px 16px;border-radius:10px;border-left:3px solid var(--steel)}
+h2{margin:24px 0 10px;font-size:17px;line-height:1.4;border-bottom:1px solid var(--line);padding-bottom:6px}
+p{margin:0 0 12px}
+ol.steps{margin:0 0 14px;padding-left:20px}
+ol.steps li{margin-bottom:8px}
+.box{padding:14px 16px;border-radius:10px;margin:14px 0;font-size:15px}
+.box.judge{background:var(--steelbg);border-left:3px solid var(--steel)}
+.box.safe{background:var(--amberbg);border-left:3px solid var(--amber)}
+.box strong{display:block;font-size:13px;margin-bottom:4px;letter-spacing:.2px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.meta-item{background:var(--code);padding:12px 14px;border-radius:10px;font-size:14.5px}
+.meta-item span{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:3px}
+table.ref{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+table.ref th,table.ref td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+table.ref th{background:var(--code);font-weight:700}
+ul.parts{margin:8px 0 14px;padding-left:18px;font-size:14.5px}
+ul.parts li{margin-bottom:5px}
+ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size:13px}
+.rel{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.rel h2{margin-top:0;border-bottom:0;padding-bottom:0;font-size:16px}
+.rel-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.rel-list a{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;text-decoration:none;color:var(--fg);background:var(--bg);font-size:14.5px;font-weight:600}
+.rel-list a:hover{border-color:var(--steel);color:var(--steel)}
+.rel-list a span{font-size:12px;color:var(--mut);font-weight:500;white-space:nowrap}
+.disclaimer{margin:22px 0 0;padding:12px 14px;border-radius:10px;background:var(--code);font-size:13px;color:var(--mut);line-height:1.6}
+.cta{margin-top:18px;text-align:center}
+.cta a{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:11px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.foot{border-top:1px solid var(--bd);background:var(--card);padding:26px 16px 40px;font-size:13px;color:var(--mut)}
+.foot-in{max-width:880px;margin:0 auto}
+.fnav{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:14px}
+.fnav a{color:var(--fg);text-decoration:none;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px}
+.chip{display:inline-block;padding:5px 11px;border:1px solid var(--bd);border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;color:var(--fg);background:var(--card)}
+.chip:hover{border-color:var(--steel);color:var(--steel)}
+.search-box{width:100%;padding:11px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font-size:15px;margin-bottom:10px}
+.grp-sec{margin-top:26px}
+.grp-sec h2{display:flex;justify-content:space-between;align-items:center}
+.grp-sec h2 span{font-size:13px;color:var(--mut);font-weight:600}
+@media (max-width:600px){
+  .card{padding:18px 14px}
+  h1{font-size:21px}
+  .meta-grid{grid-template-columns:1fr}
+  .top-nav{gap:8px;font-size:12.5px}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "트레일러·컨테이너 샤시 고장코드 전체 목록 — 샤시랩", "description": "WABCO TEBS-E, Knorr, Haldex, ISO 7638 전원·핀맵, 에어서스, 리프팅축, 브레이크, 얼라이먼트 등 고장코드·증상 148건 전체 목록.", "url": "https://chassislab.kr/code/", "inLanguage": "ko", "numberOfItems": 148}</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="mark">샤시</span><span>샤시랩</span></a>
+    <nav class="top-nav" aria-label="주 메뉴">
+      <a href="/">진단 앱</a>
+      <a href="/code/" class="on">고장코드</a>
+      <a href="/guide/">기술 가이드</a>
+      <button class="tbtn" id="themeBtn" type="button" aria-label="화면 테마 전환">테마</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumb" aria-label="경로">
+    <a href="/">홈</a><span>›</span>
+    <span>고장코드 목록</span>
+  </nav>
+  <article class="card">
+    <h1>트레일러·샤시 고장코드 전체 목록 (148건)</h1>
+    <p class="lead">현장에서 자주 만나는 경고등·SPN/FMI·블링크 코드와 에어서스·리프팅축·브레이크·얼라이먼트 증상을 항목별 페이지로 정리했습니다.</p>
+    <input class="search-box" id="codeFilter" type="search" placeholder="코드 번호, 증상, 키워드로 걸러보기 (예: 251, 황색등, 에어갭, 7핀)">
+    <div class="chips">
+    <a class="chip" href="#lamp">경고등 (10)</a>
+    <a class="chip" href="#sensor">휠스피드 (7)</a>
+    <a class="chip" href="#valve">밸브 (7)</a>
+    <a class="chip" href="#power">전원·핀맵 (14)</a>
+    <a class="chip" href="#can">CAN (4)</a>
+    <a class="chip" href="#height">LSV·높이 (3)</a>
+    <a class="chip" href="#lift">리프팅축 (9)</a>
+    <a class="chip" href="#prs">압력·에어 (8)</a>
+    <a class="chip" href="#knorr">Knorr (6)</a>
+    <a class="chip" href="#ecu">TEBS-E (12)</a>
+    <a class="chip" href="#fmi">FMI (22)</a>
+    <a class="chip" href="#blink">블링크 (8)</a>
+    <a class="chip" href="#abs">ABS (4)</a>
+    <a class="chip" href="#haldex">Haldex (3)</a>
+    <a class="chip" href="#susp">에어서스 (7)</a>
+    <a class="chip" href="#brake">브레이크 (7)</a>
+    <a class="chip" href="#align">얼라이먼트·액슬 (15)</a>
+    <a class="chip" href="#frame">프레임·랜딩기어 (2)</a>
+    </div>
+  <section class="grp-sec" id="lamp">
+    <h2>경고등 <span>10건</span></h2>
+    <ul class="rel-list">
+      <li data-q="황색등 주행해도 황색 경고등이 안 꺼진다 황색 노랑 yellow 경고등 점등 소등 안됨 abs ebs lamp 계속 부저 경고음 삐 소리 색깔"><a href="/code/lamp-01.html">주행해도 황색 경고등이 안 꺼진다<span>황색등</span></a></li>
+      <li data-q="적색등 적색 경고등이 켜졌다 — 그 자리에서 멈춤 적색 빨강 red 경고등 제동 제동압 운행중지 부저 경고음 삐 소리 색깔"><a href="/code/lamp-02.html">적색 경고등이 켜졌다 — 그 자리에서 멈춤<span>적색등</span></a></li>
+      <li data-q="간헐 점등 경고등이 가끔 켜졌다 꺼진다 (진동·비 올 때) 간헐 깜빡 점멸 진동 비 세차 물기 접촉불량 부저 경고음 색깔"><a href="/code/lamp-03.html">경고등이 가끔 켜졌다 꺼진다 (진동·비 올 때)<span>간헐 점등</span></a></li>
+      <li data-q="무점등 시동을 걸어도 경고등이 아예 안 들어온다 경고등 안들어옴 램프 계기판 점등 없음 핀5 경고장치"><a href="/code/lamp-04.html">시동을 걸어도 경고등이 아예 안 들어온다<span>무점등</span></a></li>
+      <li data-q="저장 고장 코드는 남아 있는데 램프는 꺼져 있다 저장 고장 스토어드 stored 이력 코드 램프 꺼짐"><a href="/code/lamp-05.html">코드는 남아 있는데 램프는 꺼져 있다<span>저장 고장</span></a></li>
+      <li data-q="동시 다발 코드가 여러 개 한꺼번에 뜬다 — 읽는 순서 여러 코드 동시 다발 읽는 순서 전원 접지 can 우선"><a href="/code/lamp-06.html">코드가 여러 개 한꺼번에 뜬다 — 읽는 순서<span>동시 다발</span></a></li>
+      <li data-q="클리어 후 재발 코드를 지워도 같은 자리에서 다시 뜬다 클리어 삭제 재발 반복 지속 고장 액티브"><a href="/code/lamp-07.html">코드를 지워도 같은 자리에서 다시 뜬다<span>클리어 후 재발</span></a></li>
+      <li data-q="진단기 없이 진단기가 없을 때 코드 대신 확인할 것 진단기 없음 램프 점멸 블링크 수동 점검 순서"><a href="/code/lamp-08.html">진단기가 없을 때 코드 대신 확인할 것<span>진단기 없이</span></a></li>
+      <li data-q="검사 · 등화 정기검사 등화·반사 불합격 — 번호등·반사기·반사띠 정기검사 등화 불합격 번호등 후부반사판 삼각형 반사기 옆면반사기 반사띠 옆면표시등 등광색"><a href="/code/lamp-09.html">정기검사 등화·반사 불합격 — 번호등·반사기·반사띠<span>검사 · 등화</span></a></li>
+      <li data-q="미등·방향지시등이 안 들어온다 미등이 안 들어와요. 방향지시등도 한쪽만 안 들어오거나 깜빡임이 빨라요. 미등 방향지시등 깜빡이 안 들어옴 빨리 깜빡임 한쪽만 7핀 커넥터 부식 접지 24v 배선 단선 램프 벌브 led 갈색 흑색 황색 녹색 백색"><a href="/code/lamp-10.html">미등이 안 들어와요. 방향지시등도 한쪽만 안 들어오거나 깜빡임이 빨라요.<span>미등·방향지시등이 안 들어온다</span></a></li>
+    </ul>
+  </section>
+  <section class="grp-sec" id="sensor">
+    <h2>휠스피드 <span>7건</span></h2>
+    <ul class="rel-list">
+      <li data-q="spn 1~6 · fmi 5 휠스피드 센서 단선 — 회로가 끊겼다 휠스피드 휠센서 센서 단선 오픈 open 단락 abs 센서a 센서b"><a href="/code/sensor-01.html">휠스피드 센서 단선 — 회로가 끊겼다<span>SPN 1~6 · FMI 5</span></a></li>
+      <li data-q="spn 1~6 · fmi 7 에어갭이 벌어졌다 (센서–톤휠 간극) 에어갭 간극 톤휠 센서 밀어넣기 허브 유격 gap"><a href="/code/sensor-02.html">에어갭이 벌어졌다 (센서–톤휠 간극)<span>SPN 1~6 · FMI 7</span></a></li>
+      <li data-q="spn 1~6 · fmi 4 센서 배선이 접지와 붙었다 (단락) 센서 단락 접지 합선 피복 벗겨짐 쇼트"><a href="/code/sensor-03.html">센서 배선이 접지와 붙었다 (단락)<span>SPN 1~6 · FMI 4</span></a></li>
+      <li data-q="spn 1~6 · fmi 8·9 신호는 오는데 값이 튄다 (슬립·신호 실패) 슬립 신호 이상 펄스 톤휠 이빨 타이어 지름 차이"><a href="/code/sensor-04.html">신호는 오는데 값이 튄다 (슬립·신호 실패)<span>SPN 1~6 · FMI 8·9</span></a></li>
+      <li data-q="spn 1~6 · fmi 13 톤휠 편심·특성 곡선 오류 톤휠 폴휠 편심 흔들림 휨 녹"><a href="/code/sensor-05.html">톤휠 편심·특성 곡선 오류<span>SPN 1~6 · FMI 13</span></a></li>
+      <li data-q="저속 점멸 저속에서만 abs 램프가 깜빡이거나 한 바퀴만 논다 저속 abs 램프 깜빡 한바퀴 센서 출력 약함"><a href="/code/sensor-06.html">저속에서만 ABS 램프가 깜빡이거나 한 바퀴만 논다<span>저속 점멸</span></a></li>
+      <li data-q="측정 기준 휠센서 저항·출력 측정 기준 저항 측정 900 2000 옴 ac 0.2v 30rpm 테스터"><a href="/code/sensor-07.html">휠센서 저항·출력 측정 기준<span>측정 기준</span></a></li>
+    </ul>
+  </section>
+  <section class="grp-sec" id="valve">
+    <h2>밸브 <span>7건</span></h2>
+    <ul class="rel-list">
+      <li data-q="spn 7 ebs(abs) 릴레이밸브 솔레노이드 고장 릴레이밸브 솔레노이드 모듈레이터 ebs abs 밸브 코일"><a href="/code/valve-01.html">EBS(ABS) 릴레이밸브 솔레노이드 고장<span>SPN 7</span></a></li>
+      <li data-q="spn 9·10 트레일러 모듈레이터(축 밸브) 솔레노이드 모듈레이터 축밸브 솔레노이드 3축 밸브"><a href="/code/valve-02.html">트레일러 모듈레이터(축 밸브) 솔레노이드<span>SPN 9·10</span></a></li>
+      <li data-q="spn 58·61 리던던시(예비 채널) 이상 리던던시 예비채널 중복 redundancy"><a href="/code/valve-03.html">리던던시(예비 채널) 이상<span>SPN 58·61</span></a></li>
+      <li data-q="spn 59·62·81 밸브 내장 압력센서 값 이상 압력센서 밸브센서 제동압 센서"><a href="/code/valve-04.html">밸브 내장 압력센서 값 이상<span>SPN 59·62·81</span></a></li>
+      <li data-q="spn 77·78·80 요구압(브레이크 신호) 센서 이상 요구압 제동신호 24n 브레이크 신호"><a href="/code/valve-05.html">요구압(브레이크 신호) 센서 이상<span>SPN 77·78·80</span></a></li>
+      <li data-q="배기음 릴레이밸브 배기구에서 계속 쉬~ 소리 배기 소리 누기 쉬 소리 릴레이밸브 시트"><a href="/code/valve-06.html">릴레이밸브 배기구에서 계속 쉬~ 소리<span>배기음</span></a></li>
+      <li data-q="코일 저항 솔레노이드 코일 저항 측정값 코일 저항 11 21 옴 측정 밸브"><a href="/code/valve-07.html">솔레노이드 코일 저항 측정값<span>코일 저항</span></a></li>
+    </ul>
+  </section>
+  <section class="grp-sec" id="power">
+    <h2>전원·핀맵 <span>14건</span></h2>
+    <ul class="rel-list">
+      <li data-q="spn 251 공급 전압 고장 (fmi 3·4·5) 전원 전압 부족 과전압 단선 24v 배터리 방전"><a href="/code/power-01.html">공급 전압 고장 (FMI 3·4·5)<span>SPN 251</span></a></li>
+      <li data-q="spn 114 진단 전원 부족 진단 전원 진단기 연결 안됨 gio 전원"><a href="/code/power-02.html">진단 전원 부족<span>SPN 114</span></a></li>
+      <li data-q="elex · gio 전자 확장 모듈(elex) 전원·배선 이상 elex gio 확장모듈 ecas 보조전원 gio 포트"><a href="/code/power-03.html">전자 확장 모듈(ELEX) 전원·배선 이상<span>ELEX · GIO</span></a></li>
+      <li data-q="iso 7638 7핀 제동 커넥터 핀 배열과 측정값 7핀 7638 핀맵 배열 커넥터 배선 캔 전원"><a href="/code/power-04.html">7핀 제동 커넥터 핀 배열과 측정값<span>ISO 7638</span></a></li>
+      <li data-q="24n 등화 7핀(24n) 배열 — 국내 현장 기준 24n 등화 7핀 미등 브레이크 깜빡이 후진 접지 결선"><a href="/code/power-05.html">등화 7핀(24N) 배열 — 국내 현장 기준<span>24N</span></a></li>
+      <li data-q="24s 보조 7핀(24s) 배열 — 백색 하우징 24s 보조 상시전원 안개등 후진 결선"><a href="/code/power-06.html">보조 7핀(24S) 배열 — 백색 하우징<span>24S</span></a></li>
+      <li data-q="15핀 15핀(iso 12098) 배열 — 24n·24s 통합 15핀 12098 핀맵 등화 통합 커넥터"><a href="/code/power-07.html">15핀(ISO 12098) 배열 — 24N·24S 통합<span>15핀</span></a></li>
+      <li data-q="퓨즈 트레일러 abs·ebs 퓨즈가 끊겼다 퓨즈 15a 20a 끊어짐 합선 차단기"><a href="/code/power-08.html">트레일러 ABS·EBS 퓨즈가 끊겼다<span>퓨즈</span></a></li>
+      <li data-q="24n 비상전원 7638이 죽었는데 브레이크등 전원으로 버티는 차 24n 비상 전원 브레이크등 전원 대체 rss ecas 정지"><a href="/code/power-09.html">7638이 죽었는데 브레이크등 전원으로 버티는 차<span>24N 비상전원</span></a></li>
+      <li data-q="led 등기구 led 등기구가 깜빡이거나 일부만 들어온다 (24v) led 등기구 깜빡임 일부 미점등 24v 극성 공통접지 미등 미등만"><a href="/code/power-10.html">LED 등기구가 깜빡이거나 일부만 들어온다 (24V)<span>LED 등기구</span></a></li>
+      <li data-q="공통접지 여러 등이 동시에 약해진다 — 24n 1번 접지 부식 공통접지 접지 불량 여러 등 약함 24n 1번 흰색 부식 미등 미등만 다 나갔어 나갔어 전부 안들어와 다 꺼졌"><a href="/code/power-11.html">여러 등이 동시에 약해진다 — 24N 1번 접지 부식<span>공통접지</span></a></li>
+      <li data-q="7638 코일케이블 iso 7638 코일 케이블(스파이럴) 단선 7638 코일 케이블 스파이럴 단선 늘어남 꼬임 전원"><a href="/code/power-12.html">ISO 7638 코일 케이블(스파이럴) 단선<span>7638 코일케이블</span></a></li>
+      <li data-q="방수 마감 24v 배선 방수 커넥터·열수축 마감 기준 방수 커넥터 열수축 마감 24v 배선 수리 기준 하네스"><a href="/code/power-13.html">24V 배선 방수 커넥터·열수축 마감 기준<span>방수 마감</span></a></li>
+      <li data-q="퓨즈박스 부식 트레일러 퓨즈박스·소켓 부식으로 전원이 들쭉날쭉 퓨즈박스 부식 소켓 부식 전원 들쭉날쭉 24v 물 유입"><a href="/code/power-14.html">트레일러 퓨즈박스·소켓 부식으로 전원이 들쭉날쭉<span>퓨즈박스 부식</span></a></li>
+    </ul>
+  </section>
+  <section class="grp-sec" id="can">
+    <h2>CAN <span>4건</span></h2>
+    <ul class="rel-list">
+      <li data-q="spn 220 트랙터–트레일러 데이터링크 두절 (iso 11992) 캔 can 통신 데이터링크 11992 두절 6번 7번"><a href="/code/can-01.html">트랙터–트레일러 데이터링크 두절 (ISO 11992)<span>SPN 220</span></a></li>
+      <li data-q="spn 231·639 j1939 차량 can 통신 고장 j1939 차량캔 통신 ecu"><a href="/code/can-02.html">J1939 차량 CAN 통신 고장<span>SPN 231·639</span></a></li>
+      <li data-q="can 측정 can 전압·종단 확인 (일반 can과 다름) can 전압 종단저항 60옴 120옴 125k"><a href="/code/can-03.html">CAN 전압·종단 확인 (일반 CAN과 다름)<span>CAN 측정</span></a></li>
+      <li data-q="구형 샤시 호환 2017 엑시언트 + 구형 샤시(비can) — 적색 ebs brake·트레일러 abs 경고등 동시 점등 엑시언트 xcient 2017 구형 샤시 비can 통신 경고등 적색 빨간 ebs brake 브레이크 트레일러 abs 동시 점등 두개 같이 7핀 분리 단독 테스트 점퍼 6번 7번 핀 can 간섭 오결선 5번 핀 호환 절연 gds 사양 트레일러 감지 현대 블루핸즈 하이테크"><a href="/code/can-04.html">2017 엑시언트 + 구형 샤시(비CAN) — 적색 EBS BRAKE·트레일러 ABS 경고등 동시 점등<span>구형 샤시 호환</span></a></li>
+    </ul>
+  </section>
+  <section class="grp-sec" id="height">
+    <h2>LSV·높이 <span>3건</span></h2>
+    <ul class="rel-list">
+      <li data-q="spn 120·121·127·128 하이트센서(높이센서) 신호 이상 하이트 높이 레벨센서 에어서스 ecas 링크"><a href="/code/height-01.html">하이트센서(높이센서) 신호 이상<span>SPN 120·121·127·128</span></a></li>
+      <li data-q="spn 69 축하중 센서 내부 고장 축하중 하중센서 알엘 alr 압력"><a href="/code/height-02.html">축하중 센서 내부 고장<span>SPN 69</span></a></li>
+      <li data-q="lsv 공차에서 뒤가 잠기거나 제동이 약하다 (lsv) lsv 공차 잠김 제동력 배분 적차 플랫스팟"><a href="/code/height-03.html">공차에서 뒤가 잠기거나 제동이 약하다 (LSV)<span>LSV</span></a></li>
+    </ul>
+  </section>
+  <section class="grp-sec" id="lift">
+    <h2>리프팅축 <span>9건</span></h2>
+    <ul class="rel-list">
+      <li data-q="spn 141·142 리프팅축 밸브 1·2 고장 리프팅 리프트 축밸브 승강 올라감 내려감"><a href="/code/lift-01.html">리프팅축 밸브 1·2 고장<span>SPN 141·142</span></a></li>
+      <li data-q="spn 140 트랙션 헬프(잔압 유지) 밸브 트랙션헬프 기동보조 잔압 견인력"><a href="/code/lift-02.html">트랙션 헬프(잔압 유지) 밸브<span>SPN 140</span></a></li>
+      <li data-q="spn 112·158·159 리프팅축 스위치·강제 하강 버튼 리프팅 스위치 버튼 강제하강 상승 하강"><a href="/code/lift-03.html">리프팅축 스위치·강제 하강 버튼<span>SPN 112·158·159</span></a></li>
+      <li data-q="리프팅축 증상 리프팅축이 안 올라가거나 안 내려간다 리프팅축 안올라감 안내려감 에어 누기 벨로우"><a href="/code/lift-04.html">리프팅축이 안 올라가거나 안 내려간다<span>리프팅축 증상</span></a></li>
+      <li data-q="리프팅 축 세팅 리프팅 축이 주행·사이드(파킹)·시동 off에서 다르게 움직인다 — tab 5 세팅·브레이크 3번 리프팅 축 세팅 파라미터 lifting axle control tab 5 상승 허용 속도 speed raise 0km 10 20 파킹 사이드 주차 브레이크 중단 interrupted ignition off 시동 끄면 자동 하강 트랙션 헬프 견인보조 브레이크 3번 3회 switch level detection ground 24v 스위치 레벨 다이오드 lacv 스프링 복귀 펄스 제어 요요 히스테리시스"><a href="/code/lift-05.html">리프팅 축이 주행·사이드(파킹)·시동 OFF에서 다르게 움직인다 — Tab 5 세팅·브레이크 3번<span>리프팅 축 세팅</span></a></li>
+      <li data-q="트랙터 호환 트랙터(헤드)를 바꾸면 리프팅 축이 안 움직인다 — 스위치 레벨·24v·계기판 트랙터 헤드 호환 브랜드 볼보 스카니아 만 벤츠 현대 타타대우 국산 15핀 12번 축 리프트 24n 7638 can 계기판 표시 없음 스위치 신호 스위치 레벨 인식 접지 24v 다이오드 리모컨 스마트보드 버튼 커플러 5륜 높이 차이 차고 driving level ii 보조 주행 레벨"><a href="/code/lift-06.html">트랙터(헤드)를 바꾸면 리프팅 축이 안 움직인다 — 스위치 레벨·24V·계기판<span>트랙터 호환</span></a></li>
+      <li data-q="lifting axle 2 · 중간 하중 중간 중량에서 6축만 처진다 — lifting axle 2 상승압 과소·하강압 과대 6축 육축 처짐 처져 쳐져 가라앉 중간 하중 냉동 빈 컨테이너 mt 공차 만재 리프팅 축 2 lifting axle 2 두번째 리프팅 상승압 상승 압력 하강압 하강 압력 tab 5 lifting axle control 파라미터 pc 진단기 잔압 lacv 배기 고착 에어백 서포트 편마모 축하중 alr"><a href="/code/lift-07.html">중간 중량에서 6축만 처진다 — Lifting axle 2 상승압 과소·하강압 과대<span>Lifting axle 2 · 중간 하중</span></a></li>
+      <li data-q="강제 구동 혼자서 밸브 시험 — actuation으로 밸브 고착과 배선 불량 가르기 강제 구동 actuation 밸브 고착 솔레노이드 모듈레이터 lacv 리프팅축 밸브 ecas 솔레노이드 경고등 강제 작동 혼자 작업 소리 압력"><a href="/code/lift-08.html">혼자서 밸브 시험 — Actuation으로 밸브 고착과 배선 불량 가르기<span>강제 구동</span></a></li>
+      <li data-q="리프팅축 하강 리프팅축이 안 내려온다 — 솔레노이드 배기와 압력 조건 리프팅축 안내려옴 하강 안됨 안 내려 축 안내려 lacv 리프팅 액슬 밸브 463 084 배기구 진흙 결빙 막힘 강제 하강 버튼 actuation 6.5 게이지 잔압"><a href="/code/lift-09.html">리프팅축이 안 내려온다 — 솔레노이드 배기와 압력 조건<span>리프팅축 하강</span></a></li>
+    </ul>
+  </section>
+  <section class="grp-sec" id="prs">
+    <h2>압력·에어 <span>8건</span></h2>
+    <ul class="rel-list">
+      <li data-q="spn 144 공급 압력 센서 (시스템 압력) 공급압 시스템압 6.5 8.5 게이지"><a href="/code/prs-01.html">공급 압력 센서 (시스템 압력)<span>SPN 144</span></a></li>
+      <li data-q="fmi 15 잔류 압력 — 브레이크를 놓아도 압이 남는다 잔류압 잔압 브레이크 안풀림 드래그"><a href="/code/prs-02.html">잔류 압력 — 브레이크를 놓아도 압이 남는다<span>FMI 15</span></a></li>
+      <li data-q="에어 누기 에어 누기 찾는 순서 에어 누기 비눗물 0.1bar 릴레이밸브 조인트"><a href="/code/prs-03.html">에어 누기 찾는 순서<span>에어 누기</span></a></li>
+      <li data-q="동절기 동절기 결빙 응급처치 겨울 결빙 얼음 드레인 에어드라이어 토치 금지"><a href="/code/prs-04.html">동절기 결빙 응급처치<span>동절기</span></a></li>
+      <li data-q="검사 · 에어 정기검사 에어 계통 — 공기라인 분리 자동정지와 누기 정기검사 에어 누기 공기라인 분리 자동정지 비상브레이크 주차브레이크 커플링 부적합"><a href="/code/prs-05.html">정기검사 에어 계통 — 공기라인 분리 자동정지와 누기<span>검사 · 에어</span></a></li>
+      <li data-q="알코올·부동액 에어라인에 알코올·부동액을 부었다 — 씰 팽윤과 밸브 손상 알코올 메틸알코올 메탄올 부동액 주입 금지 씰 팽윤 o링 다이어프램 고착 윤활 겨울 결빙"><a href="/code/prs-06.html">에어라인에 알코올·부동액을 부었다 — 씰 팽윤과 밸브 손상<span>알코올·부동액</span></a></li>
+      <li data-q="에어드라이어 에어드라이어 카트리지 수명 초과 — 겨울 결빙의 뿌리 에어드라이어 드라이어 카트리지 실리카겔 오일세퍼레이터 교체 주기 2년 3년 물 탱크 퍼지 히터"><a href="/code/prs-07.html">에어드라이어 카트리지 수명 초과 — 겨울 결빙의 뿌리<span>에어드라이어</span></a></li>
+      <li data-q="에어 미충전 에어가 안 찬다 / 천천히 찬다 — 커플링과 압력보호밸브 에어 안찬 안차 안참 충전 충전이 안됨 늦게 천천히 압이 안올라 게이지 더딤 커플링 글래드핸드 적색 패킹 찌그러짐 거름망 필터 막힘 압력보호밸브 오버플로우 과류 5.5 6.5 7.5 드레인 탱크 물 공급 부족"><a href="/code/prs-08.html">에어가 안 찬다 / 천천히 찬다 — 커플링과 압력보호밸브<span>에어 미충전</span></a></li>
+    </ul>
+  </section>
+  <section class="grp-sec" id="knorr">
+    <h2>Knorr <span>6건</span></h2>
+    <ul class="rel-list">
+      <li data-q="knorr 읽는 법 크노르(knorr) 블링크 코드 읽는 순서 크노르 크노르브렘제 knorr kb4ta blink 블링크 진단"><a href="/code/knorr-01.html">크노르(Knorr) 블링크 코드 읽는 순서<span>Knorr 읽는 법</span></a></li>
+      <li data-q="knorr 6-2 크노르 — 전원부 전압 낮음 크노르 전원 전압낮음 6-2 6-1 6-3 저전압"><a href="/code/knorr-02.html">크노르 — 전원부 전압 낮음<span>Knorr 6-2</span></a></li>
+      <li data-q="knorr 2-1 크노르 — 센서 에어갭 과대 크노르 에어갭 2-1 3-2 5-4 센서"><a href="/code/knorr-03.html">크노르 — 센서 에어갭 과대<span>Knorr 2-1</span></a></li>
+      <li data-q="knorr tebs 크노르 tebs g2 — tim·ecutalk로 코드 읽기 크노르 크노르브렘제 tebs g2 tim ecutalk 진단 매직아이"><a href="/code/knorr-04.html">크노르 TEBS G2 — TIM·ECUtalk로 코드 읽기<span>Knorr TEBS</span></a></li>
+      <li data-q="knorr 4-x 크노르 — 밸브(모듈레이터) 고장 블링크 4-x 크노르 knorr 4-x 밸브 모듈레이터 블링크"><a href="/code/knorr-05.html">크노르 — 밸브(모듈레이터) 고장 블링크 4-x<span>Knorr 4-x</span></a></li>
+      <li data-q="knorr 패드마모 크노르 tebs g2 — 패드 마모 경고가 뜬다 크노르 패드 마모 브레이크 패드 경고 tebs g2 센서"><a href="/code/knorr-06.html">크노르 TEBS G2 — 패드 마모 경고가 뜬다<span>Knorr 패드마모</span></a></li>
+    </ul>
+  </section>
+  <section class="grp-sec" id="ecu">
+    <h2>TEBS-E <span>12건</span></h2>
+    <ul class="rel-list">
+      <li data-q="e5·e6·e7 tebs-e 세대 구분 — 명판과 진단 식별자 tebs-e 세대 e5 e6 e7 버전 명판 식별자 소프트웨어"><a href="/code/ecu-01.html">TEBS-E 세대 구분 — 명판과 진단 식별자<span>E5·E6·E7</span></a></li>
+      <li data-q="start-up 모듈레이터 교체 후 경고등이 안 꺼진다 스타트업 셋업 초기화 교체 경고등 안꺼짐 센서 할당"><a href="/code/ecu-02.html">모듈레이터 교체 후 경고등이 안 꺼진다<span>Start-up</span></a></li>
+      <li data-q="pin tebs-e 파라미터 — pin 없이 되는 일 pin 파라미터 쓰기 권한 잠금 초기화 보안"><a href="/code/ecu-03.html">TEBS-E 파라미터 — PIN 없이 되는 일<span>PIN</span></a></li>
+      <li data-q="spn 132·133 rss(전복방지) · abs 활성 출력 신호 (gio) spn 132 133 rss 전복방지 abs 활성 gio 출력 보조램프 릴레이"><a href="/code/ecu-04.html">RSS(전복방지) · ABS 활성 출력 신호 (GIO)<span>SPN 132·133</span></a></li>
+      <li data-q="spn 137·138 iss 1·2 속도 스위치 출력 오류 spn 137 138 iss 속도 스위치 리프팅축 통합속도 출력"><a href="/code/ecu-05.html">ISS 1·2 속도 스위치 출력 오류<span>SPN 137·138</span></a></li>
+      <li data-q="tailguard · lin 후방 사각지대 센서(tailguard) · lin 통신 오류 tailguard 테일가드 후방센서 초음파 lin 통신 smartboard 스마트보드"><a href="/code/ecu-06.html">후방 사각지대 센서(TailGUARD) · LIN 통신 오류<span>TailGUARD · LIN</span></a></li>
+      <li data-q="rss 경사각 rss 횡가속도 센서 영점·기울기 이상 rss 횡가속도 영점 기울기 캘리브레이션 모듈레이터 장착 수평"><a href="/code/ecu-07.html">RSS 횡가속도 센서 영점·기울기 이상<span>RSS 경사각</span></a></li>
+      <li data-q="림프홈 tebs-e 림프홈 모드 — 경고등이 켜지고 제동이 뻣뻣하다 림프홈 limp home 비상모드 제한 제동 ebs"><a href="/code/ecu-08.html">TEBS-E 림프홈 모드 — 경고등이 켜지고 제동이 뻣뻣하다<span>림프홈</span></a></li>
+      <li data-q="압력 테스트 ebs 압력 테스트 — 축별 제동압 편차 확인 압력테스트 제동압 축별 편차 8bar 게이지 테스트"><a href="/code/ecu-09.html">EBS 압력 테스트 — 축별 제동압 편차 확인<span>압력 테스트</span></a></li>
+      <li data-q="파라미터 소실 배터리를 뺐다 끼운 뒤 차고·축수 설정이 달라졌다 파라미터 소실 배터리 교체 초기화 축수 차고 설정"><a href="/code/ecu-10.html">배터리를 뺐다 끼운 뒤 차고·축수 설정이 달라졌다<span>파라미터 소실</span></a></li>
+      <li data-q="파라미터 (1)~(11) tebs-e 진단기 파라미터 (1)~(11) 전체 지도 — 어느 탭에서 무엇을 바꾸나 파라미터 parameter 탭 tab 11개 전체 지도 시스템 system 설정 setting 세팅 tebs-e 설정 ecu 교체 복제 백업 backup write to ecu read from ecu write to file read from file pin 스타트업 start-up 차량 vehicle 제동 데이터 brake data 기본 기능 standard functions 서브시스템 리프팅 축 lifting axle 제동 기능 brake functions 에어서스펜션 air suspension ecas etasc 일반 기능 general functions 기능 모듈 function modules 전자 확장 모듈 electronic extension module tailguard 커넥터 connector gio gio1 gio7 gio13 gio16 스마트보드 smartboard 옵티링크 optilink 옵티레벨 optilevel 오프라인 탭 색 절차"><a href="/code/ecu-11.html">TEBS-E 진단기 파라미터 (1)~(11) 전체 지도 — 어느 탭에서 무엇을 바꾸나<span>파라미터 (1)~(11)</span></a></li>
+      <li data-q="진단기 사용법 tebs-e 진단기 실전 사용법 — 고장코드 이력·측정값·강제구동·odr 순서 진단기 사용법 진단 소프트웨어 진단기 메뉴 measured values actuation diagnostic memory start-up odr notebook 강제 구동 실시간 값 고장코드 이력 초기 셋업 진단 순서 연결 식별자"><a href="/code/ecu-12.html">TEBS-E 진단기 실전 사용법 — 고장코드 이력·측정값·강제구동·ODR 순서<span>진단기 사용법</span></a></li>
+    </ul>
+  </section>
+  <section class="grp-sec" id="fmi">
+    <h2>FMI <span>22건</span></h2>
+    <ul class="rel-list">
+      <li data-q="fmi 1 값이 정상 범위보다 낮다 (가장 심하지 않음) fmi1 fmi 1 낮음 low 범위 아래 측정값"><a href="/code/fmi-01.html">값이 정상 범위보다 낮다 (가장 심하지 않음)<span>FMI 1</span></a></li>
+      <li data-q="fmi 2 값이 불규칙하다 (간헐·튀는 값) fmi2 fmi 2 불규칙 간헐 튐 intermittent"><a href="/code/fmi-02.html">값이 불규칙하다 (간헐·튀는 값)<span>FMI 2</span></a></li>
+      <li data-q="fmi 3 전압이 정상보다 높다 — 전원 단락 fmi3 fmi 3 전압 높음 과전압 단락 short to power 24v"><a href="/code/fmi-03.html">전압이 정상보다 높다 — 전원 단락<span>FMI 3</span></a></li>
+      <li data-q="fmi 4 전압이 정상보다 낮다 — 접지 단락 fmi4 fmi 4 전압 낮음 접지 단락 short to ground 0v"><a href="/code/fmi-04.html">전압이 정상보다 낮다 — 접지 단락<span>FMI 4</span></a></li>
+      <li data-q="fmi 5 전류가 정상보다 낮다 — 회로 단선 fmi5 fmi 5 전류 낮음 단선 오픈 open 끊김 배선"><a href="/code/fmi-05.html">전류가 정상보다 낮다 — 회로 단선<span>FMI 5</span></a></li>
+      <li data-q="fmi 6 전류가 정상보다 높다 — 접지 단락 fmi6 fmi 6 전류 높음 과전류 합선 short 접지"><a href="/code/fmi-06.html">전류가 정상보다 높다 — 접지 단락<span>FMI 6</span></a></li>
+      <li data-q="fmi 7 기계계가 응답하지 않는다 fmi7 fmi 7 기계 응답 없음 에어갭 밸브 걸림 메커니컬"><a href="/code/fmi-07.html">기계계가 응답하지 않는다<span>FMI 7</span></a></li>
+      <li data-q="fmi 8 주파수·펄스폭이 이상하다 fmi8 fmi 8 주파수 펄스폭 톤휠 파형 신호"><a href="/code/fmi-08.html">주파수·펄스폭이 이상하다<span>FMI 8</span></a></li>
+      <li data-q="fmi 9 갱신 주기가 이상하다 — 데이터가 안 온다 fmi9 fmi 9 갱신율 업데이트 안옴 통신 can timeout"><a href="/code/fmi-09.html">갱신 주기가 이상하다 — 데이터가 안 온다<span>FMI 9</span></a></li>
+      <li data-q="fmi 10 값의 변화율이 이상하다 fmi10 fmi 10 변화율 rate 드리프트 급변"><a href="/code/fmi-10.html">값의 변화율이 이상하다<span>FMI 10</span></a></li>
+      <li data-q="fmi 11 원인을 특정할 수 없다 fmi11 fmi 11 원인 불명 루트코즈 unknown 내부"><a href="/code/fmi-11.html">원인을 특정할 수 없다<span>FMI 11</span></a></li>
+      <li data-q="fmi 12 장치·메모리 불량 (ecu 내부) fmi12 fmi 12 장치 메모리 불량 ecu 내부 고장"><a href="/code/fmi-12.html">장치·메모리 불량 (ECU 내부)<span>FMI 12</span></a></li>
+      <li data-q="fmi 13 캘리브레이션이 안 됐거나 범위를 벗어났다 fmi13 fmi 13 캘리브레이션 설정 파라미터 초기화 미설정"><a href="/code/fmi-13.html">캘리브레이션이 안 됐거나 범위를 벗어났다<span>FMI 13</span></a></li>
+      <li data-q="fmi 14 특별 지시 — 제조사 자료를 봐야 한다 fmi14 fmi 14 특별 지시 매뉴얼 special instruction"><a href="/code/fmi-14.html">특별 지시 — 제조사 자료를 봐야 한다<span>FMI 14</span></a></li>
+      <li data-q="fmi 15 값이 정상보다 높다 (가장 심하지 않음) fmi15 fmi 15 높음 high 범위 위 잔류압"><a href="/code/fmi-15.html">값이 정상보다 높다 (가장 심하지 않음)<span>FMI 15</span></a></li>
+      <li data-q="fmi 16 값이 정상보다 높다 (중간 단계) fmi16 fmi 16 높음 중간 단계 심각"><a href="/code/fmi-16.html">값이 정상보다 높다 (중간 단계)<span>FMI 16</span></a></li>
+      <li data-q="fmi 17 값이 정상보다 낮다 (가장 심하지 않음) fmi17 fmi 17 낮음 low 범위 아래"><a href="/code/fmi-17.html">값이 정상보다 낮다 (가장 심하지 않음)<span>FMI 17</span></a></li>
+      <li data-q="fmi 18 값이 정상보다 낮다 (중간 단계) fmi18 fmi 18 낮음 중간 단계 심각"><a href="/code/fmi-18.html">값이 정상보다 낮다 (중간 단계)<span>FMI 18</span></a></li>
+      <li data-q="fmi 19 받은 네트워크 데이터가 틀렸다 fmi19 fmi 19 수신 데이터 오류 can 신호 이상 checksum"><a href="/code/fmi-19.html">받은 네트워크 데이터가 틀렸다<span>FMI 19</span></a></li>
+      <li data-q="fmi 20 값이 위로 흘러 올라간다 (드리프트) fmi20 fmi 20 드리프트 위로 상승 편차"><a href="/code/fmi-20.html">값이 위로 흘러 올라간다 (드리프트)<span>FMI 20</span></a></li>
+      <li data-q="fmi 21 값이 아래로 흘러 내려간다 (드리프트) fmi21 fmi 21 드리프트 아래로 하강 편차"><a href="/code/fmi-21.html">값이 아래로 흘러 내려간다 (드리프트)<span>FMI 21</span></a></li>
+      <li data-q="fmi 31 조건이 있다 — 상태만 알리는 코드 fmi31 fmi 31 조건 존재 상태 condition exists"><a href="/code/fmi-22.html">조건이 있다 — 상태만 알리는 코드<span>FMI 31</span></a></li>
+    </ul>
+  </section>
+  <section class="grp-sec" id="blink">
+    <h2>블링크 <span>8건</span></h2>
+    <ul class="rel-list">
+      <li data-q="블링크 2-x 블링크 앞자리 2 — 밸브(모듈레이터) 고장 블링크 2 밸브 모듈레이터 솔레노이드 점멸 두번"><a href="/code/blink-01.html">블링크 앞자리 2 — 밸브(모듈레이터) 고장<span>블링크 2-x</span></a></li>
+      <li data-q="블링크 3-x 블링크 앞자리 3 — 에어갭(센서–톤휠 간극) 블링크 3 에어갭 간극 톤휠 센서 밀어넣기"><a href="/code/blink-02.html">블링크 앞자리 3 — 에어갭(센서–톤휠 간극)<span>블링크 3-x</span></a></li>
+      <li data-q="블링크 4-x 블링크 앞자리 4 — 단선 또는 단락 블링크 4 단선 단락 오픈 쇼트 배선"><a href="/code/blink-03.html">블링크 앞자리 4 — 단선 또는 단락<span>블링크 4-x</span></a></li>
+      <li data-q="블링크 5-x 블링크 앞자리 5 — 신호는 오는데 값이 이상하다 블링크 5 신호 이상 파형 슬립 톤휠"><a href="/code/blink-04.html">블링크 앞자리 5 — 신호는 오는데 값이 이상하다<span>블링크 5-x</span></a></li>
+      <li data-q="블링크 6-x 블링크 앞자리 6 — 톤휠(링) 자체 이상 블링크 6 톤휠 링 이빨 깨짐 편심"><a href="/code/blink-05.html">블링크 앞자리 6 — 톤휠(링) 자체 이상<span>블링크 6-x</span></a></li>
+      <li data-q="블링크 7-x 블링크 앞자리 7 — 시스템(배선·전원) 이상 블링크 7 시스템 전원 배선 ecu 공통"><a href="/code/blink-06.html">블링크 앞자리 7 — 시스템(배선·전원) 이상<span>블링크 7-x</span></a></li>
+      <li data-q="블링크 8-x 블링크 앞자리 8 — ecu 내부 블링크 8 ecu 내부 고장 메모리"><a href="/code/blink-07.html">블링크 앞자리 8 — ECU 내부<span>블링크 8-x</span></a></li>
+      <li data-q="블링크 뒷자리 블링크 뒷자리 1~6 — 어느 바퀴인가 블링크 뒷자리 축 위치 우전륜 좌전륜 우후륜 좌후륜 추가축"><a href="/code/blink-08.html">블링크 뒷자리 1~6 — 어느 바퀴인가<span>블링크 뒷자리</span></a></li>
+    </ul>
+  </section>
+  <section class="grp-sec" id="abs">
+    <h2>ABS <span>4건</span></h2>
+    <ul class="rel-list">
+      <li data-q="abs 자기진단 주행 중 abs 램프가 다시 켜진다 — 저장 고장 재판정 abs 램프 재점등 자기진단 7km 소등 조건 시운전"><a href="/code/abs-01.html">주행 중 ABS 램프가 다시 켜진다 — 저장 고장 재판정<span>ABS 자기진단</span></a></li>
+      <li data-q="abs 밸브 배기 abs 밸브 배기 막힘 — 제동을 놓아도 바퀴가 늦게 풀린다 abs 밸브 배기 막힘 제동 늦게 풀림 드래그 먼지"><a href="/code/abs-02.html">ABS 밸브 배기 막힘 — 제동을 놓아도 바퀴가 늦게 풀린다<span>ABS 밸브 배기</span></a></li>
+      <li data-q="abs 센서 할당 모듈레이터 교체 후 abs 센서 할당(방법·안 될 때) abs 센서 할당 방법 하는법 학습 모듈레이터 교체 순서 바퀴 돌리기 c d e f start-up"><a href="/code/abs-03.html">모듈레이터 교체 후 ABS 센서 할당(방법·안 될 때)<span>ABS 센서 할당</span></a></li>
+      <li data-q="휠센서 에어갭 노란불이 간헐적으로 들어왔다 꺼진다 — 휠스피드 센서 에어갭과 톤휠 간헐 점등 깜빡 노란불 abs 램프 들왔다 꺼졌다 진동 턱 비 세차 재현 에어갭 간극 0.7 톤휠 톤링 자석 쇳가루 부시 클램핑 441 032 808 0 899 759 815 4"><a href="/code/abs-04.html">노란불이 간헐적으로 들어왔다 꺼진다 — 휠스피드 센서 에어갭과 톤휠<span>휠센서 에어갭</span></a></li>
+    </ul>
+  </section>
+  <section class="grp-sec" id="haldex">
+    <h2>Haldex <span>3건</span></h2>
+    <ul class="rel-list">
+      <li data-q="eb+ 진단 할덱스 eb+ — 램프·블링크로 코드 읽는 법 할덱스 haldex eb+ eb plus 진단 램프 블링크 코드"><a href="/code/haldex-01.html">할덱스 EB+ — 램프·블링크로 코드 읽는 법<span>EB+ 진단</span></a></li>
+      <li data-q="eb+ 배선 할덱스 eb+ — 커넥터 배열이 wabco와 다르다 할덱스 eb+ 커넥터 핀 배열 배선 다름 wabco 비교"><a href="/code/haldex-02.html">할덱스 EB+ — 커넥터 배열이 WABCO와 다르다<span>EB+ 배선</span></a></li>
+      <li data-q="eb+ 교체 할덱스 eb+ ecu 교체 후 램프가 남는다 할덱스 eb+ ecu 교체 셋업 파라미터 초기화 램프"><a href="/code/haldex-03.html">할덱스 EB+ ECU 교체 후 램프가 남는다<span>EB+ 교체</span></a></li>
+    </ul>
+  </section>
+  <section class="grp-sec" id="susp">
+    <h2>에어서스 <span>7건</span></h2>
+    <ul class="rel-list">
+      <li data-q="에어벨로우 한쪽만 주저앉는다 — 에어벨로우 파열 에어벨로우 에어스프링 주저앉음 한쪽 기울어짐 파열"><a href="/code/susp-01.html">한쪽만 주저앉는다 — 에어벨로우 파열<span>에어벨로우</span></a></li>
+      <li data-q="ecas 차고 ecas 차고 조절이 안 된다 — 버튼을 눌러도 그대로 ecas 차고 조절 안됨 리프트 버튼 에어서스 높이"><a href="/code/susp-02.html">ECAS 차고 조절이 안 된다 — 버튼을 눌러도 그대로<span>ECAS 차고</span></a></li>
+      <li data-q="레벨 캘리브레이션 높이센서 교체 후 차고가 규정과 다르다 (레벨 설정) 레벨 캘리브레이션 차고 설정 높이센서 교체 규정값"><a href="/code/susp-03.html">높이센서 교체 후 차고가 규정과 다르다 (레벨 설정)<span>레벨 캘리브레이션</span></a></li>
+      <li data-q="서스 밸브 배기 레벨링 밸브 배기 지연 — 내려오기가 느리다 레벨링 밸브 배기 지연 내려오기 느림 서스 밸브 막힘"><a href="/code/susp-04.html">레벨링 밸브 배기 지연 — 내려오기가 느리다<span>서스 밸브 배기</span></a></li>
+      <li data-q="에어서스 헌팅 에어서스가 계속 춤춘다 — 상승·하강이 안 멈춘다 (헌팅) 헌팅 춤춘다 춤춘 춤추 춤 출렁 위아래 오르락내리락 오르락 내리락 오르내리 상승 하강 반복 레벨 차고 높이 안멈춤 안멈춰 멈추질 멈추지 들썩 요동 계속움직 왔다갔다 에어서스 에어서스펜션 에어백 벨로우 에어스프링 레벨링밸브 링크 로드 스풀 중립 데드밴드 쇼크 쇼바 댐퍼 배기 머플러 ecas 옵티레벨 optilevel 옵티링크 optilink 높이센서 차고센서 솔레노이드 고착 리모컨 스마트보드 침수 캘리브레이션 기계식 전자식"><a href="/code/susp-05.html">에어서스가 계속 춤춘다 — 상승·하강이 안 멈춘다 (헌팅)<span>에어서스 헌팅</span></a></li>
+      <li data-q="옵티링크 · 차고 확인 옵티링크(optilink)로 세워 둔 채 차고 수치 보는 법 옵티링크 optilink 옵티레벨 optilevel 차고 실시간 높이센서 ecas 캘리브레이션 레벨 설정 진단 앱 와이파이 wlan 페어링 스마트폰 스마트보드 헌팅"><a href="/code/susp-06.html">옵티링크(OptiLink)로 세워 둔 채 차고 수치 보는 법<span>옵티링크 · 차고 확인</span></a></li>
+      <li data-q="스마트보드 간섭 · 침수 에어서스 헌팅 — 센서·케이블·etasc가 정상인데 스마트보드 뽑으니 바로 멈춘다 스마트보드 스마트 보드 차체버튼 측면 리모컨 커넥터 분리 뽑으니 멈춤 침수 물 유입 버튼 접점 눌림 기판 부식 상승 하강 신호 간섭 헌팅 춤춘다 출렁 오르내림 안멈춤 안멈춰 etasc 이태스크 ecas 높이센서 하이트센서 케이블 정상 옵티링크 진단기 출력"><a href="/code/susp-07.html">에어서스 헌팅 — 센서·케이블·eTASC가 정상인데 스마트보드 뽑으니 바로 멈춘다<span>스마트보드 간섭 · 침수</span></a></li>
+    </ul>
+  </section>
+  <section class="grp-sec" id="brake">
+    <h2>브레이크 <span>7건</span></h2>
+    <ul class="rel-list">
+      <li data-q="슬랙 조정기 자동 슬랙 조정기 과다 스트로크 — 제동이 밀린다 슬랙 조정기 자동 slack adjuster 스트로크 과다 제동 밀림"><a href="/code/brake-01.html">자동 슬랙 조정기 과다 스트로크 — 제동이 밀린다<span>슬랙 조정기</span></a></li>
+      <li data-q="브레이크 챔버 에어 챔버 다이어프램 파열 — 제동이 한쪽만 듣는다 에어챔버 다이어프램 파열 편제동 제동 밀림 챔버"><a href="/code/brake-02.html">에어 챔버 다이어프램 파열 — 제동이 한쪽만 듣는다<span>브레이크 챔버</span></a></li>
+      <li data-q="드럼·슈 마모 드럼·브레이크 슈 마모와 편마모 드럼 브레이크 슈 마모 편마모 라이닝 두께"><a href="/code/brake-03.html">드럼·브레이크 슈 마모와 편마모<span>드럼·슈 마모</span></a></li>
+      <li data-q="주차브레이크 주차브레이크(스프링브레이크)가 풀리지 않는다 주차브레이크 스프링브레이크 안풀림 풀림 지연 잔압"><a href="/code/brake-04.html">주차브레이크(스프링브레이크)가 풀리지 않는다<span>주차브레이크</span></a></li>
+      <li data-q="검사 · 제동력 정기검사 제동력 부적합 — 합계 50%·축별 50%·좌우 8% 정기검사 검사대 제동력 부적합 불합격 재검 편차 8퍼센트 주차 20 복원 3초 총중량 50 축하중"><a href="/code/brake-05.html">정기검사 제동력 부적합 — 합계 50%·축별 50%·좌우 8%<span>검사 · 제동력</span></a></li>
+      <li data-q="편제동·끌림 한쪽 바퀴만 끌린다 / 제동 시 한쪽으로 쏠린다 — 캘리퍼 슬라이드핀과 슬랙 편제동 쏠림 한쪽 끌림 드래그 캘리퍼 슬라이드핀 고착 부츠 파손 디스크 로터 발열 적외선 온도계 드럼 슬랙 어저스터 s캠 부싱 허브 리테이너 오일 라이닝 오염 교체"><a href="/code/brake-06.html">한쪽 바퀴만 끌린다 / 제동 시 한쪽으로 쏠린다 — 캘리퍼 슬라이드핀과 슬랙<span>편제동·끌림</span></a></li>
+      <li data-q="브레이크를 밟으면 쇳소리가 난다 브레이크 밟으면 쇳소리가 나요. 끼익, 또는 긁는 소리가 나요. 브레이크 쇳소리 끼익 긁는 소리 패드 마모 라이닝 리벳 디스크 런아웃 드럼 캘리퍼 백플레이트 슬랙 조정"><a href="/code/brake-07.html">브레이크 밟으면 쇳소리가 나요. 끼익, 또는 긁는 소리가 나요.<span>브레이크를 밟으면 쇳소리가 난다</span></a></li>
+    </ul>
+  </section>
+  <section class="grp-sec" id="align">
+    <h2>얼라이먼트·액슬 <span>15건</span></h2>
+    <ul class="rel-list">
+      <li data-q="기간트 · 행거식 한쪽으로 쏠리고 앞 타이어 안쪽만 닳는다 — 행거식 얼라이먼트 기간트 gigant 행거 hanger 얼라이먼트 얼라인먼트 정렬 쏠림 편마모 킹핀 절단 용접 이동"><a href="/code/align-01.html">한쪽으로 쏠리고 앞 타이어 안쪽만 닳는다 — 행거식 얼라이먼트<span>기간트 · 행거식</span></a></li>
+      <li data-q="얼라이먼트 측정 킹핀–1축 좌우 a·b, 축간 c·d, 차체 중심 e — 측정 기준 얼라이먼트 얼라인먼트 측정 킹핀 연장봉 1축 축간 대각선 a b c d 중심선 트래킹 스러스트"><a href="/code/align-02.html">킹핀–1축 좌우 A·B, 축간 C·D, 차체 중심 E — 측정 기준<span>얼라이먼트 측정</span></a></li>
+      <li data-q="픽업볼트 · 슬라이드 직진이 안 되고 2·3축 안쪽만 닳는다 — 픽업볼트·슬라이드식 픽업볼트 픽업 볼트 슬라이드 유볼트 u-bolt 얼라이먼트 편마모 직진성 대각선 조정"><a href="/code/align-03.html">직진이 안 되고 2·3축 안쪽만 닳는다 — 픽업볼트·슬라이드식<span>픽업볼트 · 슬라이드</span></a></li>
+      <li data-q="픽업볼트 체결 픽업볼트·유볼트 조정 후 토크 체결과 재확인 픽업볼트 토크 유볼트 재토크 마킹 풀림 조정 절차"><a href="/code/align-04.html">픽업볼트·유볼트 조정 후 토크 체결과 재확인<span>픽업볼트 체결</span></a></li>
+      <li data-q="도큐로드 · 토크로드 2·3축 트래킹이 틀어졌다 — 토크로드 길이 조절식 도큐로드 토크로드 트래킹 턴버클 편심볼트 길이 조절 2축 3축 조향축"><a href="/code/align-05.html">2·3축 트래킹이 틀어졌다 — 토크로드 길이 조절식<span>도큐로드 · 토크로드</span></a></li>
+      <li data-q="saf-holland 제동할 때만 한쪽으로 쏠리고 타이어가 물결처럼 닳는다 — 트레일링 암 부싱 saf holland 사프홀랜드 부싱 트레일링암 행거 유격 제동 쏠림 편마모 노후"><a href="/code/align-06.html">제동할 때만 한쪽으로 쏠리고 타이어가 물결처럼 닳는다 — 트레일링 암 부싱<span>SAF-HOLLAND</span></a></li>
+      <li data-q="bpw · 허브 액슬이 한쪽으로 밀려 안쪽만 닳는다 — bpw 액슬 정렬과 허브 유격 bpw 액슬 허브 베어링 유격 엔드플레이 진동 발열 편마모 휠 베어링 정렬"><a href="/code/align-07.html">액슬이 한쪽으로 밀려 안쪽만 닳는다 — BPW 액슬 정렬과 허브 유격<span>BPW · 허브</span></a></li>
+      <li data-q="jost · 킹핀 트랙터는 곧은데 샤시가 따라오지 않는다 — 킹핀·커플링 마모 jost 요스트 킹핀 커플링 파스휠 마모 유격 직진성 쏠림 트랙터"><a href="/code/align-08.html">트랙터는 곧은데 샤시가 따라오지 않는다 — 킹핀·커플링 마모<span>JOST · 킹핀</span></a></li>
+      <li data-q="편마모 판독 타이어 편마모 모양으로 원인을 가른다 — 내측·외측·톱니 편마모 타이어 마모 내측 외측 톱니 파형 공기압 쇼바 부싱 얼라이먼트"><a href="/code/align-09.html">타이어 편마모 모양으로 원인을 가른다 — 내측·외측·톱니<span>편마모 판독</span></a></li>
+      <li data-q="허브 실 · 소음 주행 중 우웅~ 소리와 허브 발열, 실에서 그리스가 샌다 허브 소음 발열 실 seal 누유 그리스 베어링 잭업 상하 유격"><a href="/code/align-10.html">주행 중 우웅~ 소리와 허브 발열, 실에서 그리스가 샌다<span>허브 실 · 소음</span></a></li>
+      <li data-q="bpw · 허브 너트 토크 허브 너트를 임팩트로 조였다 — bpw 토크와 베어링 유격 bpw 허브 너트 토크 베어링 유격 임팩트 금지 수동 복스 46mm 액슬 볼트 내장 토크 리미터 크라운 클릭 딸깍 베이오넷 허브캡 알루미늄 350 철제 800 테이퍼 70 150 350 분할핀 30도 eco plus 2 3"><a href="/code/align-11.html">허브 너트를 임팩트로 조였다 — BPW 토크와 베어링 유격<span>BPW · 허브 너트 토크</span></a></li>
+      <li data-q="saf-holland · 허브 토크 허브를 조인 뒤에도 유격이 남는다 — saf 토크와 다이얼 게이지 saf holland 사프홀랜드 허브 너트 토크 콤팩트 베어링 zi9 sk rz integral 왼나사 오른나사 85mm 150 200 900 다이얼 게이지 엔드플레이 0.25 0.025 0.127 p89 3피스 271 68 스핀들 너트 30도 2.5구멍 락너트 400 임팩트 금지"><a href="/code/align-12.html">허브를 조인 뒤에도 유격이 남는다 — SAF 토크와 다이얼 게이지<span>SAF-HOLLAND · 허브 토크</span></a></li>
+      <li data-q="검사 · 타이어 정기검사 타이어 — 무늬 깊이 1.6mm와 편마모 정기검사 타이어 트레드 1.6 밀리 코드 노출 편마모 재검 공기압 휠 너트"><a href="/code/align-13.html">정기검사 타이어 — 무늬 깊이 1.6mm와 편마모<span>검사 · 타이어</span></a></li>
+      <li data-q="ror·meritor · 허브 ror(메리터) 허브 — 271→68 nm→1/4 되돌림과 엔드플레이 ror 메리터 meritor 허브 너트 토크 엔드플레이 유격 271 68 340 408 다이얼 게이지 tb tl 프리셋 롱라이프"><a href="/code/align-14.html">ROR(메리터) 허브 — 271→68 Nm→1/4 되돌림과 엔드플레이<span>ROR·Meritor · 허브</span></a></li>
+      <li data-q="주행 헌팅 고속에서 차가 춤춘다 / 출렁인다 — 쇼바 누유와 축간 얼라이먼트 고속 춤춘다 출렁 흔들 좌우로 흔들림 헌팅 쇼바 쇼크업소버 댐퍼 오일 누유 부싱 파손 에어서스 레벨링 밸브 링크 유격 킹핀 1축 축간 줄자 유볼트 센터볼트"><a href="/code/align-15.html">고속에서 차가 춤춘다 / 출렁인다 — 쇼바 누유와 축간 얼라이먼트<span>주행 헌팅</span></a></li>
+    </ul>
+  </section>
+  <section class="grp-sec" id="frame">
+    <h2>프레임·랜딩기어 <span>2건</span></h2>
+    <ul class="rel-list">
+      <li data-q="프레임 · 구조 프레임이 휘었거나 크랙이 간다 — 균열·용접부·부식 점검 프레임 크랙 균열 휨 용접 용접부 파손 부식 보강판 거셋 자분 점검 수평 대각선 메인빔 크로스멤버 사이드레일 섀시 구조 골격"><a href="/code/frame-01.html">프레임이 휘었거나 크랙이 간다 — 균열·용접부·부식 점검<span>프레임 · 구조</span></a></li>
+      <li data-q="랜딩기어 · 고착 랜딩기어가 안 올라가거나 크랭크가 헛돈다 — 고착·기어 파손 랜딩기어 랜딩 기어 landing gear 지지대 고착 승하강 불량 회전불량 기어 기어박스 파손 이빨 마모 크랭크 핸들 유격 저항 동기화 샤프트 슈 받침목"><a href="/code/frame-02.html">랜딩기어가 안 올라가거나 크랭크가 헛돈다 — 고착·기어 파손<span>랜딩기어 · 고착</span></a></li>
+    </ul>
+  </section>
+  </article>
+  <div class="cta"><a href="/">샤시랩 자가진단 앱 열기 <b>→</b></a></div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <ul class="fnav">
+      <li><a href="/">홈</a></li>
+      <li><a href="/code/">고장코드 목록</a></li>
+      <li><a href="/guide/">기술 가이드</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/contact.html">문의</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+    </ul>
+    <p>샤시랩(Chassis Lab) — 트레일러·컨테이너 샤시 정비 필드 노트. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다.</p>
+    <p>© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('cl.theme');
+    if(s==='light'||s==='dark') document.documentElement.setAttribute('data-theme',s);
+  }catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{ localStorage.setItem('cl.theme',next); }catch(e){}
+  });
+})();
+</script>
+<script>
+(function(){
+  var inp=document.getElementById('codeFilter');
+  if(!inp) return;
+  inp.addEventListener('input',function(){
+    var q=(inp.value||'').trim().toLowerCase();
+    var secs=document.querySelectorAll('.grp-sec');
+    for(var i=0;i<secs.length;i++){
+      var lis=secs[i].querySelectorAll('li');
+      var vis=0;
+      for(var j=0;j<lis.length;j++){
+        var hay=lis[j].getAttribute('data-q')||'';
+        var ok=!q||hay.indexOf(q)!==-1;
+        lis[j].style.display=ok?'':'none';
+        if(ok) vis++;
+      }
+      secs[i].style.display=vis>0?'':'none';
+    }
+  });
+})();
+</script>
+</body>
+</html>
