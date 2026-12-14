@@ -158,6 +158,26 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
   border:1px solid var(--bd);background:var(--code);border-radius:9px;padding:9px 13px}
 .chan a:hover{border-color:var(--steel)}
 .mail{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+/* ---------- 기술자료 검수 정보 (tech-meta) ---------- */
+.tech-meta{margin:16px 0 20px;border:1px solid var(--bd);border-radius:10px;background:var(--card);overflow:hidden;box-shadow:none}
+.tech-meta .tm-h{display:flex;align-items:center;gap:7px;margin:0;padding:8px 13px;background:var(--code);border-bottom:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--mut)}
+.tech-meta .tm-h .tm-dot{width:6px;height:6px;border-radius:50%;background:var(--steel);flex:0 0 6px}
+.tech-meta dl{display:grid;grid-template-columns:92px 1fr;margin:0}
+.tech-meta dt{margin:0;padding:8px 13px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mut);background:rgba(15,23,42,.02)}
+.tech-meta dd{margin:0;padding:8px 13px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6;color:var(--fg)}
+.tech-meta .tm-safe{margin:0;padding:10px 13px;background:var(--amberbg);font-size:12.6px;line-height:1.62;color:var(--mut)}
+.tech-meta .tm-safe b{display:block;margin-bottom:2px;font-size:12px;font-weight:800;color:var(--amber)}
+@media (max-width:520px){
+  .tech-meta dl{grid-template-columns:1fr}
+  .tech-meta dt{padding-bottom:0;border-bottom:0;background:none}
+}
+/* ---------- 책 안내 (guide 하단) ---------- */
+.booknudge{margin:18px 0 0;padding:13px 15px;border:1px solid var(--bd);border-left:3px solid var(--amber);border-radius:9px;background:var(--card)}
+.booknudge .bn-k{margin:0 0 3px;font-size:12px;font-weight:800;color:var(--amber)}
+.booknudge .bn-d{margin:0 0 9px;font-size:12.5px;line-height:1.6;color:var(--mut)}
+.booknudge .bn-l{display:flex;flex-wrap:wrap;gap:7px;margin:0}
+.booknudge .bn-l a{display:inline-block;padding:7px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--code);color:var(--fg);font-size:12.5px;font-weight:700;text-decoration:none}
+.booknudge .bn-l a:hover{border-color:var(--amber);color:var(--amber)}
 </style>
 <script type="application/ld+json">
 {
@@ -206,6 +226,14 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
     <h1>모듈레이터 교체 후 ABS 센서 할당(Start-up) 실전 절차와 커넥터 구분</h1>
     <p class="lead">모듈레이터를 새로 달면 고장이 없어도 램프가 남습니다. ECU가 어느 커넥터에 어느 바퀴가 물렸는지 아직 모르기 때문입니다. 할당 순서와 커넥터 구분법을 순서대로 정리했습니다.</p>
     <p class="meta">현장 실무 정리 (2026.12 기준) · 읽는 시간 약 7분 · 샤시랩 기술 아카이브</p>
+    <aside class="tech-meta" aria-label="기술자료 검수 정보">
+      <p class="tm-h"><span class="tm-dot" aria-hidden="true"></span>기술자료 검수 정보</p>
+      <dl>
+        <dt>최종 검수일</dt><dd>2026.12</dd>
+        <dt>적용 범위·규격</dt><dd>ABS/EBS 휠스피드 센서 할당 · ISO 7638 전원 계통</dd>
+      </dl>
+      <p class="tm-safe"><b>안전 주의</b>적용 차량·트레일러와 시스템 제조사에 따라 핀 배열, 퓨즈 용량, 자기진단 기준, 운행 가능 여부가 달라질 수 있습니다. 실제 작업 전 해당 차량·부품사의 공식 기술문서와 안전 절차를 우선 확인하세요.</p>
+    </aside>
     <h2>1. 교체 후 램프가 남는 이유</h2>
     <p>모듈레이터(ECU)를 새것으로 바꾸면 고장이 하나도 없는데도 ABS·EBS 램프가 남는 경우가 흔합니다. ECU는 출고 상태에서 <b>어느 커넥터에 어느 바퀴의 센서가 물렸는지 모르기</b> 때문입니다. 이 연결을 알려 주는 작업이 센서 할당(Sensor Assignment), 또는 Start-up/셋업입니다. 할당 없이 주행하면 ECU가 바퀴 속도를 엉뚱한 축의 것으로 계산합니다.</p>
     <p>그래서 교체 작업은 '볼트를 다시 조이는 일'이 아니라 '파라미터를 다시 심는 일'로 봐야 합니다. 새 ECU를 달고 10km/h 100m를 달렸는데도 램프가 안 꺼지면 부품 불량을 의심하기 전에 할당부터 확인합니다.</p>
@@ -265,6 +293,11 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
       </ul>
     </div>
     <p class="disclaimer">이 글의 수치와 판정 기준은 현장 참고치입니다. 차종·축 형번·부품 세대에 따라 값이 다르므로 작업 전 차량 명판과 제조사·부품사 매뉴얼을 확인하십시오. 제동·에어 계통의 분해와 교체는 장비와 안전 규정이 갖춰진 곳에서 진행해야 합니다.</p>
+    <aside class="booknudge" aria-label="샤시랩 책 안내">
+      <p class="bn-k">이 내용을 책 한 권으로 정리했습니다</p>
+      <p class="bn-d">현장에서 펴놓고 보는 종이책(15,000원)과 결제 후 바로 내려받는 PDF 전자책(67쪽, 19,000원)이 있습니다.</p>
+      <p class="bn-l"><a href="https://bookk.co.kr/bookStore/6b11351570f831da4b166dd2" target="_blank" rel="noopener noreferrer">📘 종이책 · 부크크</a><a href="https://kmong.com/gig/889312" target="_blank" rel="noopener noreferrer">📗 전자책 · 크몽</a></p>
+    </aside>
   </article>
   <div class="cta"><a href="/">샤시랩 자가진단 앱 열기 <b>→</b></a></div>
 </main>
@@ -296,6 +329,31 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
     document.documentElement.setAttribute('data-theme',next);
     try{ localStorage.setItem('cl.theme',next); }catch(e){}
   });
+})();
+</script>
+<script id="clGaOutbound">
+/* GA4 구매 전환 — 책·제휴 링크 클릭만 집계합니다. 링크 이동은 그대로입니다. */
+(function(){
+  var MAP = [["bookk.co.kr","bookk_click"],["kmong.com","kmong_click"],["link.coupang.com","coupang_click"]];
+  document.addEventListener("click", function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if(!a) return;
+    var href = a.getAttribute("href") || "";
+    for(var i=0;i<MAP.length;i++){
+      if(href.indexOf(MAP[i][0]) === -1) continue;
+      try{
+        if (typeof gtag !== "function") return;
+        gtag("event", MAP[i][1], {
+          link_domain: MAP[i][0],
+          link_url: href,
+          link_text: (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80),
+          page_path: location.pathname,
+          transport_type: "beacon"
+        });
+      }catch(e){}
+      return;
+    }
+  }, true);
 })();
 </script>
 </body>

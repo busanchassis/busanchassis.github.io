@@ -700,6 +700,10 @@ a.bsubmit{text-align:center;text-decoration:none}
 .bmeta li.bmp{color:var(--ink);border-color:var(--line2)}
 .bgo{display:inline-block;padding:11px 15px;background:var(--amber);color:#1A1206;border:1px solid var(--amber);font-family:var(--mono);font-size:11.5px;font-weight:800;letter-spacing:.05em;text-decoration:none}
 .bgo:hover{filter:brightness(1.06)}
+.bbtns{display:flex;flex-wrap:wrap;gap:8px}
+.bgo.alt{background:transparent;color:var(--amber-ink);border-color:var(--amber)}
+.bgo.alt:hover{background:var(--amber);color:#1A1206;filter:none}
+.bnote{margin:9px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink2)}
 
 /* ---------- footer ---------- */
 .foot{margin-top:44px;background:var(--navy);color:#A6B6CB;border-top:3px solid var(--amber)}
@@ -3180,13 +3184,19 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
       <span class="bcv-s">A4 · vol.01</span>
     </div>
     <div class="btx2">
-      <p class="bck">📘 현장에서 펴놓고 보는 종이책 출간</p>
+      <p class="bck">📘 종이책 · 📗 전자책으로 출간</p>
       <h2 id="bookH">컨테이너 샤시 현장 정비 완벽 가이드</h2>
-      <p class="bdsc">여기 정리한 경고등 판단 순서·고장코드·정기검사 기준·표준 품번을 A4 한 권으로 묶었습니다. 신호가 잡히지 않는 곳에서도 펴놓고 볼 수 있는 현장용 종이책입니다.</p>
+      <p class="bdsc">여기 정리한 경고등 판단 순서·고장코드·정기검사 기준·표준 품번을 A4 한 권으로 묶었습니다. 신호가 잡히지 않는 곳에서도 펴놓고 볼 수 있는 종이책과, 폰에서 바로 펼치는 PDF 전자책이 있습니다.</p>
       <ul class="bmeta">
-     
+        <li class="bmp">종이책 15,000원</li>
+        <li>전자책 19,000원 · PDF 67쪽</li>
+        <li>표 89개 · 부록 3종</li>
       </ul>
-      <a class="bgo" href="https://bookk.co.kr/bookStore/6b11351570f831da4b166dd2" target="_blank" rel="noopener noreferrer">부크크에서 보기 →</a>
+      <div class="bbtns">
+        <a class="bgo" href="https://bookk.co.kr/bookStore/6b11351570f831da4b166dd2" target="_blank" rel="noopener noreferrer">종이책 · 부크크 →</a>
+        <a class="bgo alt" href="https://kmong.com/gig/889312" target="_blank" rel="noopener noreferrer">전자책 · 크몽 →</a>
+      </div>
+      <p class="bnote">전자책은 결제 후 바로 내려받아 현장에서 폰으로 보거나 필요한 장만 인쇄해 쓰기 좋습니다.</p>
     </div>
   </section>
 
@@ -3207,6 +3217,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
       <a class="flink" href="https://www.youtube.com/@chassislab_kr" target="_blank" rel="noopener noreferrer">▶ 샤시랩 유튜브</a>
       <a class="flink" href="https://blog.naver.com/flea_farm" target="_blank" rel="noopener noreferrer">📝 샤시랩 네이버 블로그</a>
       <a class="flink" href="https://bookk.co.kr/bookStore/6b11351570f831da4b166dd2" target="_blank" rel="noopener noreferrer">📘 종이책 보기</a>
+      <a class="flink" href="https://kmong.com/gig/889312" target="_blank" rel="noopener noreferrer">📗 전자책 보기</a>
     </div>
     <p class="frep"><a href="https://docs.google.com/forms/d/e/1FAIpQLScFIQ01MENrpjKMVsi1s_IQI7Vy4_E4YS-WjJu2g08nc-HJDA/viewform" target="_blank" rel="noopener">베타 신청 · 고장코드/수치 오류 제보 →</a> · <a href="/code/">고장코드 목록</a> · <a href="/guide/">기술 가이드</a> · <a href="/about.html">소개</a> · <a href="/beta.html">베타 모집 안내</a> · <a href="/contact.html">문의</a> · <a href="/privacy.html">개인정보처리방침</a></p>
     <p class="mono">© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
@@ -7981,6 +7992,31 @@ if (dq){
   });
 })();
 
+})();
+</script>
+<script id="clGaOutbound">
+/* GA4 구매 전환 — 책·제휴 링크 클릭만 집계합니다. 링크 이동은 그대로입니다. */
+(function(){
+  var MAP = [["bookk.co.kr","bookk_click"],["kmong.com","kmong_click"],["link.coupang.com","coupang_click"]];
+  document.addEventListener("click", function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if(!a) return;
+    var href = a.getAttribute("href") || "";
+    for(var i=0;i<MAP.length;i++){
+      if(href.indexOf(MAP[i][0]) === -1) continue;
+      try{
+        if (typeof gtag !== "function") return;
+        gtag("event", MAP[i][1], {
+          link_domain: MAP[i][0],
+          link_url: href,
+          link_text: (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80),
+          page_path: location.pathname,
+          transport_type: "beacon"
+        });
+      }catch(e){}
+      return;
+    }
+  }, true);
 })();
 </script>
 </body>

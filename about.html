@@ -265,5 +265,30 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
   });
 })();
 </script>
+<script id="clGaOutbound">
+/* GA4 구매 전환 — 책·제휴 링크 클릭만 집계합니다. 링크 이동은 그대로입니다. */
+(function(){
+  var MAP = [["bookk.co.kr","bookk_click"],["kmong.com","kmong_click"],["link.coupang.com","coupang_click"]];
+  document.addEventListener("click", function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if(!a) return;
+    var href = a.getAttribute("href") || "";
+    for(var i=0;i<MAP.length;i++){
+      if(href.indexOf(MAP[i][0]) === -1) continue;
+      try{
+        if (typeof gtag !== "function") return;
+        gtag("event", MAP[i][1], {
+          link_domain: MAP[i][0],
+          link_url: href,
+          link_text: (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80),
+          page_path: location.pathname,
+          transport_type: "beacon"
+        });
+      }catch(e){}
+      return;
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

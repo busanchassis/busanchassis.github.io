@@ -9,7 +9,7 @@ from bs4 import BeautifulSoup
 BASE_DIR = 'artifacts/file_generation/ttl=63d/intermediate/work/repo-bs'
 STAGE_DIR = 'artifacts/file_generation/ttl=63d/intermediate/pkg'
 OUT_ZIP = 'artifacts/file_generation/ttl=63d/output/chassislab-code-pages.zip'
-TODAY = '2026-12-14'
+TODAY = '2026-12-15'
 
 GROUP_NAMES = {
     'lamp': '경고등',
@@ -31,6 +31,46 @@ GROUP_NAMES = {
     'align': '얼라이먼트·액슬',
     'frame': '프레임·랜딩기어',
 }
+
+SCOPE_BY_GROUP = {
+    'lamp': '24V 등화·경고등 표시 회로 (ISO 1185 24N/24S · ISO 12098 15핀)',
+    'sensor': 'ABS/EBS 휠스피드 센서·톤휠 (ISO 7638 전원 계통)',
+    'valve': 'ABS/EBS 모듈레이터·릴레이밸브 등 공압 제어부 (ISO 7638 전원)',
+    'power': 'ISO 7638 7핀 · ISO 1185 24N/24S · ISO 12098 15핀 전원·핀맵',
+    'ecu': 'WABCO TEBS-E ECU 진단 코드 (ISO 7638 전원 · ISO 11992 CAN)',
+    'can': 'ISO 11992-2 CAN 125 kbit/s (ISO 7638 6·7번 핀)',
+    'height': 'LSV·높이센서·축하중 공압 현가 계통',
+    'lift': '리프팅축 제어·축하중 배분 (WABCO TEBS-E · 공압 현가)',
+    'prs': '공압 제동 계통 압력·에어라인 (10분 누기 시험 기준)',
+    'fmi': 'SPN·FMI 고장코드 해석 (ISO 11992 · 제조사 진단기 표기)',
+    'blink': '블링크(점멸) 코드 자기진단 표시 (ABS/EBS 계통)',
+    'knorr': 'Knorr-Bremse TEBS 계통 (ISO 7638 전원)',
+    'haldex': 'Haldex EB+ 계통 (ISO 7638 전원)',
+    'abs': 'ABS 계통 — 휠스피드·모듈레이터 (ISO 7638 전원)',
+    'susp': '에어서스(ECAS) 높이·압력 제어 계통',
+    'brake': '공압 제동 계통 (챔버·슬랙 어저스터·라이닝)',
+    'align': '액슬 얼라이먼트·킹핀·축간 기준 (제조사 허용오차)',
+    'frame': '프레임·랜딩기어·트위스트락 구조·체결',
+}
+
+SAFETY_NOTICE = (
+    '적용 차량·트레일러와 시스템 제조사에 따라 핀 배열, 퓨즈 용량, 자기진단 기준, '
+    '운행 가능 여부가 달라질 수 있습니다. 실제 작업 전 해당 차량·부품사의 '
+    '공식 기술문서와 안전 절차를 우선 확인하세요.'
+)
+
+
+def tech_meta_html(g):
+    scope = SCOPE_BY_GROUP.get(g, '해당 계통 현장 참고치')
+    return f"""<aside class="tech-meta" aria-label="기술자료 검수 정보">
+      <p class="tm-h"><span class="tm-dot" aria-hidden="true"></span>기술자료 검수 정보</p>
+      <dl>
+        <dt>최종 검수일</dt><dd>2026.12</dd>
+        <dt>적용 범위·규격</dt><dd>{e(scope)}</dd>
+      </dl>
+      <p class="tm-safe"><b>안전 주의</b>{e(SAFETY_NOTICE)}</p>
+    </aside>"""
+
 
 COMMON_CSS = """
 :root{
@@ -126,7 +166,18 @@ ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size
   h1{font-size:21px}
   .meta-grid{grid-template-columns:1fr}
   .top-nav{gap:8px;font-size:12.5px}
+  .tech-meta dl{grid-template-columns:1fr}
+  .tech-meta dt{padding-bottom:0;border-bottom:0;background:none}
 }
+/* ---------- 기술자료 검수 정보 (tech-meta) ---------- */
+.tech-meta{margin:16px 0 20px;border:1px solid var(--bd);border-radius:10px;background:var(--card);overflow:hidden}
+.tech-meta .tm-h{display:flex;align-items:center;gap:7px;margin:0;padding:8px 13px;background:var(--code);border-bottom:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--mut)}
+.tech-meta .tm-h .tm-dot{width:6px;height:6px;border-radius:50%;background:var(--steel);flex:0 0 6px}
+.tech-meta dl{display:grid;grid-template-columns:92px 1fr;margin:0}
+.tech-meta dt{margin:0;padding:8px 13px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mut);background:rgba(15,23,42,.02)}
+.tech-meta dd{margin:0;padding:8px 13px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6;color:var(--fg)}
+.tech-meta .tm-safe{margin:0;padding:10px 13px;background:var(--amberbg);font-size:12.6px;line-height:1.62;color:var(--mut)}
+.tech-meta .tm-safe b{display:block;margin-bottom:2px;font-size:12px;font-weight:800;color:var(--amber)}
 """
 
 HEAD_COMMON = """<meta charset="utf-8">
@@ -288,6 +339,7 @@ def render_code_page(item, same_group_items):
     </div>"""
 
     alt_badge = f'<span class="badge src">{e(alt_code)}</span>' if alt_code else ''
+    tech_meta = tech_meta_html(g)
 
     return f"""<!doctype html>
 <html lang="ko">
@@ -319,6 +371,7 @@ def render_code_page(item, same_group_items):
     </div>
     <h1>{e(title_text)}</h1>
     <p class="lead">{e(item['m'])}</p>
+    {tech_meta}
 
     <h2>원인 순서</h2>
     <p>{e(item['w'])}</p>

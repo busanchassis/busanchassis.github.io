@@ -118,6 +118,19 @@ ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size
   .meta-grid{grid-template-columns:1fr}
   .top-nav{gap:8px;font-size:12.5px}
 }
+/* ---------- 기술자료 검수 정보 (tech-meta) ---------- */
+.tech-meta{margin:16px 0 20px;border:1px solid var(--bd);border-radius:10px;background:var(--card);overflow:hidden;box-shadow:none}
+.tech-meta .tm-h{display:flex;align-items:center;gap:7px;margin:0;padding:8px 13px;background:var(--code);border-bottom:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--mut)}
+.tech-meta .tm-h .tm-dot{width:6px;height:6px;border-radius:50%;background:var(--steel);flex:0 0 6px}
+.tech-meta dl{display:grid;grid-template-columns:92px 1fr;margin:0}
+.tech-meta dt{margin:0;padding:8px 13px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mut);background:rgba(15,23,42,.02)}
+.tech-meta dd{margin:0;padding:8px 13px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6;color:var(--fg)}
+.tech-meta .tm-safe{margin:0;padding:10px 13px;background:var(--amberbg);font-size:12.6px;line-height:1.62;color:var(--mut)}
+.tech-meta .tm-safe b{display:block;margin-bottom:2px;font-size:12px;font-weight:800;color:var(--amber)}
+@media (max-width:520px){
+  .tech-meta dl{grid-template-columns:1fr}
+  .tech-meta dt{padding-bottom:0;border-bottom:0;background:none}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "한쪽으로 쏠리고 앞 타이어 안쪽만 닳는다 — 행거식 얼라이먼트", "description": "액슬을 프레임에 매단 행거 위치가 좌우로 어긋나면 샤시가 트랙터 뒤에서 비스듬히 끌려갑니다. 핸들을 잡아도 한쪽으로 쏠리고, 1축 안쪽 리브가 고르지 않게 닳습니다. 행거식은 볼트로 미는 조정 구간이 없어, 행거를 잘라 위치를 옮겨 다시 용접하는 방식으로 맞추는 차가 있습니다.", "inLanguage": "ko", "mainEntityOfPage": "https://chassislab.kr/code/align-01.html", "author": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "publisher": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "dateModified": "2026-12-14"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://chassislab.kr/"}, {"@type": "ListItem", "position": 2, "name": "고장코드 목록", "item": "https://chassislab.kr/code/"}, {"@type": "ListItem", "position": 3, "name": "얼라이먼트·액슬", "item": "https://chassislab.kr/code/#align"}, {"@type": "ListItem", "position": 4, "name": "한쪽으로 쏠리고 앞 타이어 안쪽만 닳는다 — 행거식 얼라이먼트", "item": "https://chassislab.kr/code/align-01.html"}]}]}</script>
 </head>
@@ -148,6 +161,14 @@ ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size
     </div>
     <h1>한쪽으로 쏠리고 앞 타이어 안쪽만 닳는다 — 행거식 얼라이먼트</h1>
     <p class="lead">액슬을 프레임에 매단 행거 위치가 좌우로 어긋나면 샤시가 트랙터 뒤에서 비스듬히 끌려갑니다. 핸들을 잡아도 한쪽으로 쏠리고, 1축 안쪽 리브가 고르지 않게 닳습니다. 행거식은 볼트로 미는 조정 구간이 없어, 행거를 잘라 위치를 옮겨 다시 용접하는 방식으로 맞추는 차가 있습니다.</p>
+    <aside class="tech-meta" aria-label="기술자료 검수 정보">
+      <p class="tm-h"><span class="tm-dot" aria-hidden="true"></span>기술자료 검수 정보</p>
+      <dl>
+        <dt>최종 검수일</dt><dd>2026.12</dd>
+        <dt>적용 범위·규격</dt><dd>액슬 얼라이먼트·킹핀·축간 기준 (제조사 허용오차)</dd>
+      </dl>
+      <p class="tm-safe"><b>안전 주의</b>적용 차량·트레일러와 시스템 제조사에 따라 핀 배열, 퓨즈 용량, 자기진단 기준, 운행 가능 여부가 달라질 수 있습니다. 실제 작업 전 해당 차량·부품사의 공식 기술문서와 안전 절차를 우선 확인하세요.</p>
+    </aside>
 
     <h2>원인 순서</h2>
     <p>킹핀 플레이트 충격 변형, 행거 용접부 균열·변형, 스프링 시트 마모, 사고 후 프레임 휨입니다. 타이어 공기압 차이만으로도 비슷하게 보이므로 공기압과 허브 유격을 먼저 봅니다.</p>
@@ -231,6 +252,31 @@ ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size
     document.documentElement.setAttribute('data-theme',next);
     try{ localStorage.setItem('cl.theme',next); }catch(e){}
   });
+})();
+</script>
+<script id="clGaOutbound">
+/* GA4 구매 전환 — 책·제휴 링크 클릭만 집계합니다. 링크 이동은 그대로입니다. */
+(function(){
+  var MAP = [["bookk.co.kr","bookk_click"],["kmong.com","kmong_click"],["link.coupang.com","coupang_click"]];
+  document.addEventListener("click", function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if(!a) return;
+    var href = a.getAttribute("href") || "";
+    for(var i=0;i<MAP.length;i++){
+      if(href.indexOf(MAP[i][0]) === -1) continue;
+      try{
+        if (typeof gtag !== "function") return;
+        gtag("event", MAP[i][1], {
+          link_domain: MAP[i][0],
+          link_url: href,
+          link_text: (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80),
+          page_path: location.pathname,
+          transport_type: "beacon"
+        });
+      }catch(e){}
+      return;
+    }
+  }, true);
 })();
 </script>
 </body>

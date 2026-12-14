@@ -37,7 +37,22 @@
 - 페이지 상단에 GA4 측정 태그(`G-BP99NBV4GL`)가 있습니다. 개인 미니앱 사본에는 넣지 않습니다.
 - `00 증상 진단`에서 진단이 실제로 실행될 때(진단 버튼·Enter·예시 칩) `symptom_search` 이벤트를 한 번 보냅니다. 타이핑 중에는 보내지 않습니다.
   - `search_term` 입력 문장(전화번호는 `[번호]`로 가리고 앞 80자), `matched_count` 매칭 건수, `is_matched` 일치 여부, `input_mode` `manual`(직접 입력) / `chip`(예시 칩) / `voice`(🎤 음성 입력)
+- 책·제휴 링크 클릭은 `bookk_click`(부크크 종이책) · `kmong_click`(크몽 전자책) · `coupang_click`(쿠팡 파트너스)으로 보냅니다. 링크에 붙은 클릭 한 곳에서 잡고(`scripts/apply_tech_meta.py`가 넣는 `clGaOutbound` 스크립트), 함께 보내는 값은 `link_domain` · `link_url` · `link_text`(앞 80자) · `page_path` 입니다. 새 창으로 열려도 이벤트가 남도록 `transport_type: beacon`을 씁니다.
 - 진단 결과 영역 **맨 아래**에는 결과 건수와 상관없이 `찾는 증상이 없나요? 이 검색어로 제보하기` 버튼이 있습니다(v2.44.0). 누르면 베타·제보 모달이 열리고 방금 검색어가 **제보 내용 칸에 그대로** 들어가며, `구글 폼에서 신청 · 제보하기`를 누르면 같은 내용이 구글 폼 `현장 내용 또는 제보 사항`(entry.1618783913)과 `참여 유형 = 기능·자료 추가 건의`(entry.1443295615)에 채워진 채로 열립니다. 폼이 열리지 않는 화면을 위해 `내용 복사` 버튼도 둡니다.
+
+## 책 링크(부크크·크몽)
+
+- 종이책(부크크) `https://bookk.co.kr/bookStore/6b11351570f831da4b166dd2` · 정가 15,000원
+- 전자책(크몽) `https://kmong.com/gig/889312` · 19,000원, PDF 67쪽
+- 링크가 바뀌면 `body` 안에서 이 두 주소를 찾아 바꿉니다(`index.html` 책 영역·푸터, `guide/*.html` 하단 안내, `about.html`·`beta.html` 푸터).
+
+## 기술자료 검수 정보
+
+`/code/*.html`(150쪽)와 `/guide/*.html`(12편) 본문 위에 **최종 검수일 2026.12 · 적용 범위·규격 · 안전 주의** 박스(`.tech-meta`)를 둡니다. 적용 범위는 문서 계통에 맞춰 넣습니다(ABS 계통은 ISO 7638 전원, 얼라이먼트는 제조사 허용오차 기준 등).
+
+- 다시 적용·갱신: `python3 scripts/apply_tech_meta.py` (이미 들어간 페이지는 건너뜁니다)
+- `/code/` 페이지를 새로 만드는 `scripts/build_code_pages.py`에도 같은 박스가 들어 있어, 재생성해도 유지됩니다.
+- 범위 문구를 고칠 때는 `apply_tech_meta.py`의 `SCOPE_BY_GROUP`(고장코드 그룹별) · `SCOPE_BY_GUIDE`(가이드 파일별)와 `build_code_pages.py`의 `SCOPE_BY_GROUP`을 함께 고칩니다.
 
 ## 수정 방법
 
