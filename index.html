@@ -265,7 +265,7 @@ button{font-family:inherit}
 
 /* ---------- tabs ---------- */
 .tabbar{position:sticky;top:0;z-index:40;background:var(--navy);border-bottom:1px solid rgba(232,238,247,.12);box-shadow:0 1px 0 rgba(15,23,42,.35)}
-.tabbar-in{position:relative;max-width:1080px;margin:0 auto}
+.tabbar-in{position:relative;max-width:1240px;margin:0 auto}
 .tabs{
   display:flex;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;
   padding:0 3px;gap:0;
@@ -298,7 +298,7 @@ button{font-family:inherit}
 .tab[aria-selected="true"] .tn{color:var(--amber)}
 
 /* ---------- layout ---------- */
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 main.wrap{padding-bottom:8px}
 
 .hero{padding:18px 0 14px}
@@ -1561,6 +1561,37 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 .pin-zoom-tbl{width:100%;border-collapse:collapse;font-size:13px}
 .pin-zoom-tbl th,.pin-zoom-tbl td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left}
 .pin-zoom-tbl th{color:var(--mut);font-weight:700;font-size:12px}
+
+
+/* ---------- PC 화면 폭·탭·밀집 카드 보정 ---------- */
+@media (min-width:1000px){
+  .mast-in{max-width:1240px}
+  .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible}
+  .tab{min-width:0;min-height:42px;white-space:normal;line-height:1.25;padding:8px 7px;font-size:13px}
+  .tab .tn{font-size:9px}
+  .tab-arrow{display:none!important}
+  .tlong{display:inline}.tshort{display:none}
+  .guidebar-in{align-items:flex-start}
+  .guidebar-tx{white-space:normal;overflow:visible;text-overflow:clip}
+  .installwrap,.hero,.panel{max-width:100%}
+  .inscta .icta{padding:8px 11px;font-size:11px}
+  .rclbar{gap:9px;padding:9px 11px}
+  .rclbar b{font-size:13px}
+  .rclbar span.rb-s{font-size:11.5px}
+  .pr-row{grid-template-columns:76px minmax(0,1fr);gap:12px}
+}
+@media (min-width:620px) and (max-width:999px){
+  .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible}
+  .tab{min-width:0;white-space:normal;line-height:1.25;padding:8px 5px;font-size:12px}
+  .tab-arrow{display:none!important}
+}
+@media (max-width:619px){
+  .guidebar-in{align-items:flex-start;padding:7px 10px}
+  .guidebar-tx{white-space:normal;overflow:visible;text-overflow:clip}
+  .guidebar-more{align-self:flex-start}
+  .guidebar-x{margin-top:-2px}
+  .wrap{padding-left:14px;padding-right:14px}
+}
 
 </style>
 </head>
@@ -6178,6 +6209,37 @@ var PP_LIST = [
   {f:"kingpin-landing", n:"2인치 킹핀", g:"body", k:["킹핀"],
    t:{"킹핀":5,"king pin":5}}
 ];
+
+// 추가 범용 부품 도식 — 자사 제작의 개념 일러스트
+PP_LIST.push(
+ {f:"brake-relay-valve",n:"브레이크 릴레이 밸브",g:"air",k:["릴레이 밸브"],t:{"릴레이 밸브":7,"브레이크 릴레이":7,"릴레이밸브":6}},
+ {f:"slack-adjuster",n:"슬랙 어저스터",g:"chamber",k:["슬랙 어저스터"],t:{"슬랙":5,"어저스터":5,"브레이크 조정":3}},
+ {f:"air-tank-drain",n:"에어탱크 드레인 밸브",g:"air",k:["드레인 밸브"],t:{"드레인":6,"에어탱크":3,"배수 밸브":5}},
+ {f:"air-coil-hose",n:"에어 코일 호스",g:"air",k:["에어 코일"],t:{"에어 코일":6,"코일 호스":6,"에어호스":4}},
+ {f:"air-tube",n:"에어 튜브",g:"air",k:["에어 튜브"],t:{"에어 튜브":6,"pa12":5,"에어라인":4,"튜브":3}},
+ {f:"push-fitting",n:"원터치 피팅",g:"air",k:["원터치 피팅"],t:{"원터치":6,"피팅":5,"퀵커넥터":4}},
+ {f:"relay-emergency-valve",n:"릴레이 이머전시 밸브",g:"air",k:["이머전시 밸브"],t:{"이머전시":6,"긴급 밸브":5,"비상 밸브":5}},
+ {f:"quick-release-valve",n:"퀵 릴리스 밸브",g:"air",k:["퀵 릴리스"],t:{"퀵 릴리스":6,"퀵릴리스":6,"배기 밸브":3}},
+ {f:"lifting-air-bag",n:"리프팅 에어백",g:"susp",k:["리프팅 에어백"],t:{"리프팅 에어백":7,"리프팅축 에어백":7,"축 리프트 에어백":6}},
+ {f:"suspension-shock",n:"에어 서스 쇼바",g:"susp",k:["서스 쇼바"],t:{"쇼바":5,"댐퍼":5,"쇽업소버":5}},
+ {f:"stabilizer-bushing",n:"스태빌라이저 부싱",g:"susp",k:["스태빌라이저"],t:{"스태빌라이저":6,"스테빌라이저":6,"스태빌 부싱":6}},
+ {f:"connector-7pin",n:"7핀 커넥터",g:"light",k:["7핀 커넥터"],t:{"7핀 커넥터":7,"7핀 소켓":6,"7핀 플러그":5}},
+ {f:"connector-15pin",n:"15핀 커넥터",g:"light",k:["15핀 커넥터"],t:{"15핀 커넥터":7,"15핀 소켓":6,"15핀 플러그":5}},
+ {f:"rear-lamp",n:"후미등",g:"light",k:["후미등"],t:{"후미등":6,"후미 램프":6,"테일램프":6}},
+ {f:"lighting-coil",n:"등화 코일",g:"light",k:["등화 코일"],t:{"등화 코일":7,"조명 코일":5,"15핀 코일":5}},
+ {f:"waterproof-grommet",n:"방수 그로밋",g:"light",k:["방수 그로밋"],t:{"그로밋":6,"고무 그로밋":6,"방수 부싱":4}},
+ {f:"dust-cap",n:"더스트캡",g:"light",k:["더스트캡"],t:{"더스트캡":7,"더스트 캡":7,"방진 캡":5}},
+ {f:"landing-gear",n:"랜딩기어",g:"body",k:["랜딩기어"],t:{"랜딩기어":7,"랜딩 기어":7,"아웃트리거":4}},
+ {f:"twist-lock",n:"트위스트락",g:"body",k:["트위스트락"],t:{"트위스트락":7,"트위스트 락":7,"콘":3}},
+ {f:"hub-bearing",n:"허브 베어링",g:"axle",k:["허브 베어링"],t:{"허브 베어링":7,"허브베어링":7,"휠 베어링":5}},
+ {f:"oil-seal",n:"허브 오일씰",g:"axle",k:["오일씰"],t:{"오일씰":7,"오일 씰":7,"허브 씰":5}},
+ {f:"wheel-bolts-nuts",n:"휠 볼트·너트",g:"body",k:["휠 볼트"],t:{"휠 볼트":6,"휠너트":6,"휠 너트":6,"허브 볼트":5}},
+ {f:"s-cam-bushing",n:"S-캠 부싱",g:"chamber",k:["S-캠 부싱"],t:{"s-캠 부싱":7,"s캠 부싱":7,"캠 부싱":6}},
+ {f:"s-cam-return",n:"S-캠 리턴 기구",g:"chamber",k:["S-캠"],t:{"s-캠":4,"s캠":4,"캠축":4}},
+ {f:"return-spring",n:"브레이크 리턴 스프링",g:"chamber",k:["리턴 스프링"],t:{"리턴 스프링":7,"복귀 스프링":7,"슈 스프링":5}},
+ {f:"torque-rod-bushing",n:"토크로드 부싱",g:"body",k:["토크로드"],t:{"토크로드":6,"토크 로드":6,"토크로드 부싱":7}}
+);
+
 /* ============================================================
    컨테이너 샤시 필수 부품 리스트 (09 상단)
    계통별로 실제 샤시에 들어가는 부품을 먼저 보여 주고,
@@ -6191,44 +6253,46 @@ var MPL = [
    {n:"휠 스피드 센서 (S+)", u:"바퀴 회전수를 EBS에 알리는 축 센서", s:"L형 90° · 0.4/1.0m · 부싱까지 동시 교체", img:"wheel-speed-sensor", g:"sensor", q:"휠 스피드"},
    {n:"ABS 톤휠 (폴휠)", u:"허브에 압입돼 센서가 읽는 이빨판", s:"외경·이빨 수·압입 깊이 · 이물·이빨 손상", g:"body", q:"톤링"},
    {n:"브레이크 챔버 (T24/30)", u:"에어압으로 슈를 밀어 제동하고 주차를 잡는 실린더", s:"밴드 185/208mm · 로드 M16×1.5 · 스트로크 75mm", img:"brake-chamber", g:"chamber", q:"챔버"},
-   {n:"브레이크 릴레이 밸브", u:"EBS 지령대로 축마다 제동압을 나눠 주는 밸브", s:"973 011 001 0 · 15mm · M22×1.5", g:"air", q:"서비스 릴레이"},
-   {n:"오토 슬랙 어저스터", u:"라이닝 마모만큼 챔버 행정을 자동 보정", s:"10/28 스플라인 · 암 135~150mm · 초기 12mm 조정", g:"chamber", q:"오토 슬랙"},
-   {n:"에어탱크 드레인 밸브", u:"탱크에 고인 물·기름을 빼는 배수 밸브", s:"M22×1.5 수동 · 934 300 001 0", g:"air", q:"드레인"}
+   {n:"브레이크 릴레이 밸브", img:"brake-relay-valve", u:"EBS 지령대로 축마다 제동압을 나눠 주는 밸브", s:"973 011 001 0 · 15mm · M22×1.5", g:"air", q:"서비스 릴레이"},
+   {n:"오토 슬랙 어저스터", img:"slack-adjuster", u:"라이닝 마모만큼 챔버 행정을 자동 보정", s:"10/28 스플라인 · 암 135~150mm · 초기 12mm 조정", g:"chamber", q:"오토 슬랙"},
+   {n:"에어탱크 드레인 밸브", img:"air-tank-drain", u:"탱크에 고인 물·기름을 빼는 배수 밸브", s:"M22×1.5 수동 · 934 300 001 0", g:"air", q:"드레인"}
  ]},
  {no:"②", t:"에어서스·리프팅", d:"차고·축 리프트", items:[
    {n:"에어 스프링 (30K/36K)", u:"축 하중을 에어로 받쳐 차고를 유지", s:"1T15M-6/9 · 300/360mm · 크랙·코드 노출", img:"air-spring-bag", g:"body", q:"에어 스프링"},
    {n:"하이트(레벨) 센서", u:"액슬과 차체 사이 높이를 전압으로 알리는 센서", s:"441 050 100 0 · 링크 유격·전압값 확인", img:"height-sensor", g:"body", q:"하이트"},
    {n:"LACV 리프팅 액슬 밸브", u:"리프팅 축 에어백을 올리고 내리는 전자 밸브", s:"463 084 031 0 · 1회로 · 퀵커넥터형 041 0", img:"lacv-valve", g:"susp", q:"LACV"},
    {n:"레벨링 밸브 (기계식)", u:"차고 변화를 레버로 감지해 공기 유출입을 조절", s:"464 006 002 0 · M12×1.5 · 레버 Ø6", g:"susp", q:"레벨링 밸브"},
-   {n:"리프팅 에어백", u:"리프팅 축 전용 에어백 (일반 에어백과 혼용 금지)", s:"1T15M-2 저상형 · 플레이트·피스톤 형상", g:"body", q:"리프팅 에어백"},
-   {n:"에어 서스 쇼바 (댐퍼)", u:"에어 스프링이 받은 진동을 잡는 댐퍼", s:"아이/볼트 규격 · 신장·압축 길이 · 부싱", g:"body", q:"쇼바"},
-   {n:"스태빌라이저 부싱·링크", u:"롤을 잡아 액슬 위치를 유지", s:"브래킷 내경 · 링크 볼 조인트", g:"body", q:"스태빌라이저"}
+   {n:"리프팅 에어백", img:"lifting-air-bag", u:"리프팅 축 전용 에어백 (일반 에어백과 혼용 금지)", s:"1T15M-2 저상형 · 플레이트·피스톤 형상", g:"body", q:"리프팅 에어백"},
+   {n:"에어 서스 쇼바 (댐퍼)", img:"suspension-shock", u:"에어 스프링이 받은 진동을 잡는 댐퍼", s:"아이/볼트 규격 · 신장·압축 길이 · 부싱", g:"body", q:"쇼바"},
+   {n:"스태빌라이저 부싱·링크", img:"stabilizer-bushing", u:"롤을 잡아 액슬 위치를 유지", s:"브래킷 내경 · 링크 볼 조인트", g:"body", q:"스태빌라이저"}
  ]},
  {no:"③", t:"에어라인·커플링", d:"커플러·호스·밸브", items:[
    {n:"글래드핸드 커플링 (적·황)", u:"트랙터의 공급·제동 에어를 샤시로 넘기는 커플러", s:"ISO 1728 · 적=공급, 황=제동 · M16×1.5 · 실링·캡", img:"gladhand", g:"air", q:"글래드핸드"},
-   {n:"에어 코일 호스", u:"헤드와 샤시 사이를 잇는 나선 호스", s:"M22×1.5 · 4.5m · PA12", g:"air", q:"에어 코일"},
-   {n:"에어 튜브 (PA12)", u:"샤시 안 배관. 규격·내열 확인", s:"DIN 74324 · 8/10/12/16mm", g:"air", q:"에어 튜브"},
-   {n:"원터치 피팅", u:"튜브를 공구 없이 꽂는 피팅", s:"893 800 008 2 · 12×1.5–M22", g:"air", q:"피팅"},
-   {n:"릴레이 이머전시 밸브", u:"비상 제동 때 트레일러를 세우는 밸브", s:"971 002 150 0 · 0~1bar 조정 · 플랩 배기", g:"air", q:"이머전시"},
-   {n:"퀵 릴리스 밸브", u:"제동 해제 때 압을 빨리 빼 슈 복귀를 돕는 밸브", s:"973 500 000 0 · 14mm · 더블체크 내장", g:"air", q:"퀵 릴리스"}
+   {n:"에어 코일 호스", img:"air-coil-hose", u:"헤드와 샤시 사이를 잇는 나선 호스", s:"M22×1.5 · 4.5m · PA12", g:"air", q:"에어 코일"},
+   {n:"에어 튜브 (PA12)", img:"air-tube", u:"샤시 안 배관. 규격·내열 확인", s:"DIN 74324 · 8/10/12/16mm", g:"air", q:"에어 튜브"},
+   {n:"원터치 피팅", img:"push-fitting", u:"튜브를 공구 없이 꽂는 피팅", s:"893 800 008 2 · 12×1.5–M22", g:"air", q:"피팅"},
+   {n:"릴레이 이머전시 밸브", img:"relay-emergency-valve", u:"비상 제동 때 트레일러를 세우는 밸브", s:"971 002 150 0 · 0~1bar 조정 · 플랩 배기", g:"air", q:"이머전시"},
+   {n:"퀵 릴리스 밸브", img:"quick-release-valve", u:"제동 해제 때 압을 빨리 빼 슈 복귀를 돕는 밸브", s:"973 500 000 0 · 14mm · 더블체크 내장", g:"air", q:"퀵 릴리스"}
  ]},
  {no:"④", t:"등화·전기", d:"램프·커넥터·배선", items:[
    {n:"LED 측면 마커 램프", u:"야간에 샤시 측면 위치를 알리는 24V 램프", s:"직사각 앰버 · 2선 · 브래킷·방수 확인", img:"led-marker", g:"light", q:"LED 등화"},
-   {n:"7핀 N형 커넥터 (24V)", u:"등화 신호를 넘기는 기본 커넥터", s:"ISO 1185 · 8JA 008 084-001(수)", g:"light", q:"7핀 플러그"},
-   {n:"15핀 커넥터 (EBS)", u:"등화와 보조 기능을 한 번에 넘기는 커넥터", s:"ISO 12098 · 12번=축 리프트 · 8JA 007 241-021", g:"light", q:"15핀 플러그"},
-   {n:"후미등·등화", u:"제동·미등·방향을 표시하는 뒤 램프", s:"24V LED · E마크 · 브래킷·커넥터 형상", g:"light", q:"LED 등화"},
-   {n:"등화 코일 (15핀)", u:"트랙터-트레일러 등화 연결 코일", s:"ISO 12098 · 4m · 8KA 007 648-041", g:"light", q:"15핀 코일"},
-   {n:"방수 그로밋·더스트캡", u:"커넥터·배선 구멍으로 물·먼지가 들어가지 않게", s:"핀 수·형상 대조 후 발주", g:"light", q:"그로밋"}
+   {n:"7핀 N형 커넥터 (24V)", img:"connector-7pin", u:"등화 신호를 넘기는 기본 커넥터", s:"ISO 1185 · 8JA 008 084-001(수)", g:"light", q:"7핀 플러그"},
+   {n:"15핀 커넥터 (EBS)", img:"connector-15pin", u:"등화와 보조 기능을 한 번에 넘기는 커넥터", s:"ISO 12098 · 12번=축 리프트 · 8JA 007 241-021", g:"light", q:"15핀 플러그"},
+   {n:"후미등·등화", img:"rear-lamp", u:"제동·미등·방향을 표시하는 뒤 램프", s:"24V LED · E마크 · 브래킷·커넥터 형상", g:"light", q:"LED 등화"},
+   {n:"등화 코일 (15핀)", img:"lighting-coil", u:"트랙터-트레일러 등화 연결 코일", s:"ISO 12098 · 4m · 8KA 007 648-041", g:"light", q:"15핀 코일"},
+   {n:"방수 그로밋", u:"커넥터·배선 구멍의 방수 씰", s:"구멍·커넥터 외경 대조", img:"waterproof-grommet", g:"light", q:"그로밋"},
+   {n:"더스트캡", u:"미사용 커넥터를 먼지·수분에서 보호", s:"커넥터 규격·핀 수 대조", img:"dust-cap", g:"light", q:"더스트캡"}
  ]},
  {no:"⑤", t:"하체·액슬·차체", d:"킹핀·베어링·고정부", items:[
    {n:"킹핀 (2인치)", u:"5륜에 물려 트레일러를 끄는 중심 핀", s:"50.8mm · 8홀 볼트식 · 넥 편마모 측정", img:"kingpin-landing", g:"body", q:"킹핀"},
-   {n:"랜딩기어", u:"주차·분리 때 앞쪽 하중을 받는 다리", s:"2단 기어 · 풋/휠 형상 · 잭 스크류 유격", g:"body", q:""},
-   {n:"트위스트 락", u:"모서리 4곳에서 컨테이너를 샤시에 고정", s:"개폐식/매립식 · 핀·캠 마모·균열", g:"body", q:"트위스트"},
-   {n:"허브 베어링 (내·외측)", u:"바퀴 하중을 받는 액슬 베어링", s:"내·외측 각인 대조 · 저널 지름 먼저 측정", g:"axle", q:"베어링"},
-   {n:"오일씰", u:"허브 오일이 새지 않게 잡는 씰", s:"내경×외경×폭 실물 대조 · 더스트 씰", g:"axle", q:"오일씰"},
-   {n:"허브 휠 볼트·너트", u:"휠을 허브에 조이는 볼트", s:"M22×1.5 · ISO 10.9 / JIS 8.8 · 규정 토크", g:"body", q:"휠 볼트"},
-   {n:"S-캠 부싱·리턴 스프링", u:"슈를 축에서 돌리고 다시 붙이는 부품", s:"캠축 부싱/킷 · 라인 잔량·복귀 불량", g:"body", q:"S-캠"},
-   {n:"토크로드 부싱·볼트", u:"액슬 위치를 잡아 차고 편심·진동을 막는 링크", s:"부싱·볼트·너트 세트", g:"body", q:"토크로드"}
+   {n:"랜딩기어", img:"landing-gear", u:"주차·분리 때 앞쪽 하중을 받는 다리", s:"2단 기어 · 풋/휠 형상 · 잭 스크류 유격", g:"body", q:""},
+   {n:"트위스트 락", img:"twist-lock", u:"모서리 4곳에서 컨테이너를 샤시에 고정", s:"개폐식/매립식 · 핀·캠 마모·균열", g:"body", q:"트위스트"},
+   {n:"허브 베어링 (내·외측)", img:"hub-bearing", u:"바퀴 하중을 받는 액슬 베어링", s:"내·외측 각인 대조 · 저널 지름 먼저 측정", g:"axle", q:"베어링"},
+   {n:"오일씰", img:"oil-seal", u:"허브 오일이 새지 않게 잡는 씰", s:"내경×외경×폭 실물 대조 · 더스트 씰", g:"axle", q:"오일씰"},
+   {n:"허브 휠 볼트·너트", img:"wheel-bolts-nuts", u:"휠을 허브에 조이는 볼트", s:"M22×1.5 · ISO 10.9 / JIS 8.8 · 규정 토크", g:"body", q:"휠 볼트"},
+   {n:"S-캠 부싱", u:"캠축 회전을 지지하는 브레이크 부싱", s:"캠축 지름·부싱 마모·그리스 통로", img:"s-cam-bushing", g:"body", q:"S-캠 부싱"},
+   {n:"브레이크 리턴 스프링", u:"제동 해제 뒤 브레이크 슈를 복귀", s:"좌우 장력·부식·늘어남 확인", img:"return-spring", g:"body", q:"리턴 스프링"},
+   {n:"토크로드 부싱·볼트", img:"torque-rod-bushing", u:"액슬 위치를 잡아 차고 편심·진동을 막는 링크", s:"부싱·볼트·너트 세트", g:"body", q:"토크로드"}
  ]}
 ];
 function mpTile(f){
