@@ -1593,6 +1593,30 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
   .wrap{padding-left:14px;padding-right:14px}
 }
 
+
+/* ---------- parts inquiry via Kakao ---------- */
+.pi-quick{display:flex;justify-content:flex-end;margin:8px 0 0}
+.pi-topbtn{border:1px solid var(--amber);background:var(--sheet);color:var(--ink);padding:8px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.pi-topbtn:hover,.pi-topbtn:focus-visible,.pi-direct:hover{border-color:var(--amber);color:var(--amber)}
+.pi-box{margin:18px 0 20px;padding:16px;border:1px solid var(--line2);border-top:3px solid var(--amber);background:var(--sheet)}
+.pi-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.pi-k{display:block;font:700 9px var(--mono);letter-spacing:.15em;color:var(--steel)}
+.pi-head h3{margin:3px 0;font-size:18px;color:var(--ink)}
+.pi-head p{margin:0;color:var(--ink2);font-size:12.5px}
+.pi-direct{flex:0 0 auto;border:1px solid var(--line2);padding:8px 10px;color:var(--steel);font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap}
+.pi-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pi-field{display:grid;gap:4px;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.pi-field em{font-size:9px;font-style:normal;color:var(--red)}
+.pi-field input,.pi-field textarea{width:100%;min-height:38px;border:1px solid var(--line2);background:var(--sheet2);color:var(--ink);padding:8px 10px;font:inherit;font-size:13px;resize:vertical}
+.pi-field input::placeholder,.pi-field textarea::placeholder{color:var(--muted)}
+.pi-wide{grid-column:1/-1}
+.pi-actions{display:flex;align-items:center;gap:12px;margin-top:12px}
+.pi-submit{border:0;background:var(--amber);color:#201708;padding:10px 14px;font-weight:800;cursor:pointer}
+.pi-status{font-size:12px;color:var(--steel)}
+#piStatus{font-size:12px;color:var(--steel)}
+.pi-privacy{margin:10px 0 0;font-size:10.5px;line-height:1.55;color:var(--muted)}
+@media(max-width:620px){.pi-box{padding:12px}.pi-head{align-items:flex-start;flex-direction:column}.pi-fields{grid-template-columns:1fr}.pi-wide{grid-column:auto}.pi-actions{align-items:flex-start;flex-direction:column}.pi-topbtn{width:100%}}
+
 </style>
 </head>
 
@@ -1687,6 +1711,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <span class="pdfb-d">제동 편차 8% · 타이어 1.6mm · 등화 전수 점등 · 연결장치 — 검사 전날 30분 점검표</span>
     <span class="pdfb-go">내려받기 ↓</span>
   </a>
+  <div class="pi-quick"><button type="button" id="partInquiryTop" class="pi-topbtn">부품 규격 문의 →</button></div>
 </div>
 
 <!-- ================= 00 : SENTENCE FINDER ================= -->
@@ -3117,6 +3142,38 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
       같은 이름·톤수라도 제작사·연식·액슬 형식에 따라 품번이 갈립니다. 모듈은 명판 10자리, 챔버는 각인된 Type, 베어링은 내측 저널 지름을 먼저 확인한 뒤 주문하십시오. 검증 기호 △가 붙은 항목은 명판·실물을 확인한 뒤 발주하십시오.
     </div>
   </div>
+
+  <section class="pi-box" id="partInquiryBox" aria-labelledby="piTitle" data-clarity-mask="true">
+    <div class="pi-head">
+      <div><span class="pi-k">PARTS HELP · KAKAO OPEN CHAT</span><h3 id="piTitle">품번·규격이 헷갈리면 부품 문의</h3>
+      <p>아는 항목만 적고 요약 복사를 누르세요. 카카오 채팅에서 내용을 확인한 뒤 직접 전송하면 됩니다.</p></div>
+      <a class="pi-direct" href="https://open.kakao.com/o/sN0lQgZi" target="_blank" rel="noopener noreferrer">오픈채팅 열기 ↗</a>
+    </div>
+    <form id="partInquiryForm" novalidate>
+      <div class="pi-fields">
+        <label class="pi-field pi-wide">문의 내용 <em>필수</em>
+          <textarea id="piTopic" rows="2" maxlength="240" required placeholder="예: 7핀 소켓을 꽂으면 미등이 깜빡여요 / 릴레이 밸브 품번 확인"></textarea>
+        </label>
+        <label class="pi-field">샤시 제작사·차종·연식
+          <input id="piVehicle" maxlength="100" placeholder="아는 범위에서 입력">
+        </label>
+        <label class="pi-field">축·부품 위치
+          <input id="piAxle" maxlength="80" placeholder="예: 3축 우측, 앞쪽">
+        </label>
+        <label class="pi-field">각인·현재 품번·규격
+          <input id="piMarking" maxlength="120" placeholder="부품에 적힌 글자나 치수">
+        </label>
+        <label class="pi-field">추가 설명
+          <input id="piExtra" maxlength="160" placeholder="언제부터, 어떤 작업 후 발생했는지">
+        </label>
+      </div>
+      <div class="pi-actions">
+        <button type="submit" class="pi-submit">요약 복사하고 카카오 열기</button>
+        <span id="piStatus" role="status" aria-live="polite"></span>
+      </div>
+      <p class="pi-privacy">입력한 내용은 샤시랩 서버로 전송하지 않습니다. 버튼을 누르면 이 기기에서 문의 요약을 복사하고 오픈채팅을 엽니다. 메시지는 확인 후 직접 보내고, 부품 사진은 카카오 채팅에 첨부하세요. 차량번호판·개인정보가 보이는 사진은 가려 주세요.</p>
+    </form>
+  </section>
 
   <div class="pr-field">
     <input id="prQ" type="search" inputmode="search" autocomplete="off" spellcheck="false"
@@ -8139,5 +8196,50 @@ if (dq){
   }, true);
 })();
 </script>
+
+<script>
+/* ---------------- parts inquiry: local summary + Kakao Open Chat ---------------- */
+(function(){
+  var form=document.getElementById("partInquiryForm");
+  if(!form)return;
+  var status=document.getElementById("piStatus");
+  var kakao="https://open.kakao.com/o/sN0lQgZi";
+  function value(id){var e=document.getElementById(id);return e?String(e.value||"").trim():"";}
+  function copyText(txt){
+    if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(txt);
+    return Promise.reject(new Error("clipboard unavailable"));
+  }
+  function fallbackCopy(txt){
+    var t=document.createElement("textarea");t.value=txt;t.setAttribute("readonly","");
+    t.style.position="fixed";t.style.left="-9999px";form.appendChild(t);t.select();
+    var ok=false;try{ok=document.execCommand("copy");}catch(e){}
+    form.removeChild(t);return ok;
+  }
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var topic=value("piTopic");
+    if(!topic){document.getElementById("piTopic").focus();status.textContent="문의 내용을 한 줄 적어 주세요.";return;}
+    var rows=[
+      ["문의 내용",topic],
+      ["샤시 제작사·차종·연식",value("piVehicle")],
+      ["축·부품 위치",value("piAxle")],
+      ["각인·현재 품번·규격",value("piMarking")],
+      ["추가 설명",value("piExtra")]
+    ].filter(function(r){return r[1];});
+    var msg="[샤시랩 부품 문의]\n"+rows.map(function(r){return r[0]+": "+r[1];}).join("\n")+
+      "\n사진이 있으면 오픈채팅에 첨부하겠습니다.";
+    var win=window.open(kakao,"_blank","noopener,noreferrer");
+    copyText(msg).then(function(){status.textContent="문의 요약을 복사했어요. 카카오 채팅에 붙여넣고 사진을 첨부해 보내세요.";})
+      .catch(function(){var ok=fallbackCopy(msg);status.textContent=ok?"카카오 채팅에서 문의 내용을 붙여넣어 보내세요.":"복사에 실패했어요. 아래 오픈채팅을 열고 직접 입력해 주세요.";});
+  });
+  var top=document.getElementById("partInquiryTop");
+  if(top)top.addEventListener("click",function(){
+    var tab=document.getElementById("tab-9");
+    if(tab&&typeof selectTab==="function")selectTab(tab,false);
+    setTimeout(function(){var box=document.getElementById("partInquiryBox");if(box)box.scrollIntoView({behavior:"smooth",block:"start"});},80);
+  });
+})();
+</script>
+
 </body>
 </html>
