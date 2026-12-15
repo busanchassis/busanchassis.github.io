@@ -322,6 +322,13 @@ main.wrap{padding-bottom:8px}
 .stat:last-child{border-right:0}
 .stat b{display:block;font-family:var(--mono);font-size:20px;font-weight:700;line-height:1.15;letter-spacing:-.03em;color:var(--ink)}
 .stat span{display:block;margin-top:3px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.pdfb{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--navy);border:1px solid rgba(255,255,255,.10);text-decoration:none;color:#fff}
+.pdfb:hover,.pdfb:focus-visible{outline:2px solid #F2B24A;outline-offset:2px}
+.pdfb-tag{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.02em;color:#0F172A;background:#F2B24A;padding:3px 8px;border-radius:999px}
+.pdfb-t{font-size:14.5px;font-weight:800;letter-spacing:-.2px}
+.pdfb-d{flex:1 1 220px;min-width:0;font-size:12px;color:#9FB0C8;line-height:1.45}
+.pdfb-go{flex:0 0 auto;font-size:12.5px;font-weight:800;color:#F2B24A;white-space:nowrap}
+@media (max-width:600px){.pdfb{gap:8px;padding:11px 12px}.pdfb-d{flex-basis:100%;order:4}.pdfb-go{margin-left:auto}}
 .herote{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
 
 /* ---------- install ---------- */
@@ -1638,6 +1645,13 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <div class="stat"><b id="stBasics">53</b><span>기초 용어·팁</span></div>
   </div>
   <p class="herote">학습과 업무 효율을 위한 기록입니다. 수치·주기·수리비·작업 시간은 2026년 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 항상 우선입니다.</p>
+
+  <a class="pdfb" href="/assets/chassislab-inspection-checklist.pdf" download="샤시랩_정기검사_탈락0순위_체크리스트.pdf" target="_blank" rel="noopener" onclick="try{if(typeof gtag==='function')gtag('event','pdf_download',{file_name:'chassislab-inspection-checklist.pdf',page_path:location.pathname,transport_type:'beacon'});}catch(e){}">
+    <span class="pdfb-tag">무료 PDF · A4 1장</span>
+    <span class="pdfb-t">정기검사 탈락 0순위 체크리스트</span>
+    <span class="pdfb-d">제동 편차 8% · 타이어 1.6mm · 등화 전수 점등 · 연결장치 — 검사 전날 30분 점검표</span>
+    <span class="pdfb-go">내려받기 ↓</span>
+  </a>
 </div>
 
 <!-- ================= 00 : SENTENCE FINDER ================= -->
