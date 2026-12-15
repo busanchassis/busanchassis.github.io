@@ -158,6 +158,15 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
   border:1px solid var(--bd);background:var(--code);border-radius:9px;padding:9px 13px}
 .chan a:hover{border-color:var(--steel)}
 .mail{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.book-offer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:14px 0 22px;padding:16px 18px;border:1px solid #26324A;border-radius:12px;background:#0F172A;color:#fff}
+.book-offer p{margin:0}
+.book-offer .bo-k{font-size:11px;font-weight:800;letter-spacing:.08em;color:#F2B24A}
+.book-offer .bo-t{margin-top:3px;font-size:15px;font-weight:800;letter-spacing:-.2px}
+.book-offer .bo-d{margin-top:4px;font-size:12px;color:#B9C7DB}
+.book-offer .bo-links{display:flex;gap:7px;flex-wrap:wrap}
+.book-offer .bo-links a{display:inline-block;padding:8px 11px;border:1px solid rgba(255,255,255,.28);border-radius:8px;color:#fff;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+.book-offer .bo-links a:hover{border-color:#F2B24A;color:#F2B24A}
+@media (max-width:520px){.book-offer{align-items:flex-start;padding:14px}.book-offer .bo-links{width:100%}.book-offer .bo-links a{flex:1;text-align:center}}
 </style>
 </head>
 <body>
@@ -187,6 +196,18 @@ html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
       <span style="flex:1 1 200px;min-width:0;font-size:12px;color:#9FB0C8;line-height:1.45">제동 편차 8% · 타이어 1.6mm · 등화 전수 점등 · 연결장치 — 검사 전날 30분 점검표</span>
       <span style="flex:0 0 auto;font-size:12.5px;font-weight:800;color:#F2B24A;white-space:nowrap">내려받기 ↓</span>
     </a>
+
+    <aside class="book-offer" aria-label="샤시랩 현장 정비책 안내">
+      <div>
+        <p class="bo-k">무료 가이드 다음에, 현장용 한 권으로</p>
+        <p class="bo-t">고장코드·점검 순서·정기검사 기준을 한 권에 모았습니다.</p>
+        <p class="bo-d">종이책 15,000원 · PDF 전자책 19,000원 · 전자책 67쪽</p>
+      </div>
+      <div class="bo-links">
+        <a href="https://bookk.co.kr/bookStore/6b11351570f831da4b166dd2" target="_blank" rel="noopener noreferrer" onclick="try{if(typeof gtag==='function')gtag('event','book_nudge_click',{item_type:'print_book',page_path:location.pathname,transport_type:'beacon'});}catch(e){}">종이책 보기 →</a>
+        <a href="https://kmong.com/gig/889312" target="_blank" rel="noopener noreferrer" onclick="try{if(typeof gtag==='function')gtag('event','book_nudge_click',{item_type:'ebook',page_path:location.pathname,transport_type:'beacon'});}catch(e){}">PDF 전자책 보기 →</a>
+      </div>
+    </aside>
 
     <div class="note"><b>먼저 보면 좋은 편</b>
     증상이 애매하면 <a href="/">메인 자가진단</a>에서 원인 후보를 먼저 좁히고, 경고등이 떠 있으면 GUIDE 01(경고등 판별) → GUIDE 12(7핀 전원·CAN) 순서로 내려오십시오. 제동 계통은 GUIDE 08(라이닝·챔버)과 GUIDE 09(검사 사전 점검)를 함께 봅니다.</div>
