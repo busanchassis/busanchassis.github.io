@@ -1566,7 +1566,8 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 /* ---------- PC 화면 폭·탭·밀집 카드 보정 ---------- */
 @media (min-width:1000px){
   .mast-in{max-width:1240px}
-  .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));overflow:visible}
+  .tabbar-in{max-width:1240px}
+  .tabs{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));overflow:visible}
   .tab{min-width:0;min-height:42px;white-space:normal;line-height:1.25;padding:8px 7px;font-size:13px}
   .tab .tn{font-size:9px}
   .tab-arrow{display:none!important}
