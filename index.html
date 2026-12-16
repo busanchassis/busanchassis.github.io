@@ -8226,6 +8226,13 @@ if (dq){
     ].filter(function(r){return r[1];});
     var msg="[샤시랩 부품 문의]\n"+rows.map(function(r){return r[0]+": "+r[1];}).join("\n")+
       "\n사진이 있으면 오픈채팅에 첨부하겠습니다.";
+    try{
+      if(typeof gtag==="function")gtag("event","parts_inquiry_open",{
+        channel:"kakao_open_chat",
+        page_path:location.pathname,
+        transport_type:"beacon"
+      });
+    }catch(e){}
     var win=window.open(kakao,"_blank","noopener,noreferrer");
     copyText(msg).then(function(){status.textContent="문의 요약을 복사했어요. 카카오 채팅에 붙여넣고 사진을 첨부해 보내세요.";})
       .catch(function(){var ok=fallbackCopy(msg);status.textContent=ok?"카카오 채팅에서 문의 내용을 붙여넣어 보내세요.":"복사에 실패했어요. 아래 오픈채팅을 열고 직접 입력해 주세요.";});
