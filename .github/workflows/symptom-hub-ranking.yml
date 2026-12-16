@@ -1,0 +1,33 @@
+name: 증상 허브 1순위 진단 검수
+
+on:
+  pull_request:
+    paths:
+      - index.html
+      - guide/symptom-index.html
+      - scripts/check_symptom_hub.mjs
+      - .github/workflows/symptom-hub-ranking.yml
+  push:
+    branches:
+      - main
+    paths:
+      - index.html
+      - guide/symptom-index.html
+      - scripts/check_symptom_hub.mjs
+      - .github/workflows/symptom-hub-ranking.yml
+
+permissions:
+  contents: read
+
+jobs:
+  symptom-hub-ranking:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify symptom hub first results
+        run: node scripts/check_symptom_hub.mjs
