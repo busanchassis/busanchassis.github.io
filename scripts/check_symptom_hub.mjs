@@ -41,7 +41,7 @@ function extractArray(name) {
   throw new Error("Unclosed app data array " + name);
 }
 
-const engineStart = app.indexOf("var SF_CORP = null;");
+const engineStart = app.indexOf("var SF_SUF =");
 const engineEnd = app.indexOf("\nfunction sfTreeFor", engineStart);
 assert.ok(engineStart >= 0 && engineEnd > engineStart, "Could not locate live symptom matching engine");
 const runtime = [
