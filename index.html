@@ -7454,13 +7454,14 @@ function cpBlockHtml(q){
         escHtml(res.consNeg.map(function(c){ return c.lab; }).join(" · ")) + "</b>는 빼고 찾았습니다.</span>" : "") +
       "</div>";
     h += shopCta();
-    h += inquiryCta();
     for (var i = 0; i < shown.length; i++){
       var row = shown[i];
       h += row.it.kind === "case" ? caseCard(row, i + 1, tree, q)
          : row.it.kind === "tip" ? tipCard(row, i + 1, q)
          : partCard(row, i + 1);
     }
+    /* 부품 문의 CTA는 1순위 결과를 본 뒤에 나오게 결과 카드 아래에 둔다. */
+    h += inquiryCta();
     h += '<p class="sf-more">sec.06 질문 진단과 sec.05 전체 검색도 함께 쓰십시오. 찾는 증상이 없으면 아래 맨 끝 제보 버튼으로 보내 주십시오.</p>';
     h += cpBlockHtml(q);
     h += repBlock(q);
@@ -7925,19 +7926,47 @@ function cpBlockHtml(q){
   }
 })();
 
-/* ---------------- restore tab / deep link ---------------- */
+/* ---------------- restore tab / deep link ----------------
+   ?sf=문장  → 증상 진단(tab-0)을 열고 그 문장을 입력칸에 넣어 바로 진단한다
+              (guide/symptom-index.html 의 '이 문장으로 진단하기' 링크)
+   ?tab=0    → 저장된 마지막 탭보다 우선해 그 탭을 연다('샤시랩 문장 진단 열기' 링크)
+   ?q=낱말    → 에러코드 검색(tab-5). 기존 동작 그대로.
+   파라미터가 없을 때만 마지막 사용 탭을 복원한다. */
 var params = null;
 try{ params = new URLSearchParams(location.search); }catch(e){}
 var dq = params ? params.get("q") : null;
-if (dq){
+var dsf = params ? params.get("sf") : null;
+var dtab = params ? params.get("tab") : null;
+var dlDone = false;
+if (dsf){
+  var t0 = document.getElementById("tab-0");
+  var sfIn = document.getElementById("sfq");
+  var sfBt = document.getElementById("sfgo");
+  if (t0) selectTab(t0, false, true);
+  if (sfIn && sfBt){
+    sfIn.value = dsf.replace(/\s+/g, " ").trim().slice(0, 140);
+    sfBt.click();
+    dlDone = true;
+  }
+}
+if (!dlDone && dq){
   var t5 = document.getElementById("tab-5");
   if (t5){
     selectTab(t5, false, true);
     fqEl.value = dq;
     fstate.q = dq;
     renderSearch();
+    dlDone = true;
   }
-} else {
+}
+if (!dlDone && dtab && /^\d{1,2}$/.test(dtab)){
+  var dt = document.getElementById("tab-" + dtab);
+  if (dt && dt.getAttribute("role") === "tab"){
+    selectTab(dt, false, true);
+    dlDone = true;
+  }
+}
+if (!dlDone){
   try{
     var savedTab = sessionStorage.getItem("sasshi.tab");
     if (savedTab){
