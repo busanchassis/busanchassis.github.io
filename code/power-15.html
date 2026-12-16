@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="샤시랩">
+<meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9231361252632491" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BP99NBV4GL');
+</script>
+<title>후진등과 후진부저가 동시에 안 들어온다 — 24S 3번 단선·트랙터 퓨즈·부저 접지 (후진등·후진부저) | 샤시랩</title>
+<meta name="description" content="후진등과 후진부저는 같은 후진 신호를 씁니다. 보조 7핀(24S) 3번(황색)이 후진 신호이고, 15핀(ISO 12098) 차종은 8번(분홍)입니다. 트랙터 후진등 퓨즈가 끊겼거나 24S 3번 핀·샤시 배선이 단선·부식되면 후진등과 후진부저가 동시에 죽습니다. 둘이 함께...">
+<link rel="canonical" href="https://chassislab.kr/code/power-15.html">
+<meta property="og:title" content="후진등과 후진부저가 동시에 안 들어온다 — 24S 3번 단선·트랙터 퓨즈·부저 접지 (후진등·후진부저) | 샤시랩">
+<meta property="og:description" content="후진등과 후진부저는 같은 후진 신호를 씁니다. 보조 7핀(24S) 3번(황색)이 후진 신호이고, 15핀(ISO 12098) 차종은 8번(분홍)입니다. 트랙터 후진등 퓨즈가 끊겼거나 24S 3번 핀·샤시 배선이 단선·부식되면 후진등과 후진부저가 동시에 죽습니다. 둘이 함께...">
+<meta property="og:url" content="https://chassislab.kr/code/power-15.html">
+<style>
+:root{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --red:#B91C1C; --redbg:#FEF2F2; --code:#EEF3F9; --line:#E4EAF2;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+    --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+    --red:#F87171; --redbg:#2A1215; --code:#0E1727; --line:#1D2942;
+    --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+html[data-theme="light"]{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --red:#B91C1C; --redbg:#FEF2F2; --code:#EEF3F9; --line:#E4EAF2;
+}
+html[data-theme="dark"]{
+  --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+  --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+  --red:#F87171; --redbg:#2A1215; --code:#0E1727; --line:#1D2942;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.72;font-size:16px;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:var(--steel)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;background:#F2B24A;color:#0F172A;font-size:13px;font-weight:900}
+.top-nav{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13.5px}
+.top-nav a{color:#CBD5E1;text-decoration:none;white-space:nowrap}
+.top-nav a:hover,.top-nav a.on{color:#fff;font-weight:700}
+.tbtn{background:none;border:1px solid rgba(255,255,255,.22);color:#E2E8F0;border-radius:7px;padding:4px 9px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
+.crumb{font-size:13px;color:var(--mut);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumb a{color:var(--mut);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px 20px;box-shadow:var(--shadow)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.badge{display:inline-block;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:700;background:var(--steelbg);color:var(--steel)}
+.badge.code{background:var(--amberbg);color:var(--amber);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.badge.src{background:var(--code);color:var(--mut);font-weight:600}
+h1{margin:0 0 12px;font-size:24px;line-height:1.35;letter-spacing:-.4px}
+.lead{margin:0 0 18px;font-size:16px;color:var(--fg);background:var(--code);padding:14px 16px;border-radius:10px;border-left:3px solid var(--steel)}
+h2{margin:24px 0 10px;font-size:17px;line-height:1.4;border-bottom:1px solid var(--line);padding-bottom:6px}
+p{margin:0 0 12px}
+ol.steps{margin:0 0 14px;padding-left:20px}
+ol.steps li{margin-bottom:8px}
+.box{padding:14px 16px;border-radius:10px;margin:14px 0;font-size:15px}
+.box.judge{background:var(--steelbg);border-left:3px solid var(--steel)}
+.box.safe{background:var(--amberbg);border-left:3px solid var(--amber)}
+.box strong{display:block;font-size:13px;margin-bottom:4px;letter-spacing:.2px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.meta-item{background:var(--code);padding:12px 14px;border-radius:10px;font-size:14.5px}
+.meta-item span{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:3px}
+table.ref{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+table.ref th,table.ref td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top}
+table.ref th{background:var(--code);font-weight:700}
+ul.parts{margin:8px 0 14px;padding-left:18px;font-size:14.5px}
+ul.parts li{margin-bottom:5px}
+ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size:13px}
+.rel{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.rel h2{margin-top:0;border-bottom:0;padding-bottom:0;font-size:16px}
+.rel-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.rel-list a{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;text-decoration:none;color:var(--fg);background:var(--bg);font-size:14.5px;font-weight:600}
+.rel-list a:hover{border-color:var(--steel);color:var(--steel)}
+.rel-list a span{font-size:12px;color:var(--mut);font-weight:500;white-space:nowrap}
+.disclaimer{margin:22px 0 0;padding:12px 14px;border-radius:10px;background:var(--code);font-size:13px;color:var(--mut);line-height:1.6}
+.cta{margin-top:18px;text-align:center}
+.cta a{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:11px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.foot{border-top:1px solid var(--bd);background:var(--card);padding:26px 16px 40px;font-size:13px;color:var(--mut)}
+.foot-in{max-width:880px;margin:0 auto}
+.fnav{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:14px}
+.fnav a{color:var(--fg);text-decoration:none;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px}
+.chip{display:inline-block;padding:5px 11px;border:1px solid var(--bd);border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;color:var(--fg);background:var(--card)}
+.chip:hover{border-color:var(--steel);color:var(--steel)}
+.search-box{width:100%;padding:11px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font-size:15px;margin-bottom:10px}
+.grp-sec{margin-top:26px}
+.grp-sec h2{display:flex;justify-content:space-between;align-items:center}
+.grp-sec h2 span{font-size:13px;color:var(--mut);font-weight:600}
+@media (max-width:600px){
+  .card{padding:18px 14px}
+  h1{font-size:21px}
+  .meta-grid{grid-template-columns:1fr}
+  .top-nav{gap:8px;font-size:12.5px}
+  .tech-meta dl{grid-template-columns:1fr}
+  .tech-meta dt{padding-bottom:0;border-bottom:0;background:none}
+}
+/* ---------- 기술자료 검수 정보 (tech-meta) ---------- */
+.tech-meta{margin:16px 0 20px;border:1px solid var(--bd);border-radius:10px;background:var(--card);overflow:hidden}
+.tech-meta .tm-h{display:flex;align-items:center;gap:7px;margin:0;padding:8px 13px;background:var(--code);border-bottom:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--mut)}
+.tech-meta .tm-h .tm-dot{width:6px;height:6px;border-radius:50%;background:var(--steel);flex:0 0 6px}
+.tech-meta dl{display:grid;grid-template-columns:124px 1fr;margin:0}
+.tech-meta dt{margin:0;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mut);background:rgba(15,23,42,.02);white-space:nowrap}
+.tech-meta dd{margin:0;padding:8px 13px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6;color:var(--fg)}
+.tech-meta .tm-safe{margin:0;padding:10px 13px;background:var(--amberbg);font-size:12.6px;line-height:1.62;color:var(--mut)}
+.tech-meta .tm-safe b{display:block;margin-bottom:2px;font-size:12px;font-weight:800;color:var(--amber)}
+/* ---------- 이 증상에 바로 쓰는 공구·소모품 (cp2) ---------- */
+.cp2{margin:18px 0 20px;border:1px solid var(--bd);border-radius:12px;background:var(--card);overflow:hidden}
+.cp2-h{display:flex;align-items:center;gap:6px;margin:0;padding:9px 14px;background:var(--steelbg);border-bottom:1px solid var(--line);font-size:12.4px;font-weight:800;color:var(--steel);letter-spacing:.01em}
+.cp2-grid{display:grid;grid-template-columns:1fr 1fr}
+.cp2-card{display:flex;flex-direction:column;gap:3px;padding:12px 14px;text-decoration:none;color:inherit;border-right:1px solid var(--line)}
+.cp2-card:last-child{border-right:0}
+.cp2-card:hover,.cp2-card:focus-visible{background:var(--amberbg);outline:0}
+.cp2-k{font-size:11.4px;font-weight:800;color:var(--amber)}
+.cp2-n{font-size:13.6px;font-weight:800;line-height:1.45}
+.cp2-u{font-size:12.2px;color:var(--mut);line-height:1.5}
+.cp2-f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px;font-size:12px}
+.cp2-p{font-weight:800;color:var(--fg)}
+.cp2-go{color:var(--steel);font-weight:700;white-space:nowrap}
+.cp2-d{margin:0;padding:9px 14px;border-top:1px solid var(--line);font-size:11.4px;line-height:1.55;color:var(--mut);background:rgba(15,23,42,.02)}
+@media (max-width:520px){.cp2-grid{grid-template-columns:1fr}.cp2-card{border-right:0}.cp2-card+.cp2-card{border-top:1px solid var(--line)}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "후진등과 후진부저가 동시에 안 들어온다 — 24S 3번 단선·트랙터 퓨즈·부저 접지", "description": "후진등과 후진부저는 같은 후진 신호를 씁니다. 보조 7핀(24S) 3번(황색)이 후진 신호이고, 15핀(ISO 12098) 차종은 8번(분홍)입니다. 트랙터 후진등 퓨즈가 끊겼거나 24S 3번 핀·샤시 배선이 단선·부식되면 후진등과 후진부저가 동시에 죽습니다. 둘이 함께...", "inLanguage": "ko", "mainEntityOfPage": "https://chassislab.kr/code/power-15.html", "author": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "publisher": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "dateModified": "2026-12-17"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://chassislab.kr/"}, {"@type": "ListItem", "position": 2, "name": "고장코드 목록", "item": "https://chassislab.kr/code/"}, {"@type": "ListItem", "position": 3, "name": "전원·핀맵", "item": "https://chassislab.kr/code/#power"}, {"@type": "ListItem", "position": 4, "name": "후진등과 후진부저가 동시에 안 들어온다 — 24S 3번 단선·트랙터 퓨즈·부저 접지", "item": "https://chassislab.kr/code/power-15.html"}]}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="mark">샤시</span><span>샤시랩</span></a>
+    <nav class="top-nav" aria-label="주 메뉴">
+      <a href="/">진단 앱</a>
+      <a href="/code/" class="on">고장코드</a>
+      <a href="/guide/">기술 가이드</a>
+      <button class="tbtn" id="themeBtn" type="button" aria-label="화면 테마 전환">테마</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumb" aria-label="경로">
+    <a href="/">홈</a><span>›</span>
+    <a href="/code/">고장코드 목록</a><span>›</span>
+    <a href="/code/#power">전원·핀맵</a>
+  </nav>
+  <article class="card">
+    <div class="badges">
+      <span class="badge">전원·핀맵</span>
+      <span class="badge code">후진등·후진부저</span>
+      <span class="badge src">24S 3번·부저 접지</span>
+      <span class="badge src">현장 기준 · ISO 3731 · ISO 12098</span>
+    </div>
+    <h1>후진등과 후진부저가 동시에 안 들어온다 — 24S 3번 단선·트랙터 퓨즈·부저 접지</h1>
+    <p class="lead">후진등과 후진부저는 같은 후진 신호를 씁니다. 보조 7핀(24S) 3번(황색)이 후진 신호이고, 15핀(ISO 12098) 차종은 8번(분홍)입니다. 트랙터 후진등 퓨즈가 끊겼거나 24S 3번 핀·샤시 배선이 단선·부식되면 후진등과 후진부저가 동시에 죽습니다. 둘이 함께 안 들어오면 후진등·부저 단품을 먼저 바꾸지 말고 후진 신호(전원) 쪽부터 확인합니다.</p>
+    <aside class="tech-meta" aria-label="기술자료 검수 정보">
+      <p class="tm-h"><span class="tm-dot" aria-hidden="true"></span>기술자료 검수 정보</p>
+      <dl>
+        <dt>최종 검수일</dt><dd>2026.12</dd>
+        <dt>적용 범위·규격</dt><dd>ISO 7638 7핀 · ISO 1185 24N/24S · ISO 12098 15핀 전원·핀맵</dd>
+      </dl>
+      <p class="tm-safe"><b>안전 주의</b>적용 차량·트레일러와 시스템 제조사에 따라 핀 배열, 퓨즈 용량, 자기진단 기준, 운행 가능 여부가 달라질 수 있습니다. 실제 작업 전 해당 차량·부품사의 공식 기술문서와 안전 절차를 우선 확인하세요.</p>
+    </aside>
+
+    <h2>원인 순서</h2>
+    <p>1순위 트랙터 후진등 퓨즈 단선·후진 스위치 불량, 2순위 24S 3번 핀 벌어짐·소켓 부식·단선(15핀 차종은 8번), 3순위 샤시 배선 단선·중간 커넥터 부식, 4순위 후진부저 접지 불량·부저 단품 고장.</p>
+
+    <h2>점검 순서</h2>
+    <ol class="steps">
+      <li>트랙터 후진등 퓨즈와 후진 스위치 확인 — 후진 기어를 넣은 상태에서 트랙터 측 보조 7핀(24S) 3번(황색)에 24V가 나오는지 테스터로 잰다. 24S가 없는 트랙터는 후진등 퓨즈부터 본다.</li>
+      <li>15핀(ISO 12098) 차종 — 후진 기어를 넣고 15핀 8번(분홍) 핀에 24V가 나오는지 확인한다. 24S 3번과 15핀 8번을 헷갈리면 후진 신호를 못 찾는다.</li>
+      <li>샤시 쪽 — 24S 소켓 3번 핀 벌어짐·부식과 배선 단선을 구간별로 추적한다. 후진부저 접지(1번 흰색)의 접점과 프레임 접지 볼트를 확인하고, 부저에 24V와 접지를 직접 대 보는 직결 테스트로 부저 생존 여부를 가른다.</li>
+      <li>후진등·부저가 살아나면 단품 교체는 그대로 두고 퓨즈·단선·접지를 정리한다. 부저 단품이 죽었으면 송학 신형 24V 전용 후진부저 같은 24V 규격품으로 교체한다.</li>
+    </ol>
+
+
+    <div class="box judge">
+      <strong>운행 판단</strong>
+      후진등·후진부저가 안 되면 뒤차가 정차·후진을 예상하지 못해 접촉 위험이 있다. 야간·우천 후진 전에 반드시 점검하고, 퓨즈를 키우거나 직결선을 테이프로 감아 주행하지 않는다.
+    </div>
+
+    <div class="box safe">
+      <strong>작업 전 안전</strong>
+      후진 시험은 사람이 없는 평탄한 곳에서 유도자를 세워 한다. 후진등 회로 합선은 불꽃이 튀므로 퓨즈를 키우지 말고 배터리 음극을 분리한 뒤 만진다.
+    </div>
+
+    <aside class="cp2" aria-label="이 증상에 바로 쓰는 공구·소모품">
+      <p class="cp2-h"><span aria-hidden="true">🔧</span> 이 증상에 바로 쓰는 공구·소모품<span style="margin-left:auto;font-weight:600;color:var(--mut);font-size:11.4px">이 점검과 함께 쓰는 2종 · 쿠팡</span></p>
+      <div class="cp2-grid">
+        <a class="cp2-card" href="https://link.coupang.com/a/jsWTgfj4NM?subId=site" target="_blank" rel="noopener noreferrer sponsored">
+          <span class="cp2-k">등화 · 후진부저</span>
+          <b class="cp2-n">송학 신형 24V 전용 후진부저</b>
+          <span class="cp2-u">대형차·트레일러 후진 경보음(백부저) 교체</span>
+          <span class="cp2-f"><span class="cp2-p">약 21,600원</span><span class="cp2-go">쿠팡에서 보기 ↗</span></span>
+        </a>
+        <a class="cp2-card" href="https://link.coupang.com/a/jkCfVKIM1c?subId=site" target="_blank" rel="noopener noreferrer sponsored">
+          <span class="cp2-k">전기 · 세척</span>
+          <b class="cp2-n">벡스 전기 접점부활제 (BW-100급)</b>
+          <span class="cp2-u">7핀 소켓·EBS 커넥터 부식·접촉불량 세척</span>
+          <span class="cp2-f"><span class="cp2-p">약 13,840원</span><span class="cp2-go">쿠팡에서 보기 ↗</span></span>
+        </a>
+      </div>
+      <p class="cp2-d">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡 상품 페이지 기준입니다.</p>
+    </aside>
+
+    <h2>비용·시간 참고</h2>
+    <div class="meta-grid">
+      <div class="meta-item"><span>예상 비용 참고</span>퓨즈·접점 정비 1~3만 원 · 배선 재결선 3~8만 원 · 송학 24V 후진부저 약 21,600원</div>
+      <div class="meta-item"><span>예상 작업 시간</span>30분~1시간</div>
+    </div>
+
+    <div class="rel">
+      <h2>같은 계통(전원·핀맵) 항목</h2>
+      <ul class="rel-list">
+        <li><a href="/code/power-01.html">공급 전압 고장 (FMI 3·4·5)<span>SPN 251</span></a></li>
+        <li><a href="/code/power-02.html">진단 전원 부족<span>SPN 114</span></a></li>
+        <li><a href="/code/power-03.html">전자 확장 모듈(ELEX) 전원·배선 이상<span>ELEX · GIO</span></a></li>
+        <li><a href="/code/power-04.html">7핀 제동 커넥터 핀 배열과 측정값<span>ISO 7638</span></a></li>
+        <li><a href="/code/power-05.html">등화 7핀(24N) 배열 — 국내 현장 기준<span>24N</span></a></li>
+        <li><a href="/code/power-06.html">보조 7핀(24S) 배열 — 백색 하우징<span>24S</span></a></li>
+        <li><a href="/code/power-07.html">15핀(ISO 12098) 배열 — 24N·24S 통합<span>15핀</span></a></li>
+        <li><a href="/code/power-08.html">트레일러 ABS·EBS 퓨즈가 끊겼다<span>퓨즈</span></a></li>
+        <li><a href="/code/power-09.html">7638이 죽었는데 브레이크등 전원으로 버티는 차<span>24N 비상전원</span></a></li>
+        <li><a href="/code/power-10.html">LED 등기구가 깜빡이거나 일부만 들어온다 (24V)<span>LED 등기구</span></a></li>
+        <li><a href="/code/power-11.html">여러 등이 동시에 약해진다 — 24N 1번 접지 부식<span>공통접지</span></a></li>
+        <li><a href="/code/power-12.html">ISO 7638 코일 케이블(스파이럴) 단선<span>7638 코일케이블</span></a></li>
+        <li><a href="/code/power-13.html">24V 배선 방수 커넥터·열수축 마감 기준<span>방수 마감</span></a></li>
+        <li><a href="/code/power-14.html">트레일러 퓨즈박스·소켓 부식으로 전원이 들쭉날쭉<span>퓨즈박스 부식</span></a></li>
+      </ul>
+    </div>
+    <p class="disclaimer">이 페이지의 수치와 판정 기준은 현장 참고치입니다. 차종·축 형번·부품 세대에 따라 값이 다르므로 작업 전 차량 명판과 제조사·부품사 매뉴얼을 확인하십시오. 제동·에어 계통의 분해와 교체는 장비와 안전 규정이 갖춰진 곳에서 진행해야 합니다.</p>
+  </article>
+  <div class="cta"><a href="/">샤시랩 자가진단 앱 열기 <b>→</b></a></div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <ul class="fnav">
+      <li><a href="/">홈</a></li>
+      <li><a href="/code/">고장코드 목록</a></li>
+      <li><a href="/guide/">기술 가이드</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/contact.html">문의</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+    </ul>
+    <p>샤시랩(Chassis Lab) — 트레일러·컨테이너 샤시 정비 필드 노트. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다.</p>
+    <p>© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('cl.theme');
+    if(s==='light'||s==='dark') document.documentElement.setAttribute('data-theme',s);
+  }catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{ localStorage.setItem('cl.theme',next); }catch(e){}
+  });
+})();
+</script>
+<script id="clGaOutbound">
+/* GA4 구매 전환 — 책·제휴 링크 클릭만 집계합니다. 링크 이동은 그대로입니다. */
+(function(){
+  var MAP = [["bookk.co.kr","bookk_click"],["kmong.com","kmong_click"],["link.coupang.com","coupang_click"]];
+  document.addEventListener("click", function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if(!a) return;
+    var href = a.getAttribute("href") || "";
+    for(var i=0;i<MAP.length;i++){
+      if(href.indexOf(MAP[i][0]) === -1) continue;
+      try{
+        if (typeof gtag !== "function") return;
+        gtag("event", MAP[i][1], {
+          link_domain: MAP[i][0],
+          link_url: href,
+          link_text: (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80),
+          page_path: location.pathname,
+          transport_type: "beacon"
+        });
+      }catch(e){}
+      return;
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>
