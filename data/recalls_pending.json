@@ -1,6 +1,6 @@
 {
   "schema": "chassislab.recalls_pending/1",
-  "generated_at": "2026-12-14T08:53:52+09:00",
+  "generated_at": "2026-12-17T08:26:52+09:00",
   "generated_by": "scripts/fetch_recalls.py",
   "sources": [
     {
@@ -19,9 +19,9 @@
       "url": "https://www.car.go.kr/ri/grts/list.do",
       "status": "ok",
       "detail": "",
-      "total": 4212,
+      "total": 4218,
       "scanned": 110,
-      "matched": 4
+      "matched": 2
     }
   ],
   "item_count": 0,
