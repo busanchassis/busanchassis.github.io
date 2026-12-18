@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>샤시랩 링크 모음 | 컨테이너 샤시·트레일러 정비</title>
+<meta name="description" content="샤시랩 고장코드 진단, 정비 드라마, 웹툰, 기술 가이드, 텔레그램 질문방 링크 모음">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BP99NBV4GL');</script>
+<style>
+:root{--bg:#0F172A;--card:#1E293B;--text:#F1F5F9;--muted:#94A3B8;--amber:#F59E0B;--line:#334155}
+body.light{--bg:#F8FAFC;--card:#FFFFFF;--text:#0F172A;--muted:#64748B;--line:#E2E8F0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;min-height:100vh;padding:28px 16px 40px;transition:background .2s,color .2s}
+.wrap{max-width:560px;margin:0 auto}
+header{text-align:center;margin-bottom:24px;position:relative}
+h1{font-size:30px;letter-spacing:-.02em}
+h1 span{color:var(--amber)}
+.sub{color:var(--muted);margin-top:6px;font-size:15px}
+#theme{position:absolute;right:0;top:0;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:13px}
+h2{font-size:15px;color:var(--amber);margin:26px 4px 10px;letter-spacing:.02em}
+a.btn{display:block;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px;text-decoration:none;transition:border-color .15s,transform .15s}
+a.btn:hover{border-color:var(--amber);transform:translateY(-1px)}
+a.btn b{display:block;font-size:17px}
+a.btn small{display:block;color:var(--muted);margin-top:3px;font-size:13.5px;line-height:1.45}
+a.btn.hot{border-color:var(--amber)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<button id="theme" type="button">라이트</button>
+<h1>샤시<span>랩</span></h1>
+<p class="sub">컨테이너 샤시·트레일러 현장 정비 노트</p>
+</header>
+
+<h2>고장코드·진단 바로가기</h2>
+<a class="btn hot" href="/"><b>샤시랩 고장 진단 앱</b><small>증상으로 원인부터 찾는 진단 도구</small></a>
+<a class="btn" href="/code/"><b>고장코드 151개 전체 목록</b><small>코드별 원인과 점검 순서</small></a>
+<a class="btn" href="/code/lamp-03.html"><b>간헐 점등 경고등 진단</b><small>드라마·웹툰 1화 사례, 비 오는 날만 뜨는 경고등</small></a>
+
+<h2>정비 드라마·예능·쇼츠</h2>
+<a class="btn" href="https://youtu.be/xjtO3c3TNSo"><b>정비 드라마 1화</b><small>비 오는 날만 뜨는 경고등의 함정, 매주 일요일 밤 8시 30분</small></a>
+<a class="btn" href="https://youtu.be/cDpuK2WBcr4"><b>정비 예능 1화</b><small>현장 황당 수리 이야기</small></a>
+<a class="btn" href="https://youtu.be/aFsO4m2mfco"><b>오늘의 1분 정비 쇼츠</b><small>간헐 점등 경고등 1분 요약</small></a>
+<a class="btn" href="https://www.instagram.com/chassislab_kr/"><b>정비 웹툰 1화</b><small>인스타그램에서 보기, 매주 일요일 밤 8시 30분</small></a>
+
+<h2>기술 가이드·질문방</h2>
+<a class="btn" href="/guide/iso7638-can-troubleshooting.html"><b>ISO 7638 전원·CAN 가이드</b><small>핀 배열, 부하 테스트, CAN 60Ω 점검</small></a>
+<a class="btn" href="https://t.me/chassislab_kr"><b>텔레그램 고장코드 질문방</b><small>현장 질문과 봇 자동 답변</small></a>
+
+<footer>부품 바꾸기 전에, 원인부터 확인!<br>© 샤시랩 chassislab.kr</footer>
+</div>
+<script>
+var b=document.getElementById('theme');
+b.addEventListener('click',function(){document.body.classList.toggle('light');b.textContent=document.body.classList.contains('light')?'다크':'라이트';});
+</script>
+</body>
+</html>
