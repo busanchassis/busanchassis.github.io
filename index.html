@@ -629,6 +629,13 @@ mark{background:var(--amber-bg);color:inherit;padding:0 1px;box-shadow:inset 0 -
 .betaband .bbk{margin:0 0 5px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
 .betaband b{display:block;font-size:15px;letter-spacing:-.02em;color:var(--ink)}
 .betaband p{margin:5px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.wtband{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:26px 0 0;padding:16px 16px;border:1px solid var(--line2);border-left:4px solid var(--steel);background:var(--sheet);text-decoration:none;color:var(--ink)}
+.wtband:hover,.wtband:focus-visible{border-color:var(--steel);outline:2px solid var(--amber);outline-offset:2px}
+.wtband .wtcover{flex:0 0 64px;width:64px;height:96px;object-fit:cover;object-position:top center;border:1px solid var(--line2);border-radius:6px;background:#0B1220;display:block}
+.wtband .wtx{flex:1 1 240px;min-width:0}
+.wtband .wtk{margin:0 0 5px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
+.wtband b{display:block;font-size:15px;letter-spacing:-.02em;color:var(--ink)}
+.wtband p{margin:5px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink2)}
 /* ---------- 베타 신청 모달 ---------- */
 body.modal-open{overflow:hidden}
 .modal{position:fixed;inset:0;z-index:120;display:grid;place-items:end center}
@@ -1596,7 +1603,8 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 
 
 /* ---------- parts inquiry via Kakao ---------- */
-.pi-quick{display:flex;justify-content:flex-end;margin:8px 0 0}
+.pi-quick{display:flex;justify-content:flex-end;gap:8px;margin:8px 0 0}
+.pi-quick a.pi-topbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .pi-topbtn{border:1px solid var(--amber);background:var(--sheet);color:var(--ink);padding:8px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .pi-topbtn:hover,.pi-topbtn:focus-visible,.pi-direct:hover{border-color:var(--amber);color:var(--amber)}
 .pi-box{margin:18px 0 20px;padding:16px;border:1px solid var(--line2);border-top:3px solid var(--amber);background:var(--sheet)}
@@ -1720,7 +1728,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <span class="pdfb-d">제동 편차 8% · 타이어 1.6mm · 등화 전수 점등 · 연결장치 — 검사 전날 30분 점검표</span>
     <span class="pdfb-go">내려받기 ↓</span>
   </a>
-  <div class="pi-quick"><button type="button" id="partInquiryTop" class="pi-topbtn">부품 규격 문의 →</button></div>
+  <div class="pi-quick"><a class="pi-topbtn" href="/webtoon.html">🎨 정비 웹툰 1~3화 보기 →</a><button type="button" id="partInquiryTop" class="pi-topbtn">부품 규격 문의 →</button></div>
 </div>
 
 <!-- ================= 00 : SENTENCE FINDER ================= -->
@@ -3318,6 +3326,15 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 
 </section>
 
+  <a class="wtband" href="/webtoon.html" aria-label="샤시랩 정비 웹툰 1~3화 보러 가기">
+    <img class="wtcover" src="assets/webtoon/ep1_p1_1.jpg" width="756" height="1344" alt="" loading="lazy" decoding="async">
+    <div class="wtx">
+      <p class="wtk">webtoon · 정비 웹툰 무료 연재</p>
+      <b>비 오는 날만 뜨는 경고등의 함정 — 정비 웹툰 1~3화 공개</b>
+      <p>현장에서 실제로 겪은 고장을 박 반장과 신입 김 기사가 추적하는 정비 웹툰입니다. 시즌 1 연재 중, 매주 일요일 밤 8시 30분 공개. <span style="font-weight:800;white-space:nowrap">웹툰 보러 가기 →</span></p>
+    </div>
+  </a>
+
   <div class="betaband">
     <div class="bbtx">
       <p class="bbk">beta testers wanted</p>
@@ -3364,6 +3381,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <p class="fn">현장 실무를 위해 정리한 기술 아카이브입니다. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다. 본 자료와 판정 결과는 현장 참고용이며, 실제 정비·운행 판단은 제조사 공식 매뉴얼과 안전 규정을 우선합니다. 제동 계통의 분해·교체는 장비와 규정이 갖춰진 곳에서 하십시오.</p>
     <p class="fdisc"><b>참고용 안내</b> — 본 앱의 정비 절차·수치·부품 일러스트는 현장 참고용이며, 실제 작업 전 제조사 매뉴얼과 차량 명판을 반드시 확인하시기 바랍니다.</p>
     <div class="flinks" aria-label="샤시랩 공식 채널">
+      <a class="flink" href="/webtoon.html">🎨 샤시랩 정비 웹툰</a>
       <a class="flink" href="https://www.youtube.com/@chassislab_kr" target="_blank" rel="noopener noreferrer">▶ 샤시랩 유튜브</a>
       <a class="flink" href="https://blog.naver.com/flea_farm" target="_blank" rel="noopener noreferrer">📝 샤시랩 네이버 블로그</a>
       <a class="flink" href="https://t.me/chassislab_kr" target="_blank" rel="noopener noreferrer">💬 샤시랩 텔레그램 질문방</a>
@@ -3372,7 +3390,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     </div>
     <p class="frep" id="seo-links"><b>자주 찾는 고장코드</b> · <a href="/code/abs-01.html">ABS 램프 재점등</a> · <a href="/code/sensor-01.html">휠스피드센서 단선</a> · <a href="/code/valve-01.html">릴레이밸브 솔레노이드</a> · <a href="/code/lift-01.html">리프팅축 밸브</a> · <a href="/code/height-01.html">하이트센서 이상</a> · <a href="/code/susp-01.html">에어벨로우 파열</a> · <a href="/code/lamp-01.html">황색등 안 꺼짐</a> · <a href="/code/power-01.html">공급전압 고장</a> · <a href="/code/prs-01.html">공급압력센서</a> · <a href="/code/blink-01.html">블링크 코드 2-x</a> · <a href="/code/knorr-01.html">Knorr 블링크 읽는 법</a> · <a href="/code/haldex-01.html">할덱스 EB+ 진단</a> · <a href="/code/can-01.html">ISO 11992 통신 두절</a> · <a href="/code/ecu-01.html">TEBS-E 세대 구분</a> · <a href="/code/fmi-01.html">FMI 코드 의미</a> · <a href="/code/brake-01.html">슬랙 조정기</a> · <a href="/code/align-01.html">얼라이먼트 쏠림</a> · <a href="/code/frame-01.html">프레임 크랙</a> · <a href="/code/">전체 151건 보기 →</a></p>
     <p class="frep"><b>기술 가이드</b> · <a href="/guide/air-leak-check.html">에어 누기 점검</a> · <a href="/guide/7pin-15pin-lighting.html">7핀·15핀 등화류</a> · <a href="/guide/wabco-tebs-e-codes.html">WABCO TEBS-E 고장코드</a> · <a href="/guide/abs-sensor-assignment.html">ABS 센서 할당</a> · <a href="/guide/lifting-axle-malfunction.html">리프팅축 불량</a> · <a href="/guide/winter-air-dryer.html">겨울철 에어드라이어·결빙</a> · <a href="/guide/periodic-inspection-prep.html">정기검사 준비</a> · <a href="/guide/symptom-index.html">증상별 찾아보기</a> · <a href="/guide/">전체 보기 →</a></p>
-    <p class="frep"><a href="https://docs.google.com/forms/d/e/1FAIpQLScFIQ01MENrpjKMVsi1s_IQI7Vy4_E4YS-WjJu2g08nc-HJDA/viewform" target="_blank" rel="noopener">베타 신청 · 고장코드/수치 오류 제보 →</a> · <a href="/code/">고장코드 목록</a> · <a href="/guide/">기술 가이드</a> · <a href="/about.html">소개</a> · <a href="/beta.html">베타 모집 안내</a> · <a href="/contact.html">문의</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+    <p class="frep"><a href="https://docs.google.com/forms/d/e/1FAIpQLScFIQ01MENrpjKMVsi1s_IQI7Vy4_E4YS-WjJu2g08nc-HJDA/viewform" target="_blank" rel="noopener">베타 신청 · 고장코드/수치 오류 제보 →</a> · <a href="/code/">고장코드 목록</a> · <a href="/guide/">기술 가이드</a> · <a href="/about.html">소개</a> · <a href="/webtoon.html">정비 웹툰</a> · <a href="/beta.html">베타 모집 안내</a> · <a href="/contact.html">문의</a> · <a href="/privacy.html">개인정보처리방침</a></p>
     <p class="mono">© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
   </div>
 </footer>
