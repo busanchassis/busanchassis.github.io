@@ -1,6 +1,6 @@
 /* 샤시랩 — 오프라인 캐시 서비스 워커
    신호가 약한 곳에서도 페이지와 아이콘이 열리도록 합니다. */
-const VERSION = 'v2.50.9';
+const VERSION = 'v2.50.10';
 const CACHE = 'chassisnotes-' + VERSION;
 
 const CORE = [
@@ -21,7 +21,8 @@ const CORE = [
   '/assets/parts/wheel-speed-sensor.svg',
   '/assets/parts/lacv-valve.svg',
   '/assets/parts/brake-chamber.svg',
-  '/assets/parts/kingpin-landing.svg'
+  '/assets/parts/kingpin-landing.svg',
+  '/assets/chassis-topview.webp'
 ];
 
 self.addEventListener('install', (event) => {
