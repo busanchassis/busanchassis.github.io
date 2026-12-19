@@ -520,6 +520,7 @@
       <div class="ctl">
         <label for="makerSel">트레일러 제조사</label>
         <select id="makerSel">
+          <option value="전체">전체</option>
           <option value="unknown" selected>기타 / 미확인</option>
           <optgroup label="수입">
             <option value="imp-krone">크로네 (Krone)</option>
@@ -540,6 +541,7 @@
       <div class="ctl">
         <label for="axleSel">차축 · 서스펜션 브랜드</label>
         <select id="axleSel">
+          <option value="전체">전체</option>
           <option value="BPW">BPW</option>
           <option value="SAF">SAF (샤프)</option>
           <option value="FUWA" selected>FUWA (후와)</option>
@@ -553,6 +555,7 @@
       <div class="ctl">
         <label for="landingSel">랜딩기어 · 킹핀 브랜드</label>
         <select id="landingSel">
+          <option value="전체">전체</option>
           <option value="JOST">JOST (조스트)</option>
           <option value="SAF-Holland">SAF-Holland (홀랜드)</option>
           <option value="FUWA" selected>FUWA (후와)</option>
@@ -562,6 +565,7 @@
       <div class="ctl">
         <label for="brakeSel">제동 브랜드</label>
         <select id="brakeSel">
+          <option value="전체">전체</option>
           <option value="WABCO" selected>WABCO</option>
           <option value="Knorr-Bremse">Knorr-Bremse (크노르브렘제)</option>
           <option value="Haldex">Haldex (할덱스)</option>
@@ -571,6 +575,7 @@
       <div class="ctl">
         <label>브레이크 타입</label>
         <div class="seg" role="group" aria-label="브레이크 타입 선택">
+          <button type="button" id="btnAll" aria-pressed="false">전체</button>
           <button type="button" id="btnDisc" aria-pressed="false">디스크</button>
           <button type="button" id="btnDrum" class="on" aria-pressed="true">드럼</button>
         </div>
@@ -578,10 +583,9 @@
       <div class="ctl">
         <label for="axlesSel">축 수 (참고)</label>
         <select id="axlesSel" aria-label="내 차 축 수 (참고)">
-          <option value="2">2축</option>
-          <option value="3" selected>3축</option>
-          <option value="4">4축</option>
+          <option value="4" selected>4축</option>
           <option value="5">5축</option>
+          <option value="6">6축</option>
         </select>
       </div>
     </div>
@@ -2092,12 +2096,12 @@ window.CHASSIS_CATALOG = {
 const state = {
   maker:"unknown", makerName:"기타 / 미확인",
   axle:"FUWA", landing:"FUWA", brake:"WABCO",
-  brakeType:"drum", axles:"3", sys:"전체", query:"", selected:"prev"
+  brakeType:"drum", axles:"4", sys:"전체", query:"", selected:"prev"
 };
 let urlSync = false;
 /* 제동 브랜드 확장: WABCO 외 브랜드는 품번·고장코드 자료가 준비되지 않아 WABCO 기준 정보임을 표시 */
 const BRAKE_PENDING_MSG="선택한 브랜드의 품번·고장코드는 준비 중입니다 (현재 WABCO 기준 정보 표시)";
-function brakePending(){ return state.brake!=="WABCO"; }
+function brakePending(){ return state.brake!=="WABCO" && state.brake!=="전체"; }
 function brakePendingHtml(){
   if(!brakePending()) return "";
   return '<div class="brake-pending" role="note"><b>제동 브랜드 '+state.brake+'</b> — '+BRAKE_PENDING_MSG+'</div>';
@@ -2136,7 +2140,7 @@ function searchHay(p){
     +kw+" "+p.role+" "+rel+" "+g1+" "+lst).toLowerCase();
 }
 function visible(p){
-  if(p.bt && p.bt!==state.brakeType) return false;
+  if(p.bt && state.brakeType!=="전체" && p.bt!==state.brakeType) return false;
   if(state.sys!=="전체" && p.sys!==state.sys) return false;
   if(state.query){
     const q=state.query.toLowerCase().replace(/\s+/g," ").trim();
@@ -2148,7 +2152,7 @@ function visible(p){
 function gradesOf(p){
   const b=brandOf(p);
   const g=[
-    {tier:"1등급 · 정품",title:(b==="차량 사양 확인"?"제조사 정품":(p.brand==="brake"&&brakePending()?b+" 정품 (WABCO 기준 정보)":b+" 정품")),
+    {tier:"1등급 · 정품",title:((b==="차량 사양 확인"||b==="전체")?"제조사 정품":(p.brand==="brake"&&brakePending()?b+" 정품 (WABCO 기준 정보)":b+" 정품")),
      desc:"차량 사양에 맞는 정품. 실물 품번·형상을 대조한 뒤 주문하세요."},
     {tier:"2등급 · OEM",title:"OEM 동등품",
      desc:"순정 부품 제조사급 동등품. 규격·형상을 대조한 뒤 장착하세요."},
@@ -2451,7 +2455,7 @@ function applyVisibility(){
     const v=visible(p);
     if(v) shown++;
     const pin=pinsEl.querySelector('.pin[data-part="'+p.id+'"]');
-    if(pin) pin.style.display=(p.bt&&p.bt!==state.brakeType)?"none":"";
+    if(pin) pin.style.display=(p.bt&&state.brakeType!=="전체"&&p.bt!==state.brakeType)?"none":"";
     const btn=listEl.querySelector('.part-btn[data-part="'+p.id+'"]');
     if(btn) btn.hidden=!v;
     const tr=bodyEl.querySelector('tr[data-part="'+p.id+'"]');
@@ -2463,7 +2467,7 @@ function refresh(scroll){
   renderTable();
   applyVisibility();
   const cur=PARTS.find(p=>p.id===state.selected);
-  if(cur && cur.bt && cur.bt!==state.brakeType) state.selected="chamber";
+  if(cur && cur.bt && state.brakeType!=="전체" && cur.bt!==state.brakeType) state.selected="chamber";
   selectPart(state.selected,scroll);
 }
 
@@ -2471,7 +2475,7 @@ function refresh(scroll){
 function cfgText(extra){
   cfgNote.innerHTML='현재 설정: 제조사 <b>'+state.makerName+'</b> · 차축 <b>'+state.axle
     +'</b> · 랜딩기어 <b>'+state.landing+'</b> · 제동 <b>'+state.brake+'</b> · 브레이크 <b>'
-    +(state.brakeType==="disc"?"디스크":"드럼")+'</b> · 축 수 <b>'+state.axles+'축</b>(참고) · 그림은 위쪽이 앞인 탑뷰(평면도) · 3축 · 앞축 리프팅 예시입니다.'
+    +(state.brakeType==="disc"?"디스크":state.brakeType==="drum"?"드럼":"전체")+'</b> · 축 수 <b>'+state.axles+'축</b>(참고) · 그림은 위쪽이 앞인 탑뷰(평면도) · 3축 · 앞축 리프팅 예시입니다.'
     +(extra?' '+extra:' 브랜드·타입 기본값은 <b>실차 확인</b>이 필요합니다.')
     +' <span style="color:var(--faint)">· 이 브라우저에 설정이 자동 저장됩니다.</span>'
     +brakePendingHtml();
@@ -2479,13 +2483,16 @@ function cfgText(extra){
 function setBrakeType(t,note){
   state.brakeType=t;
   saveSettings();
-  $("btnDisc").classList.toggle("on",t==="disc");
-  $("btnDrum").classList.toggle("on",t==="drum");
-  $("btnDisc").setAttribute("aria-pressed",t==="disc"?"true":"false");
-  $("btnDrum").setAttribute("aria-pressed",t==="drum"?"true":"false");
+  const btns={"전체":"btnAll",disc:"btnDisc",drum:"btnDrum"};
+  Object.keys(btns).forEach(k=>{
+    const on=t===k, b=$(btns[k]);
+    b.classList.toggle("on",on);
+    b.setAttribute("aria-pressed",on?"true":"false");
+  });
   cfgText(note);
   refresh(false);
 }
+$("btnAll").addEventListener("click",()=>setBrakeType("전체"));
 $("btnDisc").addEventListener("click",()=>setBrakeType("disc"));
 $("btnDrum").addEventListener("click",()=>setBrakeType("drum"));
 
@@ -2605,17 +2612,18 @@ function loadSettings(){
     if(setSel("axleSel",o.axle)) state.axle=o.axle;
     if(setSel("landingSel",o.landing)) state.landing=o.landing;
     if(setSel("brakeSel",o.brake)) state.brake=o.brake;
-    if(o.brakeType==="disc"||o.brakeType==="drum") state.brakeType=o.brakeType;
+    if(o.brakeType==="disc"||o.brakeType==="drum"||o.brakeType==="전체") state.brakeType=o.brakeType;
     if(setSel("axlesSel",o.axles)) state.axles=String(o.axles);
     return true;
   }catch(e){ return false; }
 }
 function syncBrakeButtons(){
-  const d=state.brakeType==="disc";
-  $("btnDisc").classList.toggle("on",d);
-  $("btnDrum").classList.toggle("on",!d);
-  $("btnDisc").setAttribute("aria-pressed",d?"true":"false");
-  $("btnDrum").setAttribute("aria-pressed",!d?"true":"false");
+  const btns={"전체":"btnAll",disc:"btnDisc",drum:"btnDrum"};
+  Object.keys(btns).forEach(k=>{
+    const on=state.brakeType===k, b=$(btns[k]);
+    b.classList.toggle("on",on);
+    b.setAttribute("aria-pressed",on?"true":"false");
+  });
 }
 $("axlesSel").addEventListener("change",e=>{
   state.axles=e.target.value; saveSettings(); cfgText(); refresh(false);
@@ -2624,9 +2632,9 @@ $("resetCfg").addEventListener("click",()=>{
   try{ localStorage.removeItem(LS_KEY); }catch(e){}
   state.maker="unknown"; state.makerName="기타 / 미확인";
   state.axle="FUWA"; state.landing="FUWA"; state.brake="WABCO";
-  state.brakeType="drum"; state.axles="3";
+  state.brakeType="drum"; state.axles="4";
   $("makerSel").value="unknown"; $("axleSel").value="FUWA";
-  $("landingSel").value="FUWA"; $("brakeSel").value="WABCO"; $("axlesSel").value="3";
+  $("landingSel").value="FUWA"; $("brakeSel").value="WABCO"; $("axlesSel").value="4";
   syncBrakeButtons();
   cfgText("저장된 설정을 지우고 기본값으로 되돌렸습니다.");
   refresh(false);
@@ -2678,12 +2686,12 @@ window.addEventListener("popstate",()=>{
   if(id && PARTS.some(p=>p.id===id)) openSharedPart(id);
 });
 
-/* 시작: 저장된 내 차 설정 복원 → ?part= 공유 부품 → 기본값(FUWA · 드럼 · 3축) */
+/* 시작: 저장된 내 차 설정 복원 → ?part= 공유 부품 → 기본값(FUWA · 드럼 · 4축) */
 const restoredSettings=loadSettings();
 const sharedId=partFromQuery();
 const sharedPart=sharedId ? PARTS.find(p=>p.id===sharedId) : null;
 if(sharedPart){
-  if(sharedPart.bt && sharedPart.bt!==state.brakeType) state.brakeType=sharedPart.bt;
+  if(sharedPart.bt && state.brakeType!=="전체" && sharedPart.bt!==state.brakeType) state.brakeType=sharedPart.bt;
   state.selected=sharedId;
 }
 syncBrakeButtons();
