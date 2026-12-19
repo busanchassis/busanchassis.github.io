@@ -452,6 +452,12 @@
   .pin-pop .pop-actions .pop-link:hover{border-color:var(--cyan);background:rgba(56,189,248,.12)}
   .reset-btn{margin-top:10px;background:#0C1528;border:1.5px solid var(--line);color:var(--muted);border-radius:10px;padding:8px 14px;font-size:12.5px;font-weight:800;min-height:40px}
   .reset-btn:hover{border-color:var(--yellow);color:var(--ink)}
+  .brake-pending{margin-top:8px;padding:7px 10px;border-radius:9px;background:rgba(255,122,26,.12);
+    border:1px solid rgba(255,122,26,.55);color:#FFE0C4;font-size:12.5px;font-weight:700;line-height:1.5}
+  .brake-pending b{color:#FFB27A}
+  .cfg-note .brake-pending{margin-top:9px;font-size:13px}
+  .pin-pop .brake-pending{font-size:12px;margin-top:7px}
+  .detail > .brake-pending{margin-top:12px;font-size:13.5px}
 
   /* ---------- 전환 안내 ---------- */
   .cta-band{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;
@@ -557,6 +563,8 @@
         <label for="brakeSel">제동 브랜드</label>
         <select id="brakeSel">
           <option value="WABCO" selected>WABCO</option>
+          <option value="Knorr-Bremse">Knorr-Bremse (크노르브렘제)</option>
+          <option value="Haldex">Haldex (할덱스)</option>
           <option value="기타/미확인">기타 / 미확인</option>
         </select>
       </div>
@@ -1943,6 +1951,13 @@ const state = {
   brakeType:"drum", axles:"3", sys:"전체", query:"", selected:"prev"
 };
 let urlSync = false;
+/* 제동 브랜드 확장: WABCO 외 브랜드는 품번·고장코드 자료가 준비되지 않아 WABCO 기준 정보임을 표시 */
+const BRAKE_PENDING_MSG="선택한 브랜드의 품번·고장코드는 준비 중입니다 (현재 WABCO 기준 정보 표시)";
+function brakePending(){ return state.brake!=="WABCO"; }
+function brakePendingHtml(){
+  if(!brakePending()) return "";
+  return '<div class="brake-pending" role="note"><b>제동 브랜드 '+state.brake+'</b> — '+BRAKE_PENDING_MSG+'</div>';
+}
 const SYSTEMS = ["전체","에어","제동","전기·등화","차체","서스펜션"];
 
 const $ = id => document.getElementById(id);
@@ -1989,7 +2004,7 @@ function visible(p){
 function gradesOf(p){
   const b=brandOf(p);
   const g=[
-    {tier:"1등급 · 정품",title:(b==="차량 사양 확인"?"제조사 정품":b+" 정품"),
+    {tier:"1등급 · 정품",title:(b==="차량 사양 확인"?"제조사 정품":(p.brand==="brake"&&brakePending()?b+" 정품 (WABCO 기준 정보)":b+" 정품")),
      desc:"차량 사양에 맞는 정품. 실물 품번·형상을 대조한 뒤 주문하세요."},
     {tier:"2등급 · OEM",title:"OEM 동등품",
      desc:"순정 부품 제조사급 동등품. 규격·형상을 대조한 뒤 장착하세요."},
@@ -2109,8 +2124,9 @@ function showPinPop(p,pinEl){
     '<button type="button" class="pop-x" aria-label="팝업 닫기">\u00d7</button>'
     +'<span class="pop-num">'+p.num+'</span><h3>'+p.name+'</h3>'
     +'<p class="pop-sys">'+p.sys+' 계통 · 적용 브랜드 '+brandOf(p)+'</p>'
+    +((p.brand==="brake")?brakePendingHtml():"")
     +'<p class="pop-role">'+p.role.split('. ')[0].replace(/\.+$/,'')+'.</p>'
-    +'<p class="pop-no">대표 품번 <b>'+(p.partno||"차량별 상이")+'</b> '
+    +'<p class="pop-no">'+((p.brand==="brake"&&brakePending())?"WABCO 기준 ":"")+'대표 품번 <b>'+(p.partno||"차량별 상이")+'</b> '
     +'<span class="note">'+(p.partnoNote||"[현장 확인 필요]")+'</span></p>'
     +'<div class="pop-actions"><button type="button" class="pop-go">정비사 추천 상세 보기</button><button type="button" class="pop-link" title="이 부품 링크 복사" aria-label="이 부품 링크 복사">🔗</button></div>'
     +'<p class="pop-hint">더블클릭 · 더블탭하면 정품/OEM/호환 상세가 별도 창으로 열립니다</p>';
@@ -2198,13 +2214,14 @@ function renderTable(){
 /* 고장코드 연결 칸: FAULT_CODE_LINKS 데이터가 있으면 링크, 없으면 준비 중 */
 function codeSlot(p){
   const codes=FAULT_CODE_LINKS[p.id]||[];
+  const ck=(p.brand==="brake"&&brakePending())?" (WABCO 기준)":"";
   if(codes.length){
-    return '<div class="code-slot" data-fault-code-slot="'+p.id+'"><span><b>관련 고장코드</b> — '
+    return '<div class="code-slot" data-fault-code-slot="'+p.id+'"><span><b>관련 고장코드'+ck+'</b> — '
       +codes.map(c=>c.code+(c.title?" "+c.title:"")).join(" · ")+'</span>'
       +codes.map(c=>'<a class="buy live" href="'+c.url+'">고장코드 '+c.code+' 보기 ↗</a>').join("")
       +'</div>';
   }
-  return '<div class="code-slot" data-fault-code-slot="'+p.id+'"><span><b>관련 고장코드</b> — '
+  return '<div class="code-slot" data-fault-code-slot="'+p.id+'"><span><b>관련 고장코드'+ck+'</b> — '
     +'이 부품과 연결할 고장코드 페이지를 데이터(FAULT_CODE_LINKS)로 등록하면 여기에 링크가 열립니다. '
     +'확인되지 않은 고장코드는 임의로 연결하지 않습니다.</span>'
     +'<button class="buy off" type="button" disabled>고장코드 연결 준비 중</button></div>';
@@ -2241,9 +2258,10 @@ function renderDetail(p){
     +'<span class="mtag brand">적용 브랜드: '+brandOf(p)+'</span>'
     +(p.cons?'<span class="mtag cons-tag">자주 바꾸는 소모품</span>':'')
     +'</div></div>'
-    +'<div class="partno"><div class="k">대표 품번</div>'
+    +'<div class="partno"><div class="k">'+((p.brand==="brake"&&brakePending())?"WABCO 기준 대표 품번":"대표 품번")+'</div>'
     +'<div class="v">'+(p.partno||"차량별 상이")+'</div>'
     +'<div class="note">'+(p.partnoNote||"[현장 확인 필요]")+'</div></div></div>'
+    +((p.brand==="brake")?brakePendingHtml():"")
     +'<p class="role">'+p.role+'</p>'
     +'<div class="symptoms"><h3>이런 증상이면 의심하세요</h3><ul>'
     +p.sym.map(s=>'<li>'+s+'</li>').join("")+'</ul></div>'
@@ -2311,7 +2329,8 @@ function cfgText(extra){
     +'</b> · 랜딩기어 <b>'+state.landing+'</b> · 제동 <b>'+state.brake+'</b> · 브레이크 <b>'
     +(state.brakeType==="disc"?"디스크":"드럼")+'</b> · 축 수 <b>'+state.axles+'축</b>(참고) · 그림은 위쪽이 앞인 탑뷰(평면도) · 3축 · 앞축 리프팅 예시입니다.'
     +(extra?' '+extra:' 브랜드·타입 기본값은 <b>실차 확인</b>이 필요합니다.')
-    +' <span style="color:var(--faint)">· 이 브라우저에 설정이 자동 저장됩니다.</span>';
+    +' <span style="color:var(--faint)">· 이 브라우저에 설정이 자동 저장됩니다.</span>'
+    +brakePendingHtml();
 }
 function setBrakeType(t,note){
   state.brakeType=t;
