@@ -1634,6 +1634,30 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 .sf-inquiry .sf-btn{flex:0 0 auto}
 @media(max-width:560px){.sf-inquiry{align-items:flex-start;flex-direction:column}.sf-inquiry .sf-btn{width:100%}}
 
+/* ---------- 증상·사진 문의 (텔레그램 반자동) ---------- */
+.tgbox{margin:14px 0 0;padding:14px 16px 15px;border:1px solid var(--line2);border-left:4px solid var(--amber);background:var(--sheet)}
+.tg-k{display:block;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
+.tgbox h2{margin:4px 0 9px;font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.38;color:var(--ink)}
+.tg-steps{margin:0 0 9px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px 16px}
+.tg-steps li{display:flex;align-items:baseline;gap:5px;font-size:13.5px;font-weight:600;line-height:1.5;color:var(--ink)}
+.tg-steps .tgn{flex:0 0 auto;font-weight:800;color:var(--amber-ink)}
+.tg-note{margin:0;font-size:12px;line-height:1.55;color:var(--ink2)}
+.tg-info{margin:9px 0 0;padding:8px 0 0;border-top:1px dashed var(--line2);list-style:none;display:grid;gap:4px}
+.tg-info li{font-size:12px;line-height:1.55;color:var(--ink2)}
+.tg-info b{display:inline-block;margin-right:5px;padding:1px 6px;border:1px solid var(--line2);background:var(--steel-soft);font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.04em;color:var(--steel);vertical-align:1px}
+.tg-act{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.tg-copy,.tg-open{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;text-decoration:none;white-space:nowrap}
+.tg-copy{border:1px solid var(--amber);background:transparent;color:var(--amber-ink)}
+.tg-copy:hover,.tg-copy:focus-visible{border-color:var(--steel);color:var(--ink)}
+.tg-copy[data-done="1"]{border-color:var(--accent-solid);background:var(--accent-solid);color:var(--accent-on)}
+.tg-open{border:1px solid var(--amber);background:var(--amber);color:#1A1206}
+.tg-open:hover,.tg-open:focus-visible{filter:brightness(1.06)}
+.tg-fb{margin:10px 0 0;padding:10px 12px;border:1px dashed var(--line2);background:var(--steel-soft);font-size:12px;line-height:1.55;color:var(--ink2)}
+.tg-fb p{margin:0 0 6px}
+.tg-fb textarea{display:block;width:100%;border:1px solid var(--line2);background:var(--sheet);color:var(--ink);font-family:var(--mono);font-size:12px;line-height:1.6;padding:8px 9px;resize:vertical}
+.tg-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;width:max-content;max-width:calc(100vw - 28px);padding:10px 16px;border:1px solid var(--amber);border-radius:14px;background:#0F172A;color:#F1F5F9;font-size:12.5px;font-weight:700;line-height:1.45;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.42);pointer-events:none}
+@media(max-width:520px){.tgbox{padding:13px 13px 14px}.tgbox h2{font-size:16px}.tg-act{flex-direction:column}.tg-act .tg-copy,.tg-act .tg-open{width:100%}}
+
 </style>
 </head>
 
@@ -1728,6 +1752,29 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
     <span class="pdfb-d">제동 편차 8% · 타이어 1.6mm · 등화 전수 점등 · 연결장치 — 검사 전날 30분 점검표</span>
     <span class="pdfb-go">내려받기 ↓</span>
   </a>
+  <section class="tgbox" aria-labelledby="tgH">
+    <span class="tg-k">photo &amp; symptom · telegram</span>
+    <h2 id="tgH">📸 사진·증상 보내고 점검 순서 받기 (텔레그램)</h2>
+    <ul class="tg-steps">
+      <li><span class="tgn" aria-hidden="true">①</span><span>차종·샤시 종류</span></li>
+      <li><span class="tgn" aria-hidden="true">②</span><span>계기판 경고등·부품 사진</span></li>
+      <li><span class="tgn" aria-hidden="true">③</span><span>증상 한 줄(또는 점검표 사진)</span></li>
+    </ul>
+    <p class="tg-note">실차 확인 전 참고용 안내이며, 확인 후 텔레그램으로 답장드립니다.</p>
+    <ul class="tg-info">
+      <li><b>접수</b>접수 완료, 순서대로 답변드립니다. 긴급하면 가까운 정비소로.</li>
+      <li><b>안전</b>제동·에어 작업은 매뉴얼 우선, 잔압 제거 후 작업.</li>
+      <li><b>개인정보</b>번호판·연락처는 공개하지 않음. 사진의 번호판·연락처는 가려서 보내 주세요.</li>
+    </ul>
+    <div class="tg-act">
+      <button type="button" class="tg-copy" id="tgCopy">문의 양식 복사</button>
+      <a class="tg-open" id="tgOpen" href="https://t.me/chassislab_kr" target="_blank" rel="noopener">증상 보내기 (텔레그램) →</a>
+    </div>
+    <div class="tg-fb" id="tgFb" hidden>
+      <p>복사가 안 되면 아래 양식을 길게 눌러 전체 선택한 뒤 복사하십시오.</p>
+      <textarea id="tgFbText" rows="6" readonly aria-label="증상·사진 문의 양식"></textarea>
+    </div>
+  </section>
   <div class="pi-quick"><a class="pi-topbtn" href="/parts.html">🗺️ 샤시 부품 구성도 보기 →</a><a class="pi-topbtn" href="/webtoon.html">🎨 정비 웹툰 1~4화 보기 →</a><button type="button" id="partInquiryTop" class="pi-topbtn">부품 규격 문의 →</button></div>
 </div>
 
@@ -3394,7 +3441,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
       <a class="flink" href="/webtoon.html">🎨 샤시랩 정비 웹툰</a>
       <a class="flink" href="https://www.youtube.com/@chassislab_kr" target="_blank" rel="noopener noreferrer">▶ 샤시랩 유튜브</a>
       <a class="flink" href="https://blog.naver.com/flea_farm" target="_blank" rel="noopener noreferrer">📝 샤시랩 네이버 블로그</a>
-      <a class="flink" href="https://t.me/chassislab_kr" target="_blank" rel="noopener noreferrer">💬 샤시랩 텔레그램 질문방</a>
+      <a class="flink" href="https://t.me/chassislab_kr" target="_blank" rel="noopener noreferrer">💬 샤시랩 텔레그램 질문방 · 증상 보내기</a>
       <a class="flink" href="https://bookk.co.kr/bookStore/6b11351570f831da4b166dd2" target="_blank" rel="noopener noreferrer">📘 종이책 보기</a>
       <a class="flink" href="https://kmong.com/gig/889312" target="_blank" rel="noopener noreferrer">📗 전자책 보기</a>
     </div>
@@ -8344,6 +8391,82 @@ if (!dlDone){
     if(tab){if(typeof selectTab==="function")selectTab(tab,false);else tab.click();}
     setTimeout(function(){var box=document.getElementById("partInquiryBox");if(box)box.scrollIntoView({behavior:"smooth",block:"start"});},80);
   });
+})();
+</script>
+
+<div class="tg-toast" id="tgToast" role="status" aria-live="polite" hidden></div>
+<script>
+/* ---------------- 증상·사진 문의: 양식 복사 + 텔레그램 열기 ---------------- */
+(function(){
+  var TEMPLATE = [
+    "[샤시랩 증상·사진 문의]",
+    "1. 차종/샤시: (예: 4축 평판, WABCO TEBS)",
+    "2. 증상 한 줄: (예: 좌측 방향지시등 경고등 / 에어 안 참)",
+    "3. 발생 시점: (예: 시동 후 / 비 온 뒤 / 상차 후)",
+    "※ 계기판 경고등·점검표·부품 사진을 같이 첨부해 주세요.",
+    "※ 번호판·연락처는 가려서 보내 주세요. (번호판·연락처는 공개하지 않음)",
+    "※ 접수 완료, 순서대로 답변드립니다. 긴급하면 가까운 정비소로.",
+    "※ 제동·에어 작업은 매뉴얼 우선, 잔압 제거 후 작업."
+  ].join("\n");
+  var btn = document.getElementById("tgCopy");
+  var toast = document.getElementById("tgToast");
+  var fb = document.getElementById("tgFb");
+  var fbText = document.getElementById("tgFbText");
+  var open = document.getElementById("tgOpen");
+  var timer = null;
+  function toastShow(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.hidden = true; }, 2600);
+  }
+  function legacyCopy(txt){
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function showFallback(){
+    if(!fb || !fbText) return;
+    fbText.value = TEMPLATE;
+    fb.hidden = false;
+    try{ fbText.focus(); fbText.select(); fbText.setSelectionRange(0, TEMPLATE.length); }catch(e){}
+  }
+  if(btn){
+    btn.addEventListener("click", function(){
+      var done = function(){
+        toastShow("문의 양식을 복사했어요. 텔레그램에 붙여넣고 사진을 첨부하세요.");
+        btn.setAttribute("data-done", "1");
+        var orig = btn.textContent;
+        btn.textContent = "복사됨 ✓";
+        setTimeout(function(){ btn.textContent = orig; btn.removeAttribute("data-done"); }, 2000);
+        try{ if(typeof gtag === "function") gtag("event", "symptom_photo_form_copy", { page_path: location.pathname, transport_type: "beacon" }); }catch(e){}
+      };
+      var fail = function(){
+        showFallback();
+        toastShow("복사 API를 쓸 수 없어 양식을 펼쳤어요.");
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(TEMPLATE).then(done, function(){ if(legacyCopy(TEMPLATE)) done(); else fail(); });
+      } else if(legacyCopy(TEMPLATE)){
+        done();
+      } else {
+        fail();
+      }
+    });
+  }
+  if(open){
+    open.addEventListener("click", function(){
+      try{ if(typeof gtag === "function") gtag("event", "symptom_photo_telegram_open", { link_url: open.href, page_path: location.pathname, transport_type: "beacon" }); }catch(e){}
+    });
+  }
 })();
 </script>
 
