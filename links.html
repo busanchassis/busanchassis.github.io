@@ -24,6 +24,9 @@ a.btn:hover{border-color:var(--amber);transform:translateY(-1px)}
 a.btn b{display:block;font-size:17px}
 a.btn small{display:block;color:var(--muted);margin-top:3px;font-size:13.5px;line-height:1.45}
 a.btn.hot{border-color:var(--amber)}
+a.btn.map{display:flex;align-items:center;gap:12px}
+a.btn.map img{flex:0 0 46px;width:46px;height:69px;object-fit:contain;background:#0B1220;border:1px solid var(--line);border-radius:7px;padding:2px;display:block}
+a.btn.map span{display:block;min-width:0}
 .tginfo{margin:0 0 10px;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;background:var(--card);color:var(--text);font-size:15px;font-weight:500;line-height:1.55}
 .tginfo b{color:var(--text);font-weight:700}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px;line-height:1.6}
@@ -49,7 +52,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px;line-
 <a class="btn" href="/webtoon.html"><b>🎨 샤시랩 정비 웹툰 (1~4화) 보기</b><small>사이트에서 바로 보기, 매주 일요일 밤 8시 30분 연재</small></a>
 
 <h2>부품 구성도·부품 검색</h2>
-<a class="btn hot" href="/parts.html"><b>🗺️ 샤시 부품 구성도</b><small>트레일러 평면도에서 부품 누르기 — 역할·고장 증상·대표 품번·연결 고장코드</small></a>
+<a class="btn hot map" href="/parts.html"><img src="assets/chassis-topview.webp" width="1024" height="1820" alt="" loading="lazy" decoding="async"><span><b>샤시 부품 구성도</b><small>트레일러 평면도에서 부품 누르기 — 역할·고장 증상·대표 품번·연결 고장코드</small></span></a>
 
 <h2>기술 가이드·질문방</h2>
 <a class="btn" href="/guide/iso7638-can-troubleshooting.html"><b>ISO 7638 전원·CAN 가이드</b><small>핀 배열, 부하 테스트, CAN 60Ω 점검</small></a>
