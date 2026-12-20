@@ -1,6 +1,6 @@
 {
   "schema": "chassislab.recalls_pending/1",
-  "generated_at": "2026-12-17T08:26:52+09:00",
+  "generated_at": "2026-12-21T08:31:36+09:00",
   "generated_by": "scripts/fetch_recalls.py",
   "sources": [
     {
@@ -9,7 +9,7 @@
       "url": "https://www.car.go.kr/ri/stat/list.do",
       "status": "ok",
       "detail": "",
-      "total": 4585,
+      "total": 4596,
       "scanned": 63,
       "matched": 17
     },
@@ -19,13 +19,52 @@
       "url": "https://www.car.go.kr/ri/grts/list.do",
       "status": "ok",
       "detail": "",
-      "total": 4218,
+      "total": 4224,
       "scanned": 110,
-      "matched": 2
+      "matched": 4
     }
   ],
-  "item_count": 0,
-  "new_count": 0,
-  "items": [],
+  "item_count": 2,
+  "new_count": 2,
+  "items": [
+    {
+      "id": "free_repair:4925",
+      "board": "free_repair",
+      "board_label": "무상점검·수리",
+      "kind": "무상수리",
+      "ctype": "O",
+      "title": "[현대] 일렉시티 등 3차종 - 수소전기차 제어 장치(FCU, VCU, HMU) 관련 무상수리",
+      "source": "국토교통부",
+      "date": "2026-12-18",
+      "url": "https://www.car.go.kr/ri/grts/list.do",
+      "raw_gid": "4925",
+      "maker": "현대",
+      "product": "일렉시티 등 3차종",
+      "defect": "수소전기차 제어 장치(FCU, VCU, HMU) 관련 무상수리",
+      "matched": [
+        "일렉시티"
+      ],
+      "first_seen": "2026-12-21T08:31:36+09:00"
+    },
+    {
+      "id": "free_repair:4924",
+      "board": "free_repair",
+      "board_label": "무상점검·수리",
+      "kind": "무상수리",
+      "ctype": "O",
+      "title": "[비엠더블유] R 1300 GS 등 2차종 - 섀시 모듈 관련 무상수리",
+      "source": "국토교통부",
+      "date": "2026-12-18",
+      "url": "https://www.car.go.kr/ri/grts/list.do",
+      "raw_gid": "4924",
+      "maker": "비엠더블유",
+      "product": "R 1300 GS 등 2차종",
+      "defect": "섀시 모듈 관련 무상수리",
+      "matched": [
+        "섀시"
+      ],
+      "first_seen": "2026-12-21T08:31:36+09:00"
+    }
+  ],
   "note": "두부(비서) 검수용 파일입니다. index.html 반영 후 해당 항목을 이 파일에서 지우면 다음 실행부터 다시 올라오지 않습니다(recalls_seen.json 기준)."
 }
