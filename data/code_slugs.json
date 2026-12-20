@@ -88,6 +88,14 @@
     "url": "/code/sensor-07.html"
   },
   {
+    "slug": "sensor-08",
+    "g": "sensor",
+    "group_name": "휠스피드",
+    "c": "정비 기준",
+    "t": "톤휠 세척·녹 제거 — 센서를 갈기 전에 이빨부터 닦는다",
+    "url": "/code/sensor-08.html"
+  },
+  {
     "slug": "valve-01",
     "g": "valve",
     "group_name": "밸브",
