@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="샤시랩">
 <meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="noindex, follow">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9231361252632491" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
 <script>
@@ -131,21 +131,6 @@ ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size
   .tech-meta dl{grid-template-columns:1fr}
   .tech-meta dt{padding-bottom:0;border-bottom:0;background:none}
 }
-/* ---------- 이 증상에 바로 쓰는 공구·소모품 (cp2) ---------- */
-.cp2{margin:18px 0 20px;border:1px solid var(--bd);border-radius:12px;background:var(--card);overflow:hidden}
-.cp2-h{display:flex;align-items:center;gap:6px;margin:0;padding:9px 14px;background:var(--steelbg);border-bottom:1px solid var(--line);font-size:12.4px;font-weight:800;color:var(--steel);letter-spacing:.01em}
-.cp2-grid{display:grid;grid-template-columns:1fr 1fr}
-.cp2-card{display:flex;flex-direction:column;gap:3px;padding:12px 14px;text-decoration:none;color:inherit;border-right:1px solid var(--line)}
-.cp2-card:last-child{border-right:0}
-.cp2-card:hover,.cp2-card:focus-visible{background:var(--amberbg);outline:0}
-.cp2-k{font-size:11.4px;font-weight:800;color:var(--amber)}
-.cp2-n{font-size:13.6px;font-weight:800;line-height:1.45}
-.cp2-u{font-size:12.2px;color:var(--mut);line-height:1.5}
-.cp2-f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px;font-size:12px}
-.cp2-p{font-weight:800;color:var(--fg)}
-.cp2-go{color:var(--steel);font-weight:700;white-space:nowrap}
-.cp2-d{margin:0;padding:9px 14px;border-top:1px solid var(--line);font-size:11.4px;line-height:1.55;color:var(--mut);background:rgba(15,23,42,.02)}
-@media (max-width:520px){.cp2-grid{grid-template-columns:1fr}.cp2-card{border-right:0}.cp2-card+.cp2-card{border-top:1px solid var(--line)}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "전자 확장 모듈(ELEX) 전원·배선 이상", "description": "ECAS·리프팅축·TailGUARD 등을 제어하는 ELEX/GIO 확장 포트의 전원·신호 이상입니다. 확장 기능이 한꺼번에 죽는 형태로 나타납니다.", "inLanguage": "ko", "mainEntityOfPage": "https://chassislab.kr/code/power-03.html", "author": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "publisher": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "dateModified": "2026-12-14"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://chassislab.kr/"}, {"@type": "ListItem", "position": 2, "name": "고장코드 목록", "item": "https://chassislab.kr/code/"}, {"@type": "ListItem", "position": 3, "name": "전원·핀맵", "item": "https://chassislab.kr/code/#power"}, {"@type": "ListItem", "position": 4, "name": "전자 확장 모듈(ELEX) 전원·배선 이상", "item": "https://chassislab.kr/code/power-03.html"}]}]}</script>
 </head>
@@ -205,25 +190,6 @@ ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size
       <strong>작업 전 안전</strong>
       확장 포트에는 상시 24V가 남아 있다. 커넥터를 뽑기 전에 배터리 음극을 분리하고, 출력선을 임시 점퍼하지 않는다.
     </div>
-
-    <aside class="cp2" aria-label="이 증상에 바로 쓰는 공구·소모품">
-      <p class="cp2-h"><span aria-hidden="true">🔧</span> 이 증상에 바로 쓰는 공구·소모품<span style="margin-left:auto;font-weight:600;color:var(--mut);font-size:11.4px">이 점검과 함께 쓰는 2종 · 쿠팡</span></p>
-      <div class="cp2-grid">
-        <a class="cp2-card" href="https://link.coupang.com/a/jkChkMLlHE?subId=site" target="_blank" rel="noopener noreferrer sponsored">
-          <span class="cp2-k">전기 · 배선</span>
-          <b class="cp2-n">ABS/EBS 7P 24V 돼지꼬리 배선 (ISO 1185)</b>
-          <span class="cp2-u">트랙터-트레일러 7핀·ABS 케이블 단선 교체</span>
-          <span class="cp2-f"><span class="cp2-p">약 68,550원</span><span class="cp2-go">쿠팡에서 보기 ↗</span></span>
-        </a>
-        <a class="cp2-card" href="https://link.coupang.com/a/jkCfVKIM1c?subId=site" target="_blank" rel="noopener noreferrer sponsored">
-          <span class="cp2-k">전기 · 세척</span>
-          <b class="cp2-n">벡스 전기 접점부활제 (BW-100급)</b>
-          <span class="cp2-u">7핀 소켓·EBS 커넥터 부식·접촉불량 세척</span>
-          <span class="cp2-f"><span class="cp2-p">약 13,840원</span><span class="cp2-go">쿠팡에서 보기 ↗</span></span>
-        </a>
-      </div>
-      <p class="cp2-d">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡 상품 페이지 기준입니다.</p>
-    </aside>
 
     <h2>비용·시간 참고</h2>
     <div class="meta-grid">
