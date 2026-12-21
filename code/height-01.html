@@ -132,7 +132,39 @@ ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size
   .tech-meta dt{padding-bottom:0;border-bottom:0;background:none}
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "하이트센서(높이센서) 신호 이상", "description": "에어서스펜션 차고를 읽는 높이센서 값이 이상하다는 뜻입니다. EBS가 축 하중을 잘못 계산하고, 리프팅축·ECAS도 같이 흔들립니다.", "inLanguage": "ko", "mainEntityOfPage": "https://chassislab.kr/code/height-01.html", "author": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "publisher": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "dateModified": "2026-12-14"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://chassislab.kr/"}, {"@type": "ListItem", "position": 2, "name": "고장코드 목록", "item": "https://chassislab.kr/code/"}, {"@type": "ListItem", "position": 3, "name": "LSV·높이", "item": "https://chassislab.kr/code/#height"}, {"@type": "ListItem", "position": 4, "name": "하이트센서(높이센서) 신호 이상", "item": "https://chassislab.kr/code/height-01.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "하이트센서(높이센서) 신호 이상", "description": "에어서스펜션 차고를 읽는 높이센서 값이 이상하다는 뜻입니다. EBS가 축 하중을 잘못 계산하고, 리프팅축·ECAS도 같이 흔들립니다.", "inLanguage": "ko", "mainEntityOfPage": "https://chassislab.kr/code/height-01.html", "author": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "publisher": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "dateModified": "2026-12-21"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://chassislab.kr/"}, {"@type": "ListItem", "position": 2, "name": "고장코드 목록", "item": "https://chassislab.kr/code/"}, {"@type": "ListItem", "position": 3, "name": "LSV·높이", "item": "https://chassislab.kr/code/#height"}, {"@type": "ListItem", "position": 4, "name": "하이트센서(높이센서) 신호 이상", "item": "https://chassislab.kr/code/height-01.html"}]}]}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "높이센서를 갈았는데 코드가 다시 뜹니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "링크 휨·볼트 풀림, 커넥터 물기, 레벨 캘리브레이션 누락 순으로 봅니다. 캘리브레이션은 공급 압력 6.5 bar 이상에서 해야 하고, 끝나면 시험 주행으로 차고를 확인합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "OptiLevel에 1.27m가 뜨는데 정상인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1.27m는 캘리브레이션의 Normal 1250 mm 절대 레벨입니다. Upper 1350 mm·Lower 1150 mm 기준과 함께 비교하고, 차종·축 구성마다 설정값이 다르므로 차량 매뉴얼과 공급 압력(6.5 bar 이상)을 먼저 확인하십시오."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "차고가 한쪽만 낮아요. 높이센서를 갈아야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "센서만 보지 않습니다. 링크 로드 파손과 볼트 풀림부터 보고, 에어백·레벨링 밸브의 공압 누기와 배기구, 진단기 측정값을 함께 확인합니다. 높이 신호가 이상하면 리프팅축·ECAS도 같이 흔들리므로 에어 누기 진단도 참고하십시오."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="top">
@@ -181,7 +213,6 @@ ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size
       <li>값이 고정되면 센서 교체 후 레벨 캘리브레이션.</li>
     </ol>
 
-
     <div class="box judge">
       <strong>운행 판단</strong>
       높이 신호가 죽으면 차고가 틀어져 축 하중 배분이 흐트러진다. 링크 로드 파손과 볼트 풀림부터 본다.
@@ -191,6 +222,41 @@ ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size
       <strong>작업 전 안전</strong>
       차고를 조절할 때 차 밑에 들어가지 않는다. 에어벨로우가 터지면 차체가 내려앉는다.
     </div>
+
+    <h2>현장 흐름 — 증상 재현과 측정</h2>
+    <ol class="steps">
+      <li><b>증상을 재현하고 위치를 적는다.</b> 한쪽만 처지는지, 차고가 계속 오르내리는지, 리프팅축·ECAS가 같이 안 움직이는지, 공차·만재 중 언제인지 적는다.</li>
+      <li><b>링크와 볼트를 먼저 본다.</b> 높이센서 링크가 휘었거나 빠지지 않았는지, 링크 볼트가 풀리지 않았는지 눈으로 확인하고 조인다.</li>
+      <li><b>진단기 측정값을 본다.</b> PC TEBS-E 진단기의 Measured values에서 높이센서 값을 확인한다. OptiLink 앱은 기본 제어·축중·진단 메시지 위주라 생 센서 수치와 캘리브레이션 값은 PC 진단기에서 본다.</li>
+      <li><b>기준 레벨과 비교한다.</b> OptiLevel의 1.27m 표시는 캘리브레이션의 Normal 1250 mm 절대 레벨이다. Upper 1350 mm·Lower 1150 mm 기준과 함께 보고 차이가 크면 링크 각도부터 본다.</li>
+      <li><b>커넥터 물기·녹을 본다.</b> 센서 커넥터 핀의 청록 녹과 물기를 닦고 래치가 딸깍 걸리게 결합한다.</li>
+      <li><b>값이 고정되면 센서를 교체하고 레벨 캘리브레이션을 한다.</b> 캘리브레이션 전에 공급 압력을 6.5 bar 이상으로 올린다. 화면에 "The supply pressure is too low at 5.5 bar"가 뜨면 공급 압력부터 올리고 다시 시작한다.</li>
+    </ol>
+
+    <h2>흔한 오진·실수</h2>
+    <ul>
+      <li><b>링크 휨·볼트 풀림을 건너뛰고 센서부터 갈기</b> — 링크 로드 파손과 볼트 풀림이 먼저다. 링크 각도가 틀어지면 센서가 살아 있어도 값이 이상해진다.</li>
+      <li><b>커넥터 물기·녹을 닦지 않고 센서 교체</b> — 물 유입과 핀 부식이 남으면 새 센서도 같은 코드를 낸다.</li>
+      <li><b>공급 압력 5.5 bar 미만에서 캘리브레이션 시도</b> — 캘리브레이션은 6.5 bar 이상에서 시작한다. 5.5 bar에서 too low 경고가 뜨면 압력 문제를 먼저 잡는다.</li>
+      <li><b>OptiLink 앱의 축중·진단 메시지만 보고 높이센서를 판단</b> — 생 센서 수치와 캘리브레이션 값은 PC TEBS-E 진단기 Measured values에서 본다.</li>
+      <li><b>높이 신호만 의심하고 리프팅축·ECAS를 함께 보지 않는다</b> — 높이 신호가 죽으면 차고가 틀어져 축 하중 배분이 흐트러지고 리프팅축·ECAS도 같이 흔들린다.</li>
+      <li><b>차고를 조절하는 동안 차 밑에 들어간다</b> — 에어벨로우가 터지면 차체가 내려앉는다. 반드시 에어를 빼고 받침대를 받친 뒤 작업한다.</li>
+    </ul>
+
+    <h2>부품 교체 전 확인할 것</h2>
+    <ul>
+      <li>링크 휨·이탈, 링크 로드 파손, 볼트 조임과 각도 확인</li>
+      <li>센서 커넥터 핀 물기·청록 녹 제거, 래치 완전 결합</li>
+      <li>진단기 측정값을 Normal 1250 mm·Upper 1350 mm·Lower 1150 mm 기준과 비교</li>
+      <li>공급 압력 6.5 bar 이상 확인(5.5 bar면 too low 경고)</li>
+      <li>센서 교체 후 레벨 캘리브레이션과 시험 주행까지 일정에 넣기</li>
+      <li>리프팅축이 같이 안 움직이면 <a href="/guide/lifting-axle-malfunction.html">리프팅축 점검</a>의 LACV·파라미터도 함께 확인</li>
+    </ul>
+
+    <h2>자주 묻는 질문</h2>
+    <p><b>Q. 높이센서를 갈았는데 코드가 다시 뜹니다.</b><br>A. 링크 휨·볼트 풀림, 커넥터 물기, 레벨 캘리브레이션 누락 순으로 봅니다. 캘리브레이션은 공급 압력 6.5 bar 이상에서 해야 하고, 끝나면 시험 주행으로 차고를 확인합니다.</p>
+    <p><b>Q. OptiLevel에 1.27m가 뜨는데 정상인가요?</b><br>A. 1.27m는 캘리브레이션의 Normal 1250 mm 절대 레벨입니다. Upper 1350 mm·Lower 1150 mm 기준과 함께 비교하고, 차종·축 구성마다 설정값이 다르므로 차량 매뉴얼과 공급 압력(6.5 bar 이상)을 먼저 확인하십시오.</p>
+    <p><b>Q. 차고가 한쪽만 낮아요. 높이센서를 갈아야 하나요?</b><br>A. 센서만 보지 않습니다. 링크 로드 파손과 볼트 풀림부터 보고, 에어백·레벨링 밸브의 공압 누기와 배기구, 진단기 측정값을 함께 확인합니다. 높이 신호가 이상하면 리프팅축·ECAS도 같이 흔들리므로 <a href="/guide/air-leak-check.html">에어 누기 진단</a>도 참고하십시오.</p>
 
     <h2>비용·시간 참고</h2>
     <div class="meta-grid">
