@@ -1092,7 +1092,7 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 }
 
 /* ---------- 쿠팡 파트너스 : 현장 공구·소모품 카드 ----------
-   00 증상 진단 결과 아래(맥락형 2종)와 09 품번 검색 아래(전체 9종).
+   00 증상 진단 결과 아래(맥락형 최대 2종)와 09 품번 검색 아래(전체 3종).
    모바일 1열 · 560px 이상 2열. 카드 전체가 링크다. */
 .cp{margin:18px 0 0;border:1px solid var(--line2);border-left:3px solid var(--amber);background:var(--sheet)}
 .cp-h{display:block;padding:11px 13px 10px;border-bottom:1px solid var(--line)}
@@ -1115,7 +1115,6 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 @media (min-width:560px){
   .cp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cp-grid.cp-odd > .cp-card:last-child{grid-column:1 / -1}
-  .cp-grid > .cp-wide{grid-column:1 / -1}
 }
 
 /* 탭이 9개 — 좁은 화면에서는 번호를 빼고 이름만 */
@@ -3270,18 +3269,10 @@ ol.dt-acts li::before{content:counter(dta);position:absolute;left:0;top:.12em;wi
 
   <div class="cp" id="cpParts">
     <div class="cp-h">
-      <b>🔧 현장 필수 소모품·등화류 바로구매 (쿠팡)</b>
-      <span>소모품 1종 + 등화류 3종 · 2026.12 가격 기준</span>
+      <b>🔧 현장 필수 등화류 바로구매 (쿠팡)</b>
+      <span>24V 뿔등 · 작업등 · 후진부저 교체용 3종 · 2026.12 가격 기준</span>
     </div>
     <div class="cp-grid cp-odd">
-      <div class="cp-grp">소모품 · 1종 — 접점부활제</div>
-      <a class="cp-card cp-wide" href="https://link.coupang.com/a/jkCfVKIM1c?subId=site" target="_blank" rel="noopener noreferrer sponsored">
-        <span class="cp-k">전기 · 세척</span>
-        <b class="cp-n">벡스 전기 접점부활제 (BW-100급)</b>
-        <span class="cp-u">7핀 소켓·EBS 커넥터 부식·접촉불량 세척</span>
-        <span class="cp-f"><span class="cp-p">약 13,840원</span><span class="cp-go">쿠팡에서 보기 ↗</span></span>
-      </a>
-      <div class="cp-grp">등화류 · 3종 — 24V 뿔등 · 작업등 · 후진부저</div>
       <a class="cp-card" href="https://link.coupang.com/a/jkDdugKOse?subId=site" target="_blank" rel="noopener noreferrer sponsored">
         <span class="cp-k">등화 · 뿔등</span>
         <b class="cp-n">소리 화물차 토끼등(뿔등) 24V SL10 검사통과</b>
@@ -7184,16 +7175,13 @@ function sfPartsFor(txt, extra){
 }
 /* ==== SF ENGINE END ==== */
 
-/* ==== 쿠팡 파트너스 추천 (현장 소모품·등화류) ====
-   증상 문장의 낱말로 계통을 가릅니다.
-   등화 계열 낱말(뿔등·작업등·후진부저…)이면 그 등화류 1종 + 접점부활제,
-   접점·부식·커넥터 계열이면 접점부활제,
-   전기 계열 일반이면 CP_ELEC 낱말 점수 상위,
+/* ==== 쿠팡 파트너스 추천 (현장 등화류) ====
+   증상 문장의 낱말로 등화류를 가릅니다.
+   등화 계열 낱말(뿔등·작업등·후진부저…)이면 그 등화류 1종,
+   계통 낱말이 걸리면 해당 등화류 최대 2종,
    남은 상품과 맞지 않는 계열이면 카드를 띄우지 않습니다.
    URL은 발급받은 쿠팡 파트너스 단축 주소 그대로 둡니다. */
 var CP_ITEMS = [
-  {id:"cln", cat:"전기 · 세척", n:"벡스 전기 접점부활제 (BW-100급)", u:"7핀 소켓·EBS 커넥터 부식·접촉불량 세척", price:"약 13,840원", url:"https://link.coupang.com/a/jkCfVKIM1c?subId=site",
-   k:["접점","부활제","부식","녹","커넥터","접촉","소켓","세척","물기","습기","청록","7핀"]},
   {id:"horn", cat:"등화 · 뿔등", n:"소리 화물차 토끼등(뿔등) 24V SL10 검사통과", u:"국산 LED 차폭등·코너등, 검사 규격 통과", price:"약 14,800원", url:"https://link.coupang.com/a/jkDdugKOse?subId=site",
    k:["뿔등","토끼등","차폭","폭등","코너등","마커","검사"]},
   {id:"work", cat:"등화 · 작업등", n:"제이엠 CREE 사각 확산형 차량용 서치라이트 (1개)", u:"12V/24V 방수 작업등·야간 정비 조명", price:"약 15,400원", url:"https://link.coupang.com/a/jkDfvRolRk?subId=site",
@@ -7202,18 +7190,13 @@ var CP_ITEMS = [
    k:["후진","부저","부져","빽","백부저","빽빽이","경보음","크락션","알람"]}
 ];
 var CP_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
-var CP_ELEC = ["cln"];
-/* 계통 낱말 — 증상이 가리키는 소모품·부품. 앞에서부터 먼저 걸리는 것을 씁니다. */
+var CP_ELEC = ["horn", "work", "buz"];
+/* 계통 낱말 — 증상이 가리키는 등화류. 앞에서부터 먼저 걸리는 것을 씁니다. */
 var CP_MEASURE = [
-  {id:"cln",  re:/접점|부활제|부식|녹|소켓|세척|물기|습기|청록|커넥터/},
   {id:"horn", re:/뿔등|토끼등|차폭|폭등|코너등/},
   {id:"buz",  re:/후진등|후진램프|후진부저|후진부져|후진벨|후진음|후진경보|후진알람|후진크락션|빽빽|백부저|빽부저|부저|부져|경보음|크락션/},
   {id:"work", re:/작업등|서치|확산|야간조명|조명|불빛|차밑|야간/}
 ];
-/* 소모품 옆에 한 장 더 — 같이 쓰는 부품. 남은 4종에서는 접점부활제가 짝입니다. */
-function cpMate(s, id){
-  return "cln";
-}
 /* 등화 계열 낱말 → 바꿔 달 등화류. 앞에서부터 먼저 걸리는 것을 씁니다. */
 var CP_LAMP = [
   {id:"horn", re:/뿔등|토끼등|차폭|폭등|코너등/},
@@ -7229,28 +7212,21 @@ function cpItemById(id){
 }
 function cpPick(q){
   var s = String(q || "").toLowerCase().replace(/\s+/g, "");
-  /* 1) 등화류 고장 — 등기구를 바꾸는 것이 먼저. 확인 겸 소켓 접점부활제.
-     계기판·경고등 이야기는 등기구 교체 건이 아니므로 소모품 계열로 넘깁니다. */
+  /* 1) 등화류 고장 — 등화 계열 낱말이면 해당 등화류 1종.
+     계기판·경고등 이야기는 등기구 교체 건이 아니므로 아래 계통 낱말로 넘깁니다. */
   var meter = /계기판|경고등/.test(s) && !/미등|후미등|브레이크등|데루|꼬리등|테일|콤비|등기구|차폭|뿔등|토끼등|코너등|방향등|번호판등|전구|작업등|서치|후진등/.test(s);
   if (!meter && CP_RE.elec.test(s)){
     for (var L = 0; L < CP_LAMP.length; L++){
-      if (CP_LAMP[L].re.test(s)) return [CP_LAMP[L].id, "cln"];
+      if (CP_LAMP[L].re.test(s)) return [CP_LAMP[L].id];
     }
   }
-  /* 2) 계통 낱말 — 해당 소모품(최대 2종). */
+  /* 2) 계통 낱말 — 해당 등화류(최대 2종). */
   var meas = [];
   for (var m = 0; m < CP_MEASURE.length; m++){
     if (CP_MEASURE[m].re.test(s) && meas.indexOf(CP_MEASURE[m].id) < 0) meas.push(CP_MEASURE[m].id);
   }
-  if (meas.length){
-    var picked = meas.slice(0, 2);
-    if (picked.length === 1){
-      var m2 = cpMate(s, picked[0]);
-      if (picked.indexOf(m2) < 0) picked.push(m2);
-    }
-    return picked;
-  }
-  /* 3) 전기 계열 일반 — CP_ELEC 낱말 점수 상위. */
+  if (meas.length) return meas.slice(0, 2);
+  /* 3) 전기 계열 일반 — CP_ELEC 낱말 점수가 있는 등화류만. */
   if (CP_RE.elec.test(s)){
     var rank = CP_ELEC.map(function(id, i){
       var it = cpItemById(id), sc = 0;
@@ -7259,13 +7235,9 @@ function cpPick(q){
       }
       return { id: id, i: i, sc: sc };
     }).sort(function(a, b){ return b.sc - a.sc || a.i - b.i; });
-    var out = rank.filter(function(x){ return x.sc > 0; }).slice(0, 2).map(function(x){ return x.id; });
-    for (var k = 0; out.length < 2 && k < CP_ELEC.length; k++){
-      if (out.indexOf(CP_ELEC[k]) < 0) out.push(CP_ELEC[k]);
-    }
-    return out;
+    return rank.filter(function(x){ return x.sc > 0; }).slice(0, 2).map(function(x){ return x.id; });
   }
-  /* 4) 남은 상품과 맞는 공구·소모품이 없으면 카드를 띄우지 않습니다. */
+  /* 4) 남은 상품과 맞는 등화류가 없으면 카드를 띄우지 않습니다. */
   return [];
 }
 function cpCardHtml(it){

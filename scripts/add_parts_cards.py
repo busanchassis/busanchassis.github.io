@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """샤시랩 고장코드 상세 페이지(/code/*.html)에 '이 증상에 바로 쓰는 공구·소모품' 카드를 붙입니다.
 
-- 상품은 index.html 의 CP_ITEMS 와 같은 쿠팡 파트너스 단축 주소 4종만 씁니다(새 URL을 만들지 않음).
+- 상품은 index.html 의 CP_ITEMS 와 같은 쿠팡 파트너스 단축 주소 3종만 씁니다(새 URL을 만들지 않음).
 - 모든 링크는 ?subId=site 와 rel="sponsored" 를 유지하고, 카드마다 공정위 대가성 문구를 넣습니다.
 - GA4 coupang_click 은 각 페이지의 clGaOutbound(위임 클릭 리스너)가 그대로 집계합니다.
 - 이미 카드가 있는 페이지는 건너뜁니다(재실행 안전).
@@ -18,8 +18,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE_DIR = os.path.join(ROOT, "code")
 
 PRODUCTS = {
-    "cln": ("전기 · 세척", "벡스 전기 접점부활제 (BW-100급)", "7핀 소켓·EBS 커넥터 부식·접촉불량 세척",
-            "약 13,840원", "https://link.coupang.com/a/jkCfVKIM1c?subId=site"),
     "horn": ("등화 · 뿔등", "소리 화물차 토끼등(뿔등) 24V SL10 검사통과", "국산 LED 차폭등·코너등, 검사 규격 통과",
              "약 14,800원", "https://link.coupang.com/a/jkDdugKOse?subId=site"),
     "work": ("등화 · 작업등", "제이엠 CREE 사각 확산형 차량용 서치라이트 (1개)", "12V/24V 방수 작업등·야간 정비 조명",
@@ -28,33 +26,14 @@ PRODUCTS = {
             "약 21,600원", "https://link.coupang.com/a/jsWTgfj4NM?subId=site"),
 }
 
-# 계통(파일 접두어)별 기본 상품 — 등화류는 제목 낱말 규칙에서 먼저 잡는다
-GROUP_DEFAULT = {
-    "lamp": ("cln",),
-    "sensor": ("cln",),
-    "valve": ("cln",),
-    "power": ("cln",),
-    "ecu": ("cln",),
-    "can": ("cln",),
-    "height": ("cln",),
-    "lift": ("cln",),
-    "prs": ("cln",),
-    "fmi": ("cln",),
-    "blink": ("cln",),
-    "knorr": ("cln",),
-    "haldex": ("cln",),
-    "abs": ("cln",),
-    "susp": ("cln",),
-    "brake": ("cln",),
-    "align": ("cln",),
-    "frame": ("cln",),
-}
+# 계통(파일 접두어)별 기본 상품 — 남은 상품이 등화류 3종뿐이라 제목 낱말 규칙에서만 고른다
+GROUP_DEFAULT = {}
 
 # 제목 낱말로 더 정확한 부품을 고른다(앞에서부터 먼저 걸리는 규칙)
 TITLE_RULES = [
-    (re.compile(r"후진"), ("buz", "cln")),
-    (re.compile(r"뿔등|토끼등|차폭|코너등|마커|폭등"), ("horn", "cln")),
-    (re.compile(r"작업등|서치|야간 조명"), ("work", "cln")),
+    (re.compile(r"후진"), ("buz",)),
+    (re.compile(r"뿔등|토끼등|차폭|코너등|마커|폭등"), ("horn",)),
+    (re.compile(r"작업등|서치|야간 조명"), ("work",)),
 ]
 
 DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡 상품 페이지 기준입니다."
@@ -81,7 +60,7 @@ def pick(title, group):
     for rx, ids in TITLE_RULES:
         if rx.search(title):
             return ids
-    return GROUP_DEFAULT.get(group, ("cln",))
+    return GROUP_DEFAULT.get(group, ())
 
 
 def card_html(pid):
@@ -125,6 +104,9 @@ def main(dry=False):
         m = re.search(r"<h1>(.*?)</h1>", src, re.S)
         title = re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else ""
         ids = pick(title, group)
+        if not ids:
+            skipped += 1
+            continue
         mapping[base] = (group, title, list(ids))
 
         anchor = '    <h2>비용·시간 참고</h2>'
@@ -138,7 +120,7 @@ def main(dry=False):
             open(path, "w", encoding="utf-8").write(src)
         changed += 1
 
-    print("changed", changed, "skipped(이미 있음)", skipped, "total", len(files))
+    print("changed", changed, "skipped(이미 있음/대상 없음)", skipped, "total", len(files))
     if dry:
         for base, (g, t, ids) in list(mapping.items())[:40]:
             print(base, g, ids, t[:40])
