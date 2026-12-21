@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """샤시랩 고장코드 상세 페이지(/code/*.html)에 '이 증상에 바로 쓰는 공구·소모품' 카드를 붙입니다.
 
-- 상품은 index.html 의 CP_ITEMS 와 같은 쿠팡 파트너스 단축 주소 8종만 씁니다(새 URL을 만들지 않음).
+- 상품은 index.html 의 CP_ITEMS 와 같은 쿠팡 파트너스 단축 주소 4종만 씁니다(새 URL을 만들지 않음).
 - 모든 링크는 ?subId=site 와 rel="sponsored" 를 유지하고, 카드마다 공정위 대가성 문구를 넣습니다.
 - GA4 coupang_click 은 각 페이지의 clGaOutbound(위임 클릭 리스너)가 그대로 집계합니다.
 - 이미 카드가 있는 페이지는 건너뜁니다(재실행 안전).
@@ -20,14 +20,6 @@ CODE_DIR = os.path.join(ROOT, "code")
 PRODUCTS = {
     "cln": ("전기 · 세척", "벡스 전기 접점부활제 (BW-100급)", "7핀 소켓·EBS 커넥터 부식·접촉불량 세척",
             "약 13,840원", "https://link.coupang.com/a/jkCfVKIM1c?subId=site"),
-    "har": ("전기 · 배선", "ABS/EBS 7P 24V 돼지꼬리 배선 (ISO 1185)", "트랙터-트레일러 7핀·ABS 케이블 단선 교체",
-            "약 68,550원", "https://link.coupang.com/a/jkChkMLlHE?subId=site"),
-    "air": ("에어 · 호스", "추레라 에어호스 (1개)", "트랙터-트레일러 에어라인·코일호스 교체",
-            "약 44,500원", "https://link.coupang.com/a/jkCiyh11wq?subId=site"),
-    "chk": ("안전 · 고임목", "신도산업 대형 차량버팀목(고임목) 3kg", "경사로 주차·정비 시 차량 밀림 방지",
-            "약 12,350원", "https://link.coupang.com/a/jkCk5ELO68?subId=site"),
-    "tail": ("등화 · 후미등", "지노기업 12V/24V LED 원형 데루등 (2개)", "미등·후미등·브레이크등 등기구 교체",
-             "약 14,830원", "https://link.coupang.com/a/jkDaR5PXSS?subId=site"),
     "horn": ("등화 · 뿔등", "소리 화물차 토끼등(뿔등) 24V SL10 검사통과", "국산 LED 차폭등·코너등, 검사 규격 통과",
              "약 14,800원", "https://link.coupang.com/a/jkDdugKOse?subId=site"),
     "work": ("등화 · 작업등", "제이엠 CREE 사각 확산형 차량용 서치라이트 (1개)", "12V/24V 방수 작업등·야간 정비 조명",
@@ -36,26 +28,26 @@ PRODUCTS = {
             "약 21,600원", "https://link.coupang.com/a/jsWTgfj4NM?subId=site"),
 }
 
-# 계통(파일 접두어)별 기본 2종
+# 계통(파일 접두어)별 기본 상품 — 등화류는 제목 낱말 규칙에서 먼저 잡는다
 GROUP_DEFAULT = {
-    "lamp": ("cln", "har"),   # 경고등 계통 — 등기구 교체 건은 제목 낱말로 tail이 잡힌다
-    "sensor": ("har", "cln"),
-    "valve": ("air", "cln"),
-    "power": ("har", "cln"),
-    "ecu": ("cln", "har"),
-    "can": ("har", "cln"),
-    "height": ("air", "cln"),
-    "lift": ("air", "chk"),
-    "prs": ("air", "chk"),
-    "fmi": ("cln", "har"),
-    "blink": ("cln", "har"),
-    "knorr": ("cln", "har"),
-    "haldex": ("cln", "har"),
-    "abs": ("har", "cln"),
-    "susp": ("air", "chk"),
-    "brake": ("air", "chk"),
-    "align": ("chk", "work"),
-    "frame": ("chk", "work"),
+    "lamp": ("cln",),
+    "sensor": ("cln",),
+    "valve": ("cln",),
+    "power": ("cln",),
+    "ecu": ("cln",),
+    "can": ("cln",),
+    "height": ("cln",),
+    "lift": ("cln",),
+    "prs": ("cln",),
+    "fmi": ("cln",),
+    "blink": ("cln",),
+    "knorr": ("cln",),
+    "haldex": ("cln",),
+    "abs": ("cln",),
+    "susp": ("cln",),
+    "brake": ("cln",),
+    "align": ("cln",),
+    "frame": ("cln",),
 }
 
 # 제목 낱말로 더 정확한 부품을 고른다(앞에서부터 먼저 걸리는 규칙)
@@ -63,8 +55,6 @@ TITLE_RULES = [
     (re.compile(r"후진"), ("buz", "cln")),
     (re.compile(r"뿔등|토끼등|차폭|코너등|마커|폭등"), ("horn", "cln")),
     (re.compile(r"작업등|서치|야간 조명"), ("work", "cln")),
-    (re.compile(r"미등|후미등|브레이크등|데루|꼬리등|테일|번호판등|등기구|등화"), ("tail", "cln")),
-    (re.compile(r"고임목|버팀목|밀림"), ("chk", "air")),
 ]
 
 DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡 상품 페이지 기준입니다."
@@ -91,7 +81,7 @@ def pick(title, group):
     for rx, ids in TITLE_RULES:
         if rx.search(title):
             return ids
-    return GROUP_DEFAULT.get(group, ("cln", "har"))
+    return GROUP_DEFAULT.get(group, ("cln",))
 
 
 def card_html(pid):
