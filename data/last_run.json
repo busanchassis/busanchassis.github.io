@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-21T08:31:36+09:00",
-  "new_count": 2,
-  "item_count": 2,
+  "generated_at": "2026-12-24T08:29:28+09:00",
+  "new_count": 0,
+  "item_count": 0,
   "sources": [
     {
       "key": "recall",
@@ -9,7 +9,7 @@
       "url": "https://www.car.go.kr/ri/stat/list.do",
       "status": "ok",
       "detail": "",
-      "total": 4596,
+      "total": 4601,
       "scanned": 63,
       "matched": 17
     },

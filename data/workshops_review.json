@@ -1,6 +1,6 @@
 {
   "schema": "chassislab.workshops_review/1",
-  "generated_at": "2026-12-21T08:33:16+09:00",
+  "generated_at": "2026-12-24T08:31:03+09:00",
   "generated_by": "scripts/check_workshops.py",
   "source_file": "index.html",
   "stats": {
