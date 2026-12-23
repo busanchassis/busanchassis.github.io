@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>화물차·트레일러 과태료·범칙금 총정리 — 과적·축하중 10톤·정기검사 지연·등화류 기준 | 샤시랩 기술 가이드</title>
+<meta name="description" content="화물차·트레일러가 현장에서 자주 만나는 과태료·범칙금을 2026.12 현행 법령 기준으로 정리했습니다. 도로법 과적(축하중 10톤·총중량 40톤) 과태료, 자동차관리법 정기검사 지연(4만~60만원)과 가변축 정기점검, 등화·번호판·튜닝, 도로교통법 적재불량·지정차로, 휴게시간·운행기록장치(DTG) 기준.">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://chassislab.kr/guide/truck-fines.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="샤시랩">
+<meta property="og:title" content="화물차·트레일러 과태료·범칙금 총정리 — 과적·축하중 10톤·정기검사 지연·등화류 기준 | 샤시랩 기술 가이드">
+<meta property="og:description" content="화물차·트레일러가 현장에서 자주 만나는 과태료·범칙금을 2026.12 현행 법령 기준으로 정리했습니다. 도로법 과적(축하중 10톤·총중량 40톤) 과태료, 자동차관리법 정기검사 지연(4만~60만원)과 가변축 정기점검, 등화·번호판·튜닝, 도로교통법 적재불량·지정차로, 휴게시간·운행기록장치(DTG) 기준.">
+<meta property="og:url" content="https://chassislab.kr/guide/truck-fines.html">
+<meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://chassislab.kr/guide/periodic-inspection-prep.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="샤시랩">
+<meta property="og:title" content="정기검사 단골 불합격 사전 점검표 — 샤시랩 기술 가이드">
+<meta property="og:description" content="자동차 정기검사에서 트레일러·샤시가 자주 걸리는 제동력·좌우 편차·주차제동·타이어 무늬 깊이·등화 항목의 기준과, 검사 전날 30분으로 정리하는 사전 점검표. 제동력 복원 시간과 연결장치 확인 항목 포함.">
+<meta property="og:url" content="https://chassislab.kr/guide/periodic-inspection-prep.html">
+<meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9231361252632491" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BP99NBV4GL');
+</script>
+<style>
+:root{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2; --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+    --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+    --code:#0E1727; --line:#1D2942; --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+html[data-theme="light"]{
+  --bg:#F6F8FB; --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --card:#FFFFFF;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA; --amber:#A96A11; --amberbg:#FFF6E5;
+  --code:#EEF3F9; --line:#E4EAF2;
+}
+html[data-theme="dark"]{
+  --bg:#0A111D; --fg:#E4EAF3; --mut:#9AA9BF; --bd:#26324A; --card:#111A2B;
+  --navy:#070D18; --steel:#7FB2E5; --steelbg:#132133; --amber:#F2B24A; --amberbg:#241C0D;
+  --code:#0E1727; --line:#1D2942;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.78;font-size:16px;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:var(--steel)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:880px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.2px}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(145deg,#25344E,#111A2B);border:1px solid rgba(127,178,229,.45);color:#7FB2E5;font-size:12px;font-weight:800}
+.brand .bt{font-size:16px}
+.nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:flex-end}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:#B9C7DB;text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 9px;border-radius:7px;white-space:nowrap}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav a[aria-current="page"]{color:#0F172A;background:#7FB2E5}
+.tbtn{flex:0 0 auto;width:32px;height:32px;margin-left:2px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:transparent;color:#DCE7F5;font-size:15px;line-height:1;cursor:pointer}
+.wrap{max-width:880px;margin:0 auto;padding:22px 18px 56px}
+.crumb{font-size:12.5px;color:var(--mut);margin:0 0 14px}
+.crumb a{color:var(--mut);text-decoration:none}
+.crumb a:hover{color:var(--steel)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:26px 24px 28px;box-shadow:var(--shadow)}
+.kicker{margin:0 0 6px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);font-weight:800}
+h1{margin:0 0 10px;font-size:25px;line-height:1.42;letter-spacing:-.4px}
+.lead{margin:0 0 12px;font-size:15.5px;color:var(--mut)}
+.meta{margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut)}
+h2{margin:34px 0 10px;font-size:18px;letter-spacing:-.3px;line-height:1.45;
+  padding-left:11px;border-left:4px solid var(--steel)}
+h3{margin:22px 0 6px;font-size:15.5px;color:var(--fg)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+li>b, p>b{color:var(--fg)}
+.tbwrap{width:100%;overflow-x:auto;margin:14px 0}
+.tb{width:100%;border-collapse:collapse;font-size:13.8px}
+.tb th,.tb td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.tb th{background:var(--steelbg);font-weight:700;white-space:nowrap}
+.tb tr:nth-child(even) td{background:var(--code)}
+.tb code{white-space:nowrap}
+code{background:var(--code);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.8px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note,.warn{border-radius:10px;padding:13px 15px;margin:16px 0;font-size:14.3px}
+.note{background:var(--steelbg);border:1px solid var(--bd)}
+.warn{background:var(--amberbg);border:1px solid rgba(169,106,17,.35)}
+html[data-theme="dark"] .warn{border-color:rgba(242,178,74,.35)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .warn{border-color:rgba(242,178,74,.35)}}
+.note b,.warn b{display:block;margin-bottom:3px;font-size:12.5px;letter-spacing:.04em}
+.warn b{color:var(--amber)}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:34px;margin:11px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:23px;height:23px;border-radius:50%;
+  background:var(--steelbg);border:1px solid var(--bd);color:var(--steel);font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.chk{list-style:none;padding-left:0}
+.chk>li{position:relative;padding-left:26px}
+.chk>li::before{content:"□";position:absolute;left:2px;top:0;color:var(--steel);font-weight:800}
+.rel{margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.rel h2{margin-top:0;border-left:0;padding-left:0;font-size:15.5px}
+.rel ul{list-style:none;padding-left:0}
+.rel li{margin:8px 0}
+.rel a{display:block;text-decoration:none;color:var(--fg);font-weight:600;font-size:14.3px;
+  background:var(--code);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.rel a:hover{border-color:var(--steel)}
+.rel a span{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:2px}
+.disclaimer{margin:26px 0 0;padding:12px 14px;border:1px dashed var(--bd);border-radius:9px;
+  font-size:12.5px;color:var(--mut);line-height:1.65}
+.cta{text-align:center;margin:22px 0 0}
+.cta a{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;
+  padding:13px 22px;border-radius:10px;border:1px solid var(--navy)}
+.cta a b{color:#7FB2E5}
+.foot{border-top:1px solid var(--bd);background:var(--card)}
+.foot-in{max-width:880px;margin:0 auto;padding:22px 18px 34px;font-size:12.5px;color:var(--mut)}
+.fnav{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;padding:0;list-style:none}
+.fnav a{color:var(--mut);text-decoration:none;font-weight:600}
+.fnav a:hover{color:var(--steel)}
+.foot p{margin:6px 0}
+@media (max-width:460px){
+  .top-in{padding:9px 12px;gap:8px}
+  .brand .bt{font-size:15px}
+  .nav a{font-size:12.6px;padding:5px 7px}
+  .wrap{padding:16px 12px 46px}
+  .card{padding:20px 15px 24px;border-radius:12px}
+  h1{font-size:21px}
+  h2{font-size:16.5px;margin-top:28px}
+  body{font-size:15.4px}
+  .tb{font-size:13px}
+  .tb th,.tb td{padding:7px 8px}
+}
+/* guide index */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+@media (max-width:660px){.grid{grid-template-columns:1fr}}
+.grid a{display:block;height:100%;text-decoration:none;color:var(--fg);background:var(--card);
+  border:1px solid var(--bd);border-radius:11px;padding:14px 15px}
+.grid a:hover{border-color:var(--steel)}
+.grid .no{font-size:11px;font-weight:800;color:var(--steel);letter-spacing:.1em}
+.grid b{display:block;margin:4px 0 4px;font-size:14.6px;line-height:1.45}
+.grid span{display:block;font-size:12.6px;color:var(--mut);line-height:1.6}
+/* about */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0;padding:0;list-style:none}
+@media (min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats li{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.stats b{display:block;font-size:17px;color:var(--steel);line-height:1.3}
+.stats span{font-size:12px;color:var(--mut)}
+.chan{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chan a{display:inline-block;text-decoration:none;font-size:13.5px;font-weight:700;color:var(--fg);
+  border:1px solid var(--bd);background:var(--code);border-radius:9px;padding:9px 13px}
+.chan a:hover{border-color:var(--steel)}
+.mail{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+/* ---------- 기술자료 검수 정보 (tech-meta) ---------- */
+.tech-meta{margin:16px 0 20px;border:1px solid var(--bd);border-radius:10px;background:var(--card);overflow:hidden;box-shadow:none}
+.tech-meta .tm-h{display:flex;align-items:center;gap:7px;margin:0;padding:8px 13px;background:var(--code);border-bottom:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--mut)}
+.tech-meta .tm-h .tm-dot{width:6px;height:6px;border-radius:50%;background:var(--steel);flex:0 0 6px}
+.tech-meta dl{display:grid;grid-template-columns:124px 1fr;margin:0}
+.tech-meta dt{margin:0;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mut);background:rgba(15,23,42,.02);white-space:nowrap}
+.tech-meta dd{margin:0;padding:8px 13px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6;color:var(--fg)}
+.tech-meta .tm-safe{margin:0;padding:10px 13px;background:var(--amberbg);font-size:12.6px;line-height:1.62;color:var(--mut)}
+.tech-meta .tm-safe b{display:block;margin-bottom:2px;font-size:12px;font-weight:800;color:var(--amber)}
+@media (max-width:520px){
+  .tech-meta dl{grid-template-columns:1fr}
+  .tech-meta dt{padding-bottom:0;border-bottom:0;background:none}
+}
+/* ---------- 책 안내 (guide 하단) ---------- */
+.booknudge{margin:18px 0 0;padding:13px 15px;border:1px solid var(--bd);border-left:3px solid var(--amber);border-radius:9px;background:var(--card)}
+.booknudge .bn-k{margin:0 0 3px;font-size:12px;font-weight:800;color:var(--amber)}
+.booknudge .bn-d{margin:0 0 9px;font-size:12.5px;line-height:1.6;color:var(--mut)}
+.booknudge .bn-l{display:flex;flex-wrap:wrap;gap:7px;margin:0}
+.booknudge .bn-l a{display:inline-block;padding:7px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--code);color:var(--fg);font-size:12.5px;font-weight:700;text-decoration:none}
+.booknudge .bn-l a:hover{border-color:var(--amber);color:var(--amber)}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "화물차·트레일러 과태료·범칙금 총정리 — 과적·축하중 10톤·정기검사 지연·등화류 기준",
+  "description": "화물차·트레일러가 현장에서 자주 만나는 과태료·범칙금을 2026.12 현행 법령 기준으로 정리했습니다. 도로법 과적(축하중 10톤·총중량 40톤) 과태료, 자동차관리법 정기검사 지연(4만~60만원)과 가변축 정기점검, 등화·번호판·튜닝, 도로교통법 적재불량·지정차로, 휴게시간·운행기록장치(DTG) 기준.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "url": "https://chassislab.kr/guide/truck-fines.html",
+  "author": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "샤시랩",
+    "url": "https://chassislab.kr/"
+  },
+  "isPartOf": {
+    "@type": "CreativeWorkSeries",
+    "name": "샤시랩 기술 가이드"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "과적은 총중량만 보나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "축하중 10톤과 총중량 40톤을 각각 봅니다. 총중량이 40톤 안이어도 한 축이 10톤을 넘으면 축하중 위반이고, 축하중·총중량 위반은 과태료 횟수를 합쳐 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "정기검사는 얼마나 늦으면 60만원이 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지연기간 115일 이상이면 60만원입니다. 30일 초과 114일 이내는 4만원에 31일째부터 3일을 초과할 때마다 2만원이 붙어, 114일이면 60만원이 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1톤 트럭도 지정차로를 지켜야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지킵니다. 지정차로는 톤수가 아니라 차종 기준이어서 1톤 트럭도 화물자동차로 오른쪽 차로입니다. 고속도로 편도 3차로면 3차로, 4차로면 3·4차로로 다니고 앞지를 때만 바로 왼쪽 차로를 씁니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "등화를 LED로 바꾸면 불법인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "자기인증을 받은 등화장치나 인증받은 전조등 튜닝용 LED 광원은 승인 없이 교체할 수 있습니다. 인증 없는 LED·HID 전구로 바꾸면 안전기준 위반(과태료 3만원) 또는 승인 없는 튜닝에 해당해 검사 부적합·원상복구 대상이 될 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="mark">샤시</span><span class="bt">샤시랩</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/guide/" aria-current="page">기술 가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/contact.html">문의</a>
+    </nav>
+    <button class="tbtn" type="button" id="themeBtn" aria-label="라이트·다크 전환" title="라이트·다크 전환">◐</button>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/guide/">기술 가이드</a> › <span>화물차 과태료·범칙금</span></nav>
+  <article class="card">
+    <p class="kicker">GUIDE 13 · 법령·행정</p>
+    <h1>화물차·트레일러 과태료·범칙금 총정리 — 과적·축하중 10톤·정기검사 지연·등화류 기준</h1>
+    <p class="lead">과적 단속부터 정기검사 지연, 등화·번호판·튜닝, 적재불량, 지정차로와 휴게시간까지. 운전자가 현장에서 가장 자주 만나는 과태료·범칙금을 현행 법령 기준으로 표로 정리했습니다.</p>
+    <p class="meta">현장 실무 정리 (2026.12 기준) · 읽는 시간 약 13분 · 샤시랩 기술 아카이브</p>
+
+    <aside class="tech-meta" aria-label="기술자료 검수 정보">
+      <p class="tm-h"><span class="tm-dot" aria-hidden="true"></span>기술자료 검수 정보</p>
+      <dl>
+        <dt>최종 검수일</dt><dd>2026.12</dd>
+        <dt>적용 범위·규격</dt><dd>화물자동차·피견인자동차(트레일러)의 운행 제한, 정기검사, 등화·번호판, 적재, 지정차로·운행기록 관련 현행 법령</dd>
+        <dt>확인 법령</dt><dd>도로법·시행령 별표 7 / 자동차관리법·시행령 별표 2·시행규칙 제55조·별표 15 / 도로교통법·시행령 별표 8·별표 6·별표 9 / 화물자동차 운수사업법·시행규칙 별표 1의3·별표 2·별표 3 / 교통안전법·시행령 별표 9</dd>
+      </dl>
+      <p class="tm-safe"><b>안전 주의·고지</b>법령과 과태료 금액은 개정됩니다. 실제 부과액·단속 기준은 관할 지자체·경찰·국토교통부 안내와 국가법령정보센터(law.go.kr) 원문을 확인하십시오. 차종·등록 용도(영업용·자가용)·위반 횟수에 따라 달라질 수 있습니다.</p>
+    </aside>
+
+    <div class="warn"><b>먼저 읽는 법적 고지</b>
+    2026.12 기준 일반 안내이며 실제 부과액은 위반 횟수·차종·단속 기관 및 최신 개정 법령에 따라 다를 수 있습니다.</div>
+
+    <h2>1. 한눈에 보기</h2>
+    <p>화물차가 주로 만나는 과태료·범칙금을 한 장으로 모았습니다. 금액은 1차 위반 기준이고, 같은 위반이 반복되면 올라가는 항목이 있습니다.</p>
+    <div class="tbwrap"><table class="tb">
+      <thead><tr><th>구분</th><th>근거 법령</th><th>대표 제재(1차)</th></tr></thead>
+      <tbody>
+        <tr><td>과적·운행제한 위반(축하중·총중량·폭·높이·길이)</td><td>도로법 제77조, 시행령 별표 7</td><td>과태료 30만~300만원 (중량 초과 1회 50·80·150만원)</td></tr>
+        <tr><td>정기검사 지연</td><td>자동차관리법 제43조, 시행령 별표 2</td><td>과태료 4만~60만원</td></tr>
+        <tr><td>가변축 정기점검 미수검 (2026.12.3 신설)</td><td>자동차관리법 제36조의2, 시행령 별표 2</td><td>과태료 4만~60만원 · 정비 미이행 500만원</td></tr>
+        <tr><td>등화·경음기·방향지시등 안전기준 위반</td><td>자동차관리법 제29조, 시행령 별표 2</td><td>과태료 3만원</td></tr>
+        <tr><td>번호판 미부착·가림</td><td>자동차관리법 제10조·제81조</td><td>과태료 50·150·250만원 · 고의 가림은 형사처벌</td></tr>
+        <tr><td>승인 없는 튜닝(구조·장치 변경)</td><td>자동차관리법 제34조·제81조</td><td>1년 이하 징역 또는 1천만원 이하 벌금 + 원상복구·임시검사</td></tr>
+        <tr><td>적재불량·화물 추락 방지 위반</td><td>도로교통법 제39조, 시행령 별표 8</td><td>범칙금 4만·5만원 + 벌점 15점</td></tr>
+        <tr><td>지정차로 위반</td><td>도로교통법 제14조·제60조</td><td>범칙금 3만~5만원 + 벌점 10점</td></tr>
+        <tr><td>휴게시간 미보장(사업용)</td><td>화물자동차 운수사업법 시행규칙 제21조</td><td>사업정지 10~30일 또는 과징금</td></tr>
+        <tr><td>운행기록장치(DTG) 미장착·미제출</td><td>교통안전법 제55조·제65조</td><td>과태료 50·100·150만원</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>2. 과적·운행제한 위반 — 도로법</h2>
+    <p>과적은 도로 구조를 지키기 위한 <b>운행 제한(도로법 제77조)</b>이고, 금액은 <b>도로법 시행령 별표 7</b>이 정합니다. 도로교통법의 적재 기준(제39조)과는 별개로 부과될 수 있습니다.</p>
+    <h3>2-1. 제한 기준</h3>
+    <div class="tbwrap"><table class="tb">
+      <thead><tr><th>항목</th><th>제한 기준</th><th>단속 시 오차 허용(참고)</th></tr></thead>
+      <tbody>
+        <tr><td>축하중</td><td>10톤</td><td>+10%</td></tr>
+        <tr><td>총중량</td><td>40톤</td><td>+10%</td></tr>
+        <tr><td>폭</td><td>2.5m</td><td>+0.1m</td></tr>
+        <tr><td>높이</td><td>4.0m (도로관리청이 고시한 도로 4.2m)</td><td>+0.1m</td></tr>
+        <tr><td>길이</td><td>16.7m</td><td>+0.2m</td></tr>
+      </tbody>
+    </table></div>
+    <p>근거는 도로법 시행령 제79조제2항이고, 중량 10%·폭·높이 0.1m·길이 0.2m의 오차 허용은 국토교통부 훈령(운행제한 위반차량 단속 기준)과 지자체 단속 안내에 따른 측정 오차 감안 기준입니다. 오차 안이라도 <b>기준 자체를 넘긴 운행</b>이므로 적재 위치를 맞추는 것이 먼저입니다.</p>
+
+    <h3>2-2. 과태료 금액 (도로법 시행령 별표 7)</h3>
+    <div class="tbwrap"><table class="tb">
+      <thead><tr><th>위반 내용</th><th>1회</th><th>2회</th><th>3회 이상</th></tr></thead>
+      <tbody>
+        <tr><td>축하중 2톤 미만 초과 또는 총중량 5톤 미만 초과</td><td>50만원</td><td>70만원</td><td>100만원</td></tr>
+        <tr><td>축하중 2톤 이상 4톤 미만 초과 또는 총중량 5톤 이상 15톤 미만 초과</td><td>80만원</td><td>120만원</td><td>160만원</td></tr>
+        <tr><td>축하중 4톤 이상 초과 또는 총중량 15톤 이상 초과</td><td>150만원</td><td>220만원</td><td>300만원</td></tr>
+        <tr><td>폭·높이 0.3m 미만 또는 길이 3.0m 미만 초과</td><td>30만원</td><td>—</td><td>—</td></tr>
+        <tr><td>폭·높이 0.3m 이상 0.5m 미만 또는 길이 3.0m 이상 5.0m 미만 초과</td><td>50만원</td><td>—</td><td>—</td></tr>
+        <tr><td>폭·높이 0.5m 이상 또는 길이 5.0m 이상 초과</td><td>100만원</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><b>횟수 계산</b> — 최근 1년간 같은 위반행위로 과태료 부과처분을 한 날과 그 뒤 다시 적발된 날을 기준으로 셉니다. <b>축하중과 총중량 위반은 서로 합쳐(통합) 계산</b>합니다.</li>
+      <li><b>함께 부과되는 경우</b> — 허가받은 사항을 위반해 운행한 경우, 운전자에게 위반 운행을 지시·요구한 자(화주 등), 화물 중량을 사실과 다르게 고지한 자, 임차한 화물적재 차량의 관리를 하지 않은 자에게도 같은 기준 금액이 부과됩니다.</li>
+      <li><b>감면</b> — 고의·중대한 과실이 아닌 사소한 부주의, 경미한 위반, 처음 위반으로 업무를 모범적으로 영위한 사실이 인정되면 도로관리청이 과태료의 2분의 1 범위에서 깎아 줄 수 있습니다.</li>
+      <li><b>상한</b> — 도로법 제117조제1항에 따라 500만원 이하 범위에서 부과됩니다.</li>
+    </ul>
+    <div class="note"><b>현장 메모</b>
+    총중량이 40톤 안이어도 한 축에 하중이 쏠리면 축하중 10톤에서 먼저 걸립니다. 컨테이너 적재 위치, 5륜 위치, 리프팅축이 실제로 내려가 있는지(하중을 나누고 있는지)를 출발 전에 확인하고, 적재 후 계근 기록을 남기십시오. 컨테이너 자체의 최대 총중량 표기(VGM)와 차량 적재 허용량도 함께 봅니다.</div>
+
+    <h2>3. 정기검사 지연 — 자동차관리법</h2>
+    <p>정기검사는 검사 유효기간 <b>만료일 전 90일부터 만료일 후 31일까지</b>가 검사기간입니다(한국교통안전공단 안내). 이 기간을 넘기면 지연일수에 따라 과태료가 붙습니다.</p>
+    <div class="tbwrap"><table class="tb">
+      <thead><tr><th>검사 지연기간</th><th>과태료</th></tr></thead>
+      <tbody>
+        <tr><td>30일 이내</td><td>4만원</td></tr>
+        <tr><td>30일 초과 114일 이내</td><td>4만원 + 31일째부터 계산해 3일을 초과할 때마다 2만원 가산</td></tr>
+        <tr><td>115일 이상</td><td>60만원</td></tr>
+      </tbody>
+    </table></div>
+    <p>근거는 자동차관리법 제43조, 같은 법 제84조제4항제15호의4·제15호의5, 시행령 별표 2 소목(2026.6.2. 개정)입니다. 지연 114일이면 4만원 + 28회 × 2만원 = 60만원으로 상한에 닿습니다. 이륜자동차는 별도 기준(30일 이내 2만원, 3일당 1만원 가산, 85일 이상 20만원)입니다.</p>
+    <ul>
+      <li><b>폐차·말소 등으로 검사기간이 연장·유예된 기간</b>은 지연기간에서 빠집니다(시행령 별표 2 제1호라목).</li>
+      <li><b>번호판 영치·고발</b> — 검사를 받지 않으면 번호판 영치 대상이 되고, 시정명령을 받고도 이행하지 않으면 고발될 수 있습니다(1년 이하 징역 또는 1천만원 이하 벌금, 지자체 안내 기준).</li>
+      <li><b>감면 가능</b> — 부과권자는 사소한 부주의, 위반 상태를 시정하려 노력한 경우 등에 과태료의 2분의 1 범위에서 금액을 줄일 수 있습니다.</li>
+    </ul>
+
+    <h3>3-1. 새 제도 — 가변축 정기점검(2026.12.3 시행)</h3>
+    <p>대형 화물차의 가변축 바퀴 이탈 사고를 막기 위해 <b>자동차관리법 제36조의2</b>가 신설되고 2026.12.3.부터 시행됐습니다. 정기검사와 별개로, 가변축이 달린 사업용 대형 화물·특수차가 대상입니다.</p>
+    <div class="tbwrap"><table class="tb">
+      <thead><tr><th>구분</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td>대상</td><td>화물자동차 운송사업용 대형 화물차(최대적재량 5톤 이상 또는 총중량 10톤 이상)·특수차(총중량 10톤 이상) 중 <b>가변축 장착</b> 차량, 차령 8년 이상</td></tr>
+        <tr><td>단계적 적용</td><td>2026.12.3~2027.12.2 차령 13년 이상 / 2027.12.3~2028.12.2 차령 10년 이상 / 2028.12.3~ 차령 8년 이상</td></tr>
+        <tr><td>실시 장소</td><td>자동차종합정비업체(가변축 분해·정비 가능 업체), 제동·주행장치 9개 항목 점검, 점검 장면 촬영·2년 보존</td></tr>
+        <tr><td>유효기간</td><td>1년(가변축 일체를 인증된 신품으로 교체한 경우 5년)</td></tr>
+        <tr><td>부적합 시</td><td>정비기간 15일(토·일·공휴일 제외) 안에 정비하고 재점검</td></tr>
+        <tr><td>제재</td><td>미수검 과태료 4만~60만원(정기검사와 같은 구간), 부적합 후 정비 미이행 500만원</td></tr>
+        <tr><td>계도기간</td><td>2026.12.3~2027.6.2 (국토교통부 안내)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>4. 등화·번호판·튜닝 — 자동차관리법</h2>
+    <p>등화류 개조, 번호판 가림, 승인 없는 구조변경은 자동차관리법 안에서 각각 다른 조문으로 다룹니다. 검사장에서도 등색·설치 상태·승인 없는 튜닝은 바로 부적합 사유가 됩니다(시행규칙 제80조제2항).</p>
+    <div class="tbwrap"><table class="tb">
+      <thead><tr><th>위반</th><th>근거</th><th>제재</th></tr></thead>
+      <tbody>
+        <tr><td>등화·경음기·방향지시등 등이 안전기준에 맞지 않는 차 운행</td><td>자동차관리법 제29조, 시행령 별표 2 제2호버목 4)</td><td>과태료 3만원</td></tr>
+        <tr><td>번호판이 떨어지거나 알아보기 어려운데 부착을 다시 신청하지 않음</td><td>제10조제3항, 시행령 별표 2 마목</td><td>과태료 10만원</td></tr>
+        <tr><td>번호판을 부착하지 않은 차 운행</td><td>제10조제4항, 시행령 별표 2 바목</td><td>과태료 50·150·250만원(1·2·3차)</td></tr>
+        <tr><td>번호판을 가리거나 알아보기 곤란하게 하거나 그런 차 운행</td><td>제10조제5항, 시행령 별표 2 사목</td><td>과태료 50·150·250만원(1·2·3차)</td></tr>
+        <tr><td>고의로 번호판을 가리거나 알아보기 곤란하게 함</td><td>제81조제1호의2</td><td>1년 이하 징역 또는 1천만원 이하 벌금</td></tr>
+        <tr><td>번호판을 가리는 장치를 제조·수입·판매·공여</td><td>제81조제1호의3</td><td>1년 이하 징역 또는 1천만원 이하 벌금</td></tr>
+        <tr><td>승인 없이 튜닝하거나, 튜닝된 차인 것을 알면서 운행</td><td>제34조·제81조제19호·제20호</td><td>1년 이하 징역 또는 1천만원 이하 벌금 + 원상복구·임시검사 명령(제37조)</td></tr>
+      </tbody>
+    </table></div>
+    <h3>4-1. 등화 — 무엇이 걸리나</h3>
+    <p>자동차관리법 시행령 제8조제2항제14호(전조등·번호등·후미등·제동등·차폭등·후퇴등 및 그 밖의 등화장치), 제15호(경음기 등), 제16호(방향지시등 등)가 안전기준에 맞지 않으면 <b>과태료 3만원</b>입니다(별표 2 제2호버목 4). 차종·차수 구분 없는 단일 금액입니다.</p>
+    <ul>
+      <li><b>등색·착색</b> — 제동등·후미등에 검정색 코팅·착색, 방향지시등에 기준과 다른 색상의 LED, 전조등 등광색이 백색이 아닌 경우.</li>
+      <li><b>임의 추가 등화</b> — 안전기준에 없는 써치라이트·전면 추가 등화·경광등은 설치 자체가 안전기준 위반 또는 튜닝 승인 대상입니다.</li>
+      <li><b>등화 장치 변경</b> — 성능과 기준에 관한 규칙 제38조(전조등) 등 안전기준에 맞아야 하고, 인증 없는 LED·HID 전구 임의 변경은 한국교통안전공단 사례집에서 승인 불가 항목으로 분류됩니다.</li>
+      <li><b>약하게 켜지거나 같이 깜빡임</b> — 등기구가 아니라 접지·배선 문제입니다. 7핀·15핀 접지부터 잡습니다(관련 가이드 GUIDE 03).</li>
+    </ul>
+
+    <h3>4-2. 튜닝(구조·장치 변경) 승인 대상</h3>
+    <p>자동차관리법 제34조와 시행규칙 제55조제1항에 따라, 아래 구조·장치를 바꾸면 시장·군수·구청장(한국교통안전공단 접수)의 <b>튜닝 승인</b>을 받고, 승인일부터 45일 안에 <b>튜닝검사</b>를 받아야 합니다.</p>
+    <ul>
+      <li>길이·너비·높이, 총중량 / 원동기·동력전달장치 / 차축(주행장치) / 조향장치 / 제동장치</li>
+      <li>연료장치(고전원전기장치 포함) / 차체·차대 / 연결장치·견인장치 / 승차장치·물품적재장치</li>
+      <li>소음방지장치 / 배기가스발산방지장치 / 전조등·번호등·후미등·제동등·차폭등·후퇴등 및 그 밖의 등화장치</li>
+      <li>내압용기 및 부속장치, 자율주행시스템 등 국토교통부장관이 정하는 장치</li>
+    </ul>
+    <p>모든 변경이 승인 대상은 아닙니다. 범퍼 외관, 인증받은 튜닝부품, 「자동차 튜닝에 관한 규정」 별표 1의 <b>경미한 구조·장치</b>(자기인증을 받은 등화장치로 교체, LED 번호등 등)는 승인 없이 할 수 있습니다. 다만 인증받은 전조등 튜닝용 LED 광원처럼 별도 인증·확인을 받은 부품만 해당하고, <b>인증 없는 LED·HID 전구로의 임의 교체</b>는 경미한 튜닝 목록에 없습니다.</p>
+    <div class="warn"><b>현장 메모</b>
+    적재함 연장·높이 변경, 판스프링 추가, 차축·겸인장치 개조처럼 <b>총중량·축하중·외형 치수</b>에 영향을 주는 작업은 튜닝 승인과 제원 변경 대상입니다. 승인 없이 개조하면 형사처벌·원상복구·임시검사 대상이고, 제원과 실차가 다르면 보험·과적 단속에서도 불리합니다.</div>
+
+    <h2>5. 적재불량·낙하물 방지 — 도로교통법</h2>
+    <p>도로교통법 제39조는 적재 제한(제1항)과 화물 추락 방지(제4항)를 함께 둡니다. 여기는 운전자에게 <b>범칙금 + 벌점</b>이 붙고, 카메라 단속으로 운전자가 특정되지 않으면 차주에게 과태료가 갑니다.</p>
+    <h3>5-1. 적재 기준(시행령 제22조)</h3>
+    <div class="tbwrap"><table class="tb">
+      <thead><tr><th>항목</th><th>기준</th></tr></thead>
+      <tbody>
+        <tr><td>적재중량</td><td>구조·성능에 따르는 적재중량의 110% 이내</td></tr>
+        <tr><td>길이</td><td>자동차 길이에 그 길이의 10분의 1을 더한 길이</td></tr>
+        <tr><td>너비</td><td>후사경으로 후방을 확인할 수 있는 범위</td></tr>
+        <tr><td>높이</td><td>지상 4m (도로관리청 고시 도로 4.2m)</td></tr>
+      </tbody>
+    </table></div>
+    <h3>5-2. 범칙금·벌점 (시행령 별표 8 제33호, 시행규칙 별표 28)</h3>
+    <div class="tbwrap"><table class="tb">
+      <thead><tr><th>차종 구분</th><th>범칙금</th><th>벌점</th></tr></thead>
+      <tbody>
+        <tr><td>승합자동차등 — 승합차, <b>4톤 초과 화물차</b>, 특수차, 건설기계</td><td>5만원</td><td>15점</td></tr>
+        <tr><td>승용자동차등 — 승용차, <b>4톤 이하 화물차</b></td><td>4만원</td><td>15점</td></tr>
+        <tr><td>이륜자동차등</td><td>3만원</td><td>15점</td></tr>
+        <tr><td>자전거등·손수레등</td><td>2만원</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li>위 표는 적재 제한 위반(제39조제1항), 적재물 추락 방지 위반(제39조제4항), 영유아·동물을 안고 운전하거나 운전석 주위에 물건을 싣는 행위(제39조제5항)에 함께 적용됩니다.</li>
+      <li><b>무인단속 등 운전자 미특정 시 차주 과태료</b>(별표 6): 승합자동차등 6만원, 승용자동차등 5만원, 이륜자동차등 4만원 — 벌점은 없습니다.</li>
+      <li>범칙금은 통고받은 날부터 10일 안에 내고, 넘기면 다음 날부터 20일 안에 20%를 더한 금액을 냅니다(제164조).</li>
+    </ul>
+
+    <h3>5-3. 사업용 화물차의 추가 의무 — 적재화물 이탈방지 기준</h3>
+    <p>화물자동차 운수사업법 제11조제20항은 운송사업자에게 적재된 화물이 떨어지지 않도록 <b>시행규칙 별표 1의3</b>의 기준·방법대로 덮개·포장·고정장치를 갖추게 합니다.</p>
+    <ul>
+      <li><b>덮개·포장</b> — 급정지·급출발·회전·외부 충격에 화물이 떨어지거나 날리지 않도록 덮개·포장, 고임목·체인·벨트·로프로 충분히 고정.</li>
+      <li><b>무게중심</b> — 적재부 중심에 가깝게, 한쪽으로 치우치지 않게 적재.</li>
+      <li><b>원형단면 화물·개방형 적재함</b> — 화물 지름의 10분의 1 이상 고임목·받침목 사용.</li>
+      <li><b>컨테이너</b> — 적재부 잠금장치 위치에 컨테이너 하단 <b>각 모서리 4곳 모두</b>를 잠금장치로 고정. 2개 이상이거나 40피트 초과 컨테이너는 고정이 곤란한 경우 잠금장치를 따로 설치.</li>
+      <li><b>건설기계·자동차·코일·강관·대형 평면 화물</b> — 화물 종류별 세부 고정 기준(고정점 수, 레버블록·체인 각도 등)이 따로 있습니다.</li>
+    </ul>
+    <p>이 기준을 위반하면 운송사업자에게 <b>500만원 이하 과태료</b>(화물자동차 운수사업법 제70조제2항제5호)와 별도의 행정처분이 갈 수 있습니다. 또 화물을 떨어뜨려 사람을 다치게 하면 <b>교통사고처리 특례법 제3조제2항 단서 제12호</b>(제39조제4항 위반, 12대 중과실)에 해당해 종합보험·합의와 관계없이 기소될 수 있고, 형은 5년 이하 금고 또는 2천만원 이하 벌금입니다(제3조제1항).</p>
+
+    <h2>6. 지정차로 — 고속도로·일반도로</h2>
+    <p>지정차로는 톤수가 아니라 <b>차종</b>으로 가릅니다. 1톤 트럭도 화물자동차여서 오른쪽 차로입니다(도로교통법 제14조·제60조, 시행규칙 별표 9).</p>
+    <div class="tbwrap"><table class="tb">
+      <thead><tr><th>도로</th><th>화물차 통행 차로</th><th>앞지르기</th></tr></thead>
+      <tbody>
+        <tr><td>고속도로 편도 2차로</td><td>2차로</td><td>1차로</td></tr>
+        <tr><td>고속도로 편도 3차로</td><td>3차로</td><td>2차로</td></tr>
+        <tr><td>고속도로 편도 4차로</td><td>3·4차로</td><td>2차로</td></tr>
+        <tr><td>고속도로 편도 5차로</td><td>4·5차로</td><td>2·3차로 중 바로 옆</td></tr>
+        <tr><td>일반도로 편도 2차로</td><td>2차로(오른쪽 차로)</td><td>—</td></tr>
+        <tr><td>일반도로 편도 4차로</td><td>3·4차로(오른쪽 차로)</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <p>고속도로는 1차로를 빼고 남은 차로를 반으로 나눠 1차로 쪽을 왼쪽 차로, 나머지를 오른쪽 차로로 봅니다(홀수면 가운데 차로는 오른쪽). 일반도로는 1차로를 떼지 않고 전체를 반으로 나눕니다.</p>
+    <ul>
+      <li><b>예외</b> — 모든 차는 지정 차로보다 오른쪽 차로로 통행할 수 있고, 앞지를 때는 지정 차로의 바로 옆 왼쪽 차로를 쓸 수 있습니다. 진출입 구간, 차량이 몰려 부득이하게 시속 80km 미만으로 갈 수밖에 없는 경우의 고속도로 1차로 통행도 허용됩니다.</li>
+      <li><b>고속도로 지정차로 위반</b> — 범칙금 5만원(승합자동차등 = 4톤 초과 화물차 포함), 4만원(승용자동차등 = 4톤 이하 화물차 포함), 벌점 10점 (별표 8 제39호).</li>
+      <li><b>일반도로 지정차로 위반</b> — 범칙금 3만원(승합·승용 모두), 이륜 2만원, 벌점 10점 (별표 8 제45호).</li>
+      <li>카메라로 단속돼 차주에게 과태료가 가는 경우에는 벌점이 없고 금액이 다릅니다.</li>
+    </ul>
+
+    <h2>7. 휴게시간·운행기록장치 — 사업용</h2>
+    <h3>7-1. 휴게시간 (화물자동차 운수사업법 시행규칙 제21조제23호·제22조제6호)</h3>
+    <div class="tbwrap"><table class="tb">
+      <thead><tr><th>구분</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td>기본</td><td>휴게시간 없이 <b>2시간 연속운전</b> 후 <b>15분 이상</b> 휴게</td></tr>
+        <tr><td>예외</td><td>다른 차의 사고·고장 대체, 천재지변, 교통사고·고장·정체 등 부득이한 경우 <b>1시간까지 연장운행</b>하고 운행 후 <b>30분 이상</b> 휴게</td></tr>
+        <tr><td>사업자 제재</td><td>사업 전부정지 1차 10일·2차 20일·3차 30일 (시행규칙 별표 2 제23호)</td></tr>
+        <tr><td>과징금</td><td>일반 180만원 · 개인 60만원 · 운송가맹 180만원 (시행규칙 별표 3 제11호)</td></tr>
+      </tbody>
+    </table></div>
+    <h3>7-2. 운행기록장치(DTG) (교통안전법 제55조)</h3>
+    <p>화물자동차 운송사업자·운송가맹사업자는 사업용 화물차에 전자식 운행기록장치를 달아야 합니다. 최대적재량 1톤 이하 사업용 화물차와 구난형·특수용도형 특수차 등은 면제입니다.</p>
+    <div class="tbwrap"><table class="tb">
+      <thead><tr><th>위반</th><th>1차</th><th>2차</th><th>3차 이상</th></tr></thead>
+      <tbody>
+        <tr><td>운행기록장치 미장착</td><td>50만원</td><td>100만원</td><td>150만원</td></tr>
+        <tr><td>운행기록 보관·제출 위반(6개월 보관, 요청 시 제출)</td><td>50만원</td><td>100만원</td><td>150만원</td></tr>
+        <tr><td>운행기록 임의 조작</td><td colspan="3">100만원(차수 구분 없음)</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><b>정기 제출 대상</b> — 최대적재량 25톤 이상 화물차, 총중량 10톤 이상 견인형 대형 특수차(트랙터). 이 차량들은 월별 운행기록을 다음 달 말일까지 제출합니다(시행령 제45조제3·4항, 시행규칙 제30조제3항).</li>
+      <li>장치가 달려 있어도 <b>정상 작동하지 않는 상태로 운행</b>하게 하면 화물자동차 운수사업법 위반으로 위반차량 운행정지 20일(1차)·30일(2차 이상)과 과징금이 따로 부과됩니다(시행규칙 제21조제16호).</li>
+    </ul>
+
+    <h2>8. 출발 전 30초 체크리스트</h2>
+    <ul class="chk">
+      <li>축하중 10톤 · 총중량 40톤 · 높이 4m(고시 도로 4.2m) — 계근·적재 위치 확인</li>
+      <li>컨테이너 하단 4모서리 트위스트락 모두 잠김, 덮개·체인·벨트 고정</li>
+      <li>원형·개방형 화물 고임목(지름의 1/10 이상) 장착</li>
+      <li>번호판·등화 청결, 등색 이상 없음, 번호등·미등·제동등 전수 점등</li>
+      <li>튜닝 승인·검사 완료 차량인지(적재함·차축·등화 변경 이력) 확인</li>
+      <li>고속도로에서는 오른쪽 차로(편도 3차로 = 3차로, 4차로 = 3·4차로)</li>
+      <li>사업용 — 휴게시간 기록, DTG 정상 작동·제출, 가변축 정기점검 적용 시기 확인</li>
+      <li>정기검사 만료일 전 90일~후 31일 안에 검사 예약, 가변축 차량은 2026.12.3 신설 정기점검 확인</li>
+    </ul>
+
+    <h2>9. 자주 묻는 질문</h2>
+    <h3>Q. 과적은 총중량만 보나요?</h3>
+    <p>A. 축하중 10톤과 총중량 40톤을 각각 봅니다. 총중량이 40톤 안이어도 한 축이 10톤을 넘으면 축하중 위반이고, 축하중·총중량 위반은 과태료 횟수를 합쳐 계산합니다.</p>
+    <h3>Q. 정기검사는 얼마나 늦으면 60만원이 되나요?</h3>
+    <p>A. 지연기간 115일 이상이면 60만원입니다. 30일 초과 114일 이내는 4만원에 31일째부터 3일을 초과할 때마다 2만원이 붙어, 114일이면 60만원이 됩니다. 검사기간(만료일 전 90일~후 31일)이 지난 다음 날부터 셉니다.</p>
+    <h3>Q. 1톤 트럭도 지정차로를 지켜야 하나요?</h3>
+    <p>A. 지킵니다. 지정차로는 톤수가 아니라 차종 기준이어서 1톤 트럭도 화물자동차로 오른쪽 차로입니다. 고속도로 편도 3차로면 3차로, 4차로면 3·4차로로 다니고 앞지를 때만 바로 왼쪽 차로를 씁니다.</p>
+    <h3>Q. 등화를 LED로 바꾸면 불법인가요?</h3>
+    <p>A. 자기인증을 받은 등화장치(순정 호환품)나 인증받은 전조등 튜닝용 LED 광원은 승인 없이 교체할 수 있습니다. 인증 없는 LED·HID 전구로 바꾸면 안전기준 위반(과태료 3만원) 또는 승인 없는 튜닝에 해당해 검사 부적합·원상복구 대상이 될 수 있습니다.</p>
+    <h3>Q. 번호판이 흙먼지로 안 보이면 어떻게 되나요?</h3>
+    <p>A. 알아보기 곤란한 번호판은 즉시 닦고, 훼손·탈락이면 부착을 다시 신청해야 합니다(미신청 10만원). 가린 상태로 운행하면 과태료 50·150·250만원이고, 고의로 가리면 형사처벌 대상입니다.</p>
+    <h3>Q. 사업용 화물차 휴게시간은?</h3>
+    <p>A. 휴게시간 없이 2시간 연속운전했으면 15분 이상 쉬어야 합니다. 위반 시 사업자에게 사업정지 10~30일 또는 과징금(일반 180만원·개인 60만원·가맹 180만원)이 부과됩니다.</p>
+
+    <div class="rel">
+      <h2>관련 가이드</h2>
+      <ul>
+        <li><a href="/guide/periodic-inspection-prep.html">트레일러·샤시 자동차 정기검사 단골 불합격(제동편차·등화·타이어) 사전 점검표<span>검사·점검 · GUIDE 09</span></a></li>
+        <li><a href="/guide/7pin-15pin-lighting.html">트레일러 7핀(ISO 1185)·15핀(ISO 12098) 등화류 접지 불량 및 24V 테스트램프 점검<span>7핀·15핀 등화 · GUIDE 03</span></a></li>
+        <li><a href="/guide/twistlock-kingpin-check.html">컨테이너 트위스트락·킹핀·랜딩기어 출차 전 5분 안전 점검 기준<span>트위스트락·킹핀 · GUIDE 11</span></a></li>
+        <li><a href="/guide/brake-lining-chamber.html">브레이크 라이닝 마모 한계선·슬랙 어저스터·스프링 챔버 점검과 석방 볼트 주의<span>라이닝·챔버 · GUIDE 08</span></a></li>
+      </ul>
+    </div>
+    <p class="disclaimer">2026.12 기준 일반 안내이며 실제 부과액은 위반 횟수·차종·단속 기관 및 최신 개정 법령에 따라 다를 수 있습니다. 본문의 금액·기준은 국가법령정보센터(law.go.kr)의 도로법 시행령 별표 7, 자동차관리법·시행령 별표 2, 도로교통법 시행령 별표 8·별표 6, 화물자동차 운수사업법 시행규칙, 교통안전법 시행령 별표 9와 국토교통부·한국교통안전공단 안내를 대조해 정리한 참고 자료입니다. 실제 처분은 관할 행정청·경찰의 판단과 개정 법령을 확인하십시오.</p>
+    <aside class="booknudge" aria-label="샤시랩 책 안내">
+      <p class="bn-k">이 내용을 책 한 권으로 정리했습니다</p>
+      <p class="bn-d">현장에서 펴놓고 보는 종이책(15,000원)과 결제 후 바로 내려받는 PDF 전자책(67쪽, 19,000원)이 있습니다.</p>
+      <p class="bn-l"><a href="https://bookk.co.kr/bookStore/6b11351570f831da4b166dd2" target="_blank" rel="noopener noreferrer">📘 종이책 · 부크크</a><a href="https://kmong.com/gig/889312" target="_blank" rel="noopener noreferrer">📗 전자책 · 크몽</a></p>
+    </aside>
+  </article>
+  <div class="cta"><a href="/">샤시랩 자가진단 앱 열기 <b>→</b></a></div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <ul class="fnav">
+      <li><a href="/">홈</a></li>
+      <li><a href="/guide/">기술 가이드</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/contact.html">문의</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+    </ul>
+    <p>샤시랩(Chassis Lab) — 트레일러·컨테이너 샤시 정비 필드 노트. 게시한 수치와 주기는 현장 참고치이며, 차량 제조사·부품사 매뉴얼이 우선합니다.</p>
+    <p>© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('cl.theme');
+    if(s==='light'||s==='dark') document.documentElement.setAttribute('data-theme',s);
+  }catch(e){}
+  var b=document.getElementById('themeBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur==='dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{ localStorage.setItem('cl.theme',next); }catch(e){}
+  });
+})();
+</script>
+<script id="clGaOutbound">
+/* GA4 구매 전환 — 책·제휴 링크 클릭만 집계합니다. 링크 이동은 그대로입니다. */
+(function(){
+  var MAP = [["bookk.co.kr","bookk_click"],["kmong.com","kmong_click"],["link.coupang.com","coupang_click"]];
+  document.addEventListener("click", function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if(!a) return;
+    var href = a.getAttribute("href") || "";
+    for(var i=0;i<MAP.length;i++){
+      if(href.indexOf(MAP[i][0]) === -1) continue;
+      try{
+        if (typeof gtag !== "function") return;
+        gtag("event", MAP[i][1], {
+          link_domain: MAP[i][0],
+          link_url: href,
+          link_text: (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80),
+          page_path: location.pathname,
+          transport_type: "beacon"
+        });
+      }catch(e){}
+      return;
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>
