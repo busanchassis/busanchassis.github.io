@@ -132,7 +132,7 @@ ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size
   .tech-meta dt{padding-bottom:0;border-bottom:0;background:none}
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "에어 누기 찾는 순서", "description": "누기는 귀로 찾기보다 비눗물로 찾는 것이 빠릅니다. 8bar까지 채우고 시동을 끈 뒤 10분을 세워 두고 봅니다.", "inLanguage": "ko", "mainEntityOfPage": "https://chassislab.kr/code/prs-03.html", "author": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "publisher": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "dateModified": "2026-12-21"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://chassislab.kr/"}, {"@type": "ListItem", "position": 2, "name": "고장코드 목록", "item": "https://chassislab.kr/code/"}, {"@type": "ListItem", "position": 3, "name": "압력·에어", "item": "https://chassislab.kr/code/#prs"}, {"@type": "ListItem", "position": 4, "name": "에어 누기 찾는 순서", "item": "https://chassislab.kr/code/prs-03.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "에어 누기 찾는 순서", "description": "누기는 귀로 찾기보다 비눗물로 찾는 것이 빠릅니다. 8bar까지 채우고 시동을 끈 뒤 10분을 세워 두고 봅니다.", "inLanguage": "ko", "mainEntityOfPage": "https://chassislab.kr/code/prs-03.html", "author": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "publisher": {"@type": "Organization", "name": "샤시랩 (Chassis Lab)", "url": "https://chassislab.kr/"}, "dateModified": "2026-12-25"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://chassislab.kr/"}, {"@type": "ListItem", "position": 2, "name": "고장코드 목록", "item": "https://chassislab.kr/code/"}, {"@type": "ListItem", "position": 3, "name": "압력·에어", "item": "https://chassislab.kr/code/#prs"}, {"@type": "ListItem", "position": 4, "name": "에어 누기 찾는 순서", "item": "https://chassislab.kr/code/prs-03.html"}]}]}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -140,10 +140,10 @@ ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "10분에 0.2bar 이하가 정상 기준인가요?",
+      "name": "10분에 0.20bar 이하가 정상 기준인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "네. 8bar 근처로 채우고 시동을 끈 뒤 10분에 0.2bar 이하(분당 0.02bar 이하)면 PASS입니다. 0.2~1.0bar는 WARNING으로 비눗물로 위치를 확인하고, 1.0bar 이상은 큰 누기로 운행 전에 잡습니다."
+        "text": "네. 8bar 근처로 채우고 시동을 끈 뒤 10분에 0.20bar 이하(분당 0.020bar/min 이하)면 '참고 기준 이내'입니다. 0.20bar 초과 ~ 1.00bar 미만은 '미세 누기 의심'으로 비눗물로 위치를 확인하고, 1.00bar 이상은 '큰 누기 의심'(운행 전 점검)입니다. 제조사·법규 공식 기준이 아닌 현장 참고값입니다. 차종·제동장치 매뉴얼(WABCO/Knorr 등)과 반드시 대조하십시오."
       }
     },
     {
@@ -207,11 +207,12 @@ ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size
 
     <h2>점검 순서</h2>
     <ol class="steps">
-      <li>8bar 채우고 시동 OFF, 10분 후 게이지 확인 (10분 0.2bar 이하 PASS · 0.2~1.0bar WARNING · 1.0bar 이상 큰 누기).</li>
+      <li>8bar 채우고 시동 OFF, 10분 후 게이지 확인 (10분 강하 0.20bar 이하 참고 기준 이내 · 0.20bar 초과 ~ 1.00bar 미만 미세 누기 의심 · 1.00bar 이상 큰 누기 의심(운행 전 점검)).</li>
       <li>비눗물을 배기구·조인트·커플링에 뿌리기.</li>
       <li>거품이 부푸는 자리가 그 지점.</li>
       <li>조인트는 재조립, 배기구는 밸브 교환.</li>
     </ol>
+    <p><b>제조사·법규 공식 기준이 아닌 현장 참고값입니다. 차종·제동장치 매뉴얼(WABCO/Knorr 등)과 반드시 대조하십시오.</b></p>
 
     <div class="box judge">
       <strong>운행 판단</strong>
@@ -226,7 +227,7 @@ ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size
     <h2>현장 흐름 — 증상 재현과 측정</h2>
     <ol class="steps">
       <li><b>증상을 적는다.</b> 주차 다음날 아침 압이 낮은지, 주행 중 압이 잘 안 차는지, 컴프레서가 자주·계속 도는지, 배기구에서 "쉬~" 소리가 나는지 구분한다.</li>
-      <li><b>8bar 근처까지 채우고 시동을 끈다.</b> 게이지 눈금을 적고 10분을 세운 뒤 다시 읽는다. 10분 0.2bar 이하 PASS · 0.2~1.0bar WARNING · 1.0bar 이상 FAIL.</li>
+      <li><b>8bar 근처까지 채우고 시동을 끈다.</b> 게이지 눈금을 적고 10분을 세운 뒤 다시 읽는다. 10분 강하 0.20bar 이하 참고 기준 이내 · 0.20bar 초과 ~ 1.00bar 미만 미세 누기 의심 · 1.00bar 이상 큰 누기 의심(운행 전 점검).</li>
       <li><b>주차 브레이크 건 상태와 푼 상태로 나눠 잰다.</b> 두 값의 차이로 챔버·릴레이밸브 쪽 누기인지 라인 쪽 누기인지 가른다. 게이지가 0.01bar까지 안 읽히면 30분 재서 10분 환산으로 본다.</li>
       <li><b>비눗물로 구역을 좁힌다.</b> 글래드핸드 커플링 → 라인·호스 → 릴레이밸브·모듈레이터 배기구 → 에어백·높이 밸브 → 탱크·드레인 순서로 뿌리고, 거품이 부푸는 자리를 표시한다.</li>
       <li><b>공급 압력과 컴프레서를 확인한다.</b> 공급 압력은 6.5~8.5bar가 기준이고 8bar 이상에서 제동 성능이 확보된다. 누기가 없는데 컴프레서가 계속 돌면 거버너·리턴 라인·에어드라이어를 본다.</li>
@@ -237,8 +238,8 @@ ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size
     <ul>
       <li><b>귀로만 누기를 찾는다</b> — 들리지 않는 미세 누기가 대부분이다. 비눗물로 거품이 서는 자리를 보는 편이 빠르다.</li>
       <li><b>시동을 켠 채 게이지를 본다</b> — 컴프레서가 보충하면서 누기를 가린다. 시동을 끄고 10분을 센다.</li>
-      <li><b>2~3분 만에 괜찮다고 판정한다</b> — 10분 기준(0.2bar 이하)을 채워야 한다. 1시간에 2bar(분당 0.033bar) 이상 떨어지면 운행 전에 잡는다.</li>
-      <li><b>0.2~1.0bar 미세 누기를 정상으로 넘긴다</b> — WARNING 구간이다. 비눗물로 위치를 확인한다.</li>
+      <li><b>2~3분 만에 괜찮다고 판정한다</b> — 10분 기준(0.20bar 이하)을 채워야 한다. 1시간에 2bar(분당 0.033bar) 이상 떨어지면 운행 전에 잡는다.</li>
+      <li><b>0.20bar 초과 ~ 1.00bar 미만 미세 누기를 정상으로 넘긴다</b> — 미세 누기 의심 구간이다. 비눗물로 위치를 확인한다.</li>
       <li><b>8bar가 실린 상태에서 조인트를 손으로 조인다</b> — 압을 뺀 뒤 조립한다. 압이 걸린 조인트는 풀거나 조이지 않는다.</li>
       <li><b>커플링 패킹 없이 테이프를 감는다</b> — 테이프가 공기 통로를 막아 제동이 늦어질 수 있다. 패킹이 경화·갈라졌으면 교체한다.</li>
       <li><b>겨울철 브레이크가 안 풀리는 증상을 누기로 본다</b> — 패킹·배기구 결빙일 수 있다. 따뜻한 물수건으로 녹이는 순서를 먼저 본다.</li>
@@ -255,7 +256,7 @@ ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size
     </ul>
 
     <h2>자주 묻는 질문</h2>
-    <p><b>Q. 10분에 0.2bar 이하가 정상 기준인가요?</b><br>A. 네. 8bar 근처로 채우고 시동을 끈 뒤 10분에 0.2bar 이하(분당 0.02bar 이하)면 PASS입니다. 0.2~1.0bar는 WARNING으로 비눗물로 위치를 확인하고, 1.0bar 이상은 큰 누기로 운행 전에 잡습니다.</p>
+    <p><b>Q. 10분에 0.20bar 이하가 정상 기준인가요?</b><br>A. 네. 8bar 근처로 채우고 시동을 끈 뒤 10분에 0.20bar 이하(분당 0.020bar/min 이하)면 '참고 기준 이내'입니다. 0.20bar 초과 ~ 1.00bar 미만은 '미세 누기 의심'으로 비눗물로 위치를 확인하고, 1.00bar 이상은 '큰 누기 의심'(운행 전 점검)입니다. 제조사·법규 공식 기준이 아닌 현장 참고값입니다. 차종·제동장치 매뉴얼(WABCO/Knorr 등)과 반드시 대조하십시오.</p>
     <p><b>Q. 배기구에서 "쉬~" 소리가 계속 납니다.</b><br>A. 브레이크를 놓은 상태에서 배기구에 계속 소리가 나거나 거품이 서면 릴레이밸브 내부 시트·다이어프램 마모입니다. 공기를 뺀 뒤 이물·얼음을 제거해 다시 시험하고, 그래도 새면 교체 판단입니다. 잔류 압력이 동반되면 드럼이 과열되고 라이닝이 탑니다.</p>
     <p><b>Q. 비눗물로도 못 찾는데 압력이 계속 떨어집니다.</b><br>A. 밸브 내부, 탱크 체크밸브, 컴프레서 리턴 라인 같은 내부 누기일 수 있습니다. 10분·30분 눈금, 주차 브레이크 건 상태와 푼 상태의 차이, 컴프레서 작동 여부를 적어 정비소에 넘기면 진단 시간이 줄어듭니다. 구역별 순서는 <a href="/guide/air-leak-check.html">에어 누기 5분 구역 진단</a>에 정리했습니다.</p>
 
@@ -277,7 +278,7 @@ ul.parts code{background:var(--code);padding:2px 6px;border-radius:5px;font-size
         <li><a href="/code/prs-08.html">에어가 안 찬다 / 천천히 찬다 — 커플링과 압력보호밸브<span>에어 미충전</span></a></li>
       </ul>
     </div>
-    <p class="disclaimer">이 페이지의 수치와 판정 기준은 현장 참고치입니다. 차종·축 형번·부품 세대에 따라 값이 다르므로 작업 전 차량 명판과 제조사·부품사 매뉴얼을 확인하십시오. 제동·에어 계통의 분해와 교체는 장비와 안전 규정이 갖춰진 곳에서 진행해야 합니다.</p>
+    <p class="disclaimer">이 페이지의 수치와 판정 기준은 현장 참고치입니다. 제조사·법규 공식 기준이 아닌 현장 참고값입니다. 차종·제동장치 매뉴얼(WABCO/Knorr 등)과 반드시 대조하십시오. 차종·축 형번·부품 세대에 따라 값이 다르므로 작업 전 차량 명판과 제조사·부품사 매뉴얼을 확인하십시오. 제동·에어 계통의 분해와 교체는 장비와 안전 규정이 갖춰진 곳에서 진행해야 합니다.</p>
   </article>
   <div class="cta"><a href="/">샤시랩 자가진단 앱 열기 <b>→</b></a></div>
 </main>
