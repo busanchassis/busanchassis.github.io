@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T08:29:28+09:00",
+  "generated_at": "2026-12-28T08:24:51+09:00",
   "new_count": 0,
   "item_count": 0,
   "sources": [
@@ -9,7 +9,7 @@
       "url": "https://www.car.go.kr/ri/stat/list.do",
       "status": "ok",
       "detail": "",
-      "total": 4601,
+      "total": 4602,
       "scanned": 63,
       "matched": 17
     },
