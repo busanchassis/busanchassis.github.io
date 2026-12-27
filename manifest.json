@@ -13,6 +13,20 @@
   "background_color": "#0F172A",
   "theme_color": "#0F172A",
   "categories": ["automotive", "education", "productivity"],
+  "shortcuts": [
+    {
+      "name": "📍 내 트레일러 위치·정비 기록",
+      "short_name": "위치 기록",
+      "url": "/pin.html",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
   "icons": [
     {
       "src": "assets/icon-192.png",

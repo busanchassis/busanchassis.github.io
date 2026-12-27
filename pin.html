@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내 트레일러 위치·정비 기록 — 위치 저장·지도 링크·문자 복사 | 샤시랩</title>
+<meta name="description" content="야적장에 세워 둔 트레일러 위치를 큰 버튼 한 번으로 저장하고 네이버지도·카카오맵 링크와 문자용 문단으로 바로 복사하는 샤시랩 현장 도구. 위치 정보는 서버로 전송되지 않고 내 휴대폰에만 저장됩니다.">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://chassislab.kr/pin.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="샤시랩">
+<meta property="og:title" content="📍 내 트레일러 위치·정비 기록 | 샤시랩">
+<meta property="og:description" content="현재 위치를 큰 버튼 한 번으로 저장하고 지도 링크·문자용 문단으로 바로 복사. 위치 정보는 서버로 전송되지 않고 내 휴대폰에만 저장됩니다.">
+<meta property="og:url" content="https://chassislab.kr/pin.html">
+<meta property="og:image" content="https://chassislab.kr/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F172A'/%3E%3Cpath d='M14 24h36M14 40h36M22 40v6M42 40v6M22 24v-6M42 24v-6' stroke='%237FB2E5' stroke-width='4'/%3E%3Ccircle cx='25' cy='48' r='4' fill='%23F2B24A'/%3E%3Ccircle cx='39' cy='48' r='4' fill='%23F2B24A'/%3E%3C/svg%3E">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BP99NBV4GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BP99NBV4GL');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "샤시랩 내 트레일러 위치·정비 기록",
+  "alternateName": "Chassis Lab Trailer Location Pin",
+  "url": "https://chassislab.kr/pin.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "description": "야적장 트레일러 위치를 큰 버튼 한 번으로 저장하고 네이버지도·카카오맵 링크와 문자용 문단으로 복사하는 현장 도구. 모든 기록은 브라우저 localStorage에만 저장되며 서버로 전송되지 않습니다.",
+  "featureList": [
+    "현재 위치(위도·경도·정확도·시각) 원터치 저장",
+    "네이버지도·카카오맵 좌표 링크",
+    "차량번호·시각·태그·메모·좌표·지도 링크 문자용 복사",
+    "최근 50건 보관, 개별 삭제·전체 삭제, CSV·텍스트 백업",
+    "위치 정보 서버 전송 없음(로컬 저장 전용)"
+  ],
+  "publisher": { "@type": "Organization", "name": "샤시랩", "url": "https://chassislab.kr/" }
+}
+</script>
+<script>
+(function(){
+  try{
+    var s=localStorage.getItem('cl.theme');
+    if(s==='light') document.documentElement.setAttribute('data-theme','light');
+  }catch(e){}
+})();
+</script>
+<style>
+:root{
+  --bg:#0B1220; --panel:#111B2E; --card:#15223A; --code:#0E1829;
+  --fg:#EAF1FB; --mut:#9FB0C8; --bd:#2D3E5A; --line:#22314A;
+  --navy:#0F172A; --steel:#7FB2E5; --steelbg:#132235;
+  --amber:#FBBF24; --amber-txt:#FCD34D; --amberbg:#2B2410;
+  --err:#FCA5A5; --errbg:#3A1D1D; --errbd:#7F3030;
+  --shadow:0 1px 2px rgba(0,0,0,.35), 0 10px 26px rgba(0,0,0,.28);
+}
+html[data-theme="light"]{
+  --bg:#F4F7FB; --panel:#FFFFFF; --card:#FFFFFF; --code:#EEF3F9;
+  --fg:#0F172A; --mut:#52627A; --bd:#D6DEE9; --line:#E4EAF2;
+  --navy:#0F172A; --steel:#2E6CA4; --steelbg:#EAF2FA;
+  --amber:#F59E0B; --amber-txt:#A96A11; --amberbg:#FFF6E5;
+  --err:#9B1C1C; --errbg:#FEF2F2; --errbd:#FCA5A5;
+  --shadow:0 1px 2px rgba(15,23,42,.05), 0 8px 24px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.7;font-size:16px;word-break:keep-all;overflow-wrap:break-word;
+}
+a{color:var(--steel)}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08)}
+.top-in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.2px}
+.brand .mark{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(145deg,#25344E,#111A2B);border:1px solid rgba(127,178,229,.45);color:#7FB2E5;font-size:12px;font-weight:800}
+.brand .bt{font-size:16px}
+.nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:flex-end}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:#B9C7DB;text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 9px;border-radius:7px;white-space:nowrap}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav a[aria-current="page"]{color:#0F172A;background:#FBBF24}
+.tbtn{flex:0 0 auto;width:32px;height:32px;margin-left:2px;border-radius:8px;border:1px solid rgba(255,255,255,.25);
+  background:transparent;color:#DCE7F5;font-size:15px;line-height:1;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 50px}
+.crumb{font-size:12.5px;color:var(--mut);margin:0 0 12px}
+.crumb a{color:var(--mut);text-decoration:none}
+.crumb a:hover{color:var(--steel)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px 16px 22px;box-shadow:var(--shadow);margin:0 0 14px}
+.kicker{margin:0 0 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);font-weight:800}
+h1{margin:0 0 8px;font-size:23px;line-height:1.38;letter-spacing:-.4px}
+.lead{margin:0;font-size:14.5px;color:var(--mut);line-height:1.65}
+.privacy{margin:12px 0 0;padding:11px 13px;border-radius:11px;background:var(--amberbg);border:1px solid rgba(251,191,36,.42);
+  font-size:13.5px;line-height:1.55;color:var(--fg)}
+.privacy b{color:var(--amber-txt)}
+.sec{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:17px;letter-spacing:-.02em;line-height:1.4}
+.sec .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;
+  background:var(--amber);color:#1B1403;font-size:13px;font-weight:800;flex:0 0 auto}
+.sec .cnt{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--code);border:1px solid var(--line);
+  font-size:12.5px;color:var(--mut);font-weight:700}
+.flabel{display:block;margin:14px 0 6px;font-size:13px;font-weight:800;color:var(--mut);letter-spacing:.01em}
+.flabel:first-of-type{margin-top:0}
+.flabel span{font-weight:600;font-size:11.5px;color:var(--steel);background:var(--steelbg);border:1px solid var(--line);
+  border-radius:999px;padding:1px 7px;margin-left:4px}
+.tin{display:block;width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--bd);
+  background:var(--code);color:var(--fg);font-family:inherit;font-size:17px;font-weight:600;line-height:1.3}
+.tin:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 3px rgba(251,191,36,.22)}
+.tin::placeholder{color:var(--mut);opacity:.7;font-weight:500;font-size:15px}
+.vchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0}
+.vlabel{font-size:12px;color:var(--mut);font-weight:700}
+.vchip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--bd);background:var(--panel);color:var(--fg);
+  font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.vchip:hover{border-color:var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--bd);background:var(--code);
+  color:var(--fg);font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#1B1403}
+.bigbtn{display:block;width:100%;min-height:64px;margin:20px 0 0;border:0;border-radius:16px;
+  background:linear-gradient(180deg,#FCD34D,#F59E0B);color:#1B1403;font-family:inherit;font-size:19px;font-weight:800;line-height:1.2;
+  letter-spacing:-.01em;cursor:pointer;box-shadow:0 5px 0 #B45309,0 12px 26px rgba(245,158,11,.26);touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent}
+.bigbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #B45309}
+.bigbtn[disabled]{opacity:.78;cursor:wait;transform:none}
+.ghostbtn{display:block;width:100%;min-height:48px;margin:12px 0 0;border:1.5px dashed var(--bd);border-radius:12px;
+  background:transparent;color:var(--mut);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.ghostbtn:hover{border-color:var(--amber);color:var(--fg)}
+.ghostbtn[disabled]{opacity:.5;cursor:wait}
+.geoerr{margin:14px 0 0;padding:13px 14px;border-radius:12px;background:var(--errbg);border:1px solid var(--errbd);
+  color:var(--fg);font-size:14px;line-height:1.65}
+.geoerr b{display:block;margin-bottom:4px;color:var(--err);font-size:14.5px}
+.geoerr ul{margin:6px 0;padding-left:20px}
+.geoerr li{margin:4px 0}
+.geoerr p{margin:6px 0 0}
+.sechead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+.sechead .sec{margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.toolbtn{min-height:38px;padding:0 11px;border-radius:10px;border:1.5px solid var(--bd);background:var(--code);color:var(--fg);
+  font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.toolbtn:hover{border-color:var(--amber)}
+.toolbtn.danger{color:var(--err);border-color:var(--errbd)}
+.toolbtn[disabled]{opacity:.4;cursor:default}
+.hint{margin:0 0 4px;font-size:12.5px;color:var(--mut)}
+.reclist{margin-top:4px}
+.empty{margin:14px 0 2px;padding:18px 14px;border:1.5px dashed var(--bd);border-radius:12px;text-align:center;
+  color:var(--mut);font-size:13.5px;line-height:1.6}
+.rec{background:var(--code);border:1.5px solid var(--line);border-radius:14px;padding:13px 13px 8px;margin:10px 0 0}
+.rec.fresh{border-color:var(--amber);box-shadow:0 0 0 3px rgba(251,191,36,.18)}
+.rec-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.rec-veh{font-weight:800;font-size:16px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.rec-time{font-size:12.5px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rec-tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.tagbadge{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--amberbg);border:1px solid rgba(251,191,36,.45);
+  color:var(--amber-txt);font-size:12.5px;font-weight:800}
+.accbadge{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--steelbg);border:1px solid var(--line);
+  color:var(--steel);font-size:12.5px;font-weight:700}
+.rec-memo{margin:8px 0 0;font-size:15px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.rec-coord{margin:5px 0 0;font:600 12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mut)}
+.rec-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:11px 0 0}
+.act{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:6px 8px;border-radius:11px;
+  border:1.5px solid var(--bd);background:var(--panel);color:var(--fg);text-decoration:none;font-family:inherit;
+  font-size:14px;font-weight:800;cursor:pointer;text-align:center;touch-action:manipulation}
+.act:hover{border-color:var(--amber)}
+.act.naver{border-color:rgba(3,199,90,.6)}
+.act.kakao{border-color:rgba(250,220,0,.5)}
+.act.copy{grid-column:1 / -1;background:var(--amberbg);border-color:rgba(251,191,36,.55);color:var(--amber-txt)}
+.act.copy[disabled]{opacity:.85;cursor:default}
+.act.disabled{grid-column:1 / -1;color:var(--mut);background:transparent;border-style:dashed;cursor:default;font-weight:700}
+.rec-foot{display:flex;justify-content:flex-end;margin:2px 0 0}
+.delbtn{border:0;background:transparent;color:var(--mut);font-family:inherit;font-size:12.5px;font-weight:600;
+  padding:8px 4px;cursor:pointer;text-decoration:underline}
+.copybox{margin:12px 0 0;padding:13px 14px;border-radius:12px;background:var(--steelbg);border:1.5px solid var(--steel)}
+.copybox p{margin:0 0 8px;font-size:13.5px;line-height:1.55}
+.copybox textarea{display:block;width:100%;min-height:130px;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);
+  background:var(--code);color:var(--fg);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55;resize:vertical}
+.copybox button{margin:8px 0 0;min-height:42px;padding:0 16px;border-radius:10px;border:1.5px solid var(--bd);
+  background:var(--panel);color:var(--fg);font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.tipbox{margin:0 0 14px;padding:16px 15px 12px;border-radius:16px;border:1.5px solid rgba(127,178,229,.4);background:var(--steelbg)}
+.tipbox h2{margin:0 0 8px;font-size:16px;letter-spacing:-.02em;line-height:1.45}
+.tipbox ul{margin:0;padding-left:20px}
+.tipbox li{margin:6px 0;font-size:14px;line-height:1.6}
+.tipbox p{margin:8px 0 0;font-size:12.8px;color:var(--mut);line-height:1.6}
+.guides .sec{margin-bottom:10px}
+.glinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.glinks a{display:flex;align-items:center;min-height:50px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--bd);
+  background:var(--code);color:var(--fg);text-decoration:none;font-size:13.5px;font-weight:700;line-height:1.4}
+.glinks a:hover{border-color:var(--amber)}
+.disclaimer{margin:0 0 8px;padding:12px 14px;border:1px dashed var(--bd);border-radius:10px;font-size:12.5px;color:var(--mut);line-height:1.65}
+.foot{border-top:1px solid var(--bd);background:var(--card)}
+.foot-in{max-width:760px;margin:0 auto;padding:22px 16px 34px;font-size:12.5px;color:var(--mut)}
+.fnav{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;padding:0;list-style:none}
+.fnav a{color:var(--mut);text-decoration:none;font-weight:600}
+.fnav a:hover{color:var(--steel)}
+.fch{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;padding:0;list-style:none}
+.fch a{display:inline-block;padding:6px 11px;border-radius:8px;border:1px solid var(--bd);background:var(--code);
+  color:var(--fg);text-decoration:none;font-size:12px;font-weight:700}
+.fch a:hover{border-color:var(--amber)}
+.foot p{margin:6px 0}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  max-width:calc(100vw - 24px);width:max-content;display:flex;align-items:center;gap:10px;
+  background:#0F172A;color:#F1F5F9;border:1px solid #3B4C68;border-radius:999px;padding:11px 16px;
+  font-size:14px;font-weight:700;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.38);z-index:60}
+.toast button{border:0;background:transparent;color:#FBBF24;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer;padding:2px 4px;white-space:nowrap}
+@media (max-width:420px){
+  .wrap{padding:14px 10px 44px}
+  .card{padding:18px 13px 20px;border-radius:14px}
+  h1{font-size:21px}
+  .glinks{grid-template-columns:1fr}
+  .top-in{padding:9px 12px;gap:8px}
+  .brand .bt{font-size:15px}
+  .nav a{font-size:12.8px;padding:5px 7px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="mark">샤시</span><span class="bt">샤시랩</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/guide/">기술 가이드</a>
+      <a href="/webtoon.html">웹툰</a>
+      <a href="/pin.html" aria-current="page">위치기록</a>
+      <a href="/about.html">소개</a>
+    </nav>
+    <button class="tbtn" type="button" id="themeBtn" aria-label="라이트·다크 전환" title="라이트·다크 전환">◐</button>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <span>내 트레일러 위치·정비 기록</span></nav>
+
+  <section class="card">
+    <p class="kicker">FIELD PIN · 위치·정비 기록</p>
+    <h1>📍 내 트레일러 위치·정비 기록</h1>
+    <p class="lead">야적장에 세워 둔 트레일러 위치를 큰 버튼 한 번으로 저장하고, 네이버지도·카카오맵 링크와 카톡·배차 문자로 바로 붙여넣을 문단을 복사합니다.</p>
+    <p class="privacy" role="note"><span aria-hidden="true">🔒</span> <b>위치 정보는 서버로 전송되지 않고 내 휴대폰에만 저장됩니다.</b> 기록은 이 브라우저의 저장소(localStorage)에만 남고, 앱 계정·로그인도 필요 없습니다.</p>
+  </section>
+
+  <section class="card" id="saveCard" aria-labelledby="saveTitle">
+    <h2 id="saveTitle" class="sec"><span class="num" aria-hidden="true">1</span>지금 위치 기록하기</h2>
+
+    <label class="flabel" for="vehicle">차량·트레일러 번호 <span>선택</span></label>
+    <input class="tin" id="vehicle" type="text" maxlength="30" placeholder="예: 트레일러 1234" autocomplete="off" autocapitalize="off" enterkeyhint="next">
+    <div class="vchips" id="recentVehicles" hidden></div>
+
+    <p class="flabel" id="tagLabel">증상·상황 태그 <span>선택</span></p>
+    <div class="chips" id="tagChips" role="group" aria-labelledby="tagLabel">
+      <button type="button" class="chip" data-tag="주차·분리" aria-pressed="false">주차·분리</button>
+      <button type="button" class="chip" data-tag="등화류" aria-pressed="false">등화류</button>
+      <button type="button" class="chip" data-tag="에어누기" aria-pressed="false">에어누기</button>
+      <button type="button" class="chip" data-tag="ABS/EBS" aria-pressed="false">ABS/EBS</button>
+      <button type="button" class="chip" data-tag="타이어/하부" aria-pressed="false">타이어/하부</button>
+      <button type="button" class="chip" data-tag="정비완료" aria-pressed="false">정비완료</button>
+      <button type="button" class="chip" data-tag="기타" aria-pressed="false">기타</button>
+    </div>
+
+    <label class="flabel" for="memo">메모 <span>선택</span></label>
+    <input class="tin" id="memo" type="text" maxlength="120" placeholder="예: 3번 야적장 맨 끝 / 7번선 접촉불량" autocomplete="off" enterkeyhint="done">
+
+    <button type="button" id="saveBtn" class="bigbtn">📍 현재 위치 저장</button>
+    <button type="button" id="saveNoGps" class="ghostbtn">위치 없이 메모만 저장</button>
+    <div id="geoHelp" class="geoerr" role="alert" hidden></div>
+    <div id="copyBox" class="copybox" hidden>
+      <p><b>자동 복사가 막혀 있어요.</b> 아래 글을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>
+      <textarea id="copyArea" readonly rows="6" aria-label="복사할 위치 문단"></textarea>
+      <button type="button" id="copyClose">닫기</button>
+    </div>
+  </section>
+
+  <section class="card" id="recentCard" aria-labelledby="recTitle">
+    <div class="sechead">
+      <h2 id="recTitle" class="sec"><span class="num" aria-hidden="true">2</span>최근 기록 <span class="cnt" id="recCount">0</span></h2>
+      <div class="tools">
+        <button type="button" id="exportCsv" class="toolbtn" disabled>⬇ CSV 백업</button>
+        <button type="button" id="exportTxt" class="toolbtn" disabled>⬇ 텍스트 백업</button>
+        <button type="button" id="clearAll" class="toolbtn danger" disabled>전체 삭제</button>
+      </div>
+    </div>
+    <p class="hint">최근 50건까지 이 휴대폰에 보관합니다. 최신 기록이 맨 위에 옵니다.</p>
+    <div id="recList" class="reclist"></div>
+  </section>
+
+  <section class="tipbox" aria-labelledby="pwaTitle">
+    <h2 id="pwaTitle">📱 홈 화면에 추가해 앱처럼 쓰기</h2>
+    <ul>
+      <li><b>안드로이드 크롬</b> — 주소창 오른쪽 <b>⋮</b> 메뉴 → <b>홈 화면에 추가</b> (또는 <b>앱 설치</b>)</li>
+      <li><b>아이폰 사파리</b> — 아래 <b>공유</b> 버튼 → <b>홈 화면에 추가</b></li>
+    </ul>
+    <p>홈 화면 아이콘을 누르면 주소 입력 없이 한 번에 열립니다. 저장해 둔 기록은 그대로 남아요.</p>
+  </section>
+
+  <section class="card guides" aria-labelledby="guideTitle">
+    <h2 id="guideTitle" class="sec">샤시랩 진단 가이드 바로가기</h2>
+    <div class="glinks">
+      <a href="/">🛠️ 샤시랩 자가진단 앱</a>
+      <a href="/guide/symptom-index.html">증상별 진단 인덱스</a>
+      <a href="/guide/7pin-15pin-lighting.html">7핀·15핀 등화류 가이드</a>
+      <a href="/guide/air-leak-check.html">에어 누기 5분 진단</a>
+      <a href="/guide/wabco-tebs-e-codes.html">WABCO TEBS-E 고장코드</a>
+      <a href="/guide/hub-bearing-torque.html">허브 베어링 토크</a>
+    </div>
+  </section>
+
+  <p class="disclaimer">💡 스마트태그·에어태그와 함께 쓰면 야적장 위치 확인이 더 편합니다. 위치 기록은 이 브라우저 저장소에만 남으며, 브라우저 데이터를 지우거나 「전체 삭제」를 누르면 사라집니다. 기기를 바꾸기 전에는 백업을 내보내 두십시오.</p>
+  <noscript><p class="disclaimer">이 페이지는 위치 저장과 문자용 문단 복사를 위해 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 켜고 다시 열어 주세요.</p></noscript>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <ul class="fnav">
+      <li><a href="/">홈</a></li>
+      <li><a href="/guide/">기술 가이드</a></li>
+      <li><a href="/webtoon.html">정비 웹툰</a></li>
+      <li><a href="/pin.html">위치 기록</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/contact.html">문의</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+    </ul>
+    <ul class="fch" aria-label="샤시랩 공식 채널">
+      <li><a href="https://www.youtube.com/@chassislab_kr" target="_blank" rel="noopener noreferrer">▶ 유튜브</a></li>
+      <li><a href="https://t.me/chassislab_kr" target="_blank" rel="noopener noreferrer">💬 텔레그램 질문방</a></li>
+      <li><a href="https://kmong.com/gig/889312" target="_blank" rel="noopener noreferrer">📗 크몽 전자책</a></li>
+      <li><a href="https://blog.naver.com/flea_farm" target="_blank" rel="noopener noreferrer">📝 네이버 블로그</a></li>
+    </ul>
+    <p>샤시랩(Chassis Lab) — 트레일러·컨테이너 샤시 정비 필드 노트. 위치 기록은 사용자의 브라우저에만 저장되며 서버로 전송·보관하지 않습니다.</p>
+    <p>© 2026 샤시랩 (Chassis Lab). All rights reserved.</p>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" id="toastAct" hidden></button></div>
+
+<script>
+(function(){
+  'use strict';
+  var KEY='cl.pin.records.v1', VKEY='cl.pin.lastVehicle.v1', MAX=50;
+  var WEEK=['일','월','화','수','목','금','토'];
+  function $(id){ return document.getElementById(id); }
+  var recList=$('recList'), recCount=$('recCount'), toast=$('toast'), toastMsg=$('toastMsg'), toastAct=$('toastAct');
+  var geoHelp=$('geoHelp'), copyBox=$('copyBox'), copyArea=$('copyArea');
+  var toastTimer=null;
+  var currentTag='';
+  var records=[];
+
+  /* ---------- 테마 ---------- */
+  var tb=$('themeBtn');
+  if(tb) tb.addEventListener('click', function(){
+    var isLight=document.documentElement.getAttribute('data-theme')==='light';
+    var next=isLight ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('cl.theme', next); }catch(e){}
+  });
+
+  /* ---------- 유틸 ---------- */
+  function pad(n){ return (n<10?'0':'')+n; }
+  function fmtTime(ms){
+    var d=new Date(ms);
+    return (d.getMonth()+1)+'/'+d.getDate()+' ('+WEEK[d.getDay()]+') '+pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+  function fmtFull(ms){
+    var d=new Date(ms);
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' ('+WEEK[d.getDay()]+') '+pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+  function fmtFileStamp(ms){
+    var d=new Date(ms);
+    return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'_'+pad(d.getHours())+pad(d.getMinutes());
+  }
+  function el(tag, cls, text){
+    var n=document.createElement(tag);
+    if(cls) n.className=cls;
+    if(text!=null) n.textContent=text;
+    return n;
+  }
+  function hasCoords(r){
+    return !!r && typeof r.lat==='number' && typeof r.lon==='number' && isFinite(r.lat) && isFinite(r.lon);
+  }
+
+  /* ---------- 저장소 (이 기기에만) ---------- */
+  function loadRecords(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(!raw) return [];
+      var arr=JSON.parse(raw);
+      if(!Array.isArray(arr)) return [];
+      return arr.filter(function(r){
+        return r && typeof r==='object' && typeof r.ms==='number' && isFinite(r.ms);
+      }).slice(0, MAX);
+    }catch(e){ return []; }
+  }
+  function saveRecords(arr){
+    try{
+      localStorage.setItem(KEY, JSON.stringify(arr));
+      return true;
+    }catch(e){
+      showToast('이 브라우저에는 저장할 수 없어요. 사생활 보호 모드에서는 저장이 막힐 수 있습니다.', 4200);
+      return false;
+    }
+  }
+  function loadVehicle(){ try{ return localStorage.getItem(VKEY)||''; }catch(e){ return ''; } }
+  function saveVehicle(v){ try{ if(v) localStorage.setItem(VKEY, v); }catch(e){} }
+
+  /* ---------- 지도 링크 ---------- */
+  /* 네이버지도: /p/search/위도,경도 → 좌표 진입점으로 리다이렉트되어 지도 중심·마커 표시 (검증됨) */
+  function naverUrl(r){
+    return 'https://map.naver.com/p/search/'+r.lat.toFixed(6)+','+r.lon.toFixed(6);
+  }
+  /* 카카오맵 공식 지도 바로가기: /link/map/이름,위도,경도 */
+  function kakaoUrl(r){
+    var label=((r.vehicle||'샤시랩')+' 위치').replace(/[,\/]/g,' ');
+    return 'https://map.kakao.com/link/map/'+encodeURIComponent(label)+','+r.lat.toFixed(6)+','+r.lon.toFixed(6);
+  }
+
+  /* ---------- 문자·카톡용 문단 ---------- */
+  function shareText(r){
+    var lines=['[샤시랩 위치] '+fmtFull(r.ms)];
+    if(r.vehicle) lines.push('차량: '+r.vehicle);
+    if(r.tag) lines.push('상황: '+r.tag);
+    if(r.memo) lines.push('메모: '+r.memo);
+    if(hasCoords(r)){
+      var acc=(typeof r.acc==='number' && isFinite(r.acc)) ? ' (정확도 ±'+Math.round(r.acc)+'m)' : '';
+      lines.push('좌표: '+r.lat.toFixed(6)+', '+r.lon.toFixed(6)+acc);
+      lines.push('네이버지도: '+naverUrl(r));
+      lines.push('카카오맵: '+kakaoUrl(r));
+    }else{
+      lines.push('좌표: 없음 (메모만 저장)');
+    }
+    return lines.join('\n');
+  }
+
+  /* ---------- 토스트 ---------- */
+  function hideToast(){ toast.hidden=true; toastAct.hidden=true; toastAct.onclick=null; }
+  function showToast(msg, ms, actLabel, actFn){
+    toastMsg.textContent=msg;
+    if(actLabel && actFn){
+      toastAct.hidden=false;
+      toastAct.textContent=actLabel;
+      toastAct.onclick=function(){ hideToast(); actFn(); };
+    }else{
+      toastAct.hidden=true;
+      toastAct.onclick=null;
+    }
+    toast.hidden=false;
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(hideToast, ms||2800);
+  }
+
+  /* ---------- 클립보드 ---------- */
+  function legacyCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;
+    ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try{ ta.setSelectionRange(0, text.length); }catch(e){}
+    var ok=false;
+    try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text){
+    return new Promise(function(resolve, reject){
+      function fallback(){ legacyCopy(text) ? resolve() : reject(new Error('copy failed')); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(resolve, fallback);
+      }else{
+        fallback();
+      }
+    });
+  }
+  function showCopyFallback(text){
+    copyArea.value=text;
+    copyBox.hidden=false;
+    if(copyBox.scrollIntoView) copyBox.scrollIntoView({behavior:'smooth', block:'center'});
+    setTimeout(function(){ try{ copyArea.focus(); copyArea.select(); }catch(e){} }, 250);
+  }
+  $('copyClose').addEventListener('click', function(){ copyBox.hidden=true; });
+  function copyRecord(r, btn){
+    var text=shareText(r);
+    copyText(text).then(function(){
+      var old=btn.textContent;
+      btn.textContent='✅ 복사됨';
+      btn.disabled=true;
+      setTimeout(function(){ btn.textContent=old; btn.disabled=false; }, 1500);
+      showToast('위치 문단을 복사했어요. 카톡·문자에 붙여넣으세요.');
+    }, function(){
+      showCopyFallback(text);
+    });
+  }
+
+  /* ---------- 기록 카드 ---------- */
+  function recCard(r, fresh){
+    var art=el('article', 'rec'+(fresh?' fresh':''));
+    art.setAttribute('data-id', r.id);
+
+    var top=el('div','rec-top');
+    top.appendChild(el('span','rec-veh', r.vehicle || '차량 미입력'));
+    top.appendChild(el('span','rec-time', fmtTime(r.ms)));
+    art.appendChild(top);
+
+    var tags=el('div','rec-tags');
+    if(r.tag) tags.appendChild(el('span','tagbadge', r.tag));
+    if(hasCoords(r)){
+      var accTxt=(typeof r.acc==='number' && isFinite(r.acc)) ? '정확도 ±'+Math.round(r.acc)+'m' : '좌표 저장됨';
+      tags.appendChild(el('span','accbadge', accTxt));
+    }else{
+      tags.appendChild(el('span','accbadge', '좌표 없음 · 메모만'));
+    }
+    art.appendChild(tags);
+
+    if(r.memo) art.appendChild(el('p','rec-memo', r.memo));
+
+    var coord=el('p','rec-coord');
+    coord.textContent = hasCoords(r) ? (r.lat.toFixed(6)+', '+r.lon.toFixed(6)) : '좌표 없음 (메모만 저장)';
+    art.appendChild(coord);
+
+    var acts=el('div','rec-acts');
+    if(hasCoords(r)){
+      var a1=el('a','act naver','🗺️ 네이버지도');
+      a1.href=naverUrl(r); a1.target='_blank'; a1.rel='noopener noreferrer';
+      acts.appendChild(a1);
+      var a2=el('a','act kakao','카카오맵');
+      a2.href=kakaoUrl(r); a2.target='_blank'; a2.rel='noopener noreferrer';
+      acts.appendChild(a2);
+    }else{
+      acts.appendChild(el('span','act disabled','지도 링크 없음 (좌표 미저장)'));
+    }
+    var cp=el('button','act copy','📋 위치 복사');
+    cp.type='button';
+    cp.addEventListener('click', function(){ copyRecord(r, cp); });
+    acts.appendChild(cp);
+    art.appendChild(acts);
+
+    var foot=el('div','rec-foot');
+    var del=el('button','delbtn','이 기록 삭제');
+    del.type='button';
+    del.setAttribute('aria-label', fmtTime(r.ms)+' 기록 삭제');
+    del.addEventListener('click', function(){ deleteRecord(r.id); });
+    foot.appendChild(del);
+    art.appendChild(foot);
+
+    return art;
+  }
+
+  function render(freshId){
+    recList.textContent='';
+    recCount.textContent=String(records.length);
+    var has=records.length>0;
+    $('exportCsv').disabled=!has;
+    $('exportTxt').disabled=!has;
+    $('clearAll').disabled=!has;
+    if(!has){
+      recList.appendChild(el('p','empty','아직 저장된 위치가 없어요. 위의 노란 「📍 현재 위치 저장」 버튼으로 첫 위치를 남겨 보세요.'));
+      return;
+    }
+    records.forEach(function(r){ recList.appendChild(recCard(r, r.id===freshId)); });
+  }
+
+  function deleteRecord(id){
+    var idx=-1;
+    for(var i=0;i<records.length;i++){ if(records[i].id===id){ idx=i; break; } }
+    if(idx<0) return;
+    var removed=records.splice(idx,1)[0];
+    if(!saveRecords(records)){ records.splice(idx,0,removed); return; }
+    render();
+    showToast('기록을 삭제했어요.', 6000, '되돌리기', function(){
+      records.splice(Math.min(idx, records.length), 0, removed);
+      if(saveRecords(records)){ render(); showToast('삭제를 되돌렸어요.'); }
+    });
+  }
+
+  /* ---------- 새 기록 ---------- */
+  function addRecord(lat, lon, acc){
+    var vehicle=$('vehicle').value.trim();
+    var memo=$('memo').value.trim();
+    if(lat==null && !vehicle && !memo && !currentTag){
+      showToast('저장할 내용이 없어요. 번호·태그·메모 중 하나를 입력해 주세요.');
+      return false;
+    }
+    var now=Date.now();
+    var rec={
+      id: now.toString(36)+'-'+Math.random().toString(36).slice(2,7),
+      ms: now,
+      vehicle: vehicle,
+      tag: currentTag,
+      memo: memo,
+      lat: lat,
+      lon: lon,
+      acc: acc
+    };
+    records.unshift(rec);
+    if(records.length>MAX) records.length=MAX;
+    if(!saveRecords(records)){
+      records.shift();
+      return false;
+    }
+    saveVehicle(vehicle);
+    $('memo').value='';
+    setTag('');
+    render(rec.id);
+    buildVehicleChips();
+    showToast('✅ '+fmtTime(now)+' 위치를 저장했어요.');
+    var freshEl=recList.querySelector('.rec.fresh');
+    if(freshEl && freshEl.scrollIntoView){
+      setTimeout(function(){ try{ freshEl.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){} }, 80);
+    }
+    return true;
+  }
+
+  /* ---------- 위치 권한 안내 ---------- */
+  var GEO_MSG={
+    denied: ['위치 권한이 꺼져 있어요', [
+      '<b>안드로이드 크롬</b> — 주소창 왼쪽 자물쇠(또는 ⚙ 사이트 설정) → 권한 → 위치 → <b>허용</b>',
+      '<b>아이폰 사파리</b> — 설정 앱 → Safari → 위치 → <b>허용</b> 또는 <b>웹사이트를 물을 때</b>',
+      '바꾼 뒤 이 페이지를 새로고침하고 다시 눌러 주세요.'
+    ], '권한이 없어도 괜찮아요. 아래 「위치 없이 메모만 저장」으로 기록은 지금 바로 남길 수 있습니다.'],
+    unavailable: ['지금은 위치를 잡지 못했어요', [
+      '실내·지하·컨테이너 안에서는 GPS 신호가 약합니다.',
+      '하늘이 보이는 야외에서 다시 시도해 주세요.',
+      '와이파이·블루투스를 켜 두면 더 빨리 잡힙니다.'
+    ], '급하면 「위치 없이 메모만 저장」으로 남기고, 나중에 위치를 남기세요.'],
+    timeout: ['위치 확인 시간이 길어져 멈췄어요', [
+      '신호가 잘 잡히는 곳으로 나와서 다시 눌러 주세요.',
+      '비행기 모드가 켜져 있지 않은지 확인해 주세요.'
+    ], '급하면 「위치 없이 메모만 저장」으로 지금 바로 남길 수 있습니다.'],
+    insecure: ['이 주소에서는 위치 기능을 쓸 수 없어요', [
+      '주소창이 <b>https://chassislab.kr/pin.html</b> 인지 확인해 주세요.'
+    ], '「위치 없이 메모만 저장」으로 기록은 계속 남길 수 있습니다.'],
+    unsupported: ['이 브라우저는 위치 기능을 지원하지 않아요', [
+      '크롬·사파리·삼성 인터넷 같은 최신 브라우저에서 열어 주세요.'
+    ], '「위치 없이 메모만 저장」으로 기록은 계속 남길 수 있습니다.']
+  };
+  function showGeoHelp(kind){
+    var m=GEO_MSG[kind] || GEO_MSG.unavailable;
+    var html='<b>'+m[0]+'</b><ul>';
+    for(var i=0;i<m[1].length;i++) html+='<li>'+m[1][i]+'</li>';
+    html+='</ul><p>'+m[2]+'</p>';
+    geoHelp.innerHTML=html;
+    geoHelp.hidden=false;
+    if(geoHelp.scrollIntoView){ try{ geoHelp.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){} }
+  }
+  function hideGeoHelp(){ geoHelp.hidden=true; geoHelp.innerHTML=''; }
+
+  /* ---------- 저장 버튼 ---------- */
+  function handleSave(){
+    var btn=$('saveBtn'), noBtn=$('saveNoGps');
+    if(btn.disabled) return;
+    hideGeoHelp();
+    copyBox.hidden=true;
+    if(!navigator.geolocation || !('geolocation' in navigator)){ showGeoHelp('unsupported'); return; }
+    if(window.isSecureContext === false){ showGeoHelp('insecure'); return; }
+    var orig=btn.textContent;
+    btn.disabled=true; noBtn.disabled=true;
+    btn.textContent='📡 위치 확인 중…';
+    btn.setAttribute('aria-busy','true');
+    function done(){
+      btn.disabled=false; noBtn.disabled=false;
+      btn.textContent=orig;
+      btn.removeAttribute('aria-busy');
+    }
+    navigator.geolocation.getCurrentPosition(function(pos){
+      done();
+      var c=pos.coords;
+      var lat=Number(c.latitude.toFixed(6)), lon=Number(c.longitude.toFixed(6));
+      var acc=(typeof c.accuracy==='number' && isFinite(c.accuracy)) ? Math.round(c.accuracy) : null;
+      addRecord(lat, lon, acc);
+    }, function(err){
+      done();
+      var code=err && err.code;
+      showGeoHelp(code===1 ? 'denied' : code===3 ? 'timeout' : 'unavailable');
+    }, { enableHighAccuracy:true, timeout:15000, maximumAge:0 });
+  }
+  $('saveBtn').addEventListener('click', handleSave);
+  $('saveNoGps').addEventListener('click', function(){
+    hideGeoHelp();
+    if(addRecord(null, null, null)){
+      var memoEl=$('memo'); if(memoEl) memoEl.blur();
+    }
+  });
+  $('memo').addEventListener('keydown', function(e){
+    if(e.key==='Enter'){ e.preventDefault(); handleSave(); }
+  });
+
+  /* ---------- 태그 칩 ---------- */
+  var chipBtns=[].slice.call(document.querySelectorAll('#tagChips .chip'));
+  function setTag(t){
+    currentTag = (t && currentTag!==t) ? t : '';
+    chipBtns.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-tag')===currentTag ? 'true' : 'false');
+    });
+  }
+  chipBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setTag(b.getAttribute('data-tag')); });
+  });
+
+  /* ---------- 최근 차량번호 칩 ---------- */
+  function buildVehicleChips(){
+    var box=$('recentVehicles');
+    box.textContent='';
+    var seen={}, list=[];
+    for(var i=0;i<records.length && list.length<4;i++){
+      var v=records[i].vehicle;
+      if(v && !seen[v]){ seen[v]=1; list.push(v); }
+    }
+    if(!list.length){ box.hidden=true; return; }
+    box.appendChild(el('span','vlabel','최근 입력:'));
+    list.forEach(function(v){
+      var b=el('button','vchip', v);
+      b.type='button';
+      b.addEventListener('click', function(){ $('vehicle').value=v; });
+      box.appendChild(b);
+    });
+    box.hidden=false;
+  }
+
+  /* ---------- 백업·전체 삭제 ---------- */
+  function csvCell(v){
+    return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  }
+  function download(name, content, mime){
+    try{
+      var blob=new Blob([content], {type:mime});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');
+      a.href=url; a.download=name;
+      a.style.display='none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} if(a.parentNode) a.parentNode.removeChild(a); }, 1200);
+      showToast(name+' 파일을 내보냈어요.');
+    }catch(e){
+      showToast('백업 파일을 만들지 못했어요. 브라우저 저장 공간을 확인해 주세요.', 3600);
+    }
+  }
+  $('exportCsv').addEventListener('click', function(){
+    if(!records.length) return;
+    var rows=[['시각','차량번호','상황태그','메모','위도','경도','정확도(m)','네이버지도','카카오맵']];
+    records.forEach(function(r){
+      var ok=hasCoords(r);
+      rows.push([
+        fmtFull(r.ms), r.vehicle||'', r.tag||'', r.memo||'',
+        ok ? r.lat.toFixed(6) : '',
+        ok ? r.lon.toFixed(6) : '',
+        (ok && typeof r.acc==='number' && isFinite(r.acc)) ? String(Math.round(r.acc)) : '',
+        ok ? naverUrl(r) : '',
+        ok ? kakaoUrl(r) : ''
+      ]);
+    });
+    var csv='\uFEFF'+rows.map(function(row){
+      return row.map(csvCell).join(',');
+    }).join('\r\n')+'\r\n';
+    download('chassislab_pin_'+fmtFileStamp(Date.now())+'.csv', csv, 'text/csv;charset=utf-8');
+  });
+  $('exportTxt').addEventListener('click', function(){
+    if(!records.length) return;
+    var txt=records.map(shareText).join('\n\n')+'\n';
+    download('chassislab_pin_'+fmtFileStamp(Date.now())+'.txt', '\uFEFF'+txt, 'text/plain;charset=utf-8');
+  });
+  $('clearAll').addEventListener('click', function(){
+    if(!records.length) return;
+    if(!window.confirm('저장된 기록 '+records.length+'건을 모두 지울까요?\n지운 기록은 되돌릴 수 없습니다.')) return;
+    var backup=records.slice();
+    records=[];
+    try{ localStorage.removeItem(KEY); }catch(e){ saveRecords(records); }
+    render(); buildVehicleChips();
+    showToast('전체 기록을 지웠어요.', 7000, '되돌리기', function(){
+      records=backup;
+      if(saveRecords(records)){ render(); buildVehicleChips(); showToast('전체 삭제를 되돌렸어요.'); }
+    });
+  });
+
+  /* ---------- 초기화 ---------- */
+  records=loadRecords();
+  var lv=loadVehicle();
+  if(lv) $('vehicle').value=lv;
+  buildVehicleChips();
+  render();
+})();
+</script>
+</body>
+</html>

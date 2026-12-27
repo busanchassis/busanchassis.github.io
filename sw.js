@@ -1,12 +1,13 @@
 /* 샤시랩 — 오프라인 캐시 서비스 워커
    신호가 약한 곳에서도 페이지와 아이콘이 열리도록 합니다. */
-const VERSION = 'v2.50.33';
+const VERSION = 'v2.50.34';
 const CACHE = 'chassisnotes-' + VERSION;
 
 const CORE = [
   '/',
   '/index.html',
   '/parts.html',
+  '/pin.html',
   '/manifest.json',
   '/data/recalls.json',
   '/assets/icon-192.png',
