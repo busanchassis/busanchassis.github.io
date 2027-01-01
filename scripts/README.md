@@ -7,7 +7,7 @@ GitHub Actions 가 **매주 월·목 08:00(KST)** 에 아래 두 스크립트를
 | --- | --- |
 | `scripts/fetch_recalls.py` | 국토교통부 자동차리콜센터에서 화물차·트레일러·특장차 리콜/무상수리 공고를 모아 `data/recalls_pending.json` 에 쌓음 |
 | `scripts/publish_recalls.py` | 검수한 후보를 상세 공고(시정기간·조치방법·대상대수)로 보강해 `data/recalls.json` 을 쓰고 `index.html` sec.10 리콜·무상수리 블록을 교체 |
-| `scripts/check_workshops.py` | `index.html` 의 정비소 210곳·부품 품번 108건을 점검해 `data/workshops_review.json` 으로 리포트 |
+| `scripts/check_workshops.py` | `index.html` 의 정비소 223곳·부품 품번 108건을 점검해 `data/workshops_review.json` 으로 리포트 |
 | `.github/workflows/auto-collect.yml` | 주간 스케줄 + 수동 실행, 커밋, 검수 Issue |
 | `data/recalls_pending.json` | **검수 대기 중인 리콜 후보** (publish_recalls.py 가 반영 후 비움) |
 | `data/recalls.json` | **사이트에 실린 리콜·무상수리 데이터** (sec.10 탭이 읽는 원본) |

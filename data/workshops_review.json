@@ -1,10 +1,10 @@
 {
   "schema": "chassislab.workshops_review/1",
-  "generated_at": "2026-12-31T08:46:32+09:00",
+  "generated_at": "2027-01-02T08:58:39+09:00",
   "generated_by": "scripts/check_workshops.py",
   "source_file": "index.html",
   "stats": {
-    "정비소": 210,
+    "정비소": 223,
     "품번": 108,
     "전화번호 없음": 19,
     "확인 필요": 25,
