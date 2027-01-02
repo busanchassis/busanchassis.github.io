@@ -8,7 +8,9 @@ GitHub Actions 가 **매주 월·목 08:00(KST)** 에 아래 두 스크립트를
 | `scripts/fetch_recalls.py` | 국토교통부 자동차리콜센터에서 화물차·트레일러·특장차 리콜/무상수리 공고를 모아 `data/recalls_pending.json` 에 쌓음 |
 | `scripts/publish_recalls.py` | 검수한 후보를 상세 공고(시정기간·조치방법·대상대수)로 보강해 `data/recalls.json` 을 쓰고 `index.html` sec.10 리콜·무상수리 블록을 교체 |
 | `scripts/check_workshops.py` | `index.html` 의 정비소 223곳·부품 품번 108건을 점검해 `data/workshops_review.json` 으로 리포트 |
+| `scripts/check_js.py` | 배포 전 문법 검사 — 모든 `.html` 인라인 `<script>`·`sw.js`(`node --check`)와 JSON-LD 블록(`json.loads`) 검증 |
 | `.github/workflows/auto-collect.yml` | 주간 스케줄 + 수동 실행, 커밋, 검수 Issue |
+| `.github/workflows/preflight.yml` | `main` push·PR 마다 문법 검사(실패 시 빨간불) |
 | `data/recalls_pending.json` | **검수 대기 중인 리콜 후보** (publish_recalls.py 가 반영 후 비움) |
 | `data/recalls.json` | **사이트에 실린 리콜·무상수리 데이터** (sec.10 탭이 읽는 원본) |
 | `data/recalls_seen.json` | 이미 보고한 공고 ID (같은 공고가 다시 올라오지 않게) |
@@ -73,6 +75,21 @@ python3 scripts/check_workshops.py --standard-csv 전국자동차정비업체표
 `--standard-csv` 는 공공데이터포털의 **전국자동차정비업체표준데이터** CSV 를 주면
 공공데이터에 없는 정비소(폐업·개명 의심)와 앱에 없는 정비소(신규 후보)를 뽑습니다.
 CSV 가 없으면 이 단계만 건너뜁니다.
+
+## 배포 전 문법 검사 (preflight)
+
+2026-12-27 커밋에서 `index.html` 5334행의 따옴표 하나가 어긋나 홈 전체 탭·버튼·검색 스크립트가
+약 6.7일간 먹통이었다(2027-01-02 `v2.50.38` 에서 복구). 같은 사고를 막기 위해 `scripts/check_js.py` 가
+`main` push 와 pull request 때마다 GitHub Actions(`preflight.yml`)에서 돈다.
+
+- 검사 대상: 저장소의 모든 `.html` 인라인 `<script>`(JSON-LD·`application/json` 제외), `sw.js`
+- JavaScript 는 **실행하지 않고 문법만** 본다: `node --check` (로컬에 node 가 없으면 quickjs 대체)
+- `application/ld+json` · `application/json` · `importmap` 블록은 `json.loads` 로 검증
+- 오류가 있으면 `파일:줄 (스크립트 시작 줄)` 로 출력하고 **종료 코드 1** — Actions 가 빨간불
+
+```bash
+python3 scripts/check_js.py    # 정상이면 오류 0건으로 exit 0
+```
 
 ## 알아둘 것
 
