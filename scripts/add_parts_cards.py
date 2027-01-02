@@ -20,8 +20,8 @@ CODE_DIR = os.path.join(ROOT, "code")
 PRODUCTS = {
     "horn": ("등화 · 뿔등", "소리 화물차 토끼등(뿔등) 24V SL10 검사통과", "국산 LED 차폭등·코너등, 검사 규격 통과",
              "약 14,800원", "https://link.coupang.com/a/jkDdugKOse?subId=site"),
-    "work": ("등화 · 작업등", "제이엠 CREE 사각 확산형 차량용 서치라이트 (1개)", "12V/24V 방수 작업등·야간 정비 조명",
-             "약 15,400원", "https://link.coupang.com/a/jkDfvRolRk?subId=site"),
+    "work": ("등화 · 작업등", "제이엠 JMS-S64F 작업등", "작업등 교체·야간 정비 조명",
+             "약 16,900원", "https://link.coupang.com/a/jZAwgPSpdA"),
     "buz": ("등화 · 후진부저", "송학 신형 24V 전용 후진부저", "대형차·트레일러 후진 경보음(백부저) 교체",
             "약 21,600원", "https://link.coupang.com/a/jsWTgfj4NM?subId=site"),
 }
