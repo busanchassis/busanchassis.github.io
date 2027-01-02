@@ -162,9 +162,11 @@
   .pin .hit{fill:transparent}
   .pin .dot{fill:#0C1528;stroke:var(--orange);stroke-width:3;transition:fill .15s}
   .pin .num{fill:#FFB27A;font-size:15px;font-weight:900;text-anchor:middle;pointer-events:none}
-  .pin .pill{fill:rgba(10,17,34,.94);stroke:#4E6AA0;stroke-width:1.6}
+  .pin .pill{fill:rgba(10,17,34,.93);stroke:#4E6AA0;stroke-width:1.6}
+  .pin.has-shop .pill{fill:rgba(255,122,26,.22);stroke:var(--orange);stroke-width:2.1}
   .pin .leader{stroke:#6E8CC0;stroke-width:1.8;stroke-dasharray:3 4}
-  .pin .lab{fill:#F2F7FF;font-size:14.5px;font-weight:800;pointer-events:none}
+  .pin .lab{fill:#F2F7FF;font-size:16px;font-weight:800;pointer-events:none}
+  .pin.has-shop .lab{fill:#FFF3E4}
   .pin:hover .dot,.pin:focus-visible .dot{fill:#3A2A12;stroke:var(--yellow)}
   .pin.selected .dot{fill:var(--orange);stroke:var(--yellow)}
   .pin.selected .num{fill:#1A1206}
@@ -303,6 +305,27 @@
   .related .name{font-size:14.5px;font-weight:700}
   .related .spec{font-size:12.5px;color:var(--muted)}
   .related .buy{width:auto;min-height:42px;padding:0 16px;font-size:13.5px}
+  .shops{margin-top:16px;border:1px solid rgba(255,196,0,.45);border-radius:14px;padding:14px 16px;
+    background:linear-gradient(180deg,rgba(255,196,0,.08),rgba(255,255,255,.02))}
+  .shops-h{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;justify-content:space-between}
+  .shops-h h3{margin:0;font-size:15.5px;font-weight:800;color:var(--yellow)}
+  .shops-h span{font-size:12.5px;color:var(--muted)}
+  .shop-group{margin-top:12px}
+  .shop-group-t{font-size:12.5px;font-weight:800;color:#FFC79A;margin-bottom:6px;line-height:1.45}
+  .shop-group-t.plain{color:#9ADCFB}
+  .shop-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .shop-item{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:#0C1528;
+    text-decoration:none;color:var(--ink);min-height:48px}
+  .shop-item:hover{border-color:var(--yellow)}
+  .shop-item.cp{border-color:rgba(255,122,26,.65);background:rgba(255,122,26,.10)}
+  .shop-item .nm{display:block;font-size:14px;font-weight:800;line-height:1.35}
+  .shop-item .pr{display:block;font-size:12px;color:var(--yellow);font-weight:700;margin-top:2px}
+  .shop-item .go{flex:none;font-size:12px;font-weight:800;color:var(--cyan);white-space:nowrap}
+  .shop-item.cp .go{color:#FFB27A}
+  .cp-dsc{margin:10px 0 0;font-size:12.5px;color:#EAD9B8;line-height:1.55}
+  .cp-bottom{margin-top:12px}
+  @media (max-width:760px){ .shop-list{grid-template-columns:1fr} }
   .code-slot{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
     border:1px dashed var(--line);border-radius:13px;padding:12px 16px;font-size:14px;color:var(--muted)}
   .code-slot .buy{width:auto;min-height:42px;padding:0 16px;font-size:13.5px}
@@ -512,7 +535,8 @@
     사전 심사를 통과한 판매자의 부품 정보와 판매처 연결 링크(스마트스토어·자사몰·카카오·전화 등)만 노출하며,
     실제 구매·결제·배송·환불은 연결된 판매처에서 이뤄집니다. <b>사진과 제품은 판매자가 직접 등록 신청한 것만 올립니다.</b> 지금은 등록된 사진·제품이 없어 모든 칸을 "사진 등록 대기 중 / 등록 대기 중"으로 표시하며, 품번 정보만 안내합니다. 판매자가 실물 사진 2장(부품 전체 사진 1장 + 각인 품번 근접 사진 1장)과 제품 정보를 보내 검수를 통과하면 그 칸에 사진·가격대·판매처 링크가 열립니다.
     판매자 입점 신청과 심사 항목은 <a href="#sellerGuide">아래 입점 안내</a>를 확인하세요.
-    외부 판매처 링크를 통해 구매가 이뤄지면 일정액의 수수료를 제공받을 수 있습니다.</p>
+    외부 판매처 링크를 통해 구매가 이뤄지면 일정액의 수수료를 제공받을 수 있습니다.
+    <b>쿠팡 파트너스 안내</b> — 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 네이버 스마트스토어(mbsolution) 링크는 비교용 참고 판매처로 제휴·대가성이 없습니다.</p>
 
   <!-- ============ 차량 설정 ============ -->
   <section class="controls" aria-label="차량 설정">
@@ -597,12 +621,13 @@
     <div class="panel-head">
       <h2>샤시 평면도 (탑뷰) — 부품 위치</h2>
       <div class="legend">
-        <span>번호 핀 73개 — 핀을 누르면 부품 정보 · 이름표 보기 버튼으로 부품 이름 표시</span>
+        <span>번호 핀 73개 — 부품명 이름표 기본 표시 · 주황 이름표는 구매 링크 부품</span>
       </div>
+      <button type="button" class="print-btn label-toggle" id="labelBtn" aria-pressed="true">이름표 숨기기</button>
     </div>
 
     <div class="diagram-scroll" id="diagramScroll">
-    <svg class="diagram labels-off" id="diagram" viewBox="0 0 756 1344" role="group"
+    <svg class="diagram" id="diagram" viewBox="0 0 756 1344" role="group"
       aria-label="컨테이너 샤시 탑뷰 일러스트. 위쪽 앞 글래드핸드·프론트 소켓·킹핀·랜딩기어부터 중간 메인 I빔 프레임·에어탱크·사이드가드, 아래쪽 3축 복륜 타이어·차축·에어백·리어 범퍼·뿔등까지 번호 핀 73개로 부품 위치를 표시">
       <image href="/assets/chassis-topview.webp" x="0" y="0" width="756" height="1344" preserveAspectRatio="xMidYMid meet" pointer-events="none" />
 
@@ -612,8 +637,7 @@
     <div class="pin-pop" id="pinPop" role="dialog" aria-label="부품 정보" hidden></div>
     <div class="selbar" id="selBar"></div>
     <button type="button" class="print-btn" id="zoomBtn" style="margin-top:10px">그림 크게 보기 (좌우로 밀어 보기)</button>
-    <button type="button" class="print-btn" id="labelBtn" style="margin-top:10px" aria-pressed="false">이름표 보기</button>
-    <p class="hint">앞쪽 프론트 소켓은 7핀 등화용 · 리프팅용 · EBS·ABS용으로 나눠 표시했습니다. 번호를 한 번 누르면 부품 정보 팝업이 뜨고, 더블클릭(모바일은 더블탭)하면 정비사 추천 상세 카드가 별도 창으로 열립니다. 처음에는 번호 핀만 보이고, 이름표 보기 버튼을 누르면 부품 이름표가 좌우에 펼쳐집니다. 작은 부품은 아래 부품 목록에서 번호로 찾으세요. ABS는 TEBS가 없는 구형 차량의 대체 사양으로, 한 차량에는 TEBS와 구형 ABS 중 하나만 달립니다. 쇼바·챔버·에어백 같은 작은 부품은 핀 위치로 구분해 표시했습니다(표시 위치는 예시이며 축별 배치는 차량마다 다릅니다). 그림은 이해를 돕기 위해 만든 컨테이너 샤시 탑뷰 일러스트(3축 예시)이며 위쪽이 앞(킹핀·글래드핸드), 아래쪽이 뒤(메인등·미등·범퍼)입니다. 실제 부품 위치는 차량마다 다를 수 있습니다.</p>
+    <p class="hint">앞쪽 프론트 소켓은 7핀 등화용 · 리프팅용 · EBS·ABS용으로 나눠 표시했습니다. 번호를 한 번 누르면 부품 정보 팝업이 뜨고, 더블클릭(모바일은 더블탭)하면 정비사 추천 상세 카드와 구매 링크가 별도 창으로 열립니다. 부품명 이름표는 처음부터 표시되며, 위의 이름표 숨기기 버튼으로 숨길 수 있습니다. 주황색 이름표는 구매 링크가 연결된 부품입니다. 작은 부품은 아래 부품 목록에서 번호로 찾으세요. ABS는 TEBS가 없는 구형 차량의 대체 사양으로, 한 차량에는 TEBS와 구형 ABS 중 하나만 달립니다. 쇼바·챔버·에어백 같은 작은 부품은 핀 위치로 구분해 표시했습니다(표시 위치는 예시이며 축별 배치는 차량마다 다릅니다). 그림은 이해를 돕기 위해 만든 컨테이너 샤시 탑뷰 일러스트(3축 예시)이며 위쪽이 앞(킹핀·글래드핸드), 아래쪽이 뒤(메인등·미등·범퍼)입니다. 실제 부품 위치는 차량마다 다를 수 있습니다.</p>
   </section>
 
   <!-- ============ 검색 · 필터 · 부품 목록 ============ -->
@@ -735,6 +759,7 @@
     제조사·브랜드 기본값은 실차 사양과 다를 수 있으니 반드시 실차에서 확인하세요.
     최종 업데이트 2026.12.19.
   </p>
+  <p class="disclosure cp-bottom"><b>쿠팡 파트너스 안내</b> — 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 각 판매처 페이지 기준이며, 네이버 스마트스토어(mbsolution) 링크는 비교용 참고 판매처로 제휴·대가성이 없습니다.</p>
 </main>
 
 <footer class="clfoot">
@@ -949,6 +974,7 @@ const PARTS = [
  role:"야간 후진·작업 시 뒤쪽을 비추는 조명입니다.",
  sym:["점등 안 됨","렌즈 파손·물 유입","스위치·배선 접촉 불량"],
  check:"점검 순서: 전원·스위치 → 접지 → 램프 상태",
+ shops:{coupang:[{name:"제이엠 JMS-S64F 작업등",price:"약 16,900원 (참고가)",url:"https://link.coupang.com/a/jZAwgPSpdA"}]},
  rec:2,brand:"spec",pos:[219,1246],lab:[-33,-88.0,"end"]},
 {id:"tail",kw:"미등 데루등 테일램프 테일 브레이크등 방향지시등 깜빡이 안 들어옴 깜빡임 빨라짐 렌즈 파손 물 들어감 녹 청록 녹",name:"미등 · 방향지시등",short:"미등",sys:"전기·등화",en:"Tail Lamp · Indicator",
  role:"뒤쪽에서 차폭과 제동·방향 전환을 알리는 등화 기능입니다. 자주 바꾸는 소모품이며, 하우징·렌즈 본체 자체를 교체할 때는 메인등(후미등 본체) 항목에서 따로 봅니다.",
@@ -971,6 +997,14 @@ const PARTS = [
  role:"번호판을 비추는 작은 등입니다. 검사에서 자주 지적되는 항목입니다.",
  sym:["점등 안 됨","렌즈 오염·파손","배선 단선"],
  check:"점검 순서: 전원 → 접지 → 전구·LED 교체",
+ shops:{smartstore:[
+  {name:"WAS",price:"약 30,000원 (참고가)",url:"https://smartstore.naver.com/mbsolution/products/13485213090"},
+  {name:"LUCIDITY 26800",price:"약 22,000원 (참고가)",url:"https://smartstore.naver.com/mbsolution/products/12759034591"},
+  {name:"Fristom FT-026",price:"약 20,500원 (참고가)",url:"https://smartstore.naver.com/mbsolution/products/12769100238"},
+  {name:"Fristom FT-016",price:"약 18,000원 (참고가)",url:"https://smartstore.naver.com/mbsolution/products/12769086023"},
+  {name:"소리 SL-LS01",price:"약 11,500원 (참고가)",url:"https://smartstore.naver.com/mbsolution/products/13840585522"},
+  {name:"KJ",price:"약 10,500원 (참고가)",url:"https://smartstore.naver.com/mbsolution/products/13893645661"}
+ ]},
  rec:3,brand:"spec",pos:[330,1246],lab:[-144,-17.0,"end"]},
 {id:"mudguard",kw:"머드가드 흙받이 고무 가드 파손 처짐",name:"머드가드",short:"머드가드",sys:"차체",en:"Mudguard · 흙받이 고무판",
  role:"뒤바퀴 뒤쪽 흙받이 고무판으로, 물·흙이 뒤차로 튀는 것을 막습니다. 자주 찢어지는 소모품입니다.",
@@ -1021,6 +1055,7 @@ const PARTS = [
  role:"후진 시 경보음을 내 주변에 알리는 장치입니다. 빛으로 알리는 후진등과 구분됩니다.",
  sym:["후진 시 소리가 안 남","소리가 약하거나 끊김","물 유입·단자 부식"],
  check:"점검 순서: 후진 신호 전원 → 접지 → 부저 자체 판단",
+ shops:{coupang:[{name:"송학 후진부저",price:"약 21,600원 (참고가)",url:"https://link.coupang.com/a/jsWTgfj4NM?subId=site"}]},
  rec:2,brand:"spec",pos:[258,1292],lab:[-72,-27.5,"end"]},
 {id:"resistor",kw:"LED 저항기 부하저항 방향지시등 빠른 깜빡임 빠르게 깜빡 경고 과열 변색",name:"저항기 (LED 부하 저항)",short:"저항기",sys:"전기·등화",en:"Load Resistor · LED 등화 부하 저항",
  role:"LED 등화의 적은 소비전류 때문에 방향지시등 경고가 오작동(빠른 점멸·경고등)하는 것을 막기 위해 부하를 맞추는 저항입니다. 저항값은 확인된 것만 적고 나머지는 [현장 확인 필요]입니다.",
@@ -1148,6 +1183,18 @@ const PARTS = [
  check:"점검 순서: 전원 확인 → 접지 → 하우징·브라켓 고정 상태 → 램프·커넥터 교체 판단. 좌우 형상과 돌출 길이, 커넥터 형상이 같은지 대조하세요",
  note:"현장에서는 토끼등이라고도 부릅니다. 그림에서는 뒤쪽(리어) 범퍼 오른쪽 끝에 뿔 모양으로 표시했습니다. 장착 위치·개수·좌우 형상은 차량마다 달라 [현장 확인 필요]입니다.",
  partno:"[현장 확인 필요]",partnoNote:"좌우 구분·돌출 길이·커넥터 형상 실물 대조 후 주문",
+ shops:{
+  coupang:[{name:"소리 SL10 (뿔등·토끼등 24V)",price:"약 14,800원 (참고가)",url:"https://link.coupang.com/a/jkDdugKOse?subId=site"}],
+  smartstore:[
+   {name:"WAS 원형",price:"약 123,000원 (참고가)",url:"https://smartstore.naver.com/mbsolution/products/13620605581"},
+   {name:"LUCIDITY 코브라",price:"약 52,000원 (참고가)",url:"https://smartstore.naver.com/mbsolution/products/12744506408"},
+   {name:"WAS 238",price:"약 48,000원 (참고가)",url:"https://smartstore.naver.com/mbsolution/products/13552520974"},
+   {name:"HORPOL",price:"약 45,000원 (참고가)",url:"https://smartstore.naver.com/mbsolution/products/13156474384"},
+   {name:"LUCIDITY 토끼등",price:"약 43,000원 (참고가)",url:"https://smartstore.naver.com/mbsolution/products/12769167643"},
+   {name:"LUCIDITY 뿔등",price:"약 40,000원 (참고가)",url:"https://smartstore.naver.com/mbsolution/products/12769177512"},
+   {name:"코너등 1135",price:"약 17,000원 (참고가)",url:"https://smartstore.naver.com/mbsolution/products/13981612629"}
+  ]
+ },
  rec:3,brand:"spec",cons:true,pos:[563,1247],lab:[23,-20.0,"start"]},
 {id:"inlinefilter",kw:"인라인 에어 필터 라인필터 수분 이물질 거름망",name:"인라인 에어 필터",short:"인라인 필터",sys:"에어",en:"Inline Air Filter · 라인 필터",
  role:"글래드핸드 바로 뒤 공급(적색)·제어(황색) 라인에 끼워 넣는 필터입니다. 트랙터에서 넘어오는 녹 가루·물기·고무 찌꺼기를 1차로 걸러서 뒤쪽 밸브(마스터밸브·릴레이밸브·TEBS)의 고착을 막습니다. 하우징은 그대로 두고 안쪽 카트리지(거름망)만 바꾸는 형식이 많습니다.",
@@ -2133,10 +2180,11 @@ function searchHay(p){
   const g1=[p.g1,p.g2,p.g3].filter(Boolean).map(x=>x.title+" "+x.desc).join(" ");
   const lst=listingsOf(p).map(l=>[l.sellerName,l.category,l.partName,l.standardPartNo,
     l.compatibleModels,(l.faultCodes||[]).join(" ")].join(" ")).join(" ");
+  const sh=p.shops?[...(p.shops.coupang||[]),...(p.shops.smartstore||[])].map(x=>x.name+" "+x.price).join(" "):"";
   const kw=[(p.kw||""),(p.sym||[]).join(" "),(p.check||"")].join(" ");
   return (p.name+" "+p.short+" "+p.en+" "+p.sys+" "+brandOf(p)+" "
     +(BRAND_KEYWORDS[p.brand]||"")+" "+(p.partno||"")+" "+(p.note||"")+" "
-    +kw+" "+p.role+" "+rel+" "+g1+" "+lst).toLowerCase();
+    +kw+" "+p.role+" "+rel+" "+g1+" "+lst+" "+sh).toLowerCase();
 }
 function visible(p){
   if(p.bt && state.brakeType!=="전체" && p.bt!==state.brakeType) return false;
@@ -2199,6 +2247,27 @@ function priceSlot(g){
   return '<div class="price-slot"><span>가격대</span><b>'
     +(g.price||"등록 대기 중 · 문의")+'</b></div>';
 }
+function shopBox(p){
+  const sh=p.shops;
+  if(!sh) return "";
+  const cp=sh.coupang||[], ss=sh.smartstore||[];
+  const item=(x,isCp)=>'<a class="shop-item'+(isCp?' cp':'')+'" href="'+x.url+'" target="_blank" rel="'
+    +(isCp?'sponsored noopener noreferrer':'noopener noreferrer')+'">'
+    +'<span><span class="nm">'+x.name+'</span><span class="pr">'+x.price+'</span></span>'
+    +'<span class="go">'+(isCp?'쿠팡에서 보기 ↗':'판매처에서 보기 ↗')+'</span></a>';
+  let h='<div class="shops" data-part-shops="'+p.id+'"><div class="shops-h"><h3>🛒 구매 링크</h3>'
+    +'<span>가격은 판매처 기준 참고가 · 실물 품번·형상 대조 후 주문</span></div>';
+  if(cp.length){
+    h+='<div class="shop-group"><div class="shop-group-t">쿠팡 파트너스 링크 · 제휴(대가성 있음) — '+cp.length+'종</div>'
+      +'<div class="shop-list">'+cp.map(x=>item(x,true)).join("")+'</div>'
+      +'<p class="cp-dsc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡 상품 페이지 기준입니다.</p></div>';
+  }
+  if(ss.length){
+    h+='<div class="shop-group"><div class="shop-group-t plain">비교용 참고 판매처(제휴·대가성 없음) — 네이버 스마트스토어 mbsolution · '+ss.length+'종</div>'
+      +'<div class="shop-list">'+ss.map(x=>item(x,false)).join("")+'</div></div>';
+  }
+  return h+'</div>';
+}
 function buyButton(g){
   if(g.warn) return '<button class="buy warn" type="button" disabled>안전상 정품/OEM만 권장</button>';
   if(g.link) return '<a class="buy live" href="'+g.link+'" target="_blank" rel="noopener noreferrer">'+g.linkLabel+' ↗</a>';
@@ -2220,8 +2289,12 @@ function el(tag,attrs,parent,text){
   if(text!=null) n.textContent=text;
   parent.appendChild(n); return n;
 }
+const LABEL_FS=16;
+function labelPillW(short){
+  return Math.round(22+[...short].reduce((a,c)=>a+(/[\uAC00-\uD7A3]/.test(c)?LABEL_FS*1.03:/[A-Za-z0-9]/.test(c)?LABEL_FS*0.62:LABEL_FS*0.42),0));
+}
 PARTS.forEach(p=>{
-  const g=el("g",{class:"pin","data-part":p.id,role:"button",tabindex:"0",
+  const g=el("g",{class:"pin"+(p.shops?" has-shop":""),"data-part":p.id,role:"button",tabindex:"0",
     "aria-label":p.name+" 상세 보기"},pinsEl);
   const [x,y]=p.pos;
   el("circle",{class:"hit",cx:x,cy:y,r:24},g);
@@ -2229,15 +2302,15 @@ PARTS.forEach(p=>{
   el("text",{class:"num",x:x,y:y+5.5},g,String(p.num));
   if(p.noLab){ bindPin(g,p); return; }
   const lab=p.lab||[22,6,"start"];
-  const w=20+[...p.short].reduce((a,c)=>a+(/[\uAC00-\uD7A3]/.test(c)?15:/[A-Za-z0-9]/.test(c)?9:6),0);
+  const w=labelPillW(p.short);
   let lx=x+lab[0], ly=y+lab[1];
   let rectX = lab[2]==="end" ? lx-w : lab[2]==="middle" ? lx-w/2 : lx;
   const endX = lab[2]==="end" ? rectX+w : lab[2]==="middle" ? lx : rectX;
-  const endY = lab[2]==="middle" ? ly+(lab[1]>0?-16:10) : ly;
+  const endY = lab[2]==="middle" ? ly+(lab[1]>0?-17:11) : ly;
   const dx=endX-x, dy=endY-y, len=Math.hypot(dx,dy)||1;
   if(len>34) el("line",{class:"leader",x1:x+dx/len*17,y1:y+dy/len*17,x2:endX,y2:endY},g);
-  el("rect",{class:"pill",x:rectX,y:ly-15,width:w,height:24,rx:8},g);
-  el("text",{class:"lab",x:lx+(lab[2]==="start"?9:lab[2]==="end"?-9:0),y:ly+2.5,
+  el("rect",{class:"pill",x:rectX,y:ly-16,width:w,height:26,rx:8},g);
+  el("text",{class:"lab",x:lx+(lab[2]==="start"?9:lab[2]==="end"?-9:0),y:ly+3,
     "text-anchor":lab[2]},g,p.short);
   bindPin(g,p);
 });
@@ -2275,7 +2348,7 @@ function showPinPop(p,pinEl){
     +'<p class="pop-role">'+p.role.split('. ')[0].replace(/\.+$/,'')+'.</p>'
     +'<p class="pop-no">'+((p.brand==="brake"&&brakePending())?"WABCO 기준 ":"")+'대표 품번 <b>'+(p.partno||"차량별 상이")+'</b> '
     +'<span class="note">'+(p.partnoNote||"[현장 확인 필요]")+'</span></p>'
-    +'<div class="pop-actions"><button type="button" class="pop-go">정비사 추천 상세 보기</button><button type="button" class="pop-link" title="이 부품 링크 복사" aria-label="이 부품 링크 복사">🔗</button></div>'
+    +'<div class="pop-actions"><button type="button" class="pop-go">'+(p.shops?"부품 정보·구매 링크 보기":"정비사 추천 상세 보기")+'</button><button type="button" class="pop-link" title="이 부품 링크 복사" aria-label="이 부품 링크 복사">🔗</button></div>'
     +'<p class="pop-hint">더블클릭 · 더블탭하면 정품/OEM/호환 상세가 별도 창으로 열립니다</p>';
   pinPop.querySelector(".pop-x").addEventListener("click",hidePinPop);
   pinPop.querySelector(".pop-go").addEventListener("click",openDetailModal);
@@ -2415,6 +2488,7 @@ function renderDetail(p){
     +(p.note?'<div class="checkline"><b>참고</b> — '+p.note+'</div>':'')
     +'<div class="checkline"><b>점검 순서</b> — '+p.check.replace(/^점검 순서:\s*/,"")+'</div>'
     +'<div class="grades">'+grades+'</div>'
+    +shopBox(p)
     +'<div class="seller-strip"><div class="txt"><b>이 부품을 판매하시나요?</b> '
     +'이곳은 결제 없이 판매처 링크만 노출하는 입점형 디렉토리입니다. 아래 심사 항목을 텔레그램으로 보내주시면 '
     +'사업자등록증·취급 품목과 실물 품번·호환 여부를 검수한 뒤 이 칸에 등록합니다. '
@@ -2546,11 +2620,15 @@ $("printBtn").addEventListener("click",()=>{
   if(on) $("tablePanel").scrollIntoView({block:"start"});
 });
 
+function setLabels(show){
+  $("diagram").classList.toggle("labels-off",!show);
+  $("labelBtn").textContent=show?"이름표 숨기기":"이름표 보기";
+  $("labelBtn").setAttribute("aria-pressed",show?"true":"false");
+}
 $("labelBtn").addEventListener("click",()=>{
-  const off=$("diagram").classList.toggle("labels-off");
-  $("labelBtn").textContent=off?"이름표 보기":"이름표 숨기기";
-  $("labelBtn").setAttribute("aria-pressed",off?"false":"true");
+  setLabels($("diagram").classList.contains("labels-off"));
 });
+setLabels(true);
 $("zoomBtn").addEventListener("click",()=>{
   hidePinPop();
   const on=$("diagramScroll").classList.toggle("zoom");
