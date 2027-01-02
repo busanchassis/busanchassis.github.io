@@ -1,0 +1,44 @@
+name: 샤시랩 배포 전 문법 검사
+
+# 2026-12-27 index.html 5334행 따옴표 오타로 홈 스크립트 전체가 6.7일간 먹통이었던 사고(2027-01-02 복구)의 재발 방지.
+# 모든 HTML 인라인 <script>·sw.js 문법과 JSON-LD 블록을 배포 전에 검사한다.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preflight-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preflight:
+    name: 문법 검사 (인라인 스크립트 · sw.js · JSON)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Node.js 준비 (node --check)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 파이썬 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 배포 전 문법 검사 (실패 시 배포 중단)
+        run: python3 scripts/check_js.py
+
+      - name: 정비소·품번 데이터 점검 (참고 · 비차단)
+        continue-on-error: true
+        run: python3 scripts/check_workshops.py || true
